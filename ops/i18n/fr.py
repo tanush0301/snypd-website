@@ -1773,3 +1773,12 @@ for _k, _v in {
 }.items():
     FR.setdefault(_k, _v)
 FR.setdefault('YOUR SEARCH', 'TA RECHERCHE')
+
+# /plans offer HUNTERS50 (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro and Elite,
+# code expires 9 Dec 2026 23:59 Brussels. Exact keys (the price is part of the text). Remove after the offer ends.
+FR.update({
+    'Code applied at checkout for Kickstart, Pro and Elite, until 9 December:': 'Code appliqu\u00e9 au paiement pour Kickstart, Pro et Elite, jusqu\u2019au 9 d\u00e9cembre' + NB + ':',
+    '50% off your first 3 months with HUNTERS50, then \u20ac14.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 14,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
+    '50% off your first 3 months with HUNTERS50, then \u20ac24.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 24,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
+    '50% off your first 3 months with HUNTERS50, then \u20ac34.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 34,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
+})

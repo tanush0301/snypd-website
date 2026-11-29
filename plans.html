@@ -976,6 +976,29 @@
     promo = null;
     try { var sp = JSON.parse(localStorage.getItem('snypd_promo') || 'null'); if (sp && PROMO_RE.test(sp.c) && Date.now() - sp.t < 3 * 864e5) promo = sp.c; } catch (e) {}
   }
+  // HUNTERS50 (29 Nov 2026): 50% off the first 3 payments of Kickstart, Pro and Elite. The Whop code
+  // expires 9 Dec 2026 22:59 UTC (23:59 Brussels); after that it is dropped here too, so no page
+  // promises a price the checkout will not give. Fixed date: never extend it.
+  var OFFER_CODE = 'HUNTERS50', OFFER_END = 1796857140000 /* = 9 Dec 2026 22:59:00 UTC */;
+  if (promo === OFFER_CODE && Date.now() >= OFFER_END) {
+    promo = null;
+    try { localStorage.removeItem('snypd_promo'); } catch (e) {}
+  }
+  if (promo === OFFER_CODE) {
+    PROMO_PLANS = { kickstart: true, pro: true, elite: true };
+    var promoLabel = $('promo-note').querySelector('span');
+    if (promoLabel) promoLabel.textContent = 'Code applied at checkout for Kickstart, Pro and Elite, until 9 December:';
+    Object.keys(PROMO_PLANS).forEach(function (k) {
+      var box = document.querySelector('#card-' + k + ' .price');
+      if (!box || box.querySelector('[data-offer-line]')) return;
+      var line = document.createElement('span');
+      line.className = 'price__sub';
+      line.setAttribute('data-offer-line', '');
+      line.style.color = '#00E5A0';
+      line.textContent = '50% off your first 3 months with ' + OFFER_CODE + ', then ' + PRICE[k] + ' / mo. Offer ends 9 December.';
+      box.appendChild(line);
+    });
+  }
   if (promo) { $('promo-code').textContent = promo; $('promo-note').hidden = false; }
 
   var host = $('checkouts');

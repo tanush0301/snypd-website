@@ -477,6 +477,61 @@
   else document.addEventListener('DOMContentLoaded', mount);
 })();
 
+/* Offer bar (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro or
+   Elite with Whop code HUNTERS50, which expires 9 Dec 2026 23:59 Brussels time (22:59 UTC).
+   The bar stops showing at that moment by itself; the date is fixed and must never be extended.
+   Static block at the top of the page (not fixed, not a full-screen overlay), so it never covers
+   the cookie bar or the nav. Dismiss = this browser session. Text via textContent only; French
+   via \u escapes (file must stay ASCII). */
+(function () {
+  var END = 1796857140000 /* = 9 Dec 2026 22:59:00 UTC */;
+  if (Date.now() >= END) return;
+  if (/^\/(account|reset-password|login|admin)(\.html)?(\/|$)/.test(location.pathname)) return;
+  try { if (sessionStorage.getItem('snypd_offer_bar_closed') === '1') return; } catch (e) {}
+  var fr = /^fr/.test(document.documentElement.getAttribute('lang') || '');
+  var TXT = fr
+    ? 'Presque 1\u00a0000 chasseurs sur SNYPD. -50\u00a0% sur tes 3 premiers mois de Kickstart, Pro ou Elite, jusqu\u2019au 9 d\u00e9cembre. Ensuite le prix normal.'
+    : 'Almost 1,000 hunters on SNYPD. 50% off your first 3 months of Kickstart, Pro or Elite, until 9 December. Then the normal price.';
+  /* Phones: a shorter line, so the bar stays at about three lines above the first screen. */
+  if (typeof window !== 'undefined' && window.innerWidth < 600) {
+    TXT = fr
+      ? '-50\u00a0% sur tes 3 premiers mois de Kickstart, Pro ou Elite, jusqu\u2019au 9 d\u00e9cembre. Ensuite le prix normal.'
+      : '50% off your first 3 months of Kickstart, Pro or Elite, until 9 December. Then the normal price.';
+  }
+  var CTA = fr ? 'Voir l\u2019offre' : 'See the offer';
+  function mount() {
+    if (document.getElementById('snypd-offer-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'snypd-offer-bar';
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:10px 44px 10px 16px;' +
+      'background:#0C0C0D;border-bottom:1px solid #00E5A0;color:#E8EAEB;font-family:"DM Mono",ui-monospace,monospace;' +
+      'font-size:12.5px;line-height:1.5;text-align:center;position:relative;z-index:10;';
+    var t = document.createElement('span');
+    t.textContent = TXT;
+    var a = document.createElement('a');
+    a.href = '/plans?promo=HUNTERS50' + (fr ? '&lang=fr' : '') + '#plans';
+    a.textContent = CTA + ' \u2192';
+    a.style.cssText = 'color:#00E5A0;text-decoration:underline;white-space:nowrap;';
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.setAttribute('aria-label', fr ? 'Fermer' : 'Close');
+    x.textContent = '\u00d7';
+    x.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;' +
+      'color:#8B9094;font-size:20px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;';
+    x.addEventListener('click', function () {
+      try { sessionStorage.setItem('snypd_offer_bar_closed', '1'); } catch (e) {}
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+    bar.appendChild(t);
+    bar.appendChild(a);
+    bar.appendChild(x);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  if (document.body) mount();
+  else document.addEventListener('DOMContentLoaded', mount);
+})();
+
 /* Not about consent: keeps campaign tags (utm_*, e.g. from a Meta ad) and a Whop
    partner code (a=<Whop username>, from a partner's link) on links to other SNYPD
    pages, so the sign-up page can save them with the new account (assets/auth.js)
