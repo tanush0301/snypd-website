@@ -2402,6 +2402,16 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
        the same as to any other button label. -->
   <a href="#" data-dismiss-hint style="margin-left:8px;text-transform:uppercase;letter-spacing:0.08em;font-size:11px">Got it</a>
 </div>
+<div id="overnight" style="display:none;scroll-margin-top:120px">
+<div style="margin:18px 0 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div>
+<div id="overnight-title" style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-primary)">Found during your quiet hours</div>
+<div id="overnight-sub" class="muted" style="margin-top:6px;max-width:60ch">The best finds from last night. Some may already be sold.</div>
+</div>
+<button class="btn btn-ghost" type="button" id="overnight-hide">Hide</button>
+</div>
+<div id="overnight-list" class="list"></div>
+</div>
 <div class="empty" id="empty" style="display:none">No results yet. Press “Start Sniping Now”.</div>
 <div id="examples" style="display:none">
 <div style="margin:18px 0 10px">
@@ -8062,6 +8072,84 @@ const HEARTBEAT_URL = (() => {
     try { card.scrollIntoView({ block: 'center' }); } catch (e) {}
   }
 
+  // Overnight list (29 Nov 2026): the morning summary ("N new matches overnight") links here with ?mode=quiet.
+  // The feed only holds the last 30 minutes, so the finds kept during the user's quiet hours are read from
+  // the backend and shown above the feed, each opening on Vinted. Any failure = the block stays hidden.
+  let overnightChecked = false;
+  function overnightCardHTML(it) {
+    const img = (typeof it.image === 'string' && /^https:\/\//i.test(it.image)) ? it.image : '';
+    const imgHtml = img
+      ? `<img class="thumb" loading="lazy" src="${esc(img)}" alt="${esc(it.title || 'Listing')}"
+               onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb fallback'}))" />`
+      : `<div class="thumb fallback"></div>`;
+    const when = (typeof it.ts === 'number' && it.ts > 0) ? relativeTime(it.ts * 1000) : '';
+    const meta = [it.brand, it.size, it.status, when].filter(Boolean).map(esc).join(' &middot; ');
+    return `
+      <div class="card ex-card overnight-card">
+        <div class="thumb-wrap">${imgHtml}</div>
+        <div>
+          <div class="meta-top">
+            <div class="t"${it.title ? ' data-i18n-skip' : ''}>${esc(it.title) || 'View listing'}</div>
+            <div class="p-stack"><div class="p${it.price ? '' : ' p-unknown'}"${it.price ? ' data-i18n-skip' : ''}>${esc(it.price) || 'Price unavailable'}</div></div>
+          </div>
+          <div class="muted">${meta}</div>
+          <div class="card-actions">
+            <a class="btn btn-ghost card-link" href="${esc(it.href)}" target="${vintedLinkTarget()}" rel="noopener external">Open on Vinted</a>
+          </div>
+        </div>
+      </div>`;
+  }
+  async function noteOvernight() {
+    if (overnightChecked) return;
+    overnightChecked = true;
+    let wanted = false;
+    try {
+      const q = new URLSearchParams(location.search);
+      wanted = q.get('mode') === 'quiet';
+      if (wanted) {
+        q.delete('mode');
+        const qs = q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e) { wanted = false; }
+    if (!wanted) return;
+    const box = document.getElementById('overnight');
+    const lst = document.getElementById('overnight-list');
+    const sub = document.getElementById('overnight-sub');
+    const hide = document.getElementById('overnight-hide');
+    if (!box || !lst || !sub) return;
+    if (hide) hide.addEventListener('click', () => { box.style.display = 'none'; });
+    let items = null;
+    try {
+      const t = session && session.access_token;
+      if (!t) return;
+      const res = await fetch('https://api.snypd.store/api/v1/overnight', { headers: { Authorization: 'Bearer ' + t } });
+      if (!res.ok) return;
+      const j = await res.json();
+      items = (j && Array.isArray(j.items)) ? j.items : null;
+    } catch (e) {
+      console.warn('SNYPD: overnight list not loaded', e);
+      return;
+    }
+    if (!items) return;
+    const cards = [];
+    for (const it of items) {
+      if (!it || typeof it !== 'object' || typeof it.url !== 'string') continue;
+      const href = vintedListingUrl({ url: it.url });
+      if (!href || !/\/items\/[0-9]+/.test(href) || href.indexOf(it.url.split('?')[0]) !== 0) continue;
+      cards.push(Object.assign({}, it, { href }));
+      if (cards.length >= 50) break;
+    }
+    if (cards.length) {
+      lst.innerHTML = cards.map(overnightCardHTML).join('');
+    } else {
+      lst.innerHTML = '';
+      sub.textContent = 'Last night\'s finds are no longer listed here. New finds appear below as they are posted.';
+    }
+    box.style.display = '';
+    try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+
   async function noteBroadHunt(feed) {
     const card = document.getElementById('broad-hunt');
     const text = document.getElementById('broad-hunt-text');
@@ -8228,6 +8316,7 @@ const HEARTBEAT_URL = (() => {
 
       hasActiveHunts = feed.huntCount > 0;
       feedEligibleCount = feed.eligibleCount;
+      if (!overnightChecked) noteOvernight().catch(e => console.error('SNYPD: overnight list failed', e));
       if (!floodChecked) await noteFloodOffer().catch(e => console.error('SNYPD: flood offer failed', e));
       if (!coachList) loadCoach().catch(e => console.error('SNYPD: hunt coach failed', e));
       if (!wordsShown && !wordsUndo) noteHuntWords().catch(e => console.error('SNYPD: words card failed', e));

@@ -741,6 +741,22 @@
         })();
       });
     }
+    // Overnight list (29 Nov 2026, GET /api/v1/overnight; the page asks only with ?mode=quiet). ?on=N = N finds
+    // (default 3), ?on=0 none, ?on=error = 503, ?on=bad = malformed items plus one good one, ?on=html = markup in a title.
+    if (u.indexOf('/api/v1/overnight') !== -1) {
+      window.__onRequests = (window.__onRequests || []).concat([{ auth: ((opts && opts.headers) || {}).Authorization || null }]);
+      var onq = params.get('on') || '3';
+      if (onq === 'error') return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
+      var onNow = Math.floor(Date.now() / 1000);
+      var onRow = function (i) { return { title: onq === 'html' ? '<img src=x onerror=window.__xss=1>Jacket' : 'Night jacket ' + i,
+        price: String(10 + i) + '.00 EUR', brand: 'Carhartt', size: 'L', status: 'Good', image: '',
+        url: 'https://www.vinted.fr/items/' + (7000 + i) + '-night-jacket', r: 90 - i, ts: onNow - 3600 * i }; };
+      var onRows = [];
+      if (onq === 'bad') onRows = [null, 'x', { title: 'no link' }, { url: 5 }, { url: 'javascript:alert(1)' }, { url: 'https://evil.example/items/1-x' },
+        { url: 'https://www.vinted.fr/member/5' }, { url: '/items/77-relative' }, onRow(1)];
+      else for (var oni = 1; oni <= Math.min(80, parseInt(onq, 10) || (onq === 'html' ? 1 : 0)); oni++) onRows.push(onRow(oni));
+      return Promise.resolve(new Response(JSON.stringify({ items: onRows }), { status: 200 }));
+    }
     // Example listings under an empty feed (19 Nov 2026, GET /api/v1/hunt-examples). ?ex=N = N examples (default 3),
     // ?ex=0 none, ?ex=error = 503, ?ex=bad = malformed rows plus one good one, ?ex=html = markup in a title.
     if (u.indexOf('/api/v1/hunt-examples') !== -1) {
