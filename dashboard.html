@@ -4389,6 +4389,23 @@ const HEARTBEAT_URL = (() => {
         step2.style.display = '';
         paintHeard();
         try { if (window.SNYPD.paintAlertChoice) window.SNYPD.paintAlertChoice(); } catch (e) {}
+        // iPhone in Safari (29 Nov 2026): the drawn Home Screen guide opens by itself, once per page load. Before,
+        // it only opened after the main button, so 48 of 87 iPhone Safari sign-ups never saw the steps, while 26 of
+        // the 28 who reached the Home Screen app turned alerts on. Not when Discord was picked; Later closes it.
+        try {
+          const iosSafariNoApp = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+            && !(window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+          if (iosSafariNoApp && !window.SNYPD._iosGuideAuto && window.SNYPD.alertChoice !== 'discord') {
+            window.SNYPD._iosGuideAuto = true;
+            setTimeout(() => {
+              try {
+                // Same path as the main button, so the set-up record and the short line under it are written too.
+                const eb = document.getElementById('wiz-enable-alerts'), ig = document.getElementById('ios-guide');
+                if (overlay.style.display !== 'none' && step2.style.display !== 'none' && eb && !eb.disabled && ig && ig.style.display === 'none' && window.SNYPD.alertChoice !== 'discord') eb.click();
+              } catch (e) { console.error('SNYPD wizard: iPhone guide', e); }
+            }, 600);
+          }
+        } catch (e) { console.error('SNYPD wizard: iPhone guide check', e); }
         refreshTrialNote().catch(console.error);
       };
 

@@ -82,6 +82,15 @@ const SMALL = { width: 320, height: 568, isMobile: true, hasTouch: true };
     const { page, ctx } = await open({ ua: IPHONE, vp }, NEW);
     ok(!(await vis(page, '#ios-guide')), 'guide hidden on load (' + vp.width + ')');
     await toAlertsStep(page);
+    // 29 Nov 2026: on iPhone Safari the guide opens by itself on the alerts step, without a tap
+    ok(await vis(page, '#ios-guide'), 'guide opens by itself on the alerts step on iPhone Safari');
+    await wait(7000); // the record is saved 3 s after the alerts state is read (2.5 s after the tap)
+    const auto = (await sent(page)).pop() || {};
+    eq([auto.ig, auto.al], ['shown', 'ios'], 'record: guide shown and alerts state written without a tap');
+    await page.click('#ios-guide-later'); await wait(300);
+    ok(!(await vis(page, '#ios-guide')), 'Later closes the guide that opened by itself');
+    await wait(900);
+    ok(!(await vis(page, '#ios-guide')), 'it does not open by itself a second time');
     await page.click('#wiz-enable-alerts'); await wait(1200);
     ok(await vis(page, '#ios-guide'), 'guide opens after "turn on alerts" on iPhone Safari');
     eq(await page.$$eval('#ios-guide-steps li', l => l.length), 3, 'three steps');
