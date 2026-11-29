@@ -3288,42 +3288,61 @@ const HEARTBEAT_URL = (() => {
     }
   }
 
-  // Offer notice HUNTERS50 (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro or
-  // Elite. The Whop code expires 9 Dec 2026 22:59 UTC (23:59 Brussels); the notice stops by itself then. Fixed
-  // date: never extend it. Free accounts only; static strip at the top of the page; dismiss = this device.
+  // Offer pop-up HUNTERS50 (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro or
+  // Elite. The Whop code expires 9 Dec 2026 22:59 UTC (23:59 Brussels); the pop-up stops by itself then. Fixed
+  // date: never extend it. Free accounts only, once per device (same key as the public pages), 4 s after load,
+  // never while a set-up step (wizard overlay) is open, and below those overlays (z-index 400 < 500).
   (function offerNotice() {
     const END = 1796857140000 /* = 9 Dec 2026 22:59:00 UTC */;
+    const KEY = 'snypd_offer_hunters50_closed';
     if (Date.now() >= END || effectivePlan !== 'free') return;
-    try { if (localStorage.getItem('snypd_offer_hunters50_closed')) return; } catch (e) {}
-    if (document.getElementById('snypd-offer-bar')) return;
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
     const fr = uiFr();
-    const bar = document.createElement('div');
-    bar.id = 'snypd-offer-bar';
-    bar.setAttribute('role', 'status');
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:10px 44px 10px 16px;' +
-      'background:#0C0C0D;border-bottom:1px solid #00E5A0;color:#E8EAEB;font-family:"DM Mono",ui-monospace,monospace;' +
-      'font-size:12.5px;line-height:1.5;text-align:center;position:relative;z-index:10;';
-    const t = document.createElement('span');
-    t.textContent = fr
-      ? 'Presque 1\u00a0000 chasseurs sur SNYPD. -50\u00a0% sur tes 3 premiers mois de Kickstart, Pro ou Elite, jusqu\u2019au 9 d\u00e9cembre. Ensuite le prix normal.'
-      : 'Almost 1,000 hunters on SNYPD. 50% off your first 3 months of Kickstart, Pro or Elite, until 9 December. Then the normal price.';
-    const a = document.createElement('a');
-    a.href = '/plans?promo=HUNTERS50' + (fr ? '&lang=fr' : '') + '#plans';
-    a.textContent = (fr ? 'Voir l\u2019offre' : 'See the offer') + ' \u2192';
-    a.style.cssText = 'color:#00E5A0;text-decoration:underline;white-space:nowrap;';
-    const x = document.createElement('button');
-    x.type = 'button';
-    x.setAttribute('aria-label', fr ? 'Fermer' : 'Close');
-    x.textContent = '\u00d7';
-    x.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;' +
-      'color:#8B9094;font-size:20px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;';
-    x.addEventListener('click', () => {
-      try { localStorage.setItem('snypd_offer_hunters50_closed', String(Date.now())); } catch (e) {}
-      bar.remove();
-    });
-    bar.append(t, a, x);
-    const host = document.querySelector('.main-content') || document.body;
-    host.insertBefore(bar, host.firstChild);
+    const T = fr ? {
+      kicker: 'Presque 1\u00a0000 chasseurs sur SNYPD',
+      title: '-50\u00a0% sur tes 3 premiers mois',
+      body: 'Kickstart, Pro ou Elite \u00e0 moiti\u00e9 prix pendant 3 mois avec le code HUNTERS50, d\u00e9j\u00e0 appliqu\u00e9. Ensuite le prix normal. R\u00e9siliable \u00e0 tout moment.',
+      end: 'L\u2019offre se termine le 9 d\u00e9cembre.',
+      cta: 'Voir l\u2019offre', no: 'Non merci', close: 'Fermer'
+    } : {
+      kicker: 'Almost 1,000 hunters on SNYPD',
+      title: '50% off your first 3 months',
+      body: 'Kickstart, Pro or Elite at half price for 3 months with code HUNTERS50, already applied. Then the normal price. Cancel any time.',
+      end: 'Offer ends 9 December.',
+      cta: 'See the offer', no: 'No thanks', close: 'Close'
+    };
+    const FONT = 'font-family:"DM Mono",ui-monospace,monospace;';
+    const el = (tag, css, text) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (text) n.textContent = text; return n; };
+    const busy = () => Array.from(document.querySelectorAll('.wiz-overlay')).some(o => getComputedStyle(o).display !== 'none');
+    function mount() {
+      if (Date.now() >= END || document.getElementById('snypd-offer-pop') || busy()) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+      const ov = el('div', 'position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;');
+      ov.id = 'snypd-offer-pop';
+      const box = el('div', 'position:relative;width:100%;max-width:420px;background:#0C0C0D;border:1px solid #00E5A0;padding:28px 22px 22px;color:#E8EAEB;text-align:center;' + FONT);
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.title);
+      const x = el('button', 'position:absolute;right:6px;top:6px;background:none;border:0;color:#8B9094;font-size:24px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;', '\u00d7');
+      x.type = 'button'; x.setAttribute('aria-label', T.close);
+      const a = el('a', 'display:block;background:#00E5A0;color:#0C0C0D;text-decoration:none;font-weight:700;font-size:14px;padding:14px 16px;margin:0 0 10px;', T.cta + ' \u2192');
+      a.href = '/plans?promo=HUNTERS50' + (fr ? '&lang=fr' : '') + '#plans';
+      const no = el('button', 'background:none;border:0;color:#8B9094;font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:40px;padding:0 12px;' + FONT, T.no);
+      no.type = 'button';
+      const mark = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      function close() { mark(); ov.remove(); document.removeEventListener('keydown', onKey); }
+      x.addEventListener('click', close); no.addEventListener('click', close); a.addEventListener('click', mark);
+      ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+      document.addEventListener('keydown', onKey);
+      box.append(x,
+        el('div', 'font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#00E5A0;margin:0 0 10px;', T.kicker),
+        el('div', 'font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px;', T.title),
+        el('div', 'font-size:13px;line-height:1.6;color:#B9BEC2;margin:0 0 8px;', T.body),
+        el('div', 'font-size:12.5px;line-height:1.5;color:#E8EAEB;margin:0 0 18px;', T.end),
+        a, no);
+      ov.appendChild(box);
+      document.body.appendChild(ov);
+    }
+    setTimeout(() => { try { mount(); } catch (e) { console.error('SNYPD offer pop-up', e); } }, 4000);
   })();
 
   // What this account's hunt caught (migration 061 my_trial_stats): during the

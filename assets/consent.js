@@ -477,59 +477,90 @@
   else document.addEventListener('DOMContentLoaded', mount);
 })();
 
-/* Offer bar (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro or
+/* Offer pop-up (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro or
    Elite with Whop code HUNTERS50, which expires 9 Dec 2026 23:59 Brussels time (22:59 UTC).
-   The bar stops showing at that moment by itself; the date is fixed and must never be extended.
-   Static block at the top of the page (not fixed, not a full-screen overlay), so it never covers
-   the cookie bar or the nav. Dismiss = this browser session. Text via textContent only; French
-   via \u escapes (file must stay ASCII). */
+   It stops showing at that moment by itself; the date is fixed and must never be extended.
+   Centred dialog, shown once per browser a few seconds after the page loads (not on load: a
+   pop-up over the content right after a search click can cost rankings on phones). Closed by
+   the X, "No thanks", Escape or a click outside; never shown again after that. Its z-index is
+   below the cookie bar, which stays usable. Not on account, login, sign-up or admin pages.
+   Text via textContent only; French via \u escapes (file must stay ASCII). */
 (function () {
   var END = 1796857140000 /* = 9 Dec 2026 22:59:00 UTC */;
+  var KEY = 'snypd_offer_hunters50_closed';
   if (Date.now() >= END) return;
-  if (/^\/(account|reset-password|login|admin)(\.html)?(\/|$)/.test(location.pathname)) return;
-  try { if (sessionStorage.getItem('snypd_offer_bar_closed') === '1') return; } catch (e) {}
+  if (/^\/(account|reset-password|login|signup|admin)(\.html)?(\/|$)/.test(location.pathname)) return;
+  if (/^\/plans(\.html)?$/.test(location.pathname) && /[?&]promo=HUNTERS50/i.test(location.search || '')) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  if (typeof setTimeout !== 'function') return;
   var fr = /^fr/.test(document.documentElement.getAttribute('lang') || '');
-  var TXT = fr
-    ? 'Presque 1\u00a0000 chasseurs sur SNYPD. -50\u00a0% sur tes 3 premiers mois de Kickstart, Pro ou Elite, jusqu\u2019au 9 d\u00e9cembre. Ensuite le prix normal.'
-    : 'Almost 1,000 hunters on SNYPD. 50% off your first 3 months of Kickstart, Pro or Elite, until 9 December. Then the normal price.';
-  /* Phones: a shorter line, so the bar stays at about three lines above the first screen. */
-  if (typeof window !== 'undefined' && window.innerWidth < 600) {
-    TXT = fr
-      ? '-50\u00a0% sur tes 3 premiers mois de Kickstart, Pro ou Elite, jusqu\u2019au 9 d\u00e9cembre. Ensuite le prix normal.'
-      : '50% off your first 3 months of Kickstart, Pro or Elite, until 9 December. Then the normal price.';
+  var T = fr ? {
+    kicker: 'Presque 1\u00a0000 chasseurs sur SNYPD',
+    title: '-50\u00a0% sur tes 3 premiers mois',
+    body: 'Kickstart, Pro ou Elite \u00e0 moiti\u00e9 prix pendant 3 mois avec le code HUNTERS50, d\u00e9j\u00e0 appliqu\u00e9. Ensuite le prix normal. R\u00e9siliable \u00e0 tout moment.',
+    end: 'L\u2019offre se termine le 9 d\u00e9cembre.',
+    cta: 'Voir l\u2019offre', no: 'Non merci', close: 'Fermer'
+  } : {
+    kicker: 'Almost 1,000 hunters on SNYPD',
+    title: '50% off your first 3 months',
+    body: 'Kickstart, Pro or Elite at half price for 3 months with code HUNTERS50, already applied. Then the normal price. Cancel any time.',
+    end: 'Offer ends 9 December.',
+    cta: 'See the offer', no: 'No thanks', close: 'Close'
+  };
+  var FONT = 'font-family:"DM Mono",ui-monospace,monospace;';
+  function el(tag, css, text) {
+    var n = document.createElement(tag);
+    if (css) n.style.cssText = css;
+    if (text) n.textContent = text;
+    return n;
   }
-  var CTA = fr ? 'Voir l\u2019offre' : 'See the offer';
   function mount() {
-    if (document.getElementById('snypd-offer-bar')) return;
-    var bar = document.createElement('div');
-    bar.id = 'snypd-offer-bar';
-    bar.setAttribute('role', 'status');
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:10px 44px 10px 16px;' +
-      'background:#0C0C0D;border-bottom:1px solid #00E5A0;color:#E8EAEB;font-family:"DM Mono",ui-monospace,monospace;' +
-      'font-size:12.5px;line-height:1.5;text-align:center;position:relative;z-index:10;';
-    var t = document.createElement('span');
-    t.textContent = TXT;
-    var a = document.createElement('a');
-    a.href = '/plans?promo=HUNTERS50' + (fr ? '&lang=fr' : '') + '#plans';
-    a.textContent = CTA + ' \u2192';
-    a.style.cssText = 'color:#00E5A0;text-decoration:underline;white-space:nowrap;';
-    var x = document.createElement('button');
+    if (Date.now() >= END || document.getElementById('snypd-offer-pop')) return;
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    var ov = el('div', 'position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.72);display:flex;' +
+      'align-items:center;justify-content:center;padding:16px;');
+    ov.id = 'snypd-offer-pop';
+    var box = el('div', 'position:relative;width:100%;max-width:420px;background:#0C0C0D;border:1px solid #00E5A0;' +
+      'padding:28px 22px 22px;color:#E8EAEB;text-align:center;' + FONT);
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', T.title);
+    var x = el('button', 'position:absolute;right:6px;top:6px;background:none;border:0;color:#8B9094;font-size:24px;' +
+      'line-height:1;min-width:44px;min-height:44px;cursor:pointer;', '\u00d7');
     x.type = 'button';
-    x.setAttribute('aria-label', fr ? 'Fermer' : 'Close');
-    x.textContent = '\u00d7';
-    x.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;' +
-      'color:#8B9094;font-size:20px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;';
-    x.addEventListener('click', function () {
-      try { sessionStorage.setItem('snypd_offer_bar_closed', '1'); } catch (e) {}
-      if (bar.parentNode) bar.parentNode.removeChild(bar);
-    });
-    bar.appendChild(t);
-    bar.appendChild(a);
-    bar.appendChild(x);
-    document.body.insertBefore(bar, document.body.firstChild);
+    x.setAttribute('aria-label', T.close);
+    var k = el('div', 'font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#00E5A0;margin:0 0 10px;', T.kicker);
+    var h = el('div', 'font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px;', T.title);
+    var b = el('div', 'font-size:13px;line-height:1.6;color:#B9BEC2;margin:0 0 8px;', T.body);
+    var d = el('div', 'font-size:12.5px;line-height:1.5;color:#E8EAEB;margin:0 0 18px;', T.end);
+    var a = el('a', 'display:block;background:#00E5A0;color:#0C0C0D;text-decoration:none;font-weight:700;font-size:14px;' +
+      'padding:14px 16px;margin:0 0 10px;', T.cta + ' \u2192');
+    a.href = '/plans?promo=HUNTERS50' + (fr ? '&lang=fr' : '') + '#plans';
+    var no = el('button', 'background:none;border:0;color:#8B9094;font-size:12.5px;text-decoration:underline;cursor:pointer;' +
+      'min-height:40px;padding:0 12px;' + FONT, T.no);
+    no.type = 'button';
+    function onKey(e) { if (e && e.key === 'Escape') close(); }
+    function close() {
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      try { document.removeEventListener('keydown', onKey); } catch (e) {}
+    }
+    x.addEventListener('click', close);
+    no.addEventListener('click', close);
+    a.addEventListener('click', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+    ov.addEventListener('click', function (e) { if (e && e.target === ov) close(); });
+    document.addEventListener('keydown', onKey);
+    box.appendChild(x); box.appendChild(k); box.appendChild(h); box.appendChild(b); box.appendChild(d);
+    box.appendChild(a); box.appendChild(no);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
   }
-  if (document.body) mount();
-  else document.addEventListener('DOMContentLoaded', mount);
+  /* Never interrupt someone who is already typing or choosing something on the page (the homepage
+     search box, the price demo): they get the pop-up on their next page instead. */
+  var used = false;
+  function onUse() { used = true; }
+  ['input', 'change', 'keydown'].forEach(function (t) { document.addEventListener(t, onUse, true); });
+  setTimeout(function () { try { if (!used && document.body) mount(); } catch (e) {} }, 4000);
 })();
 
 /* Not about consent: keeps campaign tags (utm_*, e.g. from a Meta ad) and a Whop
