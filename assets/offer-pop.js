@@ -260,9 +260,18 @@
     function onTap() { last = Date.now(); }
     ['input', 'change', 'keydown'].forEach(function (t) { document.addEventListener(t, onUse, true); });
     ['pointerdown', 'click', 'touchstart'].forEach(function (t) { document.addEventListener(t, onTap, true); });
+    /* A playing video is never covered, with one exception: a video that plays by itself (the
+       homepage hero, which autoplays twice) stops counting once it has played through once and the
+       visitor has not tapped anything. A video the visitor started always counts. */
+    var endedOnce = false;
+    document.addEventListener('ended', function () { endedOnce = true; }, true);
     function playing() {
       var v = document.querySelectorAll('video');
-      for (var i = 0; i < v.length; i++) { if (!v[i].paused && !v[i].ended) return true; }
+      for (var i = 0; i < v.length; i++) {
+        if (v[i].paused || v[i].ended) continue;
+        if (endedOnce && !last) continue;
+        return true;
+      }
       return false;
     }
     var views = 1;
