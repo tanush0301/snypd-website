@@ -1788,3 +1788,21 @@ FR.update({
     '50% off your first 3 months with HUNTERS50, then \u20ac24.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 24,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
     '50% off your first 3 months with HUNTERS50, then \u20ac34.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 34,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
 })
+
+# ===== Hidden sellers (5 Dec 2026): "Hide this seller" on a feed card, list in Profile.
+for _k, _v in {
+    'Hide this seller': 'Masquer ce vendeur',
+    'Hiding...': 'Masquage...',
+    'Could not hide. Try again': 'Impossible de masquer. Réessaie',
+    'Could not change. Try again': 'Impossible de modifier. Réessaie',
+    'Seller hidden from your feed and alerts.': 'Vendeur masqué de ton fil et de tes alertes.',
+    'Undo': 'Annuler',
+    'Hidden sellers': 'Vendeurs masqués',
+    'Listings from these sellers are left out of your feed and alerts.':
+        'Les annonces de ces vendeurs n’apparaissent plus dans ton fil ni dans tes alertes.',
+    'No hidden sellers. Use "Hide this seller" on a listing to leave a seller out of your feed and alerts.':
+        'Aucun vendeur masqué. Utilise «' + NB + 'Masquer ce vendeur' + NB + '» sur une annonce pour retirer un vendeur de ton fil et de tes alertes.',
+    'Show again': 'Afficher à nouveau',
+    'Seller': 'Vendeur',
+}.items():
+    FR.setdefault(_k, _v)

@@ -375,6 +375,29 @@
     });
   }
 
+  // ?sellers=1 (5 Dec 2026, hidden sellers): 9 fresh listings of the active seeded hunt carrying the scraper's
+  // item_box.snypd_seller {i, l}: seller 111 x4, seller 222 x2, one with markup in the login (333), one with a
+  // malformed seller, one with no seller at all. Same stamp as ?broad=1.
+  if (params.get('sellers') === '1' && DB.user_searches[0]) {
+    var u3 = new URL(DB.user_searches[0].vinted_url);
+    var pairs3 = Array.from(u3.searchParams).filter(function (p) { return ['page', 'per_page', 'order', 'time', 'search_id'].indexOf(p[0]) < 0 && p[1]; }).sort();
+    var sig3 = JSON.stringify([u3.hostname.toLowerCase(), u3.pathname.replace(/\/+$/, '') || '/', pairs3]);
+    [{ i: 111, l: 'bulk_seller' }, { i: 222, l: 'other_seller' }, { i: 111, l: 'bulk_seller' }, { i: 333, l: '<img src=x onerror=window.__xss=1>' },
+      { i: 111, l: 'bulk_seller' }, { i: 'x' }, { i: 222, l: 'other_seller' }, null, { i: 111, l: 'bulk_seller' }].forEach(function (s, i) {
+      var t = now - (2 + 2 * i) * min;
+      var box = { snypd_filter_contract: { version: 1, search: sig3 } };
+      if (s) box.snypd_seller = s;
+      DB.current_ads.push({
+        listing_id: 8000 + i, user_id: UID, title: 'Seller QA listing ' + i,
+        price: { amount: 10 + i, currency_code: 'EUR' }, brand_title: 'Nike', size_title: 'M', status: 'Good',
+        url: 'https://www.vinted.fr/items/' + (8000 + i), content_source: 'search', image_url: '',
+        item_box: box, 'item_box->snypd_filter_contract->>version': '1',
+        fetched_at: new Date(t).toISOString(), created_at: new Date(t).toISOString(),
+        uploaded_ts: Math.floor(t / 1000), uploaded_at_ts: new Date(t).toISOString(), is_visible: true, promoted: false,
+      });
+    });
+  }
+
   function matchRow(row, filters) {
     return filters.every(function (f) {
       var val = row[f.col];
@@ -740,6 +763,26 @@
           setTimeout(fwPoll, 100);
         })();
       });
+    }
+    // Hidden sellers (5 Dec 2026, /api/v1/blocked-sellers). The list lives in window.__sbList ([{id, login}]),
+    // seeded from ?hid=<id,id>. ?sb=error = 503 everywhere, ?sb=readerror = 503 on the list read only,
+    // ?sb=limit = 409 on hide. Every call is recorded in window.__sbRequests.
+    if (u.indexOf('/api/v1/blocked-sellers') !== -1) {
+      if (!window.__sbList) window.__sbList = (params.get('hid') || '').split(',').filter(Boolean).map(function (x) { return { id: x, login: 'seller_' + x, since: null }; });
+      var sbBody = {};
+      try { sbBody = JSON.parse(opts && opts.body || '{}'); } catch (e) {}
+      var sbKind = u.indexOf('/blocked-sellers/remove') !== -1 ? 'remove' : ((opts && opts.method) === 'POST' ? 'add' : 'list');
+      window.__sbRequests = (window.__sbRequests || []).concat([{ kind: sbKind, body: sbBody, auth: ((opts && opts.headers) || {}).Authorization || null }]);
+      var sbq = params.get('sb') || 'on';
+      if (sbq === 'error' || (sbq === 'readerror' && sbKind === 'list')) return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
+      if (sbKind === 'add') {
+        if (sbq === 'limit') return Promise.resolve(new Response(JSON.stringify({ detail: { error: 'limit', message: 'You can hide up to 200 sellers.' } }), { status: 409 }));
+        var sbId = String(sbBody.seller_id || '');
+        if (!/^[0-9]+$/.test(sbId)) return Promise.resolve(new Response(JSON.stringify({ detail: 'Unknown seller.' }), { status: 400 }));
+        if (!window.__sbList.some(function (x) { return x.id === sbId; })) window.__sbList.unshift({ id: sbId, login: sbBody.login || null, since: null });
+      }
+      if (sbKind === 'remove') window.__sbList = window.__sbList.filter(function (x) { return x.id !== String(sbBody.seller_id || ''); });
+      return Promise.resolve(new Response(JSON.stringify({ sellers: window.__sbList, max: 200, active: true }), { status: 200 }));
     }
     // Overnight list (29 Nov 2026, GET /api/v1/overnight; the page asks only with ?mode=quiet). ?on=N = N finds
     // (default 3), ?on=0 none, ?on=error = 503, ?on=bad = malformed items plus one good one, ?on=html = markup in a title.

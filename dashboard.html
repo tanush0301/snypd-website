@@ -1158,6 +1158,11 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
   flex: 0 0 auto;
 }
 .card-link { text-decoration: none; }
+.seller-hide { display: inline-block; margin-top: 8px; padding: 0; min-height: 0; font: inherit; font-size: 12px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.seller-hide[disabled] { cursor: default; text-decoration: none; }
+#seller-notice { position: fixed; top: 112px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); box-sizing: border-box; z-index: 60; background: var(--bg-elev, #14181b); display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 10px 14px; border: 1px solid var(--border, rgba(255,255,255,.12)); border-radius: 10px; font-size: 13px; }
+.prof-seller-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px; }
+.prof-seller-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btn-claimed {
   background: rgba(0,229,160,0.1);
   color: var(--success);
@@ -2402,6 +2407,10 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
        the same as to any other button label. -->
   <a href="#" data-dismiss-hint style="margin-left:8px;text-transform:uppercase;letter-spacing:0.08em;font-size:11px">Got it</a>
 </div>
+<div id="seller-notice" style="display:none" role="status">
+<span id="seller-notice-text"></span>
+<button class="btn btn-ghost" type="button" id="seller-notice-undo">Undo</button>
+</div>
 <div id="overnight" style="display:none;scroll-margin-top:120px">
 <div style="margin:18px 0 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
 <div>
@@ -2592,6 +2601,11 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
   </div>
   <div class="xp-bar-track"><div class="xp-bar-fill" id="prof-xp-fill" style="width:0%"></div></div>
   <div id="prof-xp-next" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>
+</div>
+<div class="prof-notify-block" id="prof-sellers-block">
+  <div class="prof-notify-head">Hidden sellers</div>
+  <div class="wiz-alert-row__note" id="prof-sellers-note">Listings from these sellers are left out of your feed and alerts.</div>
+  <div id="prof-sellers-list"></div>
 </div>
 <!-- Notifications, changeable at any time. Until now the ONLY place the
      quiet-hours columns (migration 028) could be written was the first-run
@@ -6656,6 +6670,12 @@ const HEARTBEAT_URL = (() => {
       `<span class="pr-line__sub">same condition &middot; ${sp.n} finds compared</span></div>` +
       `<a class="pr-lock" href="/plans">Price check &middot; Solo and up</a>`;
 
+    // Hidden sellers (5 Dec 2026): the scraper writes the seller into item_box.snypd_seller {i, l}.
+    const sl = r.item_box && r.item_box.snypd_seller;
+    const sellerHtml = (sl && Number.isSafeInteger(sl.i) && sl.i > 0 && !isGone)
+      ? `<button class="seller-hide" type="button" data-seller="${sl.i}" data-seller-login="${esc(typeof sl.l === 'string' ? sl.l : '')}">Hide this seller</button>`
+      : '';
+
     return `
       <div class="card${isGone ? ' is-gone' : ''}"${prP == null ? '' : ` data-pr="${prP}"${prP >= 75 ? ' data-pr-cheap' : ''}`}
          data-id="${r.listing_id}"
@@ -6685,6 +6705,7 @@ const HEARTBEAT_URL = (() => {
               ? ''
               : `<button class="btn ${alreadyClaimed ? 'btn-claimed' : 'btn-prim'} claim-btn" type="button" data-listing="${r.listing_id}" ${alreadyClaimed ? 'disabled' : ''}>${alreadyClaimed ? (String.fromCharCode(0x2713) + ' Claimed') : 'Claim'}</button>`}
           </div>
+          ${sellerHtml}
         </div>
       </div>`;
   };
@@ -7769,6 +7790,119 @@ const HEARTBEAT_URL = (() => {
       };
   }
 
+  // Hidden sellers (5 Dec 2026). "Hide this seller" on a feed card asks the backend to leave that seller out
+  // of this account's feed and alerts on every search (POST /api/v1/blocked-sellers); Profile lists them with
+  // "Show again". The scraper does the real filtering; this page only hides the cards already on screen.
+  // Any failure leaves the feed as it is.
+  const SELLER_API = 'https://api.snypd.store/api/v1/blocked-sellers';
+  const hiddenSellers = new Map();   // seller id (string) -> login or ''
+  let sellersLoaded = false;
+  let sellerNoticeTimer = null;
+  function sellerIdOf(r) {
+    const s = r && r.item_box && r.item_box.snypd_seller;
+    return (s && Number.isSafeInteger(s.i) && s.i > 0) ? String(s.i) : '';
+  }
+  function sellerHidden(r) {
+    const id = sellerIdOf(r);
+    return !!id && hiddenSellers.has(id);
+  }
+  function setHiddenSellers(j) {
+    if (!j || !Array.isArray(j.sellers)) return false;
+    hiddenSellers.clear();
+    for (const s of j.sellers) {
+      if (s && typeof s.id === 'string' && /^[0-9]{1,18}$/.test(s.id)) hiddenSellers.set(s.id, typeof s.login === 'string' ? s.login : '');
+    }
+    paintHiddenSellers();
+    return true;
+  }
+  function paintHiddenSellers() {
+    const box = document.getElementById('prof-sellers-list');
+    const note = document.getElementById('prof-sellers-note');
+    if (!box || !note) return;
+    if (!hiddenSellers.size) {
+      box.innerHTML = '';
+      note.textContent = 'No hidden sellers. Use "Hide this seller" on a listing to leave a seller out of your feed and alerts.';
+      return;
+    }
+    note.textContent = 'Listings from these sellers are left out of your feed and alerts.';
+    box.innerHTML = Array.from(hiddenSellers.entries()).map(([id, login]) =>
+      `<div class="prof-seller-row"><span${login ? ' data-i18n-skip' : ''}>${esc(login) || 'Seller'}</span>` +
+      `<button type="button" class="prof-mini" data-seller-show="${id}">Show again</button></div>`).join('');
+  }
+  async function sellerCall(path, body) {
+    const t = session && session.access_token;
+    if (!t) return null;
+    const opt = { headers: { Authorization: 'Bearer ' + t } };
+    if (body) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    const res = await fetch(SELLER_API + path, opt);
+    if (!res.ok) return null;
+    return await res.json();
+  }
+  async function loadHiddenSellers() {
+    if (sellersLoaded) return;
+    sellersLoaded = true;
+    try {
+      const j = await sellerCall('', null);
+      if (setHiddenSellers(j)) dropHiddenCards();
+    } catch (e) { console.warn('SNYPD: hidden sellers not loaded', e); }
+  }
+  function dropHiddenCards() {
+    Array.from(list.querySelectorAll('.card')).forEach(c => {
+      const r = rowById.get(String(c.dataset.id));
+      if (r && sellerHidden(r)) c.remove();
+    });
+    pendingNew = pendingNew.filter(r => !sellerHidden(r));
+    updatePill();
+  }
+  function showSellerNotice(id, login) {
+    const box = document.getElementById('seller-notice');
+    const txt = document.getElementById('seller-notice-text');
+    const undo = document.getElementById('seller-notice-undo');
+    if (!box || !txt || !undo) return;
+    txt.textContent = 'Seller hidden from your feed and alerts.';
+    undo.dataset.seller = id;
+    box.style.display = '';
+    if (sellerNoticeTimer) clearTimeout(sellerNoticeTimer);
+    sellerNoticeTimer = setTimeout(() => { box.style.display = 'none'; }, 10000);
+  }
+  async function showSellerAgain(id) {
+    const j = await sellerCall('/remove', { seller_id: id });
+    return setHiddenSellers(j);
+  }
+  list.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.seller-hide');
+    if (!btn || btn.disabled) return;
+    const id = btn.dataset.seller;
+    if (!id || !/^[0-9]{1,18}$/.test(id)) return;
+    btn.disabled = true;
+    btn.textContent = 'Hiding...';
+    let j = null;
+    try { j = await sellerCall('', { seller_id: id, login: btn.dataset.sellerLogin || '' }); } catch (err) { j = null; }
+    if (!setHiddenSellers(j) || !hiddenSellers.has(id)) {
+      btn.disabled = false;
+      btn.textContent = 'Could not hide. Try again';
+      return;
+    }
+    dropHiddenCards();
+    showSellerNotice(id, btn.dataset.sellerLogin || '');
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-seller-show], #seller-notice-undo');
+    if (!b || b.disabled) return;
+    const id = b.dataset.sellerShow || b.dataset.seller;
+    if (!id) return;
+    b.disabled = true;
+    let ok = false;
+    try { ok = await showSellerAgain(id); } catch (err) { ok = false; }
+    b.disabled = false;
+    if (ok) {
+      const box = document.getElementById('seller-notice');
+      if (box) box.style.display = 'none';
+    } else if (b.id !== 'seller-notice-undo') {
+      b.textContent = 'Could not change. Try again';
+    }
+  });
+
   // Broad hunts (Phase 1, 20 Oct 2026). Some hunts ("ralph lauren", no size) match thousands of listings a day:
   // alerts turn into noise and people mute them. The feed already holds what the hunt matched in the last 30 min
   // (eligibleCount, all hunts) and a sample of rows with each row's hunt signature, so the rate per hunt is
@@ -8334,6 +8468,7 @@ const HEARTBEAT_URL = (() => {
       hasActiveHunts = feed.huntCount > 0;
       feedEligibleCount = feed.eligibleCount;
       if (!overnightChecked) noteOvernight().catch(e => console.error('SNYPD: overnight list failed', e));
+      if (!sellersLoaded) loadHiddenSellers();
       if (!floodChecked) await noteFloodOffer().catch(e => console.error('SNYPD: flood offer failed', e));
       if (!coachList) loadCoach().catch(e => console.error('SNYPD: hunt coach failed', e));
       if (!wordsShown && !wordsUndo) noteHuntWords().catch(e => console.error('SNYPD: words card failed', e));
@@ -8345,6 +8480,7 @@ const HEARTBEAT_URL = (() => {
       const rows = feed.rows
         .filter(r => matchesActiveSearch(r, activeSearches))
         .filter(isFreshListing)
+        .filter(r => !sellerHidden(r))
         .sort(sortNewestUploadedFirst);
 
       console.log('Dashboard rows:', rows.map(r => ({
