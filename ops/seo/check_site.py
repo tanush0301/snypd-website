@@ -68,7 +68,23 @@ OLD_TRIAL_PENDING = []  # (file, context) pairs allowed to keep old trial wordin
 UNFILLED_TOKEN = re.compile(r'@@(?:price|num|searches|whop):[a-z]+@@|@@(?:trial_days|trial_hours|trial_ext_days|refund_days|median_s|mr_hour|mr_day|trial_checks|founding_price|pass_days)@@')
 PLACEHOLDER_COUNTER = re.compile(r'id="(?:stat-listings|au-listings)"[^>]*>\s*(?:&mdash;|—|-)?\s*<')
 ASOF = re.compile(r'id="(?:stat-listings-asof|au-asof)"[^>]*>([^<]*)<')
-MONTHS = {'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'June': 6, 'July': 7, 'Aug': 8, 'Sept': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12}
+MONTHS = {'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'June': 6, 'July': 7, 'Aug': 8, 'Sept': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12,
+          # French homepage (fr/index.html, built by gen_home_lang.py)
+          'janv.': 1, 'févr.': 2, 'mars': 3, 'avr.': 4, 'mai': 5, 'juin': 6, 'juil.': 7, 'août': 8, 'sept.': 9, 'oct.': 10,
+          'nov.': 11, 'déc.': 12,
+          # German homepage (de/index.html): "Stand: 6. Dez. 2026"
+          'Jan.': 1, 'Feb.': 2, 'März': 3, 'Apr.': 4, 'Mai': 5, 'Juni': 6, 'Juli': 7, 'Aug.': 8, 'Sept.': 9, 'Okt.': 10,
+          'Nov.': 11, 'Dez.': 12,
+          # Dutch homepage (nl/index.html): "Per 6 dec. 2026" (sept. and nov. are the French keys)
+          'jan.': 1, 'feb.': 2, 'mrt.': 3, 'apr.': 4, 'mei': 5, 'juni': 6, 'juli': 7, 'aug.': 8, 'okt.': 10, 'dec.': 12,
+          # Italian homepage (it/index.html): "Al 6 dic 2026"
+          'gen': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'mag': 5, 'giu': 6, 'lug': 7, 'ago': 8, 'set': 9, 'ott': 10, 'nov': 11, 'dic': 12,
+          # Spanish homepage (es/index.html): "Datos del 6 dic 2026" (feb, mar, ago, nov, dic are the Italian keys)
+          'ene': 1, 'abr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'sept': 9, 'oct': 10,
+          # Polish homepage (pl/index.html): "Stan na 6 gru 2026" (mar is the Italian key)
+          'sty': 1, 'lut': 2, 'kwi': 4, 'maj': 5, 'cze': 6, 'lip': 7, 'sie': 8, 'wrz': 9, 'paź': 10, 'lis': 11, 'gru': 12,
+          # Swedish homepage (sv/index.html): "Uppdaterad 6 dec. 2026" (the other months are Dutch or Polish keys)
+          'mars': 3, 'sep.': 9}
 
 # 3. Banned claims, checked on visible text + meta + JSON-LD. A hit is allowed only when a
 #    negation sits right before it ("not sold prices") or the exact sentence is in ALLOW.
@@ -169,7 +185,7 @@ def main():
         if PLACEHOLDER_COUNTER.search(src):
             (errors if rel in COUNTER_PAGES else warns).append(f'{rel}: listings counter has no figure (run prepublish.py)')
         for m in ASOF.finditer(src):
-            d = re.match(r'As of (\d{1,2}) (\w+) (\d{4})$', html.unescape(m.group(1)).strip())
+            d = re.match(r'(?:As of|Au|Stand:|Per|Al|Datos del|Stan na|Uppdaterad) (\d{1,2})\.? ([\w.]+) (\d{4})$', html.unescape(m.group(1)).strip())
             if not d or d.group(2) not in MONTHS:
                 (errors if rel in COUNTER_PAGES else warns).append(f'{rel}: counter date unreadable: "{m.group(1)}"')
                 continue

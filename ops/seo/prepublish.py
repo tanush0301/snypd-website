@@ -29,7 +29,15 @@ ANON = ('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im
 # (url path, source file, {hreflang: path} or None). Only public, indexable pages.
 # Keep in sync with vercel.json's noindex list: nothing noindexed belongs here.
 PAGES = [
-    ('/',        'index.html',   None),
+    # Homepage language versions (ops/seo/gen_home_lang.py builds fr/, de/, nl/, it/, es/, pl/ and sv/index.html from index.html).
+    ('/',        'index.html',   {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/fr',      'fr/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/de',      'de/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/nl',      'nl/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/it',      'it/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/es',      'es/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/pl',      'pl/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
+    ('/sv',      'sv/index.html', {'en': '/', 'fr': '/fr', 'de': '/de', 'nl': '/nl', 'it': '/it', 'es': '/es', 'pl': '/pl', 'sv': '/sv', 'x-default': '/'}),
     ('/plans',   'plans.html',   None),
     ('/faq',     'faq.html',     None),
     ('/signup',  'signup.html',  None),
@@ -153,10 +161,13 @@ def write_sitemap():
 
 
 if __name__ == '__main__':
-    import gen_regions, gen_reseller, gen_expansion, check_site  # noqa: E402
+    import gen_regions, gen_reseller, gen_expansion, gen_home_lang, check_site  # noqa: E402
     gen_reseller.main()
     gen_expansion.main()
     gen_regions.run()
     refresh_counter()
+    # after the regions and the counter: the language homepages copy what index.html holds
+    sys.argv = [a for a in sys.argv if a != '--check']
+    gen_home_lang.main()
     write_sitemap()
     sys.exit(check_site.main())
