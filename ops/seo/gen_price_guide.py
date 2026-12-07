@@ -40,6 +40,32 @@ FEES_CHECKED = dict(gc.FEES_CHECKED, nl=gc.date_txt('2026-10-02', 'nl'), de=gc.d
 GEN = datetime.datetime.fromisoformat(DATA['generated_at'].replace('Z', '+00:00')).date()
 WIN_DAYS = DATA.get('window_days', 14)
 WIN_FROM = GEN - datetime.timedelta(days=WIN_DAYS)
+# Items held on an earlier result (data file: result['held'] = {generated_at, window_days, reason}).
+# Their own pages show that result's dates; hub tables and the price index carry those dates too.
+HELD = {r['q']: r['held'] for r in DATA['results'] if r.get('held')}
+
+
+def _held_dates(it):
+    """(last day, first day) of a held item's window, else None."""
+    h = HELD.get(it['query'])
+    if not h:
+        return None
+    g = datetime.datetime.fromisoformat(h['generated_at'].replace('Z', '+00:00')).date()
+    return g, g - datetime.timedelta(days=h.get('window_days', 14))
+
+
+def held_tag(it, lang):
+    """' (18 Oct to 1 Nov 2026)' for a held item, in the page's language, else ''."""
+    global GEN, WIN_FROM
+    hd = _held_dates(it)
+    if not hd:
+        return ''
+    keep = GEN, WIN_FROM
+    GEN, WIN_FROM = hd
+    try:
+        return ' (%s)' % window(lang)
+    finally:
+        GEN, WIN_FROM = keep
 MONTHS = gc.MONTHS_TXT
 CAT = {'sneakers': {'en': 'Sneakers', 'fr': 'Sneakers', 'nl': 'Sneakers', 'de': 'Sneaker'},
        'clothing': {'en': 'Clothing', 'fr': 'Vêtements', 'nl': 'Kleding', 'de': 'Kleidung'},
@@ -123,7 +149,7 @@ GUIDE_ITEMS = [it for it in ITEMS if it in PUB or it in NOTE_ITEMS]
 for it in GUIDE_ITEMS:
     key = 'pg:' + it['slug']
     SLUGS[key] = {l: HUB[l] + '/' + it['slug'] for l in LANGS}
-    PAGE_MODIFIED[key] = GEN.isoformat()
+    PAGE_MODIFIED[key] = (_held_dates(it) or (GEN,))[0].isoformat()
 SLUGS['guide'] = dict(HUB)
 PAGE_MODIFIED['guide'] = GEN.isoformat()
 if NL_HELD:
@@ -217,6 +243,20 @@ def related(it, lang):
 
 
 def page_item(it, lang):
+    """A held item is rendered with the dates of the result it keeps."""
+    global GEN, WIN_FROM
+    hd = _held_dates(it)
+    if not hd:
+        return _page_item(it, lang)
+    keep = GEN, WIN_FROM
+    GEN, WIN_FROM = hd
+    try:
+        return _page_item(it, lang)
+    finally:
+        GEN, WIN_FROM = keep
+
+
+def _page_item(it, lang):
     if lang == 'it':
         return price_italian.page_item(sys.modules[__name__], it)
     if it['slug'] not in V:
@@ -423,10 +463,10 @@ def _page_hub_estimates(lang):
             continue
         rows = [['<a href="%s">%s</a>' % (item_url(it, lang), esc(iname(it, lang))), money(V[it['slug']]['typical_cents'], lang),
                  '%s &ndash; %s' % (money(V[it['slug']]['range_cents']['low'], lang), money(V[it['slug']]['range_cents']['high'], lang)),
-                 num(V[it['slug']]['sample_size'], lang)] for it in its]
+                 num(V[it['slug']]['sample_size'], lang) + held_tag(it, lang)] for it in its]
         sections.append('<section id="%s"><h2>%s</h2>%s</section>' % (c, CAT[c][lang], table(head, rows)))
         toc.append((c, CAT[c][lang]))
-    total = sum(V[it['slug']]['sample_size'] for it in PUB)
+    total = sum(V[it['slug']]['sample_size'] for it in PUB if it['query'] not in HELD)
     win = window(lang)
     if lang == 'nl':
         return page_hub_nl(sections, toc, total, win)
@@ -731,7 +771,7 @@ def index_dataset_ld(lang, url):
 
 
 def _page_checker_estimates(lang):
-    total = sum(V[it['slug']]['sample_size'] for it in PUB)
+    total = sum(V[it['slug']]['sample_size'] for it in PUB if it['query'] not in HELD)
     win = window(lang)
     url = SLUGS['checker'][lang]
     sold = SLUGS['sold'][lang]
@@ -742,7 +782,7 @@ def _page_checker_estimates(lang):
         small = {'en': 'middle half %s &ndash; %s, %s listings', 'fr': 'moitié centrale %s &ndash; %s, %s annonces'}[lang]
         return '<li><a href="%s">%s</a>: %s <small>(%s)</small></li>' % (
             item_url(it, lang), esc(iname(it, lang)), money(v['typical_cents'], lang),
-            small % (money(v['range_cents']['low'], lang), money(v['range_cents']['high'], lang), num(v['sample_size'], lang)))
+            small % (money(v['range_cents']['low'], lang), money(v['range_cents']['high'], lang), num(v['sample_size'], lang)) + held_tag(it, lang))
     rows = ''.join(li(it) for it in az)
     if lang == 'en':
         body = f"""
@@ -844,7 +884,7 @@ def page_sold(lang):
     qs = copy_sold.QUOTES[lang]
     gl = lang if lang in SLUGS['checker'] else 'en'  # the checker exists in EN and FR
     hl = lang if lang in HUB and is_live('guide', lang) else 'en'  # the guide hub: EN, FR, NL, DE
-    total = sum(V[it['slug']]['sample_size'] for it in PUB)
+    total = sum(V[it['slug']]['sample_size'] for it in PUB if it['query'] not in HELD)
     read = gc.date_txt(copy_sold.HELP_READ, lang)
     f = dict(items=len(PUB), listings=num(total, lang), window=window(lang), days=WIN_DAYS, read=read,
              guide=HUB[hl], checker=SLUGS['checker'][gl], method=HUB[hl] + {'en': '#method', 'it': '#metodo'}.get(hl, '#methode'))
@@ -861,7 +901,7 @@ def page_sold(lang):
     ids = [a for a, _ in c['toc']]
     rows = [['<a href="%s">%s</a>' % (item_url(it, hl), esc(iname(it, hl))), money(V[it['slug']]['typical_cents'], lang),
              '%s &ndash; %s' % (money(V[it['slug']]['range_cents']['low'], lang), money(V[it['slug']]['range_cents']['high'], lang)),
-             num(V[it['slug']]['sample_size'], lang)] for it in examples()]
+             num(V[it['slug']]['sample_size'], lang) + held_tag(it, lang)] for it in examples()]
     faq = [(q, F(a)) for q, a in c['faq']]
     sources = ''.join('<li><a href="%s%d" rel="nofollow">%s</a> (%s %d)</li>' % (base, a, esc(qs[a][0]), c['article'], a) for a in (35, 214, 60, 258))
     body = f"""
@@ -927,6 +967,9 @@ def price_index():
         items.append({'id': it['slug'], 'name': {l: iname(it, l) for l in langs}, 'brand': it['brand'], 'cat': it['cat'],
                       'q': it['query'], 'typical': v['typical_cents'], 'p25': v['range_cents']['low'], 'p75': v['range_cents']['high'],
                       'n': v['sample_size'], 'url': {l: item_url(it, l) for l in langs if l in gc.live_langs('pg:' + it['slug'])}})
+        hd = _held_dates(it)
+        if hd:
+            items[-1]['window'] = {'from': hd[1].isoformat(), 'to': hd[0].isoformat()}
     unavailable = [{'id': it['slug'], 'name': {l: iname(it, l) for l in langs},
                     'brand': it['brand'], 'cat': it['cat'], 'q': it['query'],
                     'n': RAW_V[it['query']].get('sample_size') or 0, 'unavailable': True,

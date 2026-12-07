@@ -8,7 +8,8 @@
     { "source": "/pricing", "destination": "/plans", "permanent": true },
     { "source": "/filters", "destination": "/dashboard", "permanent": true },
     { "source": "/vinted-prices", "destination": "/vinted-market-report/september-2026", "permanent": true },
-    { "source": "/fr/prix-vinted", "destination": "/fr/rapport-marche-vinted/septembre-2026", "permanent": true }
+    { "source": "/fr/prix-vinted", "destination": "/fr/rapport-marche-vinted/septembre-2026", "permanent": true },
+    { "source": "/it/prezzi-vinted/nike-air-force-1", "destination": "/vinted-price-guide/nike-air-force-1", "permanent": false }
   ],
   "rewrites": [
     { "source": "/favicon.ico", "destination": "/assets/icons/icon-192.png" },

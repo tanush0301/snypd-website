@@ -108,7 +108,7 @@ def brands(lang, index, g):
         name = html.escape(item['name'].get(lang, item['name']['en']))
         price = ('%.2f' % (item['typical'] / 100)).rstrip('0').rstrip('.')
         price = price.replace('.', ',') + ' €' if fr else '€' + price
-        rows.append(['<a href="%s">%s</a>' % (item['url'][lang], name), price, str(item['n']), check])
+        rows.append(['<a href="%s">%s</a>' % (item['url'][lang], name), price, str(item['n']) + _held_note(item, fr), check])
     table = g.table(['MODÈLE' if fr else 'MODEL', 'MÉDIANE DEMANDÉE' if fr else 'MEDIAN ASK', 'ANNONCES' if fr else 'LISTINGS', 'À VÉRIFIER' if fr else 'CHECK BEFORE BUYING'], rows)
     if not fr:
         title = 'Best Brands to Resell on Vinted: Models, Prices & Checks | SNYPD'
@@ -157,6 +157,14 @@ def _help(lang):
     import compare_data
     host = 'https://www.vinted.co.uk' if lang == 'en' else 'https://www.vinted.fr'
     return host + '/help/1120', compare_data.HELP435[lang], compare_data.COMPARE_CHECKED[lang]
+
+
+def _held_note(item, fr):
+    """' (2026-10-18 to 2026-11-01)' for an item the price index holds on an earlier window, else ''."""
+    w = item.get('window')
+    if not w:
+        return ''
+    return (' (du %s au %s)' if fr else ' (%s to %s)') % (w['from'], w['to'])
 
 
 def sourcing_example(lang, index):
@@ -416,7 +424,7 @@ def money(lang, index, g):
     for it in picked:
         name = html.escape(it['name'].get(lang, it['name']['en']))
         rows.append(['<a href="%s">%s</a>' % (it['url'][lang], name), _eur(it['p25'], lang), _eur(it['typical'], lang),
-                     _eur(it['typical'] - it['p25'], lang), ('{:,}'.format(it['n'])).replace(',', ' ' if fr else ',')])
+                     _eur(it['typical'] - it['p25'], lang), ('{:,}'.format(it['n'])).replace(',', ' ' if fr else ',') + _held_note(it, fr)])
 
     def example(it):
         fee = _buyer_fee(it['p25'])

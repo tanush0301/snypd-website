@@ -1,0 +1,3994 @@
+{
+  "generated_at": "2026-12-07T14:07:44Z",
+  "window_days": 14,
+  "marketplace": "vinted.be",
+  "results": [
+    {
+      "q": "nike dunk low",
+      "ok": true,
+      "view": {
+        "query": "nike dunk low",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 2528,
+        "distinct_sellers": 2281,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "7.1% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 7.1,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 326,
+            "verdict": "ok",
+            "typical_cents": 7700,
+            "range_cents": {
+              "low": 6000,
+              "high": 11000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 213,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4500,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1236,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2500,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 602,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1500,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 151,
+            "verdict": "ok",
+            "typical_cents": 1300,
+            "range_cents": {
+              "low": 950,
+              "high": 2000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3500,
+        "range_cents": {
+          "low": 2000,
+          "high": 6000
+        }
+      }
+    },
+    {
+      "q": "nike air force 1",
+      "ok": true,
+      "view": {
+        "query": "nike air force 1",
+        "display_verdict": "too_broad",
+        "confidence": "low",
+        "sample_size": 1074,
+        "distinct_sellers": 942,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "10.9% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 10.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 167,
+            "verdict": "too_broad",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 8150,
+              "high": 31950
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 75,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 5000,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 491,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2500,
+              "high": 5650
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 254,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1500,
+              "high": 3375
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 87,
+            "verdict": "ok",
+            "typical_cents": 1500,
+            "range_cents": {
+              "low": 800,
+              "high": 2000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": false,
+        "observed_cents": {
+          "low": 300,
+          "high": 89900
+        }
+      }
+    },
+    {
+      "q": "jordan 1 mid",
+      "ok": true,
+      "view": {
+        "query": "jordan 1 mid",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1959,
+        "distinct_sellers": 1774,
+        "flags": [],
+        "outlier_pct": 2.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 241,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 6500,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 214,
+            "verdict": "ok",
+            "typical_cents": 6950,
+            "range_cents": {
+              "low": 5000,
+              "high": 8424
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1041,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 3000,
+              "high": 6000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 405,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 1990,
+              "high": 4200
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 58,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1500,
+              "high": 3000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 4500,
+        "range_cents": {
+          "low": 2900,
+          "high": 7000
+        }
+      }
+    },
+    {
+      "q": "jordan 4",
+      "ok": true,
+      "view": {
+        "query": "jordan 4",
+        "display_verdict": "too_broad",
+        "confidence": "low",
+        "sample_size": 1910,
+        "distinct_sellers": 1698,
+        "flags": [],
+        "outlier_pct": 1.8,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 350,
+            "verdict": "ok",
+            "typical_cents": 20950,
+            "range_cents": {
+              "low": 14600,
+              "high": 26875
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 172,
+            "verdict": "ok",
+            "typical_cents": 13000,
+            "range_cents": {
+              "low": 8900,
+              "high": 20000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 891,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 5000,
+              "high": 14500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 384,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 2900,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 112,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1500,
+              "high": 4000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": false,
+        "observed_cents": {
+          "low": 100,
+          "high": 260000
+        }
+      }
+    },
+    {
+      "q": "air max 90",
+      "ok": true,
+      "view": {
+        "query": "air max 90",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1246,
+        "distinct_sellers": 1053,
+        "flags": [],
+        "outlier_pct": 2.4,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 292,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7900,
+              "high": 11500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 180,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7500,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 520,
+            "verdict": "ok",
+            "typical_cents": 5750,
+            "range_cents": {
+              "low": 3938,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 214,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 1992,
+              "high": 4000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 40,
+            "verdict": "ok",
+            "typical_cents": 1500,
+            "range_cents": {
+              "low": 1000,
+              "high": 2600
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6500,
+        "range_cents": {
+          "low": 3500,
+          "high": 9000
+        }
+      }
+    },
+    {
+      "q": "air max 95",
+      "ok": true,
+      "view": {
+        "query": "air max 95",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1212,
+        "distinct_sellers": 1088,
+        "flags": [],
+        "outlier_pct": 3.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 202,
+            "verdict": "ok",
+            "typical_cents": 10500,
+            "range_cents": {
+              "low": 8000,
+              "high": 17000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 157,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 6500,
+              "high": 12000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 565,
+            "verdict": "ok",
+            "typical_cents": 5999,
+            "range_cents": {
+              "low": 4000,
+              "high": 9000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 246,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2000,
+              "high": 4900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 42,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1500,
+              "high": 3300
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6000,
+        "range_cents": {
+          "low": 3500,
+          "high": 10000
+        }
+      }
+    },
+    {
+      "q": "air max plus",
+      "ok": true,
+      "view": {
+        "query": "air max plus",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 892,
+        "distinct_sellers": 796,
+        "flags": [],
+        "outlier_pct": 4.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 162,
+            "verdict": "ok",
+            "typical_cents": 12250,
+            "range_cents": {
+              "low": 9000,
+              "high": 17000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 119,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 6500,
+              "high": 12650
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 386,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 4549,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 185,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 2500,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 40,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1975,
+              "high": 3500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 7000,
+        "range_cents": {
+          "low": 4225,
+          "high": 11000
+        }
+      }
+    },
+    {
+      "q": "nike shox",
+      "ok": true,
+      "view": {
+        "query": "nike shox",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1141,
+        "distinct_sellers": 1052,
+        "flags": [],
+        "outlier_pct": 3.4,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 243,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 6500,
+              "high": 11000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 166,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 6000,
+              "high": 9000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 491,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4375,
+              "high": 7800
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 201,
+            "verdict": "ok",
+            "typical_cents": 3800,
+            "range_cents": {
+              "low": 3000,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 40,
+            "verdict": "ok",
+            "typical_cents": 2100,
+            "range_cents": {
+              "low": 1500,
+              "high": 3350
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6000,
+        "range_cents": {
+          "low": 4000,
+          "high": 8000
+        }
+      }
+    },
+    {
+      "q": "nike vomero",
+      "ok": true,
+      "view": {
+        "query": "nike vomero",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1287,
+        "distinct_sellers": 1086,
+        "flags": [],
+        "outlier_pct": 0.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 384,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7500,
+              "high": 10125
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 245,
+            "verdict": "ok",
+            "typical_cents": 8500,
+            "range_cents": {
+              "low": 6800,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 511,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4000,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 126,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2200,
+              "high": 4968
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 21,
+            "verdict": "too_broad",
+            "typical_cents": 1200,
+            "range_cents": {
+              "low": 800,
+              "high": 2500
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 7000,
+        "range_cents": {
+          "low": 5000,
+          "high": 9125
+        }
+      }
+    },
+    {
+      "q": "adidas samba",
+      "ok": true,
+      "view": {
+        "query": "adidas samba",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 463,
+        "distinct_sellers": 408,
+        "flags": [],
+        "outlier_pct": 1.3,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 96,
+            "verdict": "ok",
+            "typical_cents": 8500,
+            "range_cents": {
+              "low": 6900,
+              "high": 9500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 40,
+            "verdict": "ok",
+            "typical_cents": 7900,
+            "range_cents": {
+              "low": 5500,
+              "high": 9572
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 249,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 3800,
+              "high": 6500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 75,
+            "verdict": "ok",
+            "typical_cents": 2900,
+            "range_cents": {
+              "low": 1950,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 3,
+            "verdict": "too_thin",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1750,
+              "high": 2200
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 3500,
+          "high": 7900
+        }
+      },
+      "held": {
+        "generated_at": "2026-11-01T12:31:20Z",
+        "window_days": 14,
+        "reason": "bulk listings from a few seller accounts distort the 7 Dec 2026 figures (checked 7 Dec 2026)"
+      }
+    },
+    {
+      "q": "adidas gazelle",
+      "ok": true,
+      "view": {
+        "query": "adidas gazelle",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1239,
+        "distinct_sellers": 1134,
+        "flags": [],
+        "outlier_pct": 0.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 203,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 5000,
+              "high": 7500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 131,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 4000,
+              "high": 7000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 639,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2500,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 231,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1300,
+              "high": 3000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 35,
+            "verdict": "ok",
+            "typical_cents": 1000,
+            "range_cents": {
+              "low": 750,
+              "high": 1500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3700,
+        "range_cents": {
+          "low": 2300,
+          "high": 5500
+        }
+      }
+    },
+    {
+      "q": "adidas campus",
+      "ok": true,
+      "view": {
+        "query": "adidas campus",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1111,
+        "distinct_sellers": 1039,
+        "flags": [],
+        "outlier_pct": 1.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 90,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4625,
+              "high": 7800
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 84,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 4000,
+              "high": 6000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 579,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2000,
+              "high": 4000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 294,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1200,
+              "high": 3000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 64,
+            "verdict": "ok",
+            "typical_cents": 1100,
+            "range_cents": {
+              "low": 800,
+              "high": 2000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 2900,
+        "range_cents": {
+          "low": 1900,
+          "high": 4500
+        }
+      }
+    },
+    {
+      "q": "adidas spezial",
+      "ok": true,
+      "view": {
+        "query": "adidas spezial",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 2971,
+        "distinct_sellers": 2394,
+        "flags": [],
+        "outlier_pct": 2.1,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 641,
+            "verdict": "ok",
+            "typical_cents": 6800,
+            "range_cents": {
+              "low": 4000,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 449,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4000,
+              "high": 7500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1498,
+            "verdict": "ok",
+            "typical_cents": 4500,
+            "range_cents": {
+              "low": 3422,
+              "high": 6000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 341,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1850,
+              "high": 3800
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 41,
+            "verdict": "ok",
+            "typical_cents": 1600,
+            "range_cents": {
+              "low": 1000,
+              "high": 2400
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "show_headline": true,
+        "typical_cents": 4500,
+        "range_cents": {
+          "low": 3500,
+          "high": 7000
+        }
+      },
+      "held": {
+        "generated_at": "2026-11-01T12:31:20Z",
+        "window_days": 14,
+        "reason": "bulk listings from a few seller accounts distort the 7 Dec 2026 figures (checked 7 Dec 2026)"
+      }
+    },
+    {
+      "q": "new balance 550",
+      "ok": true,
+      "view": {
+        "query": "new balance 550",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1401,
+        "distinct_sellers": 1275,
+        "flags": [],
+        "outlier_pct": 2.2,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 132,
+            "verdict": "ok",
+            "typical_cents": 6500,
+            "range_cents": {
+              "low": 5000,
+              "high": 8125
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 114,
+            "verdict": "ok",
+            "typical_cents": 4950,
+            "range_cents": {
+              "low": 3325,
+              "high": 7000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 775,
+            "verdict": "ok",
+            "typical_cents": 3400,
+            "range_cents": {
+              "low": 2245,
+              "high": 4500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 323,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1300,
+              "high": 3000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 57,
+            "verdict": "too_broad",
+            "typical_cents": 1200,
+            "range_cents": {
+              "low": 600,
+              "high": 2000
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3000,
+        "range_cents": {
+          "low": 2000,
+          "high": 4900
+        }
+      }
+    },
+    {
+      "q": "new balance 9060",
+      "ok": true,
+      "view": {
+        "query": "new balance 9060",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1413,
+        "distinct_sellers": 1213,
+        "flags": [],
+        "outlier_pct": 0.2,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 277,
+            "verdict": "ok",
+            "typical_cents": 9900,
+            "range_cents": {
+              "low": 5800,
+              "high": 13000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 206,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7000,
+              "high": 11000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 671,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4448,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 220,
+            "verdict": "ok",
+            "typical_cents": 3825,
+            "range_cents": {
+              "low": 2500,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 39,
+            "verdict": "ok",
+            "typical_cents": 2200,
+            "range_cents": {
+              "low": 1650,
+              "high": 2500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6500,
+        "range_cents": {
+          "low": 4499,
+          "high": 9500
+        }
+      }
+    },
+    {
+      "q": "new balance 2002r",
+      "ok": true,
+      "view": {
+        "query": "new balance 2002r",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1424,
+        "distinct_sellers": 1262,
+        "flags": [],
+        "outlier_pct": 2.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 113,
+            "verdict": "ok",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 9500,
+              "high": 14500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 121,
+            "verdict": "ok",
+            "typical_cents": 8500,
+            "range_cents": {
+              "low": 6000,
+              "high": 11000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 820,
+            "verdict": "ok",
+            "typical_cents": 5500,
+            "range_cents": {
+              "low": 4000,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 297,
+            "verdict": "ok",
+            "typical_cents": 3700,
+            "range_cents": {
+              "low": 2500,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 66,
+            "verdict": "ok",
+            "typical_cents": 2300,
+            "range_cents": {
+              "low": 1500,
+              "high": 3300
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 5500,
+        "range_cents": {
+          "low": 3800,
+          "high": 8499
+        }
+      }
+    },
+    {
+      "q": "asics gel kayano 14",
+      "ok": true,
+      "view": {
+        "query": "asics gel kayano 14",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 2685,
+        "distinct_sellers": 1187,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "33.6% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 33.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 1089,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 5000,
+              "high": 7500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 746,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 5000,
+              "high": 5222
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 700,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 5000,
+              "high": 7500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 99,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 3000,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 9,
+            "verdict": "ok",
+            "typical_cents": 3300,
+            "range_cents": {
+              "low": 3000,
+              "high": 4500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 5000,
+          "high": 7000
+        }
+      },
+      "held": {
+        "generated_at": "2026-11-01T12:31:20Z",
+        "window_days": 14,
+        "reason": "bulk listings from a few seller accounts distort the 7 Dec 2026 figures (checked 7 Dec 2026)"
+      }
+    },
+    {
+      "q": "asics gel 1130",
+      "ok": true,
+      "view": {
+        "query": "asics gel 1130",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 676,
+        "distinct_sellers": 584,
+        "flags": [],
+        "outlier_pct": 0.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 162,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 5925,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 65,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 5600,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 294,
+            "verdict": "ok",
+            "typical_cents": 4900,
+            "range_cents": {
+              "low": 3500,
+              "high": 6375
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 122,
+            "verdict": "ok",
+            "typical_cents": 3100,
+            "range_cents": {
+              "low": 2500,
+              "high": 4075
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 20,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1425,
+              "high": 2525
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 3500,
+          "high": 7000
+        }
+      }
+    },
+    {
+      "q": "onitsuka tiger mexico 66",
+      "ok": true,
+      "view": {
+        "query": "onitsuka tiger mexico 66",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 353,
+        "distinct_sellers": 291,
+        "flags": [],
+        "outlier_pct": 3.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 62,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7000,
+              "high": 13000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 42,
+            "verdict": "ok",
+            "typical_cents": 8250,
+            "range_cents": {
+              "low": 6000,
+              "high": 9975
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 195,
+            "verdict": "ok",
+            "typical_cents": 6800,
+            "range_cents": {
+              "low": 5500,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 48,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 3500,
+              "high": 7125
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 6,
+            "verdict": "too_thin",
+            "typical_cents": 1700,
+            "range_cents": {
+              "low": 1500,
+              "high": 1975
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "show_headline": true,
+        "typical_cents": 7000,
+        "range_cents": {
+          "low": 5560,
+          "high": 9000
+        }
+      },
+      "held": {
+        "generated_at": "2026-11-01T12:31:20Z",
+        "window_days": 14,
+        "reason": "bulk listings from a few seller accounts distort the 7 Dec 2026 figures (checked 7 Dec 2026)"
+      }
+    },
+    {
+      "q": "ralph lauren polo",
+      "ok": true,
+      "view": {
+        "query": "ralph lauren polo",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 9387,
+        "distinct_sellers": 6585,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "7.6% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 7.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 1156,
+            "verdict": "ok",
+            "typical_cents": 6790,
+            "range_cents": {
+              "low": 4500,
+              "high": 10675
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 1162,
+            "verdict": "ok",
+            "typical_cents": 4525,
+            "range_cents": {
+              "low": 3500,
+              "high": 6900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 6203,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 3000,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 813,
+            "verdict": "ok",
+            "typical_cents": 3300,
+            "range_cents": {
+              "low": 2000,
+              "high": 4500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 52,
+            "verdict": "too_broad",
+            "typical_cents": 1655,
+            "range_cents": {
+              "low": 900,
+              "high": 3075
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 4215,
+        "range_cents": {
+          "low": 3190,
+          "high": 6000
+        }
+      }
+    },
+    {
+      "q": "ralph lauren quarter zip",
+      "ok": true,
+      "view": {
+        "query": "ralph lauren quarter zip",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 972,
+        "distinct_sellers": 591,
+        "flags": [],
+        "outlier_pct": 3.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 70,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 6000,
+              "high": 9995
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 116,
+            "verdict": "ok",
+            "typical_cents": 5600,
+            "range_cents": {
+              "low": 4471,
+              "high": 6525
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 687,
+            "verdict": "ok",
+            "typical_cents": 4500,
+            "range_cents": {
+              "low": 3995,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 90,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 3050,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 9,
+            "verdict": "too_broad",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 900,
+              "high": 2999
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 4750,
+        "range_cents": {
+          "low": 3990,
+          "high": 5999
+        }
+      }
+    },
+    {
+      "q": "ralph lauren pull",
+      "ok": true,
+      "view": {
+        "query": "ralph lauren pull",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 5997,
+        "distinct_sellers": 3751,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "5.6% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 5.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 545,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4500,
+              "high": 9500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 538,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 4000,
+              "high": 7000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 4457,
+            "verdict": "ok",
+            "typical_cents": 4200,
+            "range_cents": {
+              "low": 3333,
+              "high": 5489
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 429,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2600,
+              "high": 4300
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 28,
+            "verdict": "ok",
+            "typical_cents": 1700,
+            "range_cents": {
+              "low": 1000,
+              "high": 3000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 4490,
+        "range_cents": {
+          "low": 3499,
+          "high": 5810
+        }
+      }
+    },
+    {
+      "q": "ralph lauren chemise",
+      "ok": true,
+      "view": {
+        "query": "ralph lauren chemise",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1428,
+        "distinct_sellers": 765,
+        "flags": [],
+        "outlier_pct": 4.8,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 96,
+            "verdict": "ok",
+            "typical_cents": 6500,
+            "range_cents": {
+              "low": 5000,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 167,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2500,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1095,
+            "verdict": "ok",
+            "typical_cents": 2800,
+            "range_cents": {
+              "low": 2200,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 64,
+            "verdict": "ok",
+            "typical_cents": 1975,
+            "range_cents": {
+              "low": 1200,
+              "high": 2800
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 6,
+            "verdict": "too_thin",
+            "typical_cents": 850,
+            "range_cents": {
+              "low": 700,
+              "high": 1000
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3000,
+        "range_cents": {
+          "low": 2200,
+          "high": 3715
+        }
+      }
+    },
+    {
+      "q": "stone island",
+      "ok": true,
+      "view": {
+        "query": "stone island",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 2878,
+        "distinct_sellers": 2128,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "10.6% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 10.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 216,
+            "verdict": "too_broad",
+            "typical_cents": 9250,
+            "range_cents": {
+              "low": 6000,
+              "high": 26125
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 290,
+            "verdict": "too_broad",
+            "typical_cents": 13000,
+            "range_cents": {
+              "low": 6300,
+              "high": 25000
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1951,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 6995,
+              "high": 18000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 373,
+            "verdict": "too_broad",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 5800,
+              "high": 17995
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 47,
+            "verdict": "too_broad",
+            "typical_cents": 5500,
+            "range_cents": {
+              "low": 4350,
+              "high": 13500
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 10000,
+        "range_cents": {
+          "low": 6500,
+          "high": 19000
+        }
+      }
+    },
+    {
+      "q": "cp company",
+      "ok": true,
+      "view": {
+        "query": "cp company",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 693,
+        "distinct_sellers": 520,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "5.6% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 5.6,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 75,
+            "verdict": "ok",
+            "typical_cents": 23000,
+            "range_cents": {
+              "low": 17000,
+              "high": 36950
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 83,
+            "verdict": "ok",
+            "typical_cents": 20000,
+            "range_cents": {
+              "low": 13999,
+              "high": 29950
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 464,
+            "verdict": "ok",
+            "typical_cents": 14000,
+            "range_cents": {
+              "low": 9800,
+              "high": 25000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 57,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 7000,
+              "high": 20000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 5,
+            "verdict": "too_thin",
+            "typical_cents": 7500,
+            "range_cents": {
+              "low": 7500,
+              "high": 12500
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 15500,
+        "range_cents": {
+          "low": 10000,
+          "high": 25000
+        }
+      }
+    },
+    {
+      "q": "carhartt detroit jacket",
+      "ok": true,
+      "view": {
+        "query": "carhartt detroit jacket",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1117,
+        "distinct_sellers": 765,
+        "flags": [
+          {
+            "code": "ladder_inconsistent",
+            "message": "The prices by condition do not line up -- worse-condition items are listed for more than better-condition ones. That usually means this search is catching more than one product, or listings that are not what they claim to be."
+          }
+        ],
+        "outlier_pct": 4.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 106,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 121,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 757,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 112,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 11,
+            "verdict": "inconsistent",
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 10000,
+        "range_cents": {
+          "low": 7000,
+          "high": 14900
+        }
+      }
+    },
+    {
+      "q": "carhartt double knee",
+      "ok": true,
+      "view": {
+        "query": "carhartt double knee",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 776,
+        "distinct_sellers": 528,
+        "flags": [],
+        "outlier_pct": 3.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 37,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 5000,
+              "high": 8900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 67,
+            "verdict": "ok",
+            "typical_cents": 6500,
+            "range_cents": {
+              "low": 4750,
+              "high": 7000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 479,
+            "verdict": "ok",
+            "typical_cents": 4900,
+            "range_cents": {
+              "low": 3500,
+              "high": 6500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 146,
+            "verdict": "ok",
+            "typical_cents": 4000,
+            "range_cents": {
+              "low": 3000,
+              "high": 7000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 47,
+            "verdict": "one_seller_dominates",
+            "typical_cents": 6500,
+            "range_cents": {
+              "low": 2900,
+              "high": 7500
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 3500,
+          "high": 7000
+        }
+      }
+    },
+    {
+      "q": "carhartt jacket",
+      "ok": true,
+      "view": {
+        "query": "carhartt jacket",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 2278,
+        "distinct_sellers": 1486,
+        "flags": [
+          {
+            "code": "ladder_inconsistent",
+            "message": "The prices by condition do not line up -- worse-condition items are listed for more than better-condition ones. That usually means this search is catching more than one product, or listings that are not what they claim to be."
+          }
+        ],
+        "outlier_pct": 4.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 174,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 239,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1600,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 233,
+            "verdict": "inconsistent",
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 21,
+            "verdict": "inconsistent",
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 8000,
+        "range_cents": {
+          "low": 5900,
+          "high": 12900
+        }
+      }
+    },
+    {
+      "q": "the north face nuptse",
+      "ok": true,
+      "view": {
+        "query": "the north face nuptse",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1535,
+        "distinct_sellers": 1278,
+        "flags": [],
+        "outlier_pct": 2.0,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 171,
+            "verdict": "ok",
+            "typical_cents": 18500,
+            "range_cents": {
+              "low": 13000,
+              "high": 24000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 170,
+            "verdict": "ok",
+            "typical_cents": 15000,
+            "range_cents": {
+              "low": 11125,
+              "high": 19900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 993,
+            "verdict": "ok",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 8000,
+              "high": 15000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 181,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 5500,
+              "high": 10500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 20,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 3875,
+              "high": 7250
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 12000,
+        "range_cents": {
+          "low": 8000,
+          "high": 16000
+        }
+      }
+    },
+    {
+      "q": "the north face 1996",
+      "ok": true,
+      "view": {
+        "query": "the north face 1996",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 847,
+        "distinct_sellers": 719,
+        "flags": [],
+        "outlier_pct": 0.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 89,
+            "verdict": "ok",
+            "typical_cents": 17000,
+            "range_cents": {
+              "low": 12995,
+              "high": 20000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 106,
+            "verdict": "ok",
+            "typical_cents": 15000,
+            "range_cents": {
+              "low": 10500,
+              "high": 19375
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 557,
+            "verdict": "ok",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 8900,
+              "high": 16000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 83,
+            "verdict": "ok",
+            "typical_cents": 9500,
+            "range_cents": {
+              "low": 6745,
+              "high": 12500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 12,
+            "verdict": "ok",
+            "typical_cents": 5500,
+            "range_cents": {
+              "low": 3375,
+              "high": 7500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 12000,
+        "range_cents": {
+          "low": 9000,
+          "high": 17000
+        }
+      }
+    },
+    {
+      "q": "patagonia fleece",
+      "ok": true,
+      "view": {
+        "query": "patagonia fleece",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 3041,
+        "distinct_sellers": 1349,
+        "flags": [],
+        "outlier_pct": 3.5,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 58,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 8175,
+              "high": 13375
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 110,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7000,
+              "high": 11500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 2557,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 4000,
+              "high": 6900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 287,
+            "verdict": "ok",
+            "typical_cents": 3900,
+            "range_cents": {
+              "low": 3000,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 14,
+            "verdict": "ok",
+            "typical_cents": 2995,
+            "range_cents": {
+              "low": 1824,
+              "high": 4324
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 4000,
+          "high": 7000
+        }
+      }
+    },
+    {
+      "q": "patagonia retro x",
+      "ok": true,
+      "view": {
+        "query": "patagonia retro x",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 496,
+        "distinct_sellers": 354,
+        "flags": [],
+        "outlier_pct": 4.4,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 38,
+            "verdict": "ok",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 9925,
+              "high": 15750
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 51,
+            "verdict": "ok",
+            "typical_cents": 11500,
+            "range_cents": {
+              "low": 9700,
+              "high": 15250
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 369,
+            "verdict": "ok",
+            "typical_cents": 8500,
+            "range_cents": {
+              "low": 7000,
+              "high": 9500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 29,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 4700,
+              "high": 9400
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 1,
+            "verdict": "too_thin",
+            "typical_cents": 5900,
+            "range_cents": {
+              "low": 5900,
+              "high": 5900
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 8600,
+        "range_cents": {
+          "low": 7495,
+          "high": 11000
+        }
+      }
+    },
+    {
+      "q": "nike tech fleece",
+      "ok": true,
+      "view": {
+        "query": "nike tech fleece",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 2086,
+        "distinct_sellers": 1508,
+        "flags": [],
+        "outlier_pct": 4.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 163,
+            "verdict": "ok",
+            "typical_cents": 7999,
+            "range_cents": {
+              "low": 5000,
+              "high": 10250
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 308,
+            "verdict": "ok",
+            "typical_cents": 4500,
+            "range_cents": {
+              "low": 3150,
+              "high": 6499
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1320,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2499,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 263,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1500,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 32,
+            "verdict": "ok",
+            "typical_cents": 1800,
+            "range_cents": {
+              "low": 1238,
+              "high": 2750
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3500,
+        "range_cents": {
+          "low": 2500,
+          "high": 6000
+        }
+      }
+    },
+    {
+      "q": "stussy hoodie",
+      "ok": true,
+      "view": {
+        "query": "stussy hoodie",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 279,
+        "distinct_sellers": 204,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "5.7% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 5.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 13,
+            "verdict": "ok",
+            "typical_cents": 15000,
+            "range_cents": {
+              "low": 10000,
+              "high": 27889
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 32,
+            "verdict": "ok",
+            "typical_cents": 6250,
+            "range_cents": {
+              "low": 5000,
+              "high": 9000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 183,
+            "verdict": "ok",
+            "typical_cents": 5200,
+            "range_cents": {
+              "low": 3900,
+              "high": 5750
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 45,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2200,
+              "high": 4500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 6,
+            "verdict": "too_thin",
+            "typical_cents": 1750,
+            "range_cents": {
+              "low": 1425,
+              "high": 2412
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 5000,
+        "range_cents": {
+          "low": 3500,
+          "high": 6700
+        }
+      }
+    },
+    {
+      "q": "supreme box logo",
+      "ok": true,
+      "view": {
+        "query": "supreme box logo",
+        "display_verdict": "too_broad",
+        "confidence": "low",
+        "sample_size": 673,
+        "distinct_sellers": 522,
+        "flags": [],
+        "outlier_pct": 1.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 183,
+            "verdict": "ok",
+            "typical_cents": 23900,
+            "range_cents": {
+              "low": 15000,
+              "high": 26950
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 81,
+            "verdict": "too_broad",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 1500,
+              "high": 15000
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 337,
+            "verdict": "ok",
+            "typical_cents": 7990,
+            "range_cents": {
+              "low": 4000,
+              "high": 12000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 64,
+            "verdict": "ok",
+            "typical_cents": 5400,
+            "range_cents": {
+              "low": 3725,
+              "high": 10625
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 8,
+            "verdict": "too_broad",
+            "typical_cents": 1650,
+            "range_cents": {
+              "low": 1500,
+              "high": 9750
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": false,
+        "observed_cents": {
+          "low": 299,
+          "high": 1000000
+        }
+      }
+    },
+    {
+      "q": "levis 501",
+      "ok": true,
+      "view": {
+        "query": "levis 501",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 614,
+        "distinct_sellers": 477,
+        "flags": [],
+        "outlier_pct": 2.4,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 34,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 3000,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 67,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2000,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 394,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1800,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 100,
+            "verdict": "ok",
+            "typical_cents": 1997,
+            "range_cents": {
+              "low": 1200,
+              "high": 2522
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 19,
+            "verdict": "ok",
+            "typical_cents": 1200,
+            "range_cents": {
+              "low": 700,
+              "high": 1798
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 2500,
+        "range_cents": {
+          "low": 1600,
+          "high": 3500
+        }
+      }
+    },
+    {
+      "q": "dickies 874",
+      "ok": true,
+      "view": {
+        "query": "dickies 874",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1259,
+        "distinct_sellers": 927,
+        "flags": [],
+        "outlier_pct": 2.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 67,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2500,
+              "high": 4000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 149,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 2000,
+              "high": 3500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 793,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1500,
+              "high": 2500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 224,
+            "verdict": "ok",
+            "typical_cents": 1445,
+            "range_cents": {
+              "low": 1000,
+              "high": 1825
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 26,
+            "verdict": "ok",
+            "typical_cents": 900,
+            "range_cents": {
+              "low": 625,
+              "high": 1275
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 2000,
+        "range_cents": {
+          "low": 1400,
+          "high": 2500
+        }
+      }
+    },
+    {
+      "q": "tommy hilfiger",
+      "ok": true,
+      "view": {
+        "query": "tommy hilfiger",
+        "display_verdict": "too_broad",
+        "confidence": "low",
+        "sample_size": 1238,
+        "distinct_sellers": 829,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          }
+        ],
+        "outlier_pct": 4.0,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 66,
+            "verdict": "ok",
+            "typical_cents": 12000,
+            "range_cents": {
+              "low": 7625,
+              "high": 15500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 212,
+            "verdict": "ok",
+            "typical_cents": 8900,
+            "range_cents": {
+              "low": 6975,
+              "high": 9000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 794,
+            "verdict": "ok",
+            "typical_cents": 2900,
+            "range_cents": {
+              "low": 1800,
+              "high": 4990
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 152,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1571,
+              "high": 4000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 14,
+            "verdict": "too_broad",
+            "typical_cents": 1650,
+            "range_cents": {
+              "low": 1000,
+              "high": 3175
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": false,
+        "observed_cents": {
+          "low": 200,
+          "high": 30000
+        }
+      }
+    },
+    {
+      "q": "columbia fleece",
+      "ok": true,
+      "view": {
+        "query": "columbia fleece",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 1618,
+        "distinct_sellers": 705,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "6.7% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 6.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 62,
+            "verdict": "ok",
+            "typical_cents": 4325,
+            "range_cents": {
+              "low": 3225,
+              "high": 5800
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 42,
+            "verdict": "ok",
+            "typical_cents": 3100,
+            "range_cents": {
+              "low": 2050,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 1360,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1650,
+              "high": 2500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 144,
+            "verdict": "ok",
+            "typical_cents": 1648,
+            "range_cents": {
+              "low": 1268,
+              "high": 2422
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 10,
+            "verdict": "ok",
+            "typical_cents": 990,
+            "range_cents": {
+              "low": 749,
+              "high": 1354
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 2000,
+        "range_cents": {
+          "low": 1600,
+          "high": 2600
+        }
+      }
+    },
+    {
+      "q": "longchamp le pliage",
+      "ok": true,
+      "view": {
+        "query": "longchamp le pliage",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1162,
+        "distinct_sellers": 979,
+        "flags": [],
+        "outlier_pct": 4.0,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 101,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 8000,
+              "high": 13000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 148,
+            "verdict": "ok",
+            "typical_cents": 9000,
+            "range_cents": {
+              "low": 7450,
+              "high": 12000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 562,
+            "verdict": "ok",
+            "typical_cents": 6200,
+            "range_cents": {
+              "low": 4500,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 283,
+            "verdict": "ok",
+            "typical_cents": 3900,
+            "range_cents": {
+              "low": 2700,
+              "high": 5000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 68,
+            "verdict": "ok",
+            "typical_cents": 2200,
+            "range_cents": {
+              "low": 1300,
+              "high": 2575
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6000,
+        "range_cents": {
+          "low": 3995,
+          "high": 8900
+        }
+      }
+    },
+    {
+      "q": "g-shock",
+      "ok": true,
+      "view": {
+        "query": "g-shock",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 1399,
+        "distinct_sellers": 1061,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "9.9% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 9.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 343,
+            "verdict": "ok",
+            "typical_cents": 7000,
+            "range_cents": {
+              "low": 5000,
+              "high": 13700
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 210,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4000,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 679,
+            "verdict": "ok",
+            "typical_cents": 6000,
+            "range_cents": {
+              "low": 4000,
+              "high": 8900
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 141,
+            "verdict": "ok",
+            "typical_cents": 4500,
+            "range_cents": {
+              "low": 3000,
+              "high": 6500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 20,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1997,
+              "high": 3125
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6000,
+        "range_cents": {
+          "low": 4000,
+          "high": 9500
+        }
+      }
+    },
+    {
+      "q": "seiko 5",
+      "ok": true,
+      "view": {
+        "query": "seiko 5",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 990,
+        "distinct_sellers": 627,
+        "flags": [],
+        "outlier_pct": 4.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 86,
+            "verdict": "ok",
+            "typical_cents": 28000,
+            "range_cents": {
+              "low": 23000,
+              "high": 43000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 86,
+            "verdict": "ok",
+            "typical_cents": 24250,
+            "range_cents": {
+              "low": 16200,
+              "high": 30750
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 582,
+            "verdict": "ok",
+            "typical_cents": 13900,
+            "range_cents": {
+              "low": 10000,
+              "high": 20000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 195,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 8100,
+              "high": 13950
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 41,
+            "verdict": "ok",
+            "typical_cents": 6900,
+            "range_cents": {
+              "low": 4500,
+              "high": 9900
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 14000,
+        "range_cents": {
+          "low": 9999,
+          "high": 22000
+        }
+      }
+    },
+    {
+      "q": "pandora bracelet",
+      "ok": true,
+      "view": {
+        "query": "pandora bracelet",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 685,
+        "distinct_sellers": 550,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "7.4% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 7.4,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 69,
+            "verdict": "ok",
+            "typical_cents": 4900,
+            "range_cents": {
+              "low": 3000,
+              "high": 8000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 108,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2400,
+              "high": 4500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 459,
+            "verdict": "ok",
+            "typical_cents": 3000,
+            "range_cents": {
+              "low": 2000,
+              "high": 4550
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 44,
+            "verdict": "ok",
+            "typical_cents": 2500,
+            "range_cents": {
+              "low": 1950,
+              "high": 4000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 5,
+            "verdict": "too_thin",
+            "typical_cents": 1300,
+            "range_cents": {
+              "low": 1000,
+              "high": 1500
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 3200,
+        "range_cents": {
+          "low": 2000,
+          "high": 5000
+        }
+      }
+    },
+    {
+      "q": "michael kors",
+      "ok": true,
+      "view": {
+        "query": "michael kors",
+        "display_verdict": "ok",
+        "confidence": "high",
+        "sample_size": 1329,
+        "distinct_sellers": 1122,
+        "flags": [],
+        "outlier_pct": 3.8,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 225,
+            "verdict": "ok",
+            "typical_cents": 11990,
+            "range_cents": {
+              "low": 8000,
+              "high": 15000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 229,
+            "verdict": "ok",
+            "typical_cents": 6500,
+            "range_cents": {
+              "low": 4500,
+              "high": 10000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 706,
+            "verdict": "ok",
+            "typical_cents": 5800,
+            "range_cents": {
+              "low": 4000,
+              "high": 8500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 138,
+            "verdict": "ok",
+            "typical_cents": 3500,
+            "range_cents": {
+              "low": 2200,
+              "high": 5500
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 31,
+            "verdict": "ok",
+            "typical_cents": 2000,
+            "range_cents": {
+              "low": 1175,
+              "high": 3000
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 6000,
+        "range_cents": {
+          "low": 4000,
+          "high": 9900
+        }
+      }
+    },
+    {
+      "q": "coach bag",
+      "ok": true,
+      "view": {
+        "query": "coach bag",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 1065,
+        "distinct_sellers": 698,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "5.3% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 5.3,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 96,
+            "verdict": "ok",
+            "typical_cents": 23700,
+            "range_cents": {
+              "low": 17500,
+              "high": 30000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 116,
+            "verdict": "ok",
+            "typical_cents": 18000,
+            "range_cents": {
+              "low": 11875,
+              "high": 25000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 691,
+            "verdict": "ok",
+            "typical_cents": 10999,
+            "range_cents": {
+              "low": 8500,
+              "high": 16000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 151,
+            "verdict": "ok",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 4500,
+              "high": 12000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 11,
+            "verdict": "ok",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 3700,
+              "high": 8500
+            },
+            "provisional": false
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 11900,
+        "range_cents": {
+          "low": 8490,
+          "high": 18000
+        }
+      }
+    },
+    {
+      "q": "pokemon booster",
+      "ok": true,
+      "view": {
+        "query": "pokemon booster",
+        "display_verdict": "too_broad",
+        "confidence": "low",
+        "sample_size": 56,
+        "distinct_sellers": 41,
+        "flags": [
+          {
+            "code": "price_skew_high",
+            "message": "Prices here skew heavily to the high side. This search is probably mixing genuine and fake listings, or several different products."
+          },
+          {
+            "code": "outliers_high",
+            "message": "10.7% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 10.7,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 21,
+            "verdict": "too_broad",
+            "typical_cents": 5000,
+            "range_cents": {
+              "low": 2000,
+              "high": 14000
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 12,
+            "verdict": "ok",
+            "typical_cents": 12700,
+            "range_cents": {
+              "low": 6248,
+              "high": 16475
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 14,
+            "verdict": "too_broad",
+            "typical_cents": 3575,
+            "range_cents": {
+              "low": 1200,
+              "high": 7875
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 3,
+            "verdict": "too_thin",
+            "typical_cents": 8000,
+            "range_cents": {
+              "low": 4225,
+              "high": 19000
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Satisfactory",
+            "sample_size": 6,
+            "verdict": "too_thin",
+            "typical_cents": 2850,
+            "range_cents": {
+              "low": 2375,
+              "high": 3175
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": false,
+        "observed_cents": {
+          "low": 398,
+          "high": 81000
+        }
+      }
+    },
+    {
+      "q": "pokemon etb",
+      "ok": true,
+      "view": {
+        "query": "pokemon etb",
+        "display_verdict": "ok",
+        "confidence": "medium",
+        "sample_size": 161,
+        "distinct_sellers": 122,
+        "flags": [
+          {
+            "code": "outliers_high",
+            "message": "9.9% of these listings are priced far above the rest of the market."
+          }
+        ],
+        "outlier_pct": 9.9,
+        "by_condition": [
+          {
+            "condition_label": "New, with tag",
+            "sample_size": 79,
+            "verdict": "ok",
+            "typical_cents": 11490,
+            "range_cents": {
+              "low": 10000,
+              "high": 14000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "New, no tag",
+            "sample_size": 39,
+            "verdict": "ok",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 6500,
+              "high": 13000
+            },
+            "provisional": false
+          },
+          {
+            "condition_label": "Very good",
+            "sample_size": 39,
+            "verdict": "too_broad",
+            "typical_cents": 10000,
+            "range_cents": {
+              "low": 2500,
+              "high": 12450
+            },
+            "provisional": true
+          },
+          {
+            "condition_label": "Good",
+            "sample_size": 4,
+            "verdict": "too_thin",
+            "typical_cents": 17400,
+            "range_cents": {
+              "low": 1550,
+              "high": 33350
+            },
+            "provisional": true
+          }
+        ],
+        "coverage_note": "Based on listings SNYPD has actually seen in the last 14 days.",
+        "tracking": null,
+        "source": {
+          "site": "vinted.be",
+          "market": "EU",
+          "currency": "EUR",
+          "window_days": 14
+        },
+        "show_headline": true,
+        "typical_cents": 10999,
+        "range_cents": {
+          "low": 7499,
+          "high": 14000
+        }
+      }
+    }
+  ]
+}

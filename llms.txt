@@ -56,8 +56,8 @@ for current limits and billing details.
 
 ## Price data
 
-Observation window: 2026-10-18 to 2026-11-01. Marketplace: vinted.be. Currency: EUR.
-34 overall estimates pass the publication checks; 4 existing item guides explain
+Observation window: 2026-11-23 to 2026-12-07. Marketplace: vinted.be. Currency: EUR.
+35 overall estimates pass the publication checks; 3 existing item guides explain
 why an overall estimate is withheld and show validated condition data where available.
 These are asking prices, not completed-sale prices. The sample follows searches
 SNYPD users monitor and is not representative of every marketplace or seller location.

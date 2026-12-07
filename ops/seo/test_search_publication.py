@@ -62,7 +62,7 @@ class PublicationTests(unittest.TestCase):
                     self.assertNotIn('class="pc-big"', page)
 
     def test_italian_pilot_has_reciprocal_alternates(self):
-        for slug in guide.price_italian.PILOT:
+        for slug in guide.price_italian.LIVE:
             item = next(i for i in guide.PUB if i['slug'] == slug)
             self.assertIn('it', guide.SLUGS['pg:' + slug])
             for lang in ['en', 'fr', 'de', 'nl', 'it']:
@@ -70,7 +70,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn('hreflang="it"', page)
                 self.assertIn('hreflang="en"', page)
         for item in guide.price_index()['items']:
-            if item['id'] not in guide.price_italian.PILOT:
+            if item['id'] not in guide.price_italian.LIVE:
                 self.assertNotIn('it', item['url'])
 
     def test_italian_checker_explains_the_marketplace_and_language_limits(self):

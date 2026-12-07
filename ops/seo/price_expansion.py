@@ -30,7 +30,7 @@ def item_link(p, it, lang):
 
 def page_checker(p, lang):
     de = lang == 'de'
-    rows = [[item_link(p, it, lang), p.money(p.V[it['slug']]['typical_cents'], lang)]
+    rows = [[item_link(p, it, lang), p.money(p.V[it['slug']]['typical_cents'], lang) + p.held_tag(it, lang)]
             for it in sorted(p.PUB, key=lambda x: p.iname(x, lang).lower())]
     notes = ''.join('<li>%s</li>' % item_link(p, it, lang) for it in p.NOTE_ITEMS)
     if de:
