@@ -1804,6 +1804,10 @@ for _k, _v in {
         'Aucun vendeur masqué. Utilise «' + NB + 'Masquer ce vendeur' + NB + '» sur une annonce pour retirer un vendeur de ton fil et de tes alertes.',
     'Show again': 'Afficher à nouveau',
     'Seller': 'Vendeur',
+    'Get 1 week of Elite free for your feedback': '1 semaine d’Elite offerte contre ton avis',
+    "Join our Discord and open a ticket: tell us what you like, what annoys you and what is missing. Can't open a ticket? Send us a DM there.":
+        'Rejoins notre Discord et ouvre un ticket' + NB + ': dis-nous ce que tu aimes, ce qui t’énerve et ce qui manque. Tu n’arrives pas à ouvrir un ticket' + NB + '? Envoie-nous un message privé là-bas.',
+    'Join Discord': 'Rejoindre Discord',
 }.items():
     FR.setdefault(_k, _v)
 # ===== Pay ask on the claim receipt (7 Dec 2026): Free accounts, same plans as the first-find card.

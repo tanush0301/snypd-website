@@ -2277,6 +2277,15 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
     <button class="btn btn-ghost" id="email-optin-no" type="button">No thanks</button>
   </div>
 </div>
+<!-- Feedback for a free Elite week (7 Dec 2026, same offer as the email of that day). Logic: feedbackEliteCard(). -->
+<div class="elite-banner" id="fb-elite-card" style="display:none" aria-labelledby="fb-elite-title">
+  <div>
+    <div class="elite-banner__title" id="fb-elite-title">Get 1 week of Elite free for your feedback</div>
+    <div class="elite-banner__text">Join our Discord and open a ticket: tell us what you like, what annoys you and what is missing. Can't open a ticket? Send us a DM there.</div>
+  </div>
+  <div class="controls" style="margin:0;flex-wrap:wrap"><a class="btn btn-prim" id="fb-elite-join" href="https://discord.gg/S6uMvsyN7" target="_blank" rel="noopener">Join Discord</a>
+  <button class="btn btn-ghost" id="fb-elite-no" type="button">No thanks</button></div>
+</div>
 <div class="elite-banner" id="elite-banner" style="display:none">
   <div>
     <div class="elite-banner__title">Paid plans hunt while you're away</div>
@@ -2954,6 +2963,27 @@ const HEARTBEAT_URL = (() => {
     }
     yes.addEventListener('click', () => answer(true));
     no.addEventListener('click', () => answer(false));
+  })();
+
+  // Feedback for a free Elite week (7 Dec 2026). Accounts older than 3 days, until 21 Dec 2026 UTC.
+  // "No thanks" or a tap on Join hides it on this device for good. Never blocks the page.
+  (function feedbackEliteCard() {
+    try {
+      const card = document.getElementById('fb-elite-card');
+      if (!card) return;
+      const KEY = 'snypd_fb_elite_20261207';
+      const END = Date.parse('2026-12-21T23:00:00Z');
+      const joinedMs = Date.parse(joinedAt || '');
+      if (!(Date.now() < END)) return;
+      if (!Number.isFinite(joinedMs) || Date.now() - joinedMs < 3 * 86400000) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+      const hide = () => { card.style.display = 'none'; try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+      card.style.display = '';
+      const no = document.getElementById('fb-elite-no');
+      const join = document.getElementById('fb-elite-join');
+      if (no) no.addEventListener('click', hide);
+      if (join) join.addEventListener('click', () => setTimeout(hide, 300));
+    } catch (e) { console.warn('SNYPD: feedback card skipped', e); }
   })();
 
   // ----------------- XP (Streak/XP/Tier Specification v1, sections 2 & 5) -----------------
