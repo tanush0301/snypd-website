@@ -1173,6 +1173,9 @@ SHOTS = {
     'feed':   ('/assets/seo/snypd-feed.webp', 1400, 662, ('/assets/seo/snypd-feed-phone.webp', 396, 650), ''),
     'market': ('/assets/seo/snypd-market-report.webp', 781, 665, ('/assets/seo/snypd-market-report-phone.webp', 358, 653), ' fig-narrow'),
     'hunts':  ('/assets/seo/snypd-hunts.webp', 635, 674, ('/assets/seo/snypd-hunts-phone.webp', 350, 537), ' fig-narrow'),
+    # Guides (7 Dec 2026): wide screens get the real capture, phones one find with SAMPLE data (made with ops/qa_mock.js,
+    # photo from assets/home/feed/). The caption must say so.
+    'feedsample': ('/assets/seo/snypd-feed.webp', 1400, 662, ('/assets/seo/snypd-feed-phone-sample.webp', 640, 1046), ''),
 }
 SHOT_TEXT = {
     'en': {
@@ -1180,6 +1183,8 @@ SHOT_TEXT = {
                  'SNYPD&rsquo;s feed during a real session on 2 October 2026: new listings from one search, each with its price, the price including Vinted&rsquo;s Buyer Protection, its condition and when it was found. Photos are blurred because they belong to the sellers.'),
         'market': ('SNYPD Market Report for jordan 1 mid: typical asking price 45 euros from 975 listings, broken down by condition',
                    'A real Market Report for &ldquo;jordan 1 mid&rdquo; on 2 October 2026: a typical asking price of &euro;45 from 975 listings by 880 sellers, then the price for each condition.'),
+        'feedsample': ('SNYPD feed showing a new Vinted listing with price, price including Buyer Protection, condition, the time found and a price check',
+                       'SNYPD&rsquo;s feed. On a wide screen: a real session on 2 October 2026, with photos blurred because they belong to the sellers. On a phone: one find with sample data, not a real listing.'),
         'hunts': ('List of SNYPD hunts, each a Vinted search on vinted.be, some live and some paused',
                   'Hunts in SNYPD: each one is a Vinted search link with its own filters, either live or paused. Screenshot from 2 October 2026.'),
     },
@@ -1188,6 +1193,8 @@ SHOT_TEXT = {
                  'Le flux SNYPD pendant une vraie session, le 2 octobre 2026 : de nouvelles annonces d’une même recherche, avec leur prix, le prix protection acheteurs de Vinted incluse, leur état et le moment où elles ont été trouvées. Photos floutées, car elles appartiennent aux vendeurs. Interface en anglais.'),
         'market': ('Market Report SNYPD pour jordan 1 mid : prix demandé typique de 45 euros sur 975 annonces, détaillé par état',
                    'Un vrai Market Report pour « jordan 1 mid », le 2 octobre 2026 : un prix demandé typique de 45 &euro; sur 975 annonces de 880 vendeurs, puis le prix pour chaque état. Interface en anglais.'),
+        'feedsample': ('Flux SNYPD avec une nouvelle annonce Vinted : prix, prix avec protection acheteurs, état, moment de la détection et vérification du prix',
+                       'Le flux SNYPD. Sur grand écran : une vraie session du 2 octobre 2026, photos floutées car elles appartiennent aux vendeurs. Sur téléphone : une annonce avec des données d’exemple, pas une vraie annonce. Interface en anglais.'),
         'hunts': ('Liste des recherches SNYPD, chacune une recherche Vinted sur vinted.be, certaines actives et d’autres en pause',
                   'Les recherches dans SNYPD : chacune est un lien de recherche Vinted avec ses propres filtres, active ou en pause. Capture du 2 octobre 2026, interface en anglais.'),
     },
@@ -2468,7 +2475,7 @@ def page_guide(key, lang):
     toc = list(c['toc'])
     if 'faq' not in [i for i, _ in toc]:
         toc.append(('faq', GUIDE_FAQ_H[lang]))
-    shot = GUIDE_SHOT.get(key, 'feed')
+    shot = GUIDE_SHOT.get(key, 'feedsample')
     if shot not in SHOT_TEXT.get(lang, {}):
         shot = 'feed'  # this capture has no caption in this language
     fig = figure(shot, lang) if shot in SHOT_TEXT.get(lang, {}) else ''
