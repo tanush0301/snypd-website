@@ -1806,3 +1806,9 @@ for _k, _v in {
     'Seller': 'Vendeur',
 }.items():
     FR.setdefault(_k, _v)
+# ===== Pay ask on the claim receipt (7 Dec 2026): Free accounts, same plans as the first-find card.
+for _k, _v in {
+    'You found this one with SNYPD. Keep the next one coming.':
+        'Tu as trouvé celle-ci avec SNYPD. Reçois aussi la prochaine.',
+}.items():
+    FR.setdefault(_k, _v)

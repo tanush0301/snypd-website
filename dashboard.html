@@ -2194,6 +2194,8 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
       </div>
       <button class="btn btn-ghost" id="claim-referral-card" type="button">Share as image</button>
     </div>
+    <!-- Pay ask at the claim (7 Dec 2026): Free accounts only, filled by showClaimReceipt. -->
+    <div id="claim-plan" style="display:none;border:1px solid var(--border);padding:14px;flex-direction:column;gap:8px"></div>
     <!-- Review link (first-session v2, 21 Nov 2026): shown to every user at this point, neutral wording, no reward
          (Trustpilot rules). No score is shown on the site. -->
     <div id="claim-review" style="font-size:12px;color:var(--text-muted)"><span>Tell others what you think of SNYPD:</span> <a id="claim-review-link" href="https://www.trustpilot.com/evaluate/snypd.store" target="_blank" rel="noopener noreferrer"><span>write a review on Trustpilot</span></a></div>
@@ -6943,6 +6945,40 @@ const HEARTBEAT_URL = (() => {
 
     overlay.style.display = 'flex';
     overlay.dataset.claimId = claimId || '';
+    // Pay ask (7 Dec 2026): a Free account that just logged a purchase gets the two small plans here.
+    // Same plans, texts and lead rule as the first-find plan card. Any failure = no block.
+    let planShown = false;
+    const planBox = document.getElementById('claim-plan');
+    if (planBox) {
+      planBox.style.display = 'none';
+      planBox.dataset.shown = '';
+      let planMuted = false;
+      try {
+        const ps = JSON.parse(localStorage.getItem('snypd_claim_plan') || 'null');
+        planMuted = !!(ps && ps.n >= 2 && Date.now() - Number(ps.t) < 30 * 864e5);
+      } catch (e) {}
+      if (effectivePlan === 'free' && !planMuted && !window.SNYPD_ACTIVATING) {
+        try {
+          let url = '';
+          const r = await sb.from('user_searches').select('vinted_url, created_at').eq('user_id', uid).order('created_at', { ascending: true }).limit(1);
+          if (!r.error && r.data && r.data[0]) url = String(r.data[0].vinted_url || '');
+          const soloFirst = /\/\/(www\.)?vinted\.(co\.uk|com)\//.test(url);
+          const spn = t => '<span>' + t + '</span>';
+          const solo = (cls) => '<a class="btn ' + cls + '" data-cpl="solo" href="/plans?checkout=solo">' + spn('Solo &euro;5.99/month') + '</a>';
+          const pass = (cls) => '<a class="btn ' + cls + '" data-cpl="pass" href="/plans?checkout=pass">' + spn('Hunt Pass &euro;3.99 once') + '</a>';
+          planBox.setAttribute('data-lead', soloFirst ? 'solo' : 'pass');
+          planBox.innerHTML = '<div style="font-size:13px;color:var(--text-primary)">' + spn('You found this one with SNYPD. Keep the next one coming.') + '</div>'
+            + '<div style="font-size:12px;color:var(--text-muted)">' + spn(soloFirst
+              ? 'Solo keeps one search running 24/7 with alerts, month by month. Or pay once: a Hunt Pass runs it for 30 days and then simply ends.'
+              : 'A Hunt Pass runs one search 24/7 with alerts for 30 days and then simply ends: paid once, no subscription. Solo is the monthly plan.') + '</div>'
+            + '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (soloFirst ? solo('btn-ghost') + pass('btn-ghost') : pass('btn-ghost') + solo('btn-ghost')) + '</div>';
+          planBox.style.display = 'flex';
+          planBox.dataset.shown = '1';
+          planShown = true;
+          if (window.gtag) try { gtag('event', 'claim_plan_shown', { lead: soloFirst ? 'solo' : 'pass' }); } catch (e) {}
+        } catch (e) { planBox.style.display = 'none'; planBox.dataset.shown = ''; planShown = false; }
+      }
+    }
     // Referral (migration 085): own code via RPC; hidden when the RPC is missing or fails, or after
     // 2 closes without sharing (hidden 30 days; a share resets it). Link carries src=receipt.
     const refBox = document.getElementById('claim-referral');
@@ -6954,6 +6990,7 @@ const HEARTBEAT_URL = (() => {
         const st = JSON.parse(localStorage.getItem('snypd_ref_receipt') || 'null');
         muted = !!(st && st.n >= 2 && Date.now() - Number(st.t) < 30 * 864e5);
       } catch (e) {}
+      if (planShown) muted = true;
       try {
         const { data: code, error } = muted ? { data: null, error: 'muted' } : await sb.rpc('my_referral_code');
         if (!error && code && /^[a-z2-9]{6}$/.test(code)) {
@@ -6993,6 +7030,13 @@ const HEARTBEAT_URL = (() => {
         refState(n + 1);
       }
       if (box) { box.dataset.shown = ''; box.dataset.shared = ''; }
+      const pb = document.getElementById('claim-plan');
+      if (pb && pb.dataset.shown === '1') {
+        let pn = 0;
+        try { const ps = JSON.parse(localStorage.getItem('snypd_claim_plan') || 'null'); pn = ps && Date.now() - Number(ps.t) < 30 * 864e5 ? Number(ps.n) || 0 : 0; } catch (e) {}
+        try { localStorage.setItem('snypd_claim_plan', JSON.stringify({ n: pn + 1, t: Date.now() })); } catch (e) {}
+        pb.dataset.shown = '';
+      }
       overlay.style.display = 'none';
     };
     doneBtn.addEventListener('click', close);
