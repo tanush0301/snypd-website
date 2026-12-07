@@ -929,6 +929,7 @@ def page_sold(lang):
   <h2>{c['asking_h']}</h2>
   <p>{F(c['asking_p1'])}</p>
   {table(c['asking_head'], rows)}
+  {gc.figure('market', lang) if 'market' in gc.SHOT_TEXT.get(lang, {}) else ''}
   <p>{F(c['asking_p2'])}</p>
 </section>
 <section id="{ids[4]}">
