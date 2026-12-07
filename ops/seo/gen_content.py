@@ -324,6 +324,8 @@ def page(key, lang, title, desc, eyebrow, h1, lead, toc, body, extra_ld=(), head
     """parent: optional (name, path) shown between Home and this page in the breadcrumb.
     bare: a page with no URL of its own (404.html): noindex, no canonical, hreflang, JSON-LD or date line."""
     u = UI[lang]
+    # the homepage in this page's language (built by gen_home_lang.py); English stays "/"
+    home = '/' if lang == 'en' else '/' + lang
     if key in ('notify', 'saved') and lang in ('en', 'fr'):
         body += '<section id="next-tools"><h2>%s</h2><p><a href="%s">%s</a> · <a href="%s">%s</a></p></section>' % (
             'Next steps' if lang == 'en' else 'Pour continuer', SLUGS['builder'][lang],
@@ -360,7 +362,7 @@ def page(key, lang, title, desc, eyebrow, h1, lead, toc, body, extra_ld=(), head
     ld = [] if bare else [
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': it} for i, (n, it) in enumerate(
-                [(u['home'], SITE + '/')] + ([(parent[0], SITE + parent[1])] if parent else []) + [(h1_plain(h1), url)])]},
+                [(u['home'], SITE + home)] + ([(parent[0], SITE + parent[1])] if parent else []) + [(h1_plain(h1), url)])]},
         {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title,
          'description': desc, 'inLanguage': lang, 'datePublished': published or PUBLISHED, 'dateModified': PAGE_MODIFIED[key],
          'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': SITE + '/#org'}, 'about': {'@id': SITE + '/#app'}},
@@ -404,7 +406,7 @@ def page(key, lang, title, desc, eyebrow, h1, lead, toc, body, extra_ld=(), head
 <body>
 <header class="lg-nav">
   <div class="lg-wrap lg-nav-in">
-    <a class="lg-brand" href="/"><img src="/assets/home/logo.png" alt="SNYPD" width="22" height="22"><span>SNYPD<span class="lg-cursor">_</span></span></a>
+    <a class="lg-brand" href="{home}"><img src="/assets/home/logo.png" alt="SNYPD" width="22" height="22"><span>SNYPD<span class="lg-cursor">_</span></span></a>
     <nav class="lg-links" aria-label="Main">{nav}</nav>
     {switch}
     <a class="lg-navlink lg-login" href="/login">{u['login']}</a>
