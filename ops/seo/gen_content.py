@@ -2451,6 +2451,12 @@ for _k, _g in cg.GUIDES.items():
     PAGE_MODIFIED[_k] = cg.HELP_READ
 
 
+# Guides whose header opens with the direct answer instead of a description of the page.
+GUIDE_ANSWER_FIRST = {'saved', 'alertguide', 'telegram', 'gratuit', 'pushdiscord', 'ukus', 'freebot'}
+# Screenshot shown under the opening of a guide (default: the feed).
+GUIDE_SHOT = {'saved': 'hunts'}
+
+
 def page_guide(key, lang):
     c = cg.GUIDES[key][lang]
     fmt = {k: href(k, lang) for k in ('bot', 'notify', 'notwork', 'sold', 'saved', 'pricedrop', 'phone')}
@@ -2462,11 +2468,20 @@ def page_guide(key, lang):
     toc = list(c['toc'])
     if 'faq' not in [i for i, _ in toc]:
         toc.append(('faq', GUIDE_FAQ_H[lang]))
-    body = ('<section id="answer"><div class="lg-box lg-mint"><p>%s</p></div></section>' % F(c['answer'])
+    shot = GUIDE_SHOT.get(key, 'feed')
+    if shot not in SHOT_TEXT.get(lang, {}):
+        shot = 'feed'  # this capture has no caption in this language
+    fig = figure(shot, lang) if shot in SHOT_TEXT.get(lang, {}) else ''
+    if key in GUIDE_ANSWER_FIRST:
+        # The header opens with the direct answer; the sentence that describes the page follows it.
+        lead, first = F(c['answer']), '<section id="answer"><p>%s</p>%s</section>' % (F(c['lead']), fig)
+    else:
+        lead, first = F(c['lead']), '<section id="answer"><div class="lg-box lg-mint"><p>%s</p></div>%s</section>' % (F(c['answer']), fig)
+    body = (first
             + ''.join('<section id="%s"><h2>%s</h2>%s</section>' % (i, F(h), F(t)) for i, h, t in c['sections'])
             + '<section id="faq"><h2>%s</h2>%s</section>' % (GUIDE_FAQ_H[lang], faq_html(faq))
             + '<section id="start"><h2>%s</h2>%s</section>' % (F(c['cta_h']), cta(lang)))
-    return page(key, lang, F(c['title']), F(c['desc']), F(c['eyebrow']), F(c['h1']), F(c['lead']), toc, body, [faq_ld(faq)])
+    return page(key, lang, F(c['title']), F(c['desc']), F(c['eyebrow']), F(c['h1']), lead, toc, body, [faq_ld(faq)])
 
 
 if __name__ == '__main__':
