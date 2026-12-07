@@ -1031,7 +1031,7 @@ GUIDES = {
         eyebrow='FREE VINTED BOT',
         h1='Is there a free Vinted bot? What “free” really means',
         lead='Three free ways to keep an eye on new Vinted listings, and what each one costs you in time, upkeep or features: Vinted’s own saved searches, open-source scripts you host yourself, and SNYPD’s free trial and Free plan.',
-        answer='Yes, in three forms. Vinted’s own saved searches are free but give you a “+N” counter, not a push. Open-source scripts are free software, but you run and maintain them. SNYPD: Free: your first search runs 24/7 with alerts for @@trial_days@@ days (@@trial_hours@@ h). If it finds nothing in that time, we add @@trial_ext_days@@ more days once. After that, the Free plan keeps 1 search, checked only while the dashboard is open. After the trial, push still works, but only while your dashboard is open, because only then is your search checked. 24/7 checking, and so 24/7 push, comes with the trial, paid plans and the Hunt Pass. Discord alerts need a paid plan, the Hunt Pass or a running trial. Paid plans from @@price:solo@@ / month.',
+        answer='Yes, in three forms. Vinted’s own saved searches are free but give you a “+N” counter, not a push. Open-source scripts are free software, but you run and maintain them. SNYPD’s Free plan runs your first search 24/7 with alerts for @@trial_days@@ days; after that it keeps 1 search, checked only while the dashboard is open. Paid plans start at @@price:solo@@ / month.',
         toc=[('vinted', 'Vinted’s saved searches'), ('selfhost', 'Open-source scripts you host'), ('snypd', 'SNYPD’s trial and Free plan'),
              ('paid', 'When free is not enough'), ('choose', 'Which free option fits you')],
         sections=[

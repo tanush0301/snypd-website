@@ -613,7 +613,7 @@ def page_bot_de():
   <h2>Probier es mit einer Suche</h2>
   {cta('de')}
 </section>"""
-    return page('bot', 'de', 'Vinted Bot: Benachrichtigung bei neuen Anzeigen, ohne Autobuy | SNYPD',
+    return page('bot', 'de', 'Vinted Bot mit Benachrichtigung, ohne Autobuy | SNYPD',
                 'SNYPD ist ein Vinted Bot, der deine Suchen überwacht und dir eine Push-Benachrichtigung schickt, sobald eine passende Anzeige erscheint. Ohne Login, ohne Autobuy.',
                 'VINTED BOT', 'Ein Vinted Bot, der dich benachrichtigt und nie dein Konto anfasst.',
                 'Die meisten Vinted Bots werden mit automatischem Kaufen beworben, also damit, in deinem Namen zu handeln. SNYPD übernimmt den anderen Teil: Es beobachtet deine Vinted-Suchen und sagt dir Bescheid, wenn etwas Neues passt. Du entscheidest und kaufst selbst auf Vinted.',
@@ -685,7 +685,7 @@ def page_bot_nl():
   <h2>Probeer het met één zoekopdracht</h2>
   {cta('nl')}
 </section>"""
-    return page('bot', 'nl', 'Vinted bot: melding bij nieuwe advertenties, zonder autobuy | SNYPD',
+    return page('bot', 'nl', 'Vinted bot: melding bij nieuwe advertenties, geen autobuy | SNYPD',
                 'SNYPD is een Vinted bot die je zoekopdrachten in de gaten houdt en je een pushmelding stuurt zodra er een passende advertentie verschijnt. Zonder login, zonder autobuy.',
                 'VINTED BOT', 'Een Vinted bot die je waarschuwt en nooit aan je account komt.',
                 'De meeste Vinted bots worden verkocht op automatisch kopen, dus op handelen in jouw naam. SNYPD doet het andere deel van het werk: het houdt je Vinted-zoekopdrachten in de gaten en laat je weten wanneer er iets nieuws bij zit. Jij beslist en koopt zelf op Vinted.',

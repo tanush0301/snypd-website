@@ -479,7 +479,7 @@ def _page_hub_estimates(lang):
                  'Only items with at least %d listings and a clear price are included. Updated monthly; free to reuse with a link (CC BY 4.0). Trends, condition premium and price cuts: <a href="/vinted-market-report">the monthly Vinted Market Report</a>.</p></div></section>' % (len(PUB), num(total, 'en'), win, MIN_LISTINGS))
         tail = ('<section id="alerts"><h2>Found your price?</h2><p>A good price only helps if you see the listing first. SNYPD checks your Vinted search about every 30 seconds to a minute and sends new matches to your phone. '
                 'Each item page has a button that starts that search with the cheapest-quarter price as the maximum.</p>%s</section>' % gc.cta('en'))
-        title = 'Vinted price guide: typical prices for %d items (%s) | SNYPD' % (len(PUB), month_year('en'))
+        title = 'Vinted price guide: prices for %d items (%s) | SNYPD' % (len(PUB), month_year('en'))
         desc = 'How much things cost on Vinted: typical asking prices and price ranges by condition for %d popular sneakers, clothes and accessories, from %s vinted.be listings.' % (len(PUB), num(total, 'en'))
         return gc.page('guide', 'en', title, desc, 'VINTED PRICE GUIDE', 'What things cost on Vinted',
                        'Typical asking prices for %d popular items, from %s listings SNYPD saw on vinted.be (%s). Pick an item for prices by condition.' % (len(PUB), num(total, 'en'), win),
