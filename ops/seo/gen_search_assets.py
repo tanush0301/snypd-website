@@ -51,7 +51,7 @@ def render():
             '- A web app: it runs in the browser on iPhone, Android, Windows and macOS. On iPhone it is added\n'
             '  to the Home Screen to receive push alerts. There is no App Store or Google Play app.\n'
             '- Set-up: paste a Vinted search link; every filter in the link is kept (brand, size, price, condition).\n'
-            '- Coverage: 26 Vinted sites, including vinted.co.uk, vinted.fr, vinted.com, vinted.be, vinted.de and vinted.nl.\n'
+            '- Coverage: 26 Vinted sites, including vinted.co.uk (United Kingdom), vinted.com (United States), vinted.fr, vinted.be, vinted.de and vinted.nl.\n'
             '- Price rating: on busy searches, each new find is rated against what the same search found that\n'
             '  week, in the same condition. These are asking prices, not sales.\n'
             '- Chrome extension (optional): "SNYPD: watch this Vinted search" sets up an alert for the Vinted\n'

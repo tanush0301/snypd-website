@@ -51,6 +51,7 @@ DASH = L('&mdash;', '&mdash;', '&mdash;', '&mdash;', '&mdash;', '&mdash;')
 FREE = L('Free', 'Gratuit', 'Kostenlos', 'Gratis', 'Gratis', 'Gratis')
 # Rows read later than COMPARE_CHECKED carry their own date next to the tool's name.
 CHECKED_NOV = L('read 19 Nov 2026', 'lu le 19 nov. 2026', 'gelesen am 19. Nov. 2026', 'gelezen op 19 nov. 2026', 'letto il 19 nov. 2026', 'leído el 19 nov. 2026')
+CHECKED_DEC = L('read 9 Dec 2026', 'lu le 9 déc. 2026', 'gelesen am 9. Dez. 2026', 'gelezen op 9 dec. 2026', 'letto il 9 dic. 2026', 'leído el 9 dic. 2026')
 
 HEAD = {
     'en': ['TOOL', 'WHAT IT DOES', 'PRICE DATA', 'NEEDS YOUR VINTED ACCOUNT', 'ALERTS ARRIVE', 'REFUND', 'PER MONTH', 'FREE OPTION'],
@@ -136,6 +137,17 @@ COMPETITORS = [
         money_range('19.99', '44.99', 'gbp'),
         L('One free Discord channel, UK only', 'Un salon Discord gratuit, Royaume-Uni seulement', 'Ein kostenloser Discord-Kanal, nur UK', 'Eén gratis Discord-kanaal, alleen VK',
           'Un canale Discord gratuito, solo Regno Unito', 'Un canal de Discord gratis, solo Reino Unido')]},
+    # resellersparadise.co.uk/vinted (read 9 Dec 2026): Discord alerts with a buy button; GBP 25 a month, one tier; refund and trial not stated
+    {'name': 'Resellers Paradise', 'url': 'https://resellersparadise.co.uk/vinted', 'kind': 'autobuy', 'checked': CHECKED_DEC, 'cells': [
+        L('Alerts + one-tap buying', 'Alertes + achat en un geste', 'Benachrichtigungen + Kauf mit einem Tipp', 'Meldingen + kopen met één tik',
+          'Notifiche + acquisto con un tocco', 'Alertas + compra con un toque'),
+        NS,
+        L('To monitor, no, it says; for buying: not stated', 'Pour surveiller, non, selon son site ; pour acheter : non précisé',
+          'Zum Überwachen nein, laut Website; zum Kaufen: nicht angegeben', 'Om te volgen niet, volgens de site; om te kopen: niet vermeld',
+          'Per monitorare no, secondo il sito; per acquistare: non indicato', 'Para vigilar no, según su web; para comprar: no indicado'),
+        DISCORD, NS, money_range('25', None, 'gbp'),
+        L('Free live view of part of the UK feed', 'Aperçu gratuit en direct d’une partie du flux britannique', 'Kostenlose Live-Ansicht eines Teils des UK-Feeds',
+          'Gratis live weergave van een deel van de Britse feed', 'Vista live gratuita di parte del feed del Regno Unito', 'Vista en directo gratuita de parte del feed del Reino Unido')]},
     # marktalert.nl/pricing (no terms page found)
     {'name': 'MarktAlert', 'url': 'https://marktalert.nl/pricing', 'kind': 'monitor', 'cells': [
         L('Alerts (also Marktplaats, 2dehands)', 'Alertes (aussi Marktplaats, 2dehands)', 'Benachrichtigungen (auch Marktplaats, 2dehands)', 'Meldingen (ook Marktplaats, 2dehands)',

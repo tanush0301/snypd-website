@@ -924,13 +924,14 @@ GUIDES = {
         desc='How to get an alert for each new Vinted listing on vinted.co.uk or vinted.com: copy your search link, paste it into SNYPD, turn on push or Discord alerts.',
         eyebrow='VINTED ALERTS GUIDE',
         h1='How do I get alerts for new Vinted listings in the UK or the US?',
-        lead='A step-by-step guide for buyers and resellers on Vinted UK (vinted.co.uk) and Vinted US (vinted.com): what Vinted itself gives you, how to set up an alert for each new listing, and how to keep the alerts useful.',
+        lead='A step-by-step guide for buyers and resellers on Vinted UK (vinted.co.uk) and Vinted in the United States (vinted.com): what Vinted itself gives you, how to set up an alert for each new listing, and how to keep the alerts useful.',
         answer='Open your search on vinted.co.uk or vinted.com with your filters, copy the link (it contains <code>/catalog?</code>) and paste it into SNYPD. SNYPD checks that search about every 30 seconds to a minute and sends a push notification, or a Discord alert on paid plans, the Hunt Pass and a running trial, when a new listing matches. On iPhone, add SNYPD to your Home Screen first. A saved search on Vinted gives you a counter, not an alert per listing.',
         toc=[('sites', 'Vinted UK and Vinted US'), ('vinted', 'What Vinted gives you'), ('setup', 'Set up an alert, step by step'),
              ('channels', 'Push or Discord'), ('tips', 'Tips for useful alerts'), ('prices', 'Plans and prices')],
         sections=[
             ('sites', 'Vinted UK and Vinted US: two separate sites',
-             '<p>Vinted runs a separate site per country. In the UK it is <strong>vinted.co.uk</strong>, with prices in pounds (GBP). In the US it is <strong>vinted.com</strong>, with prices in dollars (USD).</p>'
+             '<p>Vinted runs a separate site per country. In the UK it is <strong>vinted.co.uk</strong>, with prices in pounds (GBP). In the United States it is <strong>vinted.com</strong>, with prices in dollars (USD).</p>'
+             '<p>SNYPD is a web app, not a download from the App Store or Google Play: it runs in the browser on iPhone, Android, Windows and Mac. It works the same for buyers and resellers in the UK and in the United States (USA).</p>'
              '<p>SNYPD watches searches on both. It works on every Vinted site in Europe and the US, 26 sites in all: you paste a search link from the site you shop on, and SNYPD watches that search on that site.</p>'),
             ('vinted', 'What Vinted gives you for new listings',
              '<p>Vinted lets you save a search: press the <strong>Save</strong> icon next to it in the search bar. Its help centre describes what you then get: a number with a plus next to the saved search, counting the new items listed since you last checked. The counter goes back to zero when you view the search.</p>'
@@ -957,8 +958,10 @@ GUIDES = {
              '<p>SNYPD’s plans are priced in euros. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. After that, Free runs only while the dashboard is open. Paid plans from @@price:solo@@ a month run 24/7. All plans: <a href="/plans">SNYPD plans</a>. More about SNYPD: <a href="{bot}">the Vinted bot for alerts</a>.</p>'),
         ],
         faq=[
-            ('Does SNYPD work on Vinted UK and Vinted US?',
-             'Yes. SNYPD watches searches on vinted.co.uk and vinted.com, and on every other Vinted site in Europe: 26 sites in all. Paste a search link from the site you shop on.'),
+            ('Does SNYPD work in the UK and the United States?',
+             'Yes. SNYPD watches searches on vinted.co.uk (United Kingdom) and vinted.com (United States), and on every other Vinted site in Europe: 26 sites in all. Paste a search link from the site you shop on.'),
+            ('Is SNYPD an app for iPhone and Android?',
+             'SNYPD is a web app: it runs in the browser on iPhone, Android, Windows and Mac, with nothing to download from the App Store or Google Play. On iPhone, add it to your Home Screen to get push alerts.'),
             ('Is there a free trial?',
              'Yes. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. No card needed.'),
             ('How fast does SNYPD check my search?',
