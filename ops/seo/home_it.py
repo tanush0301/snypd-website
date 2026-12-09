@@ -303,6 +303,8 @@ T = {
     'Contact': 'Contatti',
     'Vinted bot': 'Bot Vinted',
     'Vinted monitor': 'Vinted monitor (EN)',
+    'Vinted bot UK': 'Vinted bot UK (EN)',
+    'Vinted bot USA': 'Vinted bot USA (EN)',
     'Vinted notifications': 'Notifiche Vinted',
     'Vinted notifications not working': 'Notifiche Vinted non funzionano',
     'Vinted saved searches': 'Ricerche salvate su Vinted',

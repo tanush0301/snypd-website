@@ -297,6 +297,8 @@ T = {
     'Contact': 'Kontakt',
     'Vinted bot': 'Bot Vinted',
     'Vinted monitor': 'Vinted monitor (EN)',
+    'Vinted bot UK': 'Vinted bot UK (EN)',
+    'Vinted bot USA': 'Vinted bot USA (EN)',
     'Vinted notifications': 'Powiadomienia Vinted',
     'Vinted notifications not working': 'Vinted notifications not working (EN)',
     'Vinted saved searches': 'Zapisane wyszukiwania na Vinted',

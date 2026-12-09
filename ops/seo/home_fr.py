@@ -316,6 +316,8 @@ T = {
     'Support': 'Aide',
     'Vinted bot': 'Bot Vinted',
     'Vinted monitor': 'Monitor Vinted',
+    'Vinted bot UK': 'Vinted bot UK (EN)',
+    'Vinted bot USA': 'Vinted bot USA (EN)',
     'Vinted notifications': 'Notifications Vinted',
     'Vinted notifications not working': 'Notifications Vinted qui ne marchent pas',
     'Vinted saved searches': 'Recherches enregistr&eacute;es Vinted',

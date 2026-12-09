@@ -301,6 +301,8 @@ T = {
     'Support': 'Hulp',
     'Vinted bot': 'Vinted bot',
     'Vinted monitor': 'Vinted monitor (EN)',
+    'Vinted bot UK': 'Vinted bot UK (EN)',
+    'Vinted bot USA': 'Vinted bot USA (EN)',
     'Vinted notifications': 'Vinted-meldingen',
     'Vinted notifications not working': 'Vinted-meldingen werken niet',
     'Vinted saved searches': 'Opgeslagen zoekopdrachten op Vinted',

@@ -52,6 +52,8 @@ def render():
             '  to the Home Screen to receive push alerts. There is no App Store or Google Play app.\n'
             '- Set-up: paste a Vinted search link; every filter in the link is kept (brand, size, price, condition).\n'
             '- Coverage: 26 Vinted sites, including vinted.co.uk (United Kingdom), vinted.com (United States), vinted.fr, vinted.be, vinted.de and vinted.nl.\n'
+            '  Per country: https://www.snypd.store/vinted-bot-uk (United Kingdom) and\n'
+            '  https://www.snypd.store/vinted-bot-usa (United States).\n'
             '- Price rating: on busy searches, each new find is rated against what the same search found that\n'
             '  week, in the same condition. These are asking prices, not sales.\n'
             '- Chrome extension (optional): "SNYPD: watch this Vinted search" sets up an alert for the Vinted\n'

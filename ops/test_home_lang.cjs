@@ -30,7 +30,7 @@ function serve() {
 const LANGS = [{
   lang: 'fr', path: '/fr', asof: /^Au \d/, appLang: true,
   h1: /Les nouvelles annonces Vinted/, nav: 'ESSAI GRATUIT', watch: /SURVEILLE/, cookie: /TOUT ACCEPTER/,
-  money: /^\d+(,\d{2})?\u00a0€$/, meta: /annonces · vinted\.be · du \d+ \w+ au \d+ \w+ \d{4}/,
+  money: /^\d+(,\d{2})?\u00a0€$/, meta: /annonces · vinted\.be · du \d+ \S+ au \d+ \S+ \d{4}/,
   english: [/\bSTART FREE\b/, /\bLOG IN\b/, /\bWATCH IT\b/, /Cheaper than/, /\bPRICING\b/, /Pick how long/, /Before you start/, /No card/, /\bAs of\b/, /listings matched/],
 }, {
   // the cookie bar and the app are English for German visitors (no German app yet)
