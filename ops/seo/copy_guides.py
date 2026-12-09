@@ -932,7 +932,7 @@ GUIDES = {
             ('sites', 'Vinted UK and Vinted US: two separate sites',
              '<p>Vinted runs a separate site per country. In the UK it is <strong>vinted.co.uk</strong>, with prices in pounds (GBP). In the United States it is <strong>vinted.com</strong>, with prices in dollars (USD).</p>'
              '<p>SNYPD is a web app, not a download from the App Store or Google Play: it runs in the browser on iPhone, Android, Windows and Mac. It works the same for buyers and resellers in the UK and in the United States (USA).</p>'
-             '<p>SNYPD watches searches on both. It works on every Vinted site in Europe and the US, 26 sites in all: you paste a search link from the site you shop on, and SNYPD watches that search on that site.</p>'),
+             '<p>SNYPD watches searches on both. It works on every Vinted site in Europe and the US, 26 sites in all: you paste a search link from the site you shop on, and SNYPD watches that search on that site. Per country: <a href="/vinted-bot-uk">Vinted bot UK</a> and <a href="/vinted-bot-usa">Vinted bot USA</a>.</p>'),
             ('vinted', 'What Vinted gives you for new listings',
              '<p>Vinted lets you save a search: press the <strong>Save</strong> icon next to it in the search bar. Its help centre describes what you then get: a number with a plus next to the saved search, counting the new items listed since you last checked. The counter goes back to zero when you view the search.</p>'
              '<p>That counter only shows when you open the search bar. Vinted’s help on notifications lists messages for members you follow listing new items and for items you favourited (price reduced, sold), but not for new results of a saved search. More on this: <a href="{saved}">Vinted saved searches</a>.</p>'
@@ -970,6 +970,94 @@ GUIDES = {
              'Its help centre describes a counter, not a notification: a number with a plus in the search bar, reset each time you view the search. For an alert per new listing, paste the search link into a tool such as <a href="{bot}">SNYPD</a>.'),
             ('Why do I get no alerts on my iPhone?',
              'On iPhone, push only works once SNYPD is added to the Home Screen and opened from that icon; then turn on alerts in the app. Step by step: <a href="{phone}">Vinted alerts on your phone</a>. Discord alerts are another option on paid plans, the Hunt Pass and a running trial.'),
+        ],
+        cta_h='Set up your first Vinted alert'),
+  },
+  # ======================================================================== VINTED BOT UK (EN only, 9 Dec 2026)
+  # Target: "vinted bot uk". SNYPD facts = outreach/00-fact-sheet.md + plans.json tokens. Prices in euros only.
+  'botuk': {
+    'slugs': {'en': '/vinted-bot-uk'},
+    'en': dict(
+        title='Vinted bot UK: alerts for new listings on vinted.co.uk | SNYPD',
+        desc='A Vinted bot for the United Kingdom: paste a vinted.co.uk search link, SNYPD checks it about every 30 seconds to a minute and alerts you. No Vinted login.',
+        eyebrow='VINTED BOT UK',
+        h1='Is there a Vinted bot that works in the United Kingdom?',
+        lead='For buyers and resellers on vinted.co.uk: what SNYPD does there, what it never does, how to set it up, and what it costs.',
+        answer='Yes. SNYPD is a Vinted alert bot that works on vinted.co.uk, the Vinted site for the United Kingdom. You paste a search link from vinted.co.uk, SNYPD checks that search about every 30 seconds to a minute, and it alerts you by push notification, or in Discord on paid plans, the Hunt Pass and a running trial. It never signs in to your Vinted account and never buys for you. The first search is free for @@trial_days@@ days, with no card.',
+        toc=[('works', 'What SNYPD does on vinted.co.uk'), ('not', 'What it never does'), ('setup', 'Set it up in four steps'), ('alerts', 'Where alerts arrive'), ('terms', 'Bots and the terms of Vinted'), ('prices', 'Plans and prices')],
+        sections=[
+            ('works', 'What SNYPD does on vinted.co.uk',
+             '<p>Vinted runs a separate site per country. For the United Kingdom it is <strong>vinted.co.uk</strong>, with prices in pounds. SNYPD watches searches on that site: you paste a search link from vinted.co.uk and every filter in the link is kept, so brand, size, condition and a maximum price in pounds all apply.</p>'
+             '<p>SNYPD checks the search about every 30 seconds to a minute, on every plan. That is how often it looks, not how fast an alert reaches you: Vinted itself shows a new listing in its search minutes after it is posted. New matches appear in your dashboard and as an alert; tap it and the listing opens on Vinted, where you decide whether to buy.</p>'
+             '<p>SNYPD is a web app: it runs in the browser on iPhone, Android, Windows and Mac, with nothing to download from the App Store or Google Play. It works on 26 Vinted sites in all. Shopping elsewhere too? See <a href="/vinted-bot-usa">the Vinted bot for the United States</a> and <a href="/vinted-alerts-uk-us">Vinted alerts in the UK and US</a>.</p>'),
+            ('not', 'What SNYPD never does',
+             '<ul><li>It never asks for your Vinted password and never signs in to your Vinted account.</li><li>It never buys for you: no auto-buy, no checkout on your behalf.</li><li>It never messages sellers.</li></ul><p>That is the difference with auto-buy tools, which act through your logged-in Vinted account. More on the two kinds of tool: <a href="/vinted-sniper">what is a Vinted sniper?</a></p>'),
+            ('setup', 'Set it up in four steps',
+             '<ol><li><strong>Open your search on vinted.co.uk</strong> in a browser and set your filters: brand, size, condition, price in pounds.</li><li><strong>Copy the address</strong> from the address bar. It contains <code>/catalog?</code> and carries all your filters.</li><li><strong>Paste it into SNYPD</strong> and switch the search on.</li><li><strong>Turn on alerts.</strong> On a computer or Android phone, allow notifications when the browser asks. On iPhone, add SNYPD to the Home Screen first, open it from that icon, then turn on alerts. Step by step: <a href="{phone}">Vinted alerts on your phone</a>.</li></ol>'),
+            ('alerts', 'Where alerts arrive',
+             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p>'),
+            ('terms', 'Bots and the terms of Vinted',
+             '<p>The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. Read the terms in the Vinted app or on vinted.co.uk and decide for yourself.</p><p>What differs between tools is what happens on your account: an auto-buy tool acts through your logged-in Vinted account, while SNYPD never signs in as you. Tools side by side: <a href="/vinted-bot-comparison">Vinted bots compared</a>.</p>'),
+            ('prices', 'Plans and prices',
+             '<p>SNYPD plans are priced in euros, VAT included; your card or bank converts the amount. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. After that, Free runs only while the dashboard is open. Paid plans from @@price:solo@@ a month run 24/7, and there is a 14-day full refund on the first payment of a plan. All plans: <a href="/plans">SNYPD plans</a>. More about SNYPD: <a href="{bot}">the Vinted bot for alerts</a>.</p>'),
+        ],
+        faq=[
+            ('Does SNYPD work on vinted.co.uk?',
+             'Yes. SNYPD watches searches on vinted.co.uk, the Vinted site for the United Kingdom, and on 25 other Vinted sites. Paste a search link from the site you shop on.'),
+            ('Does SNYPD buy items for me?',
+             'No. SNYPD alerts you to new listings; you open the listing and buy it yourself on Vinted. It never signs in to your Vinted account and never messages sellers.'),
+            ('How often does SNYPD check my search?',
+             'About every 30 seconds to a minute, on every plan. That is how often SNYPD looks, not a catch time: Vinted shows a new listing in its search minutes after it is posted.'),
+            ('Is it an app I download?',
+             'No. SNYPD is a web app that runs in the browser on iPhone, Android, Windows and Mac. On iPhone, add it to your Home Screen to get push alerts.'),
+            ('What does it cost in pounds?',
+             'Plans are priced in euros, VAT included, from @@price:solo@@ a month; your card or bank converts the amount. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. No card needed.'),
+            ('Are Vinted bots allowed?',
+             'The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. SNYPD never signs in to your Vinted account.'),
+        ],
+        cta_h='Set up your first Vinted alert'),
+  },
+  # ======================================================================== VINTED BOT USA (EN only, 9 Dec 2026)
+  # Target: "vinted bot usa". SNYPD facts = outreach/00-fact-sheet.md + plans.json tokens. Prices in euros only.
+  'botus': {
+    'slugs': {'en': '/vinted-bot-usa'},
+    'en': dict(
+        title='Vinted bot USA: alerts for new listings on vinted.com | SNYPD',
+        desc='A Vinted bot for the United States: paste a vinted.com search link, SNYPD checks it about every 30 seconds to a minute and alerts you. No Vinted login.',
+        eyebrow='VINTED BOT USA',
+        h1='Is there a Vinted bot that works in the United States?',
+        lead='For buyers and resellers on vinted.com: what SNYPD does there, what it never does, how to set it up, and what it costs.',
+        answer='Yes. SNYPD is a Vinted alert bot that works on vinted.com, the Vinted site for the United States. You paste a search link from vinted.com, SNYPD checks that search about every 30 seconds to a minute, and it alerts you by push notification, or in Discord on paid plans, the Hunt Pass and a running trial. It never signs in to your Vinted account and never buys for you. The first search is free for @@trial_days@@ days, with no card.',
+        toc=[('works', 'What SNYPD does on vinted.com'), ('not', 'What it never does'), ('setup', 'Set it up in four steps'), ('alerts', 'Where alerts arrive'), ('terms', 'Bots and the terms of Vinted'), ('prices', 'Plans and prices')],
+        sections=[
+            ('works', 'What SNYPD does on vinted.com',
+             '<p>Vinted runs a separate site per country. For the United States it is <strong>vinted.com</strong>, with prices in dollars. SNYPD watches searches on that site: you paste a search link from vinted.com and every filter in the link is kept, so brand, size, condition and a maximum price in dollars all apply.</p>'
+             '<p>SNYPD checks the search about every 30 seconds to a minute, on every plan. That is how often it looks, not how fast an alert reaches you: Vinted itself shows a new listing in its search minutes after it is posted. New matches appear in your dashboard and as an alert; tap it and the listing opens on Vinted, where you decide whether to buy.</p>'
+             '<p>SNYPD is a web app: it runs in the browser on iPhone, Android, Windows and Mac, with nothing to download from the App Store or Google Play. It works on 26 Vinted sites in all. Shopping elsewhere too? See <a href="/vinted-bot-uk">the Vinted bot for the UK</a> and <a href="/vinted-alerts-uk-us">Vinted alerts in the UK and US</a>.</p>'),
+            ('not', 'What SNYPD never does',
+             '<ul><li>It never asks for your Vinted password and never signs in to your Vinted account.</li><li>It never buys for you: no auto-buy, no checkout on your behalf.</li><li>It never messages sellers.</li></ul><p>That is the difference with auto-buy tools, which act through your logged-in Vinted account. More on the two kinds of tool: <a href="/vinted-sniper">what is a Vinted sniper?</a></p>'),
+            ('setup', 'Set it up in four steps',
+             '<ol><li><strong>Open your search on vinted.com</strong> in a browser and set your filters: brand, size, condition, price in dollars.</li><li><strong>Copy the address</strong> from the address bar. It contains <code>/catalog?</code> and carries all your filters.</li><li><strong>Paste it into SNYPD</strong> and switch the search on.</li><li><strong>Turn on alerts.</strong> On a computer or Android phone, allow notifications when the browser asks. On iPhone, add SNYPD to the Home Screen first, open it from that icon, then turn on alerts. Step by step: <a href="{phone}">Vinted alerts on your phone</a>.</li></ol>'),
+            ('alerts', 'Where alerts arrive',
+             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p>'),
+            ('terms', 'Bots and the terms of Vinted',
+             '<p>The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. Read the terms in the Vinted app or on vinted.com and decide for yourself.</p><p>What differs between tools is what happens on your account: an auto-buy tool acts through your logged-in Vinted account, while SNYPD never signs in as you. Tools side by side: <a href="/vinted-bot-comparison">Vinted bots compared</a>.</p>'),
+            ('prices', 'Plans and prices',
+             '<p>SNYPD plans are priced in euros, VAT included; your card or bank converts the amount. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. After that, Free runs only while the dashboard is open. Paid plans from @@price:solo@@ a month run 24/7, and there is a 14-day full refund on the first payment of a plan. All plans: <a href="/plans">SNYPD plans</a>. More about SNYPD: <a href="{bot}">the Vinted bot for alerts</a>.</p>'),
+        ],
+        faq=[
+            ('Does SNYPD work on vinted.com?',
+             'Yes. SNYPD watches searches on vinted.com, the Vinted site for the United States, and on 25 other Vinted sites. Paste a search link from the site you shop on.'),
+            ('Does SNYPD buy items for me?',
+             'No. SNYPD alerts you to new listings; you open the listing and buy it yourself on Vinted. It never signs in to your Vinted account and never messages sellers.'),
+            ('How often does SNYPD check my search?',
+             'About every 30 seconds to a minute, on every plan. That is how often SNYPD looks, not a catch time: Vinted shows a new listing in its search minutes after it is posted.'),
+            ('Is it an app I download?',
+             'No. SNYPD is a web app that runs in the browser on iPhone, Android, Windows and Mac. On iPhone, add it to your Home Screen to get push alerts.'),
+            ('What does it cost in dollars?',
+             'Plans are priced in euros, VAT included, from @@price:solo@@ a month; your card or bank converts the amount. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. No card needed.'),
+            ('Are Vinted bots allowed?',
+             'The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. SNYPD never signs in to your Vinted account.'),
         ],
         cta_h='Set up your first Vinted alert'),
   },

@@ -2459,7 +2459,7 @@ for _k, _g in cg.GUIDES.items():
 
 
 # Guides whose header opens with the direct answer instead of a description of the page.
-GUIDE_ANSWER_FIRST = {'saved', 'alertguide', 'telegram', 'gratuit', 'pushdiscord', 'ukus', 'freebot'}
+GUIDE_ANSWER_FIRST = {'saved', 'alertguide', 'telegram', 'gratuit', 'pushdiscord', 'ukus', 'freebot', 'botuk', 'botus'}
 # Screenshot shown under the opening of a guide (default: the feed).
 GUIDE_SHOT = {'saved': 'hunts'}
 
