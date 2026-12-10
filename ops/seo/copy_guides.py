@@ -1061,6 +1061,49 @@ GUIDES = {
         ],
         cta_h='Set up your first Vinted alert'),
   },
+  # ======================================================================== DISCORD ALERT PRICES (EN only, 10 Dec 2026)
+  # Target: "cheapest vinted monitor with discord alerts". Rival rows: each vendor's own site, read 10 Dec 2026.
+  # Never say SNYPD is the cheapest: Fyndit lists a free plan with Discord alerts. Re-read the rows monthly.
+  'discordprice': {
+    'slugs': {'en': '/vinted-discord-alerts'},
+    'en': dict(
+        title='Vinted Discord alerts: what a monitor costs (2026) | SNYPD',
+        desc='What a Vinted monitor with Discord alerts costs: nine tools with prices from their own sites, free options, and whether each one buys for you.',
+        eyebrow='VINTED DISCORD ALERTS',
+        h1='What does a Vinted monitor with Discord alerts cost?',
+        lead='Prices of nine tools that send new Vinted listings to Discord, each taken from the tool&rsquo;s own site on the date shown, with what is free and whether the tool also buys for you.',
+        answer='From nothing to about &euro;80 a month. One tool in the table below lists a free plan with Discord alerts for one monitor. Among the paid plans listed, SNYPD has the lowest price: a Hunt Pass at @@price:pass@@ once for 30 days, or Solo at @@price:solo@@ a month, each for one search with alerts in a private Discord thread. Most tools at &euro;20 or more a month also buy for you, which means connecting your Vinted account.',
+        toc=[('prices', 'Prices side by side'), ('free', 'What is free'), ('pay', 'What the higher prices buy'), ('snypd', 'Discord alerts with SNYPD'), ('choose', 'How to choose')],
+        sections=[
+            ('prices', 'Prices side by side',
+             '<p>Every figure comes from the tool&rsquo;s own website, read on the date next to its name. Prices change: check the tool&rsquo;s site before you pay. Where a site says nothing, the table says &ldquo;not stated&rdquo;.</p>'
+             '<div class="ct-scroll"><table class="ct-table"><thead><tr><th scope="col">TOOL</th><th scope="col">PER MONTH</th><th scope="col">FREE OPTION</th><th scope="col">ALERTS ARRIVE</th><th scope="col">BUYS FOR YOU</th></tr></thead><tbody><tr class="ct-us"><th scope="row">SNYPD</th><td>Hunt Pass @@price:pass@@ once for 30 days; Solo @@price:solo@@ a month</td><td>Discord alerts during the @@trial_days@@-day trial, no card</td><td>Private Discord thread, and push on phone and computer</td><td>No, alerts only</td></tr><tr><th scope="row"><a href="https://www.fyndit.app/" rel="noopener">Fyndit</a> <small>(read 10 Dec 2026)</small></th><td>&euro;12.90 to &euro;79.90</td><td>Free plan: 1 monitor with Discord alerts, no card</td><td>Discord</td><td>On Pro</td></tr><tr><th scope="row"><a href="https://vintibot.com" rel="noopener">VINTI</a> <small>(read 10 Dec 2026)</small></th><td>&euro;9.99 to &euro;79.99</td><td>Not stated</td><td>Discord, Telegram, its app, browser and phone</td><td>From Plus (&euro;39.99)</td></tr><tr><th scope="row"><a href="https://www.vintagelab.org/pricing" rel="noopener">VintageLab</a> <small>(read 10 Dec 2026)</small></th><td>&euro;19.99 to &euro;34.99</td><td>Preview with 2 brands in its Discord</td><td>Discord</td><td>On paid plans, by button</td></tr><tr><th scope="row"><a href="https://monitorius.fr/" rel="noopener">Monitorius</a> <small>(read 10 Dec 2026)</small></th><td>&euro;25 (&euro;8 a week, &euro;180 a year)</td><td>7-day trial with a code</td><td>Discord</td><td>Purchase help, you confirm</td></tr><tr><th scope="row"><a href="https://copmarket.fr/" rel="noopener">CopMarket</a> <small>(read 10 Dec 2026)</small></th><td>&euro;24.99 to &euro;49.99</td><td>7-day trial, no card</td><td>Push, Discord, Telegram, email</td><td>Optional, on Pro</td></tr><tr><th scope="row"><a href="https://resellreserve.co.uk/" rel="noopener">Resell Reserve</a> <small>(read 10 Dec 2026)</small></th><td>&pound;19.99 to &pound;44.99</td><td>Delayed preview channels in its Discord</td><td>Discord</td><td>Yes</td></tr><tr><th scope="row"><a href="https://resellvault.co.uk/vinted-bot-uk" rel="noopener">Resell Vault</a> <small>(read 10 Dec 2026)</small></th><td>&pound;28, VAT included (&pound;18 the first month); Elite &pound;60</td><td>Live feed free to watch</td><td>Discord</td><td>Yes</td></tr><tr><th scope="row"><a href="https://resellersparadise.co.uk/vinted" rel="noopener">Resellers Paradise</a> <small>(read 9 Dec 2026)</small></th><td>&pound;25</td><td>Free live view of part of the UK feed</td><td>Discord</td><td>One-tap buying</td></tr></tbody></table></div>'
+             '<p>Pound prices are for tools that sell in the UK. SNYPD plans are priced in euros, VAT included. More tools, including ones that alert by Telegram or an app: <a href="/vinted-bot-comparison">Vinted bots compared</a>.</p>'),
+            ('free', 'What is free',
+             '<ul><li><strong>A free plan</strong>: Fyndit lists one monitor with Discord alerts, with no card.</li><li><strong>Free previews</strong>: several Discord groups show a delayed or partial feed for anyone to watch. That is a shared feed, not an alert for your own search.</li><li><strong>Free trials</strong>: SNYPD runs your first search around the clock with alerts, Discord included, for @@trial_days@@ days with no card. Others offer 7 days.</li><li><strong>Scripts you host yourself</strong>: open-source projects can post to a Discord channel for free, but you run and fix them. More: <a href="/free-vinted-bot">is there a free Vinted bot?</a></li></ul>'),
+            ('pay', 'What the higher prices buy',
+             '<p>The tools at &euro;20 to &euro;80 a month mostly sell more than alerts: buying from the alert with one tap, or buying with no tap at all, plus ready-made channels and a community. To buy for you, a tool has to act through your Vinted account.</p><p>The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. What differs is what happens on your account. The two kinds of tool: <a href="/vinted-sniper">what is a Vinted sniper?</a></p>'),
+            ('snypd', 'Discord alerts with SNYPD',
+             '<p>SNYPD is an alert tool. You paste a Vinted search link, every filter in it is kept, and SNYPD checks that search about every 30 seconds to a minute. New matches go to a private thread for your account in the SNYPD Discord, with an @mention for you, and as push notifications if you turn them on.</p><ul><li><strong>Who gets Discord alerts</strong>: every paid plan, the Hunt Pass and a running trial.</li><li><strong>Limits</strong>: up to 5 finds per message and 200 messages a day.</li><li><strong>Your Vinted account</strong>: never asked for. SNYPD never signs in, never buys and never messages sellers.</li><li><strong>Where it works</strong>: 26 Vinted sites, including vinted.co.uk and vinted.com.</li></ul><p>Push or Discord: <a href="/vinted-alerts-push-vs-discord">which to pick</a>. More about SNYPD: <a href="{bot}">the Vinted bot for alerts</a>. All plans: <a href="/plans">SNYPD plans</a>.</p>'),
+            ('choose', 'How to choose',
+             '<ul><li><strong>You want to pay nothing</strong>: try a free plan or a trial first, and see whether the alerts are useful for your search.</li><li><strong>You hunt one item</strong>: a one-time pass costs less than a subscription you forget to cancel.</li><li><strong>You want alerts only</strong>: pick a tool that does not need your Vinted account.</li><li><strong>You want the tool to buy for you</strong>: read what it does on your account, and the refund terms, before you pay.</li></ul>'),
+        ],
+        faq=[
+            ('What is the cheapest Vinted monitor with Discord alerts?',
+             'Of the tools in the table, Fyndit lists a free plan with Discord alerts for one monitor. Among the paid plans listed, the lowest price is SNYPD: a Hunt Pass at @@price:pass@@ once for 30 days, or Solo at @@price:solo@@ a month. Prices were read on the dates shown and can change.'),
+            ('Does SNYPD send alerts to Discord?',
+             'Yes, to a private thread for your account in the SNYPD Discord, on every paid plan, the Hunt Pass and a running trial. Up to 5 finds per message and 200 messages a day.'),
+            ('Can other people see my Discord alerts?',
+             'No. SNYPD sends them to a private thread for your account, with an @mention for you.'),
+            ('Do I have to connect my Vinted account?',
+             'Not with SNYPD: it never asks for your Vinted password and never signs in to your account. Tools that buy for you act through your Vinted account.'),
+            ('How often does SNYPD check my search?',
+             'About every 30 seconds to a minute, on every plan. That is how often SNYPD looks, not a catch time: Vinted shows a new listing in its search minutes after it is posted.'),
+            ('Is there a free trial with Discord alerts?',
+             'Yes. Free: your first search runs 24/7 with alerts for @@trial_days@@ days. If it finds nothing in that time, we add @@trial_ext_days@@ more days once. Discord alerts are included during the trial. No card needed.'),
+        ],
+        cta_h='Set up your first Vinted alert'),
+  },
   # ======================================================================== Vinted sniper (EN only, 22 Nov 2026)
   # Target: "vinted sniper". SNYPD facts = outreach/00-fact-sheet.md; terms wording = gen_content.py compare FAQ / monitor page.
   # No terms URL, no section number, no rival named (coordinator, 22 Nov 2026).

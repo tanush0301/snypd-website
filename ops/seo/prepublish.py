@@ -76,6 +76,7 @@ PAGES = [
     # English-only country pages (9 Dec 2026).
     ('/vinted-bot-uk', 'vinted-bot-uk.html', None),
     ('/vinted-bot-usa', 'vinted-bot-usa.html', None),
+    ('/vinted-discord-alerts', 'vinted-discord-alerts.html', None),
 ]
 # Language versions are added for every language gen_content.LIVE publishes
 # (French, German, ...). Each set gets hreflang alternates in every direction.
