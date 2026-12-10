@@ -224,7 +224,7 @@ def home_data():
 # ----------------------------------------------------------------- homepage footer links
 # Built from gen_content's page list, so every guide and every language version gets a link from
 # the homepage (Google's strongest page here; 88 URLs were "discovered, not indexed" on 18 Oct 2026).
-HOME_FOOT_EN = [('bot', 'Vinted bot'), ('botuk', 'Vinted bot UK'), ('botus', 'Vinted bot USA'), ('monitor', 'Vinted monitor'), ('notify', 'Vinted notifications'),
+HOME_FOOT_EN = [('bot', 'Vinted bot'), ('botuk', 'Vinted bot UK'), ('botus', 'Vinted bot USA'), ('discordprice', 'Vinted Discord alerts'), ('monitor', 'Vinted monitor'), ('notify', 'Vinted notifications'),
                 ('notwork', 'Vinted notifications not working'), ('saved', 'Vinted saved searches'),
                 ('pricedrop', 'Vinted price drop alerts'), ('compare', 'Vinted bots compared'),
                 ('/vinted-price-guide', 'Vinted price guide'), ('checker', 'Vinted price checker'),

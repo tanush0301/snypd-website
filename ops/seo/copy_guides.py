@@ -885,7 +885,7 @@ GUIDES = {
              '<p>The thread is private to your account. Your phone or computer notifies you the way Discord normally does, so your Discord notification settings decide what you hear.</p>'),
             ('who', 'Who can use which',
              '<ul><li><strong>Push and the dashboard</strong>: every plan, including Free.</li>'
-             '<li><strong>Discord alerts</strong>: paid plans, the Hunt Pass and a running trial only. Free after the trial has push and the dashboard, not Discord.</li></ul>'
+             '<li><strong>Discord alerts</strong>: paid plans, the Hunt Pass and a running trial only. Free after the trial has push and the dashboard, not Discord.</li></ul><p>What other tools charge: <a href="/vinted-discord-alerts">what a Vinted monitor with Discord alerts costs</a>.</p>'
              '<p>Plans and prices: <a href="/plans">SNYPD plans</a>. Paid plans start at @@price:solo@@ a month.</p>'),
             ('pick', 'Which one to pick',
              '<ul><li><strong>iPhone, and you do not want to add SNYPD to your Home Screen</strong>: Discord. The Discord app notifies you without that step.</li>'
@@ -947,7 +947,7 @@ GUIDES = {
             ('channels', 'Push notifications or Discord',
              '<ul><li><strong>Push</strong>: on your phone or computer, on every plan including Free. No other app or account needed.</li>'
              '<li><strong>Discord</strong>: alerts in a private thread in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial. Handy on iPhone if you would rather not add SNYPD to your Home Screen.</li></ul>'
-             '<p>You can use both at once. Which to pick: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p>'),
+             '<p>You can use both at once. Which to pick: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p><p>What other tools charge: <a href="/vinted-discord-alerts">what a Vinted monitor with Discord alerts costs</a>.</p>'),
             ('tips', 'Tips for useful alerts in the UK and US',
              '<ul><li><strong>Set a maximum price in the search itself</strong>, in that site’s currency: pounds on vinted.co.uk, dollars on vinted.com. The alert follows the filters in your link.</li>'
              '<li><strong>Use precise words</strong>: a model name or reference finds fewer, better matches than a broad word.</li>'
@@ -995,7 +995,7 @@ GUIDES = {
             ('setup', 'Set it up in four steps',
              '<ol><li><strong>Open your search on vinted.co.uk</strong> in a browser and set your filters: brand, size, condition, price in pounds.</li><li><strong>Copy the address</strong> from the address bar. It contains <code>/catalog?</code> and carries all your filters.</li><li><strong>Paste it into SNYPD</strong> and switch the search on.</li><li><strong>Turn on alerts.</strong> On a computer or Android phone, allow notifications when the browser asks. On iPhone, add SNYPD to the Home Screen first, open it from that icon, then turn on alerts. Step by step: <a href="{phone}">Vinted alerts on your phone</a>.</li></ol>'),
             ('alerts', 'Where alerts arrive',
-             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p>'),
+             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p><p>What other tools charge: <a href="/vinted-discord-alerts">what a Vinted monitor with Discord alerts costs</a>.</p>'),
             ('terms', 'Bots and the terms of Vinted',
              '<p>The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. Read the terms in the Vinted app or on vinted.co.uk and decide for yourself.</p><p>What differs between tools is what happens on your account: an auto-buy tool acts through your logged-in Vinted account, while SNYPD never signs in as you. Tools side by side: <a href="/vinted-bot-comparison">Vinted bots compared</a>.</p>'),
             ('prices', 'Plans and prices',
@@ -1039,7 +1039,7 @@ GUIDES = {
             ('setup', 'Set it up in four steps',
              '<ol><li><strong>Open your search on vinted.com</strong> in a browser and set your filters: brand, size, condition, price in dollars.</li><li><strong>Copy the address</strong> from the address bar. It contains <code>/catalog?</code> and carries all your filters.</li><li><strong>Paste it into SNYPD</strong> and switch the search on.</li><li><strong>Turn on alerts.</strong> On a computer or Android phone, allow notifications when the browser asks. On iPhone, add SNYPD to the Home Screen first, open it from that icon, then turn on alerts. Step by step: <a href="{phone}">Vinted alerts on your phone</a>.</li></ol>'),
             ('alerts', 'Where alerts arrive',
-             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p>'),
+             '<ul><li><strong>Push</strong>: on your phone or computer. No other app or account needed.</li><li><strong>Discord</strong>: a private thread for your account in the SNYPD Discord, on paid plans, the Hunt Pass and a running trial.</li></ul><p>You can use both at once: <a href="/vinted-alerts-push-vs-discord">push or Discord for Vinted alerts</a>. SNYPD has no Telegram or email alerts.</p><p>What other tools charge: <a href="/vinted-discord-alerts">what a Vinted monitor with Discord alerts costs</a>.</p>'),
             ('terms', 'Bots and the terms of Vinted',
              '<p>The terms of Vinted prohibit bots and scraping programs, so no tool can promise there is no risk, SNYPD included. Read the terms in the Vinted app or on vinted.com and decide for yourself.</p><p>What differs between tools is what happens on your account: an auto-buy tool acts through your logged-in Vinted account, while SNYPD never signs in as you. Tools side by side: <a href="/vinted-bot-comparison">Vinted bots compared</a>.</p>'),
             ('prices', 'Plans and prices',

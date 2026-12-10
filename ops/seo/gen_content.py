@@ -1255,8 +1255,10 @@ def compare_duel(lang):
     us, others = COMPETITORS[0], COMPETITORS[1:]
     label, cap, point = DUEL_LABEL[lang]
     opts = ''.join('<option value="%d"%s>%s</option>' % (i, ' selected' if i == 0 else '', cd.name(c, lang)) for i, c in enumerate(others))
-    heads = ''.join('<th scope="col" data-t="%d"%s><a href="%s" rel="nofollow noopener">%s</a></th>'
-                    % (i, ' class="on"' if i == 0 else '', c['url'] or HELP435[lang], cd.name(c, lang)) for i, c in enumerate(others))
+    heads = ''.join('<th scope="col" data-t="%d"%s><a href="%s" rel="nofollow noopener">%s</a>%s</th>'
+                    % (i, ' class="on"' if i == 0 else '', c['url'] or HELP435[lang], cd.name(c, lang),
+                       (' <small>(%s)</small>' % c['checked'].get(lang, c['checked']['en'])) if c.get('checked') else '')
+                    for i, c in enumerate(others))
     body = ''
     for j, h in enumerate(cd.HEAD[lang][1:]):
         cells = ''.join('<td data-t="%d"%s>%s</td>' % (i, ' class="on"' if i == 0 else '', c['cells'][j][lang]) for i, c in enumerate(others))
@@ -1287,7 +1289,7 @@ def reasons(lang):
              'Some tools here show a price figure too: CopMarket a &ldquo;cote&rdquo; (the median of recent comparable listings), VintageLab a free price check, DealFindr market trends, Resell Reserve AI estimates on its &pound;44.99 plan. See SNYPD&rsquo;s numbers in the <a href="/vinted-price-guide">Vinted price guide</a>.'),
             ('Your Vinted account stays yours',
              'SNYPD needs an email address and nothing else: no Vinted password, no login, no browser extension. It never buys and never messages sellers. You buy through Vinted&rsquo;s normal checkout.',
-             'Autobuy needs your account: Souk&rsquo;s docs say &ldquo;To use Autobuy, first link your Vinted account&rdquo;, VINTI asks you to sign in to your Vinted account, and V-Tools&rsquo; plans come with connected Vinted accounts. V-Tools&rsquo; own FAQ on bans: &ldquo;No tool can guarantee zero risk.&rdquo;'),
+             'Autobuy needs your account: Souk&rsquo;s docs say &ldquo;To use Autobuy, first link your Vinted account&rdquo;, VINTI has you link your Vinted account to buy (its alerts need none, it says), and V-Tools&rsquo; plans come with connected Vinted accounts. V-Tools&rsquo; own FAQ on bans: &ldquo;No tool can guarantee zero risk.&rdquo;'),
             ('Alerts land on your phone',
              'Push notifications go straight to your phone or computer and need nothing else. On paid plans, the Hunt Pass and a running trial, alerts also arrive in a private thread in the SNYPD Discord. No Telegram. Several finds close together arrive as one notification, not a buzz each.',
              'Telvin alerts only inside Telegram; Resell Reserve, Resell Vault, Monitorius and VintageLab in Discord. On iPhone, add SNYPD to your Home Screen once: Apple only allows web push for Home Screen apps.'),
@@ -1311,7 +1313,7 @@ def reasons(lang):
              'D’autres outils ici affichent aussi un prix : CopMarket une « cote » (la médiane d’annonces récentes comparables), VintageLab une vérification de prix gratuite, DealFindr des tendances du marché, Resell Reserve des estimations IA sur son plan à 44,99&nbsp;&pound;. Les chiffres de SNYPD : <a href="/fr/guide-prix-vinted">Guide des prix Vinted</a>.'),
             ('Ton compte Vinted reste à toi',
              'SNYPD a besoin d’une adresse e-mail, rien d’autre : pas de mot de passe Vinted, pas de connexion, pas d’extension. Il n’achète jamais et n’écrit jamais aux vendeurs. Tu achètes avec le paiement normal de Vinted.',
-             'L’achat automatique passe par ton compte : la doc de Souk dit « To use Autobuy, first link your Vinted account », VINTI te demande de te connecter à ton compte Vinted, et les plans de V-Tools incluent des comptes Vinted connectés. La FAQ de V-Tools sur les bannissements : « No tool can guarantee zero risk ».'),
+             'L’achat automatique passe par ton compte : la doc de Souk dit « To use Autobuy, first link your Vinted account », VINTI te fait lier ton compte Vinted pour acheter (ses alertes n’en demandent pas, selon son site), et les plans de V-Tools incluent des comptes Vinted connectés. La FAQ de V-Tools sur les bannissements : « No tool can guarantee zero risk ».'),
             ('Les alertes arrivent sur ton téléphone',
              'Les notifications push arrivent directement sur ton téléphone ou ton ordinateur, sans rien d’autre à installer. Avec un abonnement, le Pass ou un essai en cours, les alertes arrivent aussi dans un fil privé sur le serveur Discord SNYPD. Pas de Telegram. Plusieurs trouvailles rapprochées arrivent en une seule notification.',
              'Telvin alerte uniquement dans Telegram ; Resell Reserve, Resell Vault, Monitorius et VintageLab dans Discord. Sur iPhone, ajoute SNYPD à ton écran d’accueil une fois : Apple n’autorise les notifications web que pour les apps de l’écran d’accueil.'),

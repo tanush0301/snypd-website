@@ -15,6 +15,7 @@ This optional navigation summary is not an access policy or a promise of search 
 - Coverage: 26 Vinted sites, including vinted.co.uk (United Kingdom), vinted.com (United States), vinted.fr, vinted.be, vinted.de and vinted.nl.
   Per country: https://www.snypd.store/vinted-bot-uk (United Kingdom) and
   https://www.snypd.store/vinted-bot-usa (United States).
+- Prices of Vinted monitors with Discord alerts, compared: https://www.snypd.store/vinted-discord-alerts
 - Price rating: on busy searches, each new find is rated against what the same search found that
   week, in the same condition. These are asking prices, not sales.
 - Chrome extension (optional): "SNYPD: watch this Vinted search" sets up an alert for the Vinted

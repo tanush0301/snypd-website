@@ -51,6 +51,7 @@ DASH = L('&mdash;', '&mdash;', '&mdash;', '&mdash;', '&mdash;', '&mdash;')
 FREE = L('Free', 'Gratuit', 'Kostenlos', 'Gratis', 'Gratis', 'Gratis')
 # Rows read later than COMPARE_CHECKED carry their own date next to the tool's name.
 CHECKED_NOV = L('read 19 Nov 2026', 'lu le 19 nov. 2026', 'gelesen am 19. Nov. 2026', 'gelezen op 19 nov. 2026', 'letto il 19 nov. 2026', 'leído el 19 nov. 2026')
+CHECKED_DEC10 = L('read 10 Dec 2026', 'lu le 10 déc. 2026', 'gelesen am 10. Dez. 2026', 'gelezen op 10 dec. 2026', 'letto il 10 dic. 2026', 'leído el 10 dic. 2026')
 CHECKED_DEC = L('read 9 Dec 2026', 'lu le 9 déc. 2026', 'gelesen am 9. Dez. 2026', 'gelezen op 9 dec. 2026', 'letto il 9 dic. 2026', 'leído el 9 dic. 2026')
 
 HEAD = {
@@ -190,13 +191,15 @@ COMPETITORS = [
         L('Free Discord + delayed UK sample feed', 'Discord gratuit + flux d’exemple UK en différé', 'Kostenloser Discord + verzögerter UK-Beispielfeed',
           'Gratis Discord + vertraagde Britse voorbeeldfeed', 'Discord gratuito + feed di esempio UK in differita', 'Discord gratis + feed de muestra de Reino Unido con retraso')]},
     # vintibot.com (vinti.shop 308s there since Nov 2026; + /policies/refund-policy)
-    {'name': 'VINTI', 'url': 'https://vintibot.com', 'kind': 'autobuy', 'cells': [
+    {'name': 'VINTI', 'url': 'https://vintibot.com', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS_AUTOBUY,
         L('&ldquo;Below market value&rdquo; label, no method stated', 'Étiquette « sous la valeur du marché », sans méthode', 'Label &bdquo;unter Marktwert&ldquo;, Methode nicht angegeben',
           'Label &lsquo;onder marktwaarde&rsquo;, methode niet vermeld', 'Etichetta &laquo;sotto il valore di mercato&raquo;, metodo non indicato', 'Etiqueta &laquo;por debajo del valor de mercado&raquo;, sin método'),
-        L('Yes: you sign in to your Vinted account', 'Oui : tu te connectes à ton compte Vinted', 'Ja: du meldest dich mit deinem Vinted-Konto an', 'Ja: je logt in met je Vinted-account',
-          'Sì: accedi con il tuo account Vinted', 'Sí: inicias sesión con tu cuenta de Vinted'),
-        L('Discord, Telegram, desktop app', 'Discord, Telegram, app de bureau', 'Discord, Telegram, Desktop-App', 'Discord, Telegram, desktop-app', 'Discord, Telegram, app desktop', 'Discord, Telegram, app de escritorio'),
+        L('For alerts no, it says; to buy, you link your Vinted account', 'Pour les alertes non, selon son site ; pour acheter, tu lies ton compte Vinted',
+          'Für Benachrichtigungen nein, laut Website; zum Kaufen verknüpfst du dein Vinted-Konto', 'Voor meldingen niet, volgens de site; om te kopen koppel je je Vinted-account',
+          'Per le notifiche no, secondo il sito; per acquistare colleghi il tuo account Vinted', 'Para las alertas no, según su web; para comprar vinculas tu cuenta de Vinted'),
+        L('Its app, push, Discord, Telegram', 'Son app, push, Discord, Telegram', 'Eigene App, Push, Discord, Telegram', 'Eigen app, push, Discord, Telegram',
+          'La sua app, push, Discord, Telegram', 'Su app, push, Discord, Telegram'),
         L('No withdrawal refund once activated; 3-month minimum', 'Pas de remboursement après activation ; 3 mois minimum', 'Kein Widerruf nach Aktivierung; mindestens 3 Monate',
           'Geen herroeping na activering; minimaal 3 maanden', 'Nessun recesso dopo l’attivazione; minimo 3 mesi', 'Sin desistimiento tras la activación; mínimo 3 meses'),
         money_range('9.99', '79.99'), NS]},
@@ -278,13 +281,13 @@ COMPETITORS = [
         money_range('24.99', '49.99'),
         L('7-day trial, no card', 'Essai 7 jours, sans carte', '7 Tage Test, ohne Karte', '7 dagen proef, zonder kaart', 'Prova di 7 giorni, senza carta', 'Prueba de 7 días, sin tarjeta')]},
     # vintagelab.org/pricing
-    {'name': 'VintageLab', 'url': 'https://www.vintagelab.org/pricing', 'kind': 'autobuy', 'cells': [
+    {'name': 'VintageLab', 'url': 'https://www.vintagelab.org/pricing', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS_AUTOBUY,
         L('Free price check, method not stated', 'Vérification de prix gratuite, sans méthode', 'Kostenloser Price-Check, Methode nicht angegeben', 'Gratis prijscheck, methode niet vermeld',
           'Controllo prezzi gratuito, metodo non indicato', 'Comprobación de precio gratis, sin método'),
-        NS, DISCORD, WITHDRAW14, money_range('14.99', '29.99'),
-        L('Community + delayed public feed', 'Communauté + flux public en différé', 'Community + öffentlicher Feed mit Verzögerung', 'Community + vertraagde openbare feed',
-          'Community + feed pubblico in differita', 'Comunidad + feed público con retraso')]},
+        NS, DISCORD, WITHDRAW14, money_range('19.99', '34.99'),
+        L('Preview with 2 brands, community, price check', 'Aperçu avec 2 marques, communauté, vérification de prix', 'Vorschau mit 2 Marken, Community, Price-Check',
+          'Voorbeeld met 2 merken, community, prijscheck', 'Anteprima con 2 marchi, community, controllo prezzi', 'Vista previa con 2 marcas, comunidad, comprobación de precio')]},
     # dealfindr.app (+ /prijzen, /functies, /voorwaarden)
     {'name': 'DealFindr', 'url': 'https://dealfindr.app/', 'kind': 'app', 'cells': [
         L('Alerts (Marktplaats + Vinted)', 'Alertes (Marktplaats + Vinted)', 'Benachrichtigungen (Marktplaats + Vinted)', 'Meldingen (Marktplaats + Vinted)', 'Notifiche (Marktplaats + Vinted)', 'Alertas (Marktplaats + Vinted)'),

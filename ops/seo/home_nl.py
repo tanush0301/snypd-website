@@ -303,6 +303,7 @@ T = {
     'Vinted monitor': 'Vinted monitor (EN)',
     'Vinted bot UK': 'Vinted bot UK (EN)',
     'Vinted bot USA': 'Vinted bot USA (EN)',
+    'Vinted Discord alerts': 'Vinted Discord alerts (EN)',
     'Vinted notifications': 'Vinted-meldingen',
     'Vinted notifications not working': 'Vinted-meldingen werken niet',
     'Vinted saved searches': 'Opgeslagen zoekopdrachten op Vinted',
