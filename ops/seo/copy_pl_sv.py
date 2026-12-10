@@ -125,12 +125,12 @@ WAY_CELLS = {
         how={'pl': 'Powiadomienia Vinted', 'sv': 'Vinteds notiser'}, cost=_FREE),
     'InstantAlert': dict(
         get={'pl': 'Nowe ogłoszenia dla twoich alertów', 'sv': 'Nya annonser för dina bevakningar'}, how=_APP_MAIL,
-        cost={'pl': '4,99&ndash;27,99&nbsp;&euro;' + _M['pl'] + '; 3 alerty za darmo przez 3 dni',
-              'sv': '4,99&ndash;27,99&nbsp;&euro;' + _M['sv'] + '; 3 bevakningar gratis i 3 dagar'}),
+        cost={'pl': '4,99&ndash;27,99&nbsp;&euro;' + _M['pl'] + '; 2 alerty za darmo, każdy przez 48 godzin',
+              'sv': '4,99&ndash;27,99&nbsp;&euro;' + _M['sv'] + '; 2 bevakningar gratis i 48 timmar vardera'}),
     'Vinotify': dict(
         get={'pl': 'Nowe ogłoszenia i obniżki cen', 'sv': 'Nya annonser och prissänkningar'}, how=_APP_MAIL,
-        cost={'pl': '2,99&ndash;22,99&nbsp;&euro;' + _M['pl'] + '; za darmo: 1 wyszukiwanie sprawdzane raz dziennie',
-              'sv': '2,99&ndash;22,99&nbsp;&euro;' + _M['sv'] + '; gratis: 1 sökning som kontrolleras dagligen'}),
+        cost={'pl': '3,49&ndash;21,99&nbsp;&euro;' + _M['pl'] + '; za darmo: 1 wyszukiwanie, wygasa po 14 dniach',
+              'sv': '3,49&ndash;21,99&nbsp;&euro;' + _M['sv'] + '; gratis: 1 sökning, löper ut efter 14 dagar'}),
     'Clothing Alerts': dict(
         get={'pl': 'Nowe ogłoszenia dla zapisanych wyszukiwań', 'sv': 'Nya annonser för sparade sökningar'},
         how={'pl': 'Własna aplikacja (iOS, Android)', 'sv': 'Egen app (iOS, Android)'},
@@ -138,8 +138,8 @@ WAY_CELLS = {
     'Telvin Bot': dict(
         get={'pl': 'Nowe ogłoszenia dla alertów na słowa kluczowe', 'sv': 'Nya annonser för sökordsbevakningar'},
         how={'pl': 'Telegram', 'sv': 'Telegram'},
-        cost={'pl': '4,90&ndash;14,90&nbsp;&euro;' + _M['pl'] + '; za darmo: 1 alert, 100 powiadomień',
-              'sv': '4,90&ndash;14,90&nbsp;&euro;' + _M['sv'] + '; gratis: 1 bevakning, 100 notiser'}),
+        cost={'pl': '4,90&ndash;24,90&nbsp;&euro;' + _M['pl'] + '; za darmo: 1 alert, 100 powiadomień',
+              'sv': '4,90&ndash;24,90&nbsp;&euro;' + _M['sv'] + '; gratis: 1 bevakning, 100 notiser'}),
     'Resell Reserve': dict(
         get={'pl': 'Ogłoszenia na kanałach według typu przedmiotu, plus autobuy', 'sv': 'Annonser i kanaler per typ av artikel, plus autobuy'},
         how={'pl': 'Discord', 'sv': 'Discord'},
@@ -200,7 +200,7 @@ NOTIFY = {
         faq=[('Czy Vinted powiadamia mnie o nowych przedmiotach z zapisanego wyszukiwania?',
               'Według pomocy Vinted nie przez push: widzisz licznik „+N” przy następnym otwarciu paska wyszukiwania. Vinted opisuje powiadomienia o obserwowanych użytkownikach, polubionych przedmiotach, wiadomościach i opiniach.'),
              ('Czy jest darmowy sposób?',
-              'Tak, z ograniczeniami. Według ich własnych stron, sprawdzonych {date}: SNYPD Free sprawdza 1 wyszukiwanie bez limitu czasu, przez pierwsze @@trial_days@@ dni 24/7, a potem gdy panel jest otwarty; Vinotify ma darmowy plan z 1 wyszukiwaniem sprawdzanym raz dziennie; Telvin Bot daje 1 alert na słowo kluczowe ze 100 powiadomieniami na Telegramie.'),
+              'Tak, z ograniczeniami. Według ich własnych stron, sprawdzonych {date}: SNYPD Free sprawdza 1 wyszukiwanie bez limitu czasu, przez pierwsze @@trial_days@@ dni 24/7, a potem gdy panel jest otwarty; Vinotify ma darmowy plan z 1 wyszukiwaniem, które wygasa po 14 dniach; Telvin Bot daje 1 alert na słowo kluczowe ze 100 powiadomieniami na Telegramie.'),
              ('Czy potrzebuję aplikacji ze sklepu?',
               'Do SNYPD nie: działa w przeglądarce i wysyła powiadomienia web. Na iPhonie dodajesz SNYPD raz do ekranu początkowego, bo tylko tak Apple pozwala na powiadomienia web.'),
              ('Dlaczego nie dostaję powiadomień z Vinted?',
@@ -230,7 +230,7 @@ NOTIFY = {
         faq=[('Meddelar Vinted mig om nya artiklar i en sparad sökning?',
               'Enligt Vinteds hjälp inte med en push: du ser en räknare ”+N” nästa gång du öppnar sökfältet. Vinted beskriver notiser för medlemmar du följer, favoritmarkerade artiklar, meddelanden och omdömen.'),
              ('Finns det ett gratis sätt?',
-              'Ja, med begränsningar. Enligt deras egna webbplatser, kontrollerade {date}: SNYPD Free kontrollerar 1 sökning utan tidsgräns, dygnet runt de första @@trial_days@@ dagarna och sedan medan panelen är öppen; Vinotify har en gratisplan med 1 sökning som kontrolleras en gång om dagen; Telvin Bot ger 1 sökordsbevakning med 100 notiser i Telegram.'),
+              'Ja, med begränsningar. Enligt deras egna webbplatser, kontrollerade {date}: SNYPD Free kontrollerar 1 sökning utan tidsgräns, dygnet runt de första @@trial_days@@ dagarna och sedan medan panelen är öppen; Vinotify har en gratisplan med 1 sökning som löper ut efter 14 dagar; Telvin Bot ger 1 sökordsbevakning med 100 notiser i Telegram.'),
              ('Behöver jag en app från appbutiken?',
               'Inte för SNYPD: det fungerar i webbläsaren och skickar webbnotiser. På iPhone lägger du till SNYPD på hemskärmen en gång, eftersom Apple bara tillåter webbnotiser så.'),
              ('Varför får jag inga notiser från Vinted?',

@@ -52,6 +52,7 @@ FREE = L('Free', 'Gratuit', 'Kostenlos', 'Gratis', 'Gratis', 'Gratis')
 # Rows read later than COMPARE_CHECKED carry their own date next to the tool's name.
 CHECKED_NOV = L('read 19 Nov 2026', 'lu le 19 nov. 2026', 'gelesen am 19. Nov. 2026', 'gelezen op 19 nov. 2026', 'letto il 19 nov. 2026', 'leído el 19 nov. 2026')
 CHECKED_DEC10 = L('read 10 Dec 2026', 'lu le 10 déc. 2026', 'gelesen am 10. Dez. 2026', 'gelezen op 10 dec. 2026', 'letto il 10 dic. 2026', 'leído el 10 dic. 2026')
+CHECKED_DEC10.update({'pl': 'sprawdzono 10 grudnia 2026', 'sv': 'läst 10 dec. 2026'})
 CHECKED_DEC = L('read 9 Dec 2026', 'lu le 9 déc. 2026', 'gelesen am 9. Dez. 2026', 'gelezen op 9 dec. 2026', 'letto il 9 dic. 2026', 'leído el 9 dic. 2026')
 
 HEAD = {
@@ -85,7 +86,7 @@ COMPETITORS = [
                                   '1 Suche, ohne Zeitlimit, die ersten @@trial_days@@ Tage rund um die Uhr', '1 zoekopdracht, zonder tijdslimiet, de eerste @@trial_days@@ dagen 24/7',
                                   '1 ricerca, senza limiti di tempo, 24 ore su 24 i primi @@trial_days@@ giorni', '1 búsqueda, sin límite de tiempo, 24/7 los primeros @@trial_days@@ días').items()}]},
     # souk.to/en + /en/docs/autobuy ("To use Autobuy, first link your Vinted account from the Souk settings.")
-    {'name': 'Souk', 'url': 'https://souk.to/en', 'kind': 'autobuy', 'cells': [
+    {'name': 'Souk', 'url': 'https://souk.to/en', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS_AUTOBUY, NOT_SITE,
         L('Yes, to autobuy: you link your Vinted account', 'Oui, pour l’achat auto : tu lies ton compte Vinted', 'Ja, für Autobuy: du verknüpfst dein Vinted-Konto',
           'Ja, voor autobuy: je koppelt je Vinted-account', 'Sì, per l’acquisto automatico: colleghi il tuo account Vinted', 'Sí, para la compra automática: vinculas tu cuenta de Vinted'),
@@ -95,12 +96,16 @@ COMPETITORS = [
         L('&ldquo;Start for free&rdquo;, no details', '« Start for free », sans détail', '&bdquo;Start for free&ldquo;, ohne Details', '&lsquo;Start for free&rsquo;, zonder details',
           '&laquo;Start for free&raquo;, senza dettagli', '&laquo;Start for free&raquo;, sin detalles')]},
     # telvin-bot.com/en/ + /en/vinted-alerts/ + terms (14-day withdrawal lost once the service starts)
-    {'name': 'Telvin Bot', 'url': 'https://www.telvin-bot.com/en/', 'kind': 'monitor', 'cells': [
-        ALERTS, NOT_SITE, NS,
+    {'name': 'Telvin Bot', 'url': 'https://www.telvin-bot.com/en/', 'kind': 'monitor', 'checked': CHECKED_DEC10, 'cells': [
+        L('Alerts; one-click buying on its top plan', 'Alertes ; achat en un clic sur son offre la plus chère', 'Benachrichtigungen; Kauf mit einem Klick im teuersten Tarif',
+          'Meldingen; kopen met één klik in het duurste abonnement', 'Notifiche; acquisto con un clic nel piano più caro', 'Alertas; compra con un clic en el plan más caro'),
+        NOT_SITE,
+        L('No, it says: buying runs on your own computer', 'Non, selon son site : l’achat se fait sur ton ordinateur', 'Nein, laut Website: der Kauf läuft auf deinem Computer',
+          'Nee, volgens de site: kopen gebeurt op je eigen computer', 'No, secondo il sito: l’acquisto avviene sul tuo computer', 'No, según su web: la compra se hace en tu ordenador'),
         L('Telegram only', 'Telegram uniquement', 'Nur Telegram', 'Alleen Telegram', 'Solo Telegram', 'Solo Telegram'),
         L('14-day withdrawal, lost once the service starts', 'Rétractation 14 jours, perdue dès le début du service', '14 Tage Widerruf, entfällt ab Nutzungsbeginn',
           '14 dagen herroeping, vervalt zodra de dienst start', 'Recesso 14 giorni, perso all’avvio del servizio', 'Desistimiento 14 días, se pierde al empezar el servicio'),
-        money_range('4.90', '14.90'),
+        money_range('4.90', '24.90'),
         L('1 keyword alert, 100 notifications', '1 alerte mot-clé, 100 notifications', '1 Stichwort-Alarm, 100 Benachrichtigungen', '1 zoekwoordmelding, 100 meldingen',
           '1 avviso per parola chiave, 100 notifiche', '1 alerta por palabra clave, 100 notificaciones')]},
     # v-tools.com (v-tools.eu is an affiliate site, never cite it)
@@ -125,19 +130,19 @@ COMPETITORS = [
         L('3 alerts, 30 items a day', '3 alertes, 30 articles par jour', '3 Alarme, 30 Artikel pro Tag', '3 meldingen, 30 artikelen per dag', '3 avvisi, 30 articoli al giorno',
           '3 alertas, 30 artículos al día')]},
     # resellreserve.co.uk + /refund-policy + /free-vinted-bot; AutoBuy needs your Vinted token
-    {'name': 'Resell Reserve', 'url': 'https://resellreserve.co.uk/', 'kind': 'autobuy', 'cells': [
+    {'name': 'Resell Reserve', 'url': 'https://resellreserve.co.uk/', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS_AUTOBUY,
-        L('AI estimates, &pound;44.99 plan only', 'Estimations IA, plan à 44,99&nbsp;&pound; seulement', 'KI-Schätzungen, nur im 44,99-&pound;-Tarif',
-          'AI-schattingen, alleen in het abonnement van &pound;&nbsp;44,99', 'Stime IA, solo nel piano da 44,99&nbsp;&pound;', 'Estimaciones con IA, solo en el plan de 44,99&nbsp;&pound;'),
-        L('To buy, yes: you connect your Vinted token', 'Pour acheter, oui : tu connectes ton jeton Vinted', 'Zum Kaufen ja: du verbindest deinen Vinted-Token',
-          'Om te kopen wel: je koppelt je Vinted-token', 'Per acquistare sì: colleghi il tuo token Vinted', 'Para comprar, sí: conectas tu token de Vinted'),
+        L('Price guides on Core; AI estimates on the &pound;44.99 plan', 'Guides de prix sur Core ; estimations IA sur le plan à 44,99&nbsp;&pound;', 'Preisguides bei Core; KI-Schätzungen im 44,99-&pound;-Tarif',
+          'Prijsgidsen bij Core; AI-schattingen in het abonnement van &pound;&nbsp;44,99', 'Guide ai prezzi con Core; stime IA nel piano da 44,99&nbsp;&pound;', 'Guías de precios en Core; estimaciones con IA en el plan de 44,99&nbsp;&pound;'),
+        L('To buy, yes: you connect your Vinted account', 'Pour acheter, oui : tu connectes ton compte Vinted', 'Zum Kaufen ja: du verbindest dein Vinted-Konto',
+          'Om te kopen wel: je koppelt je Vinted-account', 'Per acquistare sì: colleghi il tuo account Vinted', 'Para comprar, sí: conectas tu cuenta de Vinted'),
         DISCORD,
         L('Generally non-refundable; Core: conditional first-month guarantee', 'En général non remboursable ; Core : garantie conditionnelle le premier mois',
           'In der Regel keine Erstattung; Core: Garantie im ersten Monat unter Bedingungen', 'In principe geen terugbetaling; Core: voorwaardelijke garantie de eerste maand',
           'In genere non rimborsabile; Core: garanzia condizionata il primo mese', 'Por lo general sin reembolso; Core: garantía condicionada el primer mes'),
         money_range('19.99', '44.99', 'gbp'),
-        L('One free Discord channel, UK only', 'Un salon Discord gratuit, Royaume-Uni seulement', 'Ein kostenloser Discord-Kanal, nur UK', 'Eén gratis Discord-kanaal, alleen VK',
-          'Un canale Discord gratuito, solo Regno Unito', 'Un canal de Discord gratis, solo Reino Unido')]},
+        L('Delayed preview channels in its Discord', 'Salons d’aperçu en différé sur son Discord', 'Verzögerte Vorschau-Kanäle in seinem Discord', 'Vertraagde voorbeeldkanalen in zijn Discord',
+          'Canali di anteprima in differita nel suo Discord', 'Canales de vista previa con retraso en su Discord')]},
     # resellersparadise.co.uk/vinted (read 9 Dec 2026): Discord alerts with a buy button; GBP 25 a month, one tier; refund and trial not stated
     {'name': 'Resellers Paradise', 'url': 'https://resellersparadise.co.uk/vinted', 'kind': 'autobuy', 'checked': CHECKED_DEC, 'cells': [
         L('Alerts + one-tap buying', 'Alertes + achat en un geste', 'Benachrichtigungen + Kauf mit einem Tipp', 'Meldingen + kopen met één tik',
@@ -150,43 +155,43 @@ COMPETITORS = [
         L('Free live view of part of the UK feed', 'Aperçu gratuit en direct d’une partie du flux britannique', 'Kostenlose Live-Ansicht eines Teils des UK-Feeds',
           'Gratis live weergave van een deel van de Britse feed', 'Vista live gratuita di parte del feed del Regno Unito', 'Vista en directo gratuita de parte del feed del Reino Unido')]},
     # marktalert.nl/pricing (no terms page found)
-    {'name': 'MarktAlert', 'url': 'https://marktalert.nl/pricing', 'kind': 'monitor', 'cells': [
+    {'name': 'MarktAlert', 'url': 'https://marktalert.nl/pricing', 'kind': 'monitor', 'checked': CHECKED_DEC10, 'cells': [
         L('Alerts (also Marktplaats, 2dehands)', 'Alertes (aussi Marktplaats, 2dehands)', 'Benachrichtigungen (auch Marktplaats, 2dehands)', 'Meldingen (ook Marktplaats, 2dehands)',
           'Notifiche (anche Marktplaats, 2dehands)', 'Alertas (también Marktplaats, 2dehands)'),
-        L('Price-drop alerts only', 'Alertes de baisse de prix seulement', 'Nur Preissenkungs-Alarme', 'Alleen prijsdalingsmeldingen', 'Solo avvisi di calo prezzo', 'Solo alertas de bajada de precio'),
+        NS,
         NS,
         L('Telegram, app push, email, webhooks', 'Telegram, push dans l’app, e-mail, webhooks', 'Telegram, App-Push, E-Mail, Webhooks', 'Telegram, app-push, e-mail, webhooks',
           'Telegram, push nell’app, e-mail, webhook', 'Telegram, push en la app, e-mail, webhooks'),
-        NOT_SITE, money_range('6.95', '10.95'),
-        L('2 alerts, checked every 15 min', '2 alertes, vérifiées toutes les 15 min', '2 Alarme, Prüfung alle 15 Min.', '2 meldingen, controle elke 15 min',
-          '2 avvisi, controllo ogni 15 min', '2 alertas, revisión cada 15 min')]},
+        NOT_SITE, money_range('3.95', '10.95'),
+        L('7-day trial, no card (Starter plan)', 'Essai 7 jours de Starter, sans carte', '7 Tage Test von Starter, ohne Karte', '7 dagen proef van Starter, zonder kaart',
+          'Prova di 7 giorni di Starter, senza carta', 'Prueba de 7 días de Starter, sin tarjeta')]},
     # instantalert.me (+ /en/pricing, /en/faq, /en/terms)
-    {'name': 'InstantAlert', 'url': 'https://instantalert.me/en/pricing', 'kind': 'app', 'cells': [
+    {'name': 'InstantAlert', 'url': 'https://instantalert.me/en/pricing', 'kind': 'app', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS, NS,
         L('No, it says', 'Non, selon son site', 'Nein, laut Website', 'Nee, volgens de site', 'No, secondo il sito', 'No, según su web'),
         L('App push and email', 'Push dans l’app et e-mail', 'App-Push und E-Mail', 'App-push en e-mail', 'Push nell’app ed e-mail', 'Push en la app y e-mail'),
         L('Its pages disagree: 3 days (FAQ), none (terms)', 'Ses pages se contredisent : 3 jours (FAQ), aucun (CGU)', 'Widersprüchlich: 3 Tage (FAQ), keine (AGB)',
           'Tegenstrijdig: 3 dagen (FAQ), geen (voorwaarden)', 'Contraddittorio: 3 giorni (FAQ), nessuno (termini)', 'Contradictorio: 3 días (FAQ), ninguno (términos)'),
         money_range('4.99', '27.99'),
-        L('3 alerts for 3 days, no card', '3 alertes pendant 3 jours, sans carte', '3 Alarme für 3 Tage, ohne Karte', '3 meldingen voor 3 dagen, zonder kaart',
-          '3 avvisi per 3 giorni, senza carta', '3 alertas durante 3 días, sin tarjeta')]},
+        L('2 alerts, 48 hours each, no card', '2 alertes, 48 heures chacune, sans carte', '2 Alarme, je 48 Stunden, ohne Karte', '2 meldingen, elk 48 uur, zonder kaart',
+          '2 avvisi, 48 ore ciascuno, senza carta', '2 alertas, 48 horas cada una, sin tarjeta')]},
     # vinotify.me/pricing/ + /terms/
-    {'name': 'Vinotify', 'url': 'https://www.vinotify.me/pricing/', 'kind': 'app', 'cells': [
+    {'name': 'Vinotify', 'url': 'https://www.vinotify.me/pricing/', 'kind': 'app', 'checked': CHECKED_DEC10, 'cells': [
         L('Alerts + price-drop alerts', 'Alertes + baisses de prix', 'Benachrichtigungen + Preissenkungen', 'Meldingen + prijsdalingen', 'Notifiche + cali di prezzo', 'Alertas + bajadas de precio'),
         NS, NS,
         L('App and email', 'App et e-mail', 'App und E-Mail', 'App en e-mail', 'App ed e-mail', 'App y e-mail'),
-        WITHDRAW14, money_range('2.99', '22.99'),
-        L('1 search, checked daily, expires after 14 days', '1 recherche, vérifiée une fois par jour, expire après 14 jours', '1 Suche, täglich geprüft, läuft nach 14 Tagen ab',
-          '1 zoekopdracht, dagelijks gecontroleerd, verloopt na 14 dagen', '1 ricerca, controllata ogni giorno, scade dopo 14 giorni', '1 búsqueda, revisada a diario, caduca a los 14 días')]},
+        WITHDRAW14, money_range('3.49', '21.99'),
+        L('1 search, expires after 14 days', '1 recherche, expire après 14 jours', '1 Suche, läuft nach 14 Tagen ab',
+          '1 zoekopdracht, verloopt na 14 dagen', '1 ricerca, scade dopo 14 giorni', '1 búsqueda, caduca a los 14 días')]},
     # resellvault.co.uk/vintedbotmonitor + /pricing + /faq
-    {'name': 'Resell Vault', 'url': 'https://resellvault.co.uk/vintedbotmonitor', 'kind': 'autobuy', 'cells': [
+    {'name': 'Resell Vault', 'url': 'https://resellvault.co.uk/vintedbotmonitor', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS_AUTOBUY, NS,
-        L('Not stated (says it does not store Vinted logins)', 'Non précisé (dit ne pas stocker d’identifiants Vinted)', 'Nicht angegeben (speichert laut Website keine Vinted-Logins)',
-          'Niet vermeld (bewaart volgens de site geen Vinted-logins)', 'Non indicato (dice di non salvare i login Vinted)', 'No indicado (dice que no guarda accesos de Vinted)'),
+        L('To buy, yes: checkout runs on your connected Vinted account', 'Pour acheter, oui : l’achat passe par ton compte Vinted connecté', 'Zum Kaufen ja: der Kauf läuft über dein verbundenes Vinted-Konto',
+          'Om te kopen wel: afrekenen loopt via je gekoppelde Vinted-account', 'Per acquistare sì: l’acquisto passa dal tuo account Vinted collegato', 'Para comprar, sí: la compra pasa por tu cuenta de Vinted conectada'),
         DISCORD,
-        L('Its pages disagree: 30-day conditional guarantee vs &ldquo;no refunds&rdquo;', 'Ses pages se contredisent : garantie conditionnelle 30 jours / « no refunds »',
-          'Widersprüchlich: 30-Tage-Garantie unter Bedingungen / &bdquo;no refunds&ldquo;', 'Tegenstrijdig: voorwaardelijke garantie van 30 dagen / &lsquo;no refunds&rsquo;',
-          'Contraddittorio: garanzia condizionata 30 giorni / &laquo;no refunds&raquo;', 'Contradictorio: garantía condicionada de 30 días / &laquo;no refunds&raquo;'),
+        L('30-day money-back guarantee on Pro, with conditions', 'Garantie 30 jours sur Pro, sous conditions',
+          '30-Tage-Geld-zurück-Garantie bei Pro, unter Bedingungen', '30 dagen geld-terug-garantie bij Pro, onder voorwaarden',
+          'Garanzia di rimborso 30 giorni su Pro, a condizioni', 'Garantía de devolución de 30 días en Pro, con condiciones'),
         money_range('28', '60', 'gbp', L(' <small>VAT incl.</small>', ' <small>TVA incl.</small>', ' <small>inkl. MwSt.</small>', ' <small>incl. btw</small>', ' <small>IVA incl.</small>', ' <small>IVA incl.</small>')),
         L('Free Discord + delayed UK sample feed', 'Discord gratuit + flux d’exemple UK en différé', 'Kostenloser Discord + verzögerter UK-Beispielfeed',
           'Gratis Discord + vertraagde Britse voorbeeldfeed', 'Discord gratuito + feed di esempio UK in differita', 'Discord gratis + feed de muestra de Reino Unido con retraso')]},
@@ -204,7 +209,7 @@ COMPETITORS = [
           'Geen herroeping na activering; minimaal 3 maanden', 'Nessun recesso dopo l’attivazione; minimo 3 mesi', 'Sin desistimiento tras la activación; mínimo 3 meses'),
         money_range('9.99', '79.99'), NS]},
     # monitorius.fr (+ /tarifs/, /centre-aide/)
-    {'name': 'Monitorius', 'url': 'https://monitorius.fr/', 'kind': 'monitor', 'cells': [
+    {'name': 'Monitorius', 'url': 'https://monitorius.fr/', 'kind': 'monitor', 'checked': CHECKED_DEC10, 'cells': [
         L('Alerts; purchase help, you confirm', 'Alertes ; aide à l’achat, tu valides', 'Benachrichtigungen; Kaufhilfe, du bestätigst', 'Meldingen; koophulp, jij bevestigt',
           'Notifiche; aiuto all’acquisto, confermi tu', 'Alertas; ayuda para comprar, tú confirmas'),
         NS, NS, DISCORD,
@@ -259,7 +264,7 @@ COMPETITORS = [
         L('1 monitor, Discord alerts, no card', '1 monitor, alertes Discord, sans carte', '1 Monitor, Discord-Alarme, ohne Karte', '1 monitor, Discord-meldingen, zonder kaart',
           '1 monitor, avvisi Discord, senza carta', '1 monitor, alertas en Discord, sin tarjeta')]},
     # bot-vinted.com (tool at app.bot-vinted.com)
-    {'name': 'Bot Vinted', 'url': 'https://bot-vinted.com', 'kind': 'monitor', 'cells': [
+    {'name': 'Bot Vinted', 'url': 'https://bot-vinted.com', 'kind': 'monitor', 'checked': CHECKED_DEC10, 'cells': [
         ALERTS, NS, NS,
         L('Push via its home-screen app', 'Push via son app sur l’écran d’accueil', 'Push über die Homescreen-App', 'Push via de app op het beginscherm', 'Push tramite la sua app sulla schermata Home',
           'Push mediante su app en la pantalla de inicio'),
@@ -269,7 +274,7 @@ COMPETITORS = [
           'Niet getoond (&lsquo;tijdelijk niet beschikbaar&rsquo;)', 'Non mostrato (&laquo;momentaneamente non disponibili&raquo;)', 'No se muestra (&laquo;temporalmente no disponibles&raquo;)'),
         L('None stated', 'Aucune indiquée', 'Keine angegeben', 'Geen vermeld', 'Nessuna indicata', 'Ninguna indicada')]},
     # copmarket.fr (Belgian operator; luxury radar Japan + Vinted)
-    {'name': 'CopMarket', 'url': 'https://copmarket.fr/', 'kind': 'autobuy', 'cells': [
+    {'name': 'CopMarket', 'url': 'https://copmarket.fr/', 'kind': 'autobuy', 'checked': CHECKED_DEC10, 'cells': [
         L('Luxury radar (Japan + Vinted), autobuy on Pro', 'Radar luxe (Japon + Vinted), achat auto sur Pro', 'Luxus-Radar (Japan + Vinted), Autobuy bei Pro', 'Luxeradar (Japan + Vinted), autobuy bij Pro',
           'Radar del lusso (Giappone + Vinted), acquisto automatico con Pro', 'Radar de lujo (Japón + Vinted), compra automática en Pro'),
         L('Yes: median of recent comparable listings', 'Oui : médiane d’annonces récentes comparables', 'Ja: Median vergleichbarer neuer Anzeigen', 'Ja: mediaan van recente vergelijkbare advertenties',
@@ -301,7 +306,7 @@ COMPETITORS = [
         L('3 searches, hourly, alerts 30 min late', '3 recherches, toutes les heures, alertes avec 30 min de retard', '3 Suchen, stündlich, Alarme 30 Min. verzögert',
           '3 zoekopdrachten, elk uur, meldingen 30 min later', '3 ricerche, ogni ora, avvisi in ritardo di 30 min', '3 búsquedas, cada hora, alertas con 30 min de retraso')]},
     # github.com/drego85/VintedScanner (GPL-3.0, self-hosted; no hosted product)
-    {'name': 'Vinted Scanner', 'url': 'https://github.com/drego85/VintedScanner', 'kind': 'script', 'cells': [
+    {'name': 'Vinted Scanner', 'url': 'https://github.com/drego85/VintedScanner', 'kind': 'script', 'checked': CHECKED_DEC10, 'cells': [
         L('Open-source script you host yourself', 'Script open source à héberger toi-même', 'Open-Source-Skript zum Selbst-Hosten', 'Opensource-script dat je zelf host',
           'Script open source da ospitare da te', 'Script de código abierto que alojas tú'),
         NS, NO,
@@ -359,29 +364,29 @@ ALERT_WAYS = [
               'Een notificatie als dat lid een nieuw artikel plaatst', 'Una notifica quando quel membro carica un nuovo articolo', 'Una notificación cuando ese miembro sube un artículo nuevo'),
      'how': L('Vinted notifications', 'Notifications Vinted', 'Vinted-Benachrichtigungen', 'Vinted-notificaties', 'Notifiche Vinted', 'Notificaciones de Vinted'),
      'cost': FREE},
-    {'name': 'InstantAlert', 'src': 'https://instantalert.me/en/pricing',
+    {'name': 'InstantAlert', 'checked': CHECKED_DEC10, 'src': 'https://instantalert.me/en/pricing',
      'get': L('New listings for your alerts', 'Les nouvelles annonces de tes alertes', 'Neue Anzeigen für deine Alarme', 'Nieuwe advertenties voor je meldingen', 'Nuovi annunci per i tuoi avvisi', 'Anuncios nuevos para tus alertas'),
      'how': L('Its app (iOS, Android) and email', 'Son app (iOS, Android) et e-mail', 'Eigene App (iOS, Android) und E-Mail', 'Eigen app (iOS, Android) en e-mail', 'La sua app (iOS, Android) ed e-mail', 'Su app (iOS, Android) y e-mail'),
-     'cost': money_range('4.99', '27.99', note=L(' / month; 3 alerts free for 3 days', ' / mois ; 3 alertes gratuites 3 jours', ' / Monat; 3 Alarme 3 Tage gratis', ' / maand; 3 meldingen 3 dagen gratis',
-                                                 ' / mese; 3 avvisi gratis per 3 giorni', ' / mes; 3 alertas gratis durante 3 días'))},
-    {'name': 'Vinotify', 'src': 'https://www.vinotify.me/pricing/',
+     'cost': money_range('4.99', '27.99', note=L(' / month; 2 alerts free for 48 hours each', ' / mois ; 2 alertes gratuites 48 heures chacune', ' / Monat; 2 Alarme je 48 Stunden gratis', ' / maand; 2 meldingen elk 48 uur gratis',
+                                                 ' / mese; 2 avvisi gratis per 48 ore ciascuno', ' / mes; 2 alertas gratis durante 48 horas cada una'))},
+    {'name': 'Vinotify', 'checked': CHECKED_DEC10, 'src': 'https://www.vinotify.me/pricing/',
      'get': L('New listings and price drops', 'Nouvelles annonces et baisses de prix', 'Neue Anzeigen und Preissenkungen', 'Nieuwe advertenties en prijsdalingen', 'Nuovi annunci e cali di prezzo', 'Anuncios nuevos y bajadas de precio'),
      'how': L('Its app (iOS, Android) and email', 'Son app (iOS, Android) et e-mail', 'Eigene App (iOS, Android) und E-Mail', 'Eigen app (iOS, Android) en e-mail', 'La sua app (iOS, Android) ed e-mail', 'Su app (iOS, Android) y e-mail'),
-     'cost': money_range('2.99', '22.99', note=L(' / month; free: 1 search checked daily', ' / mois ; gratuit : 1 recherche vérifiée chaque jour', ' / Monat; gratis: 1 Suche, täglich geprüft',
-                                                 ' / maand; gratis: 1 zoekopdracht, dagelijks gecontroleerd', ' / mese; gratis: 1 ricerca controllata ogni giorno', ' / mes; gratis: 1 búsqueda revisada a diario'))},
+     'cost': money_range('3.49', '21.99', note=L(' / month; free: 1 search, expires after 14 days', ' / mois ; gratuit : 1 recherche, expire après 14 jours', ' / Monat; gratis: 1 Suche, läuft nach 14 Tagen ab',
+                                                 ' / maand; gratis: 1 zoekopdracht, verloopt na 14 dagen', ' / mese; gratis: 1 ricerca, scade dopo 14 giorni', ' / mes; gratis: 1 búsqueda, caduca a los 14 días'))},
     {'name': 'Clothing Alerts', 'src': 'https://clothing-alerts.com/',
      'get': L('New listings for saved searches', 'Nouvelles annonces de recherches sauvegardées', 'Neue Anzeigen für gespeicherte Suchen', 'Nieuwe advertenties voor opgeslagen zoekopdrachten',
               'Nuovi annunci per le ricerche salvate', 'Anuncios nuevos de búsquedas guardadas'),
      'how': L('Its app (iOS, Android)', 'Son app (iOS, Android)', 'Eigene App (iOS, Android)', 'Eigen app (iOS, Android)', 'La sua app (iOS, Android)', 'Su app (iOS, Android)'),
      'cost': L('Free with ads; paid options, prices not stated', 'Gratuit avec pub ; options payantes, prix non indiqués', 'Gratis mit Werbung; Bezahloptionen ohne Preisangabe',
                'Gratis met advertenties; betaalde opties, prijzen niet vermeld', 'Gratis con pubblicità; opzioni a pagamento, prezzi non indicati', 'Gratis con anuncios; opciones de pago sin precios')},
-    {'name': 'Telvin Bot', 'src': 'https://www.telvin-bot.com/en/',
+    {'name': 'Telvin Bot', 'checked': CHECKED_DEC10, 'src': 'https://www.telvin-bot.com/en/',
      'get': L('New listings for keyword alerts', 'Nouvelles annonces pour des alertes mots-clés', 'Neue Anzeigen für Stichwort-Alarme', 'Nieuwe advertenties voor zoekwoordmeldingen',
               'Nuovi annunci per avvisi a parola chiave', 'Anuncios nuevos para alertas por palabra clave'),
      'how': L('Telegram', 'Telegram', 'Telegram', 'Telegram', 'Telegram', 'Telegram'),
-     'cost': money_range('4.90', '14.90', note=L(' / month; free: 1 alert, 100 notifications', ' / mois ; gratuit : 1 alerte, 100 notifications', ' / Monat; gratis: 1 Alarm, 100 Benachrichtigungen',
+     'cost': money_range('4.90', '24.90', note=L(' / month; free: 1 alert, 100 notifications', ' / mois ; gratuit : 1 alerte, 100 notifications', ' / Monat; gratis: 1 Alarm, 100 Benachrichtigungen',
                                                  ' / maand; gratis: 1 melding, 100 notificaties', ' / mese; gratis: 1 avviso, 100 notifiche', ' / mes; gratis: 1 alerta, 100 notificaciones'))},
-    {'name': 'Resell Reserve', 'src': 'https://resellreserve.co.uk/',
+    {'name': 'Resell Reserve', 'checked': CHECKED_DEC10, 'src': 'https://resellreserve.co.uk/',
      'get': L('Listings in its item channels, plus autobuy', 'Annonces dans ses salons par type d’article, plus achat auto', 'Anzeigen in Kanälen nach Artikeltyp, plus Autobuy',
               'Advertenties in kanalen per artikeltype, plus autobuy', 'Annunci nei canali per tipo di articolo, più acquisto automatico', 'Anuncios en canales por tipo de artículo, más compra automática'),
      'how': DISCORD,

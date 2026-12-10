@@ -1344,7 +1344,7 @@ COMPARE_FAQ = {
         ('Can a Vinted bot get my account banned?',
          'Vinted&rsquo;s terms prohibit bots and scraping programs, so no tool can promise there is no risk. V-Tools&rsquo; own FAQ says: &ldquo;No tool can guarantee zero risk.&rdquo; What differs is what happens on your account: autobuy tools act through your logged-in Vinted account, while SNYPD never signs in as you, so nothing it does happens on your account. More: <a href="/vinted-sniper">what a Vinted sniper is</a>.'),
         ('Is there a free Vinted bot?',
-         'Yes, with limits. According to each tool&rsquo;s own site, checked on %s: SNYPD Free runs 1 search with no time limit, 24/7 for the first @@trial_days@@ days and then while your dashboard is open; Vinotify&rsquo;s free plan checks 1 search once a day; Telvin&rsquo;s free plan covers 1 keyword alert and 100 notifications; Crazed is free with 3 alerts and 30 items a day; MarktAlert&rsquo;s free plan has 2 alerts checked every 15 minutes; DealFindr&rsquo;s has 3 searches checked hourly, with alerts 30 minutes late. InstantAlert, Monitorius and CopMarket offer short trials. Open-source scripts such as Vinted Scanner are free if you run them yourself.' % COMPARE_CHECKED['en']),
+         'Yes, with limits. According to each tool&rsquo;s own site, checked on %s: SNYPD Free runs 1 search with no time limit, 24/7 for the first @@trial_days@@ days and then while your dashboard is open; Vinotify&rsquo;s free plan covers 1 search that expires after 14 days; Telvin&rsquo;s free plan covers 1 keyword alert and 100 notifications; Crazed is free with 3 alerts and 30 items a day; DealFindr&rsquo;s has 3 searches checked hourly, with alerts 30 minutes late. InstantAlert, MarktAlert, Monitorius and CopMarket offer short trials. Open-source scripts such as Vinted Scanner are free if you run them yourself.' % COMPARE_CHECKED['en']),
         ('Which Vinted bot is the fastest?',
          'There is no fair way to say. Each vendor measures its own speed in its own way (see <a href="#speed">what about speed?</a>). SNYPD checks each search about every 30 seconds to a minute on every plan, and keeps paid searches running 24/7. ' + SPEED_MEASURED['en'] + ''),
     ],
@@ -1356,7 +1356,7 @@ COMPARE_FAQ = {
         ('Un bot Vinted peut-il faire bannir mon compte\xa0?',
          'Les conditions de Vinted interdisent les bots et les programmes de scraping, donc aucun outil ne peut promettre zéro risque. La FAQ de V-Tools le dit elle-même\xa0: «\xa0No tool can guarantee zero risk\xa0». Ce qui change, c’est ce qui se passe sur ton compte\xa0: les outils d’achat automatique agissent via ton compte Vinted connecté, alors que SNYPD ne se connecte jamais à ta place, donc rien de ce qu’il fait ne se passe sur ton compte.'),
         ('Existe-t-il un bot Vinted gratuit\xa0?',
-         'Oui, avec des limites. D’après le site de chaque outil, vérifié le %s\xa0: SNYPD Free fait tourner 1 recherche sans limite de durée, 24h/24 pendant les @@trial_days@@ premiers jours puis tant que ton tableau de bord est ouvert\xa0; le plan gratuit de Vinotify vérifie 1 recherche une fois par jour\xa0; celui de Telvin couvre 1 alerte mot-clé et 100 notifications\xa0; Crazed est gratuit avec 3 alertes et 30 articles par jour\xa0; le plan gratuit de MarktAlert a 2 alertes vérifiées toutes les 15 minutes\xa0; celui de DealFindr 3 recherches vérifiées toutes les heures, avec 30 minutes de retard. InstantAlert, Monitorius et CopMarket proposent des essais courts. Les scripts open source comme Vinted Scanner sont gratuits si tu les fais tourner toi-même.' % COMPARE_CHECKED['fr']),
+         'Oui, avec des limites. D’après le site de chaque outil, vérifié le %s\xa0: SNYPD Free fait tourner 1 recherche sans limite de durée, 24h/24 pendant les @@trial_days@@ premiers jours puis tant que ton tableau de bord est ouvert\xa0; le plan gratuit de Vinotify couvre 1 recherche qui expire après 14 jours\xa0; celui de Telvin couvre 1 alerte mot-clé et 100 notifications\xa0; Crazed est gratuit avec 3 alertes et 30 articles par jour\xa0; celui de DealFindr 3 recherches vérifiées toutes les heures, avec 30 minutes de retard. InstantAlert, MarktAlert, Monitorius et CopMarket proposent des essais courts. Les scripts open source comme Vinted Scanner sont gratuits si tu les fais tourner toi-même.' % COMPARE_CHECKED['fr']),
         ('Quel est le bot Vinted le plus rapide\xa0?',
          'Impossible de le dire honnêtement. Chaque éditeur mesure sa vitesse à sa façon (voir <a href="#vitesse">et la vitesse\xa0?</a>). SNYPD vérifie chaque recherche environ toutes les 30 secondes à une minute sur tous les plans, et les recherches payantes tournent 24h/24. ' + SPEED_MEASURED['fr'] + ''),
     ],
@@ -1388,7 +1388,7 @@ def page_compare(lang):
   <ul class="fit-list">
     <li><strong>They can buy for you.</strong>Souk, V-Tools, Resell Reserve, Resell Vault, VINTI, VintageLab and CopMarket (Pro) sell autobuy. Buying on Vinted needs a logged-in account, so those features act through yours. SNYPD never signs in as you, so every purchase stays your decision, made on Vinted.</li>
     <li><strong>They alert you in Telegram, Discord or their own app.</strong>Telvin sends alerts in Telegram; Resell Reserve, Resell Vault, Monitorius and VintageLab in Discord; InstantAlert, Vinotify and DealFindr in their own apps; MarktAlert by Telegram, email or webhooks. SNYPD sends push notifications to your phone or computer, with nothing to install, and on paid plans, the Hunt Pass and a running trial it can also alert you in a private thread in the SNYPD Discord. No Telegram.</li>
-    <li><strong>Their first paid plan costs less.</strong>Vinotify starts at &euro;2.99 a month, Telvin at &euro;4.90, InstantAlert and DealFindr at &euro;4.99. SNYPD&rsquo;s first paid plan, Solo, is @@price:solo@@ and watches 1 search 24/7; the Market Report starts with Pro at @@price:pro@@. Without a subscription, the Hunt Pass is @@price:pass@@ once for 1 search over @@pass_days@@ days.</li>
+    <li><strong>Their first paid plan costs less.</strong>Vinotify starts at &euro;3.49 a month, Telvin at &euro;4.90, InstantAlert and DealFindr at &euro;4.99. SNYPD&rsquo;s first paid plan, Solo, is @@price:solo@@ and watches 1 search 24/7; the Market Report starts with Pro at @@price:pro@@. Without a subscription, the Hunt Pass is @@price:pass@@ once for 1 search over @@pass_days@@ days.</li>
   </ul>
 </section>
 <section id="speed">
@@ -1439,7 +1439,7 @@ def page_compare(lang):
   <ul class="fit-list">
     <li><strong>Ils peuvent acheter à ta place.</strong>Souk, V-Tools, Resell Reserve, Resell Vault, VINTI, VintageLab et CopMarket (Pro) vendent de l’achat automatique. Acheter sur Vinted demande un compte connecté, donc ces fonctions passent par le tien. SNYPD ne se connecte jamais à ta place : chaque achat reste ta décision, sur Vinted.</li>
     <li><strong>Ils alertent dans Telegram, Discord ou leur propre app.</strong>Telvin alerte dans Telegram ; Resell Reserve, Resell Vault, Monitorius et VintageLab dans Discord ; InstantAlert, Vinotify et DealFindr dans leur app ; MarktAlert par Telegram, e-mail ou webhooks. SNYPD envoie des notifications push sur ton téléphone ou ton ordinateur : rien à installer, et avec un abonnement, le Pass ou un essai en cours, SNYPD peut aussi t’alerter dans un fil privé sur le serveur Discord SNYPD. Pas de Telegram.</li>
-    <li><strong>Leur premier plan payant coûte moins cher.</strong>Vinotify commence à 2,99&nbsp;&euro; par mois, Telvin à 4,90&nbsp;&euro;, InstantAlert et DealFindr à 4,99&nbsp;&euro;. Le premier plan payant de SNYPD, Solo, coûte @@price:solo@@ et surveille 1 recherche 24h/24 ; le Market Report commence avec Pro à @@price:pro@@. Sans abonnement, le Pass 30 jours coûte @@price:pass@@ en une fois pour 1 recherche pendant @@pass_days@@ jours.</li>
+    <li><strong>Leur premier plan payant coûte moins cher.</strong>Vinotify commence à 3,49&nbsp;&euro; par mois, Telvin à 4,90&nbsp;&euro;, InstantAlert et DealFindr à 4,99&nbsp;&euro;. Le premier plan payant de SNYPD, Solo, coûte @@price:solo@@ et surveille 1 recherche 24h/24 ; le Market Report commence avec Pro à @@price:pro@@. Sans abonnement, le Pass 30 jours coûte @@price:pass@@ en une fois pour 1 recherche pendant @@pass_days@@ jours.</li>
   </ul>
 </section>
 <section id="vitesse">
@@ -2290,6 +2290,8 @@ def alert_ways_table(lang):
         src = r['src'][lang] if isinstance(r['src'], dict) else r['src']
         word = cd.VINTED_HELP_WORD[lang] if isinstance(r['src'], dict) else cd.SOURCE_WORD[lang]
         nm = r['name'][lang] if isinstance(r['name'], dict) else r['name']
+        if r.get('checked'):
+            nm += ' <small>(%s)</small>' % r['checked'].get(lang, r['checked']['en'])
         if r.get('us'):
             us = i
         rows.append([nm, r['get'][lang], r['how'][lang], r['cost'][lang],
