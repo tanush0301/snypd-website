@@ -262,7 +262,7 @@ def _bot_copy(lang):
   <h2>Trzy rodzaje botów Vinted</h2>
   <p>„Bot Vinted” to nazwa narzędzi, które robią bardzo różne rzeczy. Najważniejsza różnica: czy działają przez twoje konto Vinted?</p>
   <h3>BOTY POWIADOMIEŃ, CZYLI MONITORY VINTED</h3>
-  <p>Pilnują twoich wyszukiwań i dają znać, gdy pojawi się coś nowego; resellerzy nazywają je też monitorami. Kupujesz sam, więc nie muszą niczego robić przez twoje konto Vinted. SNYPD, Telvin Bot i Crazed to narzędzia do powiadomień.</p>
+  <p>Pilnują twoich wyszukiwań i dają znać, gdy pojawi się coś nowego; resellerzy nazywają je też monitorami. Kupujesz sam, więc nie muszą niczego robić przez twoje konto Vinted. SNYPD, InstantAlert i Crazed to narzędzia do powiadomień. Telvin Bot też wysyła powiadomienia i w najdroższym planie sprzedaje zakup jednym kliknięciem.</p>
   <h3>BOTY AUTOBUY I AUTOCOP</h3>
   <p>Kupują albo płacą za ciebie. Zakup na Vinted wymaga zalogowanego konta, więc te narzędzia działają przez twoje; V-Tools na przykład podaje, że podłączasz własne konta Vinted. Souk, V-Tools i Resell Reserve sprzedają funkcje autobuy.</p>
   <h3>SKRYPTY DO SAMODZIELNEGO URUCHOMIENIA</h3>
@@ -332,7 +332,7 @@ def _bot_copy(lang):
   <h2>Tre sorters Vinted botar</h2>
   <p>”Vinted bot” används om verktyg som gör väldigt olika saker. Den viktiga skillnaden: agerar de via ditt Vinted-konto?</p>
   <h3>BEVAKNINGSBOTAR ELLER VINTED MONITORS</h3>
-  <p>De bevakar dina sökningar och säger till när något nytt dyker upp; resellers kallar dem också monitors. Du köper själv, så de behöver inte göra något via ditt Vinted-konto. SNYPD, Telvin Bot och Crazed är bevakningsverktyg.</p>
+  <p>De bevakar dina sökningar och säger till när något nytt dyker upp; resellers kallar dem också monitors. Du köper själv, så de behöver inte göra något via ditt Vinted-konto. SNYPD, InstantAlert och Crazed är bevakningsverktyg. Telvin Bot skickar också notiser och säljer köp med ett klick i sin dyraste plan.</p>
   <h3>AUTOBUY- OCH AUTOCOP-BOTAR</h3>
   <p>De köper eller betalar åt dig. Att köpa på Vinted kräver ett inloggat konto, så de här verktygen agerar via ditt; V-Tools skriver till exempel att du kopplar dina egna Vinted-konton. Souk, V-Tools och Resell Reserve säljer autobuy.</p>
   <h3>SKRIPT DU KÖR SJÄLV</h3>

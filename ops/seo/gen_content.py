@@ -567,7 +567,7 @@ def page_bot_de():
   <h2>Die drei Arten von Vinted Bots</h2>
   <p>&bdquo;Vinted Bot&ldquo; steht für Tools, die sehr Unterschiedliches tun. Der entscheidende Unterschied: Handeln sie über dein Vinted-Konto?</p>
   <h3>BENACHRICHTIGUNGS-BOTS ODER VINTED-MONITORE</h3>
-  <p>Sie beobachten deine Suchen und sagen dir Bescheid, wenn etwas Neues passt; Reseller nennen sie auch Monitore. Du kaufst selbst, deshalb müssen sie nichts über dein Vinted-Konto tun. SNYPD, Telvin Bot und Crazed sind Benachrichtigungs-Tools.</p>
+  <p>Sie beobachten deine Suchen und sagen dir Bescheid, wenn etwas Neues passt; Reseller nennen sie auch Monitore. Du kaufst selbst, deshalb müssen sie nichts über dein Vinted-Konto tun. SNYPD, InstantAlert und Crazed sind Benachrichtigungs-Tools. Telvin Bot schickt ebenfalls Benachrichtigungen und verkauft im teuersten Tarif den Kauf mit einem Klick.</p>
   <h3>AUTOBUY- UND AUTOCOP-BOTS</h3>
   <p>Sie kaufen oder bestellen für dich. Kaufen auf Vinted braucht ein angemeldetes Konto, also handeln diese Tools über deins; V-Tools zum Beispiel gibt an, dass du deine eigenen Vinted-Konten verbindest. Souk, V-Tools und Resell Reserve verkaufen Autobuy-Funktionen.</p>
   <h3>SKRIPTE ZUM SELBST-HOSTEN</h3>
@@ -639,7 +639,7 @@ def page_bot_nl():
   <h2>De drie soorten Vinted bots</h2>
   <p>&ldquo;Vinted bot&rdquo; staat voor tools die heel verschillende dingen doen. Het grote verschil: handelen ze via je Vinted-account?</p>
   <h3>MELDINGSBOTS OF VINTED MONITORS</h3>
-  <p>Ze houden je zoekopdrachten in de gaten en laten je weten wanneer er iets nieuws bij zit; resellers noemen ze ook monitors. Je koopt zelf, dus ze hoeven niets via je Vinted-account te doen. SNYPD, Telvin Bot en Crazed zijn meldingstools.</p>
+  <p>Ze houden je zoekopdrachten in de gaten en laten je weten wanneer er iets nieuws bij zit; resellers noemen ze ook monitors. Je koopt zelf, dus ze hoeven niets via je Vinted-account te doen. SNYPD, InstantAlert en Crazed zijn meldingstools. Telvin Bot stuurt ook meldingen en verkoopt in het duurste abonnement kopen met één klik.</p>
   <h3>AUTOBUY- EN AUTOCOP-BOTS</h3>
   <p>Ze kopen of rekenen af voor jou. Kopen op Vinted vraagt een ingelogd account, dus deze tools handelen via het jouwe; V-Tools zegt bijvoorbeeld dat je je eigen Vinted-accounts koppelt. Souk, V-Tools en Resell Reserve verkopen autobuy-functies.</p>
   <h3>SCRIPTS OM ZELF TE HOSTEN</h3>
@@ -711,7 +711,7 @@ def page_bot_it():
   <h2>I tre tipi di bot Vinted</h2>
   <p>&laquo;Bot Vinted&raquo; indica strumenti che fanno cose molto diverse. La differenza che conta: agiscono tramite il tuo account Vinted?</p>
   <h3>BOT DI NOTIFICA O MONITOR VINTED</h3>
-  <p>Tengono d’occhio le tue ricerche e ti avvisano quando c’è qualcosa di nuovo; i reseller li chiamano anche monitor. Compri tu, quindi non devono fare nulla tramite il tuo account Vinted. SNYPD, Telvin Bot e Crazed sono strumenti di notifica.</p>
+  <p>Tengono d’occhio le tue ricerche e ti avvisano quando c’è qualcosa di nuovo; i reseller li chiamano anche monitor. Compri tu, quindi non devono fare nulla tramite il tuo account Vinted. SNYPD, InstantAlert e Crazed sono strumenti di notifica. Telvin Bot invia anche notifiche e vende l’acquisto con un clic nel piano più caro.</p>
   <h3>BOT DI AUTOBUY E AUTOCOP</h3>
   <p>Comprano o pagano al posto tuo. Comprare su Vinted richiede un account con accesso effettuato, quindi questi strumenti agiscono tramite il tuo; V-Tools, per esempio, indica che colleghi i tuoi account Vinted. Souk, V-Tools e Resell Reserve vendono funzioni di autobuy.</p>
   <h3>SCRIPT DA FAR GIRARE IN PROPRIO</h3>
@@ -783,7 +783,7 @@ def page_bot_es():
   <h2>Los tres tipos de bots de Vinted</h2>
   <p>&laquo;Bot de Vinted&raquo; se usa para herramientas que hacen cosas muy distintas. La diferencia clave: ¿actúan a través de tu cuenta de Vinted?</p>
   <h3>BOTS DE NOTIFICACIÓN O MONITORES DE VINTED</h3>
-  <p>Vigilan tus búsquedas y te avisan cuando aparece algo nuevo; los revendedores también los llaman monitores. Compras tú, así que no necesitan hacer nada a través de tu cuenta de Vinted. SNYPD, Telvin Bot y Crazed son herramientas de notificación.</p>
+  <p>Vigilan tus búsquedas y te avisan cuando aparece algo nuevo; los revendedores también los llaman monitores. Compras tú, así que no necesitan hacer nada a través de tu cuenta de Vinted. SNYPD, InstantAlert y Crazed son herramientas de notificación. Telvin Bot también envía alertas y vende la compra con un clic en el plan más caro.</p>
   <h3>BOTS DE AUTOBUY Y AUTOCOP</h3>
   <p>Compran o pagan por ti. Comprar en Vinted requiere una cuenta con la sesión iniciada, así que estas herramientas actúan a través de la tuya; V-Tools, por ejemplo, indica que conectas tus propias cuentas de Vinted. Souk, V-Tools y Resell Reserve venden funciones de autobuy.</p>
   <h3>SCRIPTS PARA EJECUTAR TÚ MISMO</h3>
@@ -867,7 +867,7 @@ def page_bot(lang):
   <h2>The three kinds of Vinted bot</h2>
   <p>&ldquo;Vinted bot&rdquo; covers tools that do very different things. What separates them is whether they act on your Vinted account.</p>
   <h3>ALERT BOTS, OR VINTED MONITORS</h3>
-  <p>They watch your searches and tell you when something new matches; resellers also call them monitors. You buy yourself, so they have no reason to act on your Vinted account. SNYPD, Telvin Bot and Crazed are alert tools.</p>
+  <p>They watch your searches and tell you when something new matches; resellers also call them monitors. You buy yourself, so they have no reason to act on your Vinted account. SNYPD, InstantAlert and Crazed are alert tools. Telvin Bot sends alerts too and sells one-click buying on its top plan.</p>
   <h3>AUTOBUY AND AUTOCOP BOTS</h3>
   <p>They buy or check out for you. Buying on Vinted needs a logged-in account, so these tools act through yours; V-Tools, for example, states that you connect your own Vinted accounts. Souk, V-Tools and Resell Reserve sell autobuy features.</p>
   <h3>DO-IT-YOURSELF SCRIPTS</h3>
@@ -936,7 +936,7 @@ def page_bot(lang):
   <h2>Les trois types de bot Vinted</h2>
   <p>« Bot Vinted » désigne des outils qui font des choses très différentes. Ce qui les distingue : est-ce qu’ils agissent sur ton compte Vinted ?</p>
   <h3>BOTS D’ALERTES, OU MONITORS VINTED</h3>
-  <p>Ils surveillent tes recherches et te préviennent quand un nouvel article correspond ; on parle aussi de « monitor Vinted ». Tu achètes toi-même, donc ils n’ont aucune raison d’agir sur ton compte Vinted. SNYPD, Telvin Bot et Crazed sont des outils d’alertes.</p>
+  <p>Ils surveillent tes recherches et te préviennent quand un nouvel article correspond ; on parle aussi de « monitor Vinted ». Tu achètes toi-même, donc ils n’ont aucune raison d’agir sur ton compte Vinted. SNYPD, InstantAlert et Crazed sont des outils d’alertes. Telvin Bot envoie aussi des alertes et vend l’achat en un clic sur son offre la plus chère.</p>
   <h3>BOTS D’ACHAT AUTOMATIQUE (AUTOBUY, AUTOCOP)</h3>
   <p>Ils achètent ou passent commande à ta place. Acheter sur Vinted demande un compte connecté, donc ces outils agissent via le tien ; V-Tools, par exemple, indique que tu connectes tes propres comptes Vinted. Souk, V-Tools et Resell Reserve vendent de l’achat automatique.</p>
   <h3>SCRIPTS À HÉBERGER SOI-MÊME</h3>
@@ -1340,7 +1340,7 @@ COMPARE_FAQ = {
         ('What is a Vinted monitor?',
          'A tool that keeps checking a Vinted search for you and alerts you when a new listing matches it. A monitor does not buy: you open the listing and decide. All the tools on this page monitor searches; Souk, V-Tools, Resell Reserve, Resell Vault, VINTI, VintageLab and CopMarket (Pro) also sell autobuy. More in <a href="%s">what is a Vinted monitor?</a>' % SLUGS['monitor']['en']),
         ('Are Vinted bots worth it?',
-         'For resellers who buy in a narrow niche, often. Vinted&rsquo;s own saved searches show a &ldquo;+N&rdquo; counter the next time you open the app, but they do not notify you about each new match, so a well-priced listing can be gone before you look. If you only buy now and then for yourself, saved searches may be enough. Try a free plan before paying: SNYPD, Telvin, Crazed and MarktAlert all list one.'),
+         'For resellers who buy in a narrow niche, often. Vinted&rsquo;s own saved searches show a &ldquo;+N&rdquo; counter the next time you open the app, but they do not notify you about each new match, so a well-priced listing can be gone before you look. If you only buy now and then for yourself, saved searches may be enough. Try a free plan before paying: SNYPD, Telvin and Crazed all list one.'),
         ('Can a Vinted bot get my account banned?',
          'Vinted&rsquo;s terms prohibit bots and scraping programs, so no tool can promise there is no risk. V-Tools&rsquo; own FAQ says: &ldquo;No tool can guarantee zero risk.&rdquo; What differs is what happens on your account: autobuy tools act through your logged-in Vinted account, while SNYPD never signs in as you, so nothing it does happens on your account. More: <a href="/vinted-sniper">what a Vinted sniper is</a>.'),
         ('Is there a free Vinted bot?',
@@ -1352,7 +1352,7 @@ COMPARE_FAQ = {
         ('Qu’est-ce qu’un monitor Vinted\xa0?',
          'Un outil qui vérifie une recherche Vinted à ta place et t’alerte quand une nouvelle annonce correspond. Un monitor n’achète pas\xa0: tu ouvres l’annonce et tu décides. Tous les outils de cette page surveillent des recherches\xa0; Souk, V-Tools, Resell Reserve, Resell Vault, VINTI, VintageLab et CopMarket (Pro) vendent aussi de l’achat automatique. Plus de détails\xa0: <a href="%s">qu’est-ce qu’un monitor Vinted\xa0?</a>' % SLUGS['monitor']['fr']),
         ('Un bot Vinted, ça vaut le coup\xa0?',
-         'Pour un revendeur qui achète dans une niche précise, souvent oui. Les recherches sauvegardées de Vinted affichent un compteur «\xa0+N\xa0» à ta prochaine visite dans l’app, mais ne te notifient pas pour chaque nouvelle annonce\xa0: une annonce bien placée peut partir avant que tu regardes. Si tu achètes de temps en temps pour toi, les recherches sauvegardées peuvent suffire. Essaie un plan gratuit avant de payer\xa0: SNYPD, Telvin, Crazed et MarktAlert en proposent un.'),
+         'Pour un revendeur qui achète dans une niche précise, souvent oui. Les recherches sauvegardées de Vinted affichent un compteur «\xa0+N\xa0» à ta prochaine visite dans l’app, mais ne te notifient pas pour chaque nouvelle annonce\xa0: une annonce bien placée peut partir avant que tu regardes. Si tu achètes de temps en temps pour toi, les recherches sauvegardées peuvent suffire. Essaie un plan gratuit avant de payer\xa0: SNYPD, Telvin et Crazed en proposent un.'),
         ('Un bot Vinted peut-il faire bannir mon compte\xa0?',
          'Les conditions de Vinted interdisent les bots et les programmes de scraping, donc aucun outil ne peut promettre zéro risque. La FAQ de V-Tools le dit elle-même\xa0: «\xa0No tool can guarantee zero risk\xa0». Ce qui change, c’est ce qui se passe sur ton compte\xa0: les outils d’achat automatique agissent via ton compte Vinted connecté, alors que SNYPD ne se connecte jamais à ta place, donc rien de ce qu’il fait ne se passe sur ton compte.'),
         ('Existe-t-il un bot Vinted gratuit\xa0?',
