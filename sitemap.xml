@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.snypd.store/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/fr</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/de</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/nl</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/it</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/es</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/pl</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/sv</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de"/>
@@ -117,7 +117,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/signup</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.snypd.store/support</loc>
@@ -313,6 +313,18 @@
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
+    <loc>https://www.snypd.store/fr/snypd-vs-vinti</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://www.snypd.store/fr/snypd-vs-telvin-bot</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://www.snypd.store/fr/snypd-vs-vinotify</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://www.snypd.store/vinted-alerts-push-vs-discord</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -342,7 +354,7 @@
   </url>
   <url>
     <loc>https://www.snypd.store/fr/bot-vinted</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.snypd.store/vinted-bot"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.snypd.store/fr/bot-vinted"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.snypd.store/de/vinted-bot"/>
