@@ -41,6 +41,9 @@ This optional navigation summary is not an access policy or a promise of search 
 - [Spanish price checker](https://www.snypd.store/es/comprobar-precio-vinted)
 - [Monthly reports and source data](https://www.snypd.store/vinted-market-report)
 - [Italian checker](https://www.snypd.store/it/stima-prezzo-vinted)
+- [French comparison: SNYPD vs VINTI](https://www.snypd.store/fr/snypd-vs-vinti)
+- [French comparison: SNYPD vs Telvin Bot](https://www.snypd.store/fr/snypd-vs-telvin-bot)
+- [French comparison: SNYPD vs Vinotify](https://www.snypd.store/fr/snypd-vs-vinotify)
 - [Italian guide pilot](https://www.snypd.store/it/prezzi-vinted)
 - [Support](https://www.snypd.store/support)
 

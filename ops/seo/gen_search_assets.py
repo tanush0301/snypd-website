@@ -38,6 +38,9 @@ def render():
         ('Spanish price checker', '/es/comprobar-precio-vinted'),
         ('Monthly reports and source data', '/vinted-market-report'),
         ('Italian checker', '/it/stima-prezzo-vinted'),
+        ('French comparison: SNYPD vs VINTI', '/fr/snypd-vs-vinti'),
+        ('French comparison: SNYPD vs Telvin Bot', '/fr/snypd-vs-telvin-bot'),
+        ('French comparison: SNYPD vs Vinotify', '/fr/snypd-vs-vinotify'),
         ('Italian guide pilot', '/it/prezzi-vinted'),
         ('Support', '/support'),
     ]

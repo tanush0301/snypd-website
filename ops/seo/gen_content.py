@@ -1443,6 +1443,7 @@ def page_compare(lang):
   {tbl}
   {compare_duel('fr')}
   <p class="ct-note">Acheter sur Vinted demande un compte connecté, donc toute fonction d’achat automatique passe par le tien. « Non précisé », « absent de son site » et « absent de sa page d’accueil » veulent dire que nous ne l’avons pas trouvé sur les pages publiques de l’outil, pas que cela n’existe pas. Vinted Scanner est un script open source gratuit à faire tourner toi-même, pas un service.</p>
+  <p>Face à face, outil par outil : <a href="/fr/snypd-vs-vinti">SNYPD ou VINTI</a>, <a href="/fr/snypd-vs-telvin-bot">SNYPD ou Telvin Bot</a>, <a href="/fr/snypd-vs-vinotify">SNYPD ou Vinotify</a>.</p>
 </section>
 <section id="autres">
   <h2>Ce que d’autres outils font mieux</h2>
