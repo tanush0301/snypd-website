@@ -1206,3 +1206,117 @@ GUIDES = {
         cta_h='Start your free trial'),
   },
 }
+
+
+# ============================================================== SNYPD VS <TOOL> (FR only, 11 Dec 2026)
+# Targets: "snypd vs vinti", "vinti ou snypd", "alternative a telvin bot", ... Rival facts = the comparison rows in
+# compare_data.py (each vendor's own site, read 10 Dec 2026); SNYPD facts = outreach/00-fact-sheet.md and plans.py
+# tokens. No speed claim of any vendor is repeated. Update together with compare_data.py.
+_VS_READ = '10\xa0décembre 2026'
+_VS_SNYPD = (
+    '<ul><li><strong>Ce qu’il fait</strong>\xa0: des alertes, rien d’autre. SNYPD n’achète rien et n’écrit pas aux vendeurs.</li>'
+    '<li><strong>Ton compte Vinted</strong>\xa0: jamais demandé. Tu colles le lien d’une recherche Vinted, c’est tout.</li>'
+    '<li><strong>Où arrivent les alertes</strong>\xa0: notification push sur téléphone et ordinateur, et un fil privé sur le serveur Discord SNYPD (plans payants, Pass 30 jours, essai en cours).</li>'
+    '<li><strong>Fréquence</strong>\xa0: une recherche est vérifiée environ toutes les 30 secondes à une minute, sur tous les plans.</li>'
+    '<li><strong>Données de prix</strong>\xa0: le Market Report (prix demandés, pas des prix de vente) sur Pro et Elite.</li>'
+    '<li><strong>Prix</strong>\xa0: @@price:pass@@ en une fois pour @@pass_days@@ jours, ou de @@price:solo@@ à @@price:elite@@ par mois, TVA incluse.</li>'
+    '<li><strong>Gratuit</strong>\xa0: 1 recherche, sans carte\xa0; 24h/24 pendant les @@trial_days@@ premiers jours, puis tant que ton tableau de bord est ouvert.</li>'
+    '<li><strong>Remboursement</strong>\xa0: intégral dans les 14 jours suivant le premier paiement d’un plan, même après usage.</li></ul>')
+
+
+def _vs(name, slug, site, short, them, differ, pick_them, pick_us, faq_extra):
+    return {
+        'slugs': {'fr': slug},
+        'fr': dict(
+            title='SNYPD vs %s\xa0: comparatif des alertes Vinted | SNYPD' % name,
+            desc='SNYPD ou %s pour tes alertes Vinted\xa0? Prix, canaux d’alerte, compte Vinted, remboursement\xa0: les faits de chaque site, lus le %s.' % (name, _VS_READ),
+            eyebrow='SNYPD VS %s' % name.upper(),
+            h1='SNYPD ou %s\xa0: lequel choisir pour tes alertes Vinted\xa0?' % name,
+            lead='Les deux outils côte à côte\xa0: ce que chacun fait, où arrivent les alertes, ce qu’il demande, son prix et son remboursement. '
+                 'Les faits sur %s viennent de son propre site (<a href="%s" rel="noopener nofollow">%s</a>), lu le %s. Cette page est écrite par SNYPD.' % (name, site, site.split('//')[1].split('/')[0], _VS_READ),
+            answer=short,
+            toc=[('eux', name), ('nous', 'SNYPD'), ('diff', 'Les différences qui comptent'), ('choisir', 'Lequel choisir')],
+            sections=[
+                ('eux', '%s, d’après son site' % name, them
+                 + '<p>«\xa0Non précisé\xa0» veut dire que nous ne l’avons pas trouvé sur ses pages publiques, pas que cela n’existe pas. Les offres changent\xa0: vérifie sur son site avant de payer.</p>'),
+                ('nous', 'SNYPD', _VS_SNYPD + '<p>Plus de détails\xa0: <a href="{bot}">SNYPD, le bot d’alertes Vinted</a> et <a href="/plans">la page des tarifs</a>.</p>'),
+                ('diff', 'Les différences qui comptent', differ),
+                ('choisir', 'Lequel choisir',
+                 '<ul><li><strong>Plutôt %s</strong>\xa0: %s</li><li><strong>Plutôt SNYPD</strong>\xa0: %s</li></ul>' % (name, pick_them, pick_us)
+                 + '<p>Tous les outils dans un seul tableau\xa0: <a href="/fr/comparatif-bot-vinted">comparatif des bots Vinted</a>. '
+                   'La mise en place pas à pas\xa0: <a href="/fr/alerte-vinted-nouvelle-annonce">recevoir une alerte pour chaque nouvelle annonce Vinted</a>.</p>'),
+            ],
+            faq=faq_extra + [
+                ('SNYPD achète-t-il les articles à ma place\xa0?',
+                 'Non. SNYPD envoie des alertes et te laisse acheter toi-même sur Vinted. Il ne demande jamais ton mot de passe Vinted et ne se connecte pas à ton compte.'),
+                ('Combien coûte SNYPD\xa0?',
+                 'Le plan Free comprend 1 recherche, sans carte. Le Pass 30 jours coûte @@price:pass@@ en une fois pour 1 recherche pendant @@pass_days@@ jours. Les abonnements vont de @@price:solo@@ à @@price:elite@@ par mois, TVA incluse.'),
+                ('D’où viennent les informations sur %s\xa0?' % name,
+                 'De son propre site, lu le %s. Nous ne reprenons aucune promesse de vitesse et nous écrivons «\xa0non précisé\xa0» quand le site ne dit rien.' % _VS_READ),
+            ],
+            cta_h='Essaie SNYPD gratuitement'),
+    }
+
+
+GUIDES['vsvinti'] = _vs(
+    'VINTI', '/fr/snypd-vs-vinti', 'https://vintibot.com',
+    'VINTI envoie des alertes et peut aussi acheter à ta place\xa0; pour acheter, tu lies ton compte Vinted. SNYPD n’envoie que des alertes et ne demande jamais ton compte Vinted. '
+    'VINTI affiche de 9,99\xa0€ à 79,99\xa0€ par mois, avec un engagement de 3 mois minimum\xa0; SNYPD va de @@price:solo@@ à @@price:elite@@ par mois, sans engagement, remboursé intégralement sous 14 jours.',
+    '<ul><li><strong>Ce qu’il fait</strong>\xa0: alertes et achat automatique.</li>'
+    '<li><strong>Ton compte Vinted</strong>\xa0: pas pour les alertes, selon son site\xa0; pour acheter, tu lies ton compte Vinted.</li>'
+    '<li><strong>Où arrivent les alertes</strong>\xa0: son app, push, Discord, Telegram.</li>'
+    '<li><strong>Données de prix</strong>\xa0: une étiquette «\xa0sous la valeur du marché\xa0», sans méthode indiquée.</li>'
+    '<li><strong>Prix</strong>\xa0: de 9,99\xa0€ à 79,99\xa0€ par mois.</li>'
+    '<li><strong>Gratuit</strong>\xa0: non précisé.</li>'
+    '<li><strong>Remboursement</strong>\xa0: pas de remboursement après activation\xa0; 3 mois minimum (sa politique de remboursement).</li></ul>',
+    '<p><strong>L’achat automatique.</strong> VINTI le propose, SNYPD non. Acheter sur Vinted demande un compte connecté, donc tout achat automatique passe par le tien. Avec SNYPD, ton compte reste hors de l’outil\xa0: tu reçois l’alerte et tu achètes toi-même.</p>'
+    '<p><strong>L’engagement.</strong> La politique de remboursement de VINTI indique 3 mois minimum et aucun remboursement une fois le compte activé. SNYPD se résilie à tout moment et rembourse intégralement dans les 14 jours suivant le premier paiement.</p>'
+    '<p><strong>Les canaux.</strong> VINTI envoie aussi sur Telegram et dans sa propre app. SNYPD envoie en push et dans un fil Discord privé\xa0; pas de Telegram.</p>',
+    'tu veux que l’outil achète pour toi, ou tu veux tes alertes sur Telegram, et l’engagement de 3 mois ne te gêne pas.',
+    'tu veux seulement être prévenu, sans lier ton compte Vinted, essayer sans carte et pouvoir être remboursé.',
+    [('VINTI a-t-il besoin de mon compte Vinted\xa0?',
+      'Pour les alertes non, selon son site. Pour l’achat automatique, tu lies ton compte Vinted (son site, lu le %s).' % _VS_READ),
+     ('Quelle est la différence entre SNYPD et VINTI\xa0?',
+      'VINTI fait des alertes et de l’achat automatique\xa0; SNYPD ne fait que des alertes et ne demande jamais ton compte Vinted. VINTI affiche un engagement de 3 mois minimum\xa0; SNYPD est sans engagement.')])
+
+GUIDES['vstelvin'] = _vs(
+    'Telvin Bot', '/fr/snypd-vs-telvin-bot', 'https://www.telvin-bot.com/en/',
+    'Telvin Bot envoie ses alertes uniquement sur Telegram et vend l’achat en un clic sur son offre la plus chère. SNYPD envoie en notification push et sur Discord, et n’achète rien. '
+    'Telvin Bot affiche de 4,90\xa0€ à 24,90\xa0€ par mois\xa0; SNYPD de @@price:solo@@ à @@price:elite@@ par mois, ou @@price:pass@@ en une fois pour @@pass_days@@ jours.',
+    '<ul><li><strong>Ce qu’il fait</strong>\xa0: alertes\xa0; achat en un clic sur son offre la plus chère.</li>'
+    '<li><strong>Ton compte Vinted</strong>\xa0: non, selon son site\xa0: l’achat se fait sur ton ordinateur.</li>'
+    '<li><strong>Où arrivent les alertes</strong>\xa0: Telegram uniquement.</li>'
+    '<li><strong>Données de prix</strong>\xa0: absent de son site.</li>'
+    '<li><strong>Prix</strong>\xa0: de 4,90\xa0€ à 24,90\xa0€ par mois.</li>'
+    '<li><strong>Gratuit</strong>\xa0: 1 alerte mot-clé, 100 notifications.</li>'
+    '<li><strong>Remboursement</strong>\xa0: rétractation de 14 jours, perdue dès le début du service.</li></ul>',
+    '<p><strong>Le canal.</strong> Telvin Bot passe par Telegram, et seulement par Telegram. SNYPD envoie une notification push sur ton téléphone ou ton ordinateur et, avec un plan payant, le Pass ou un essai en cours, dans un fil Discord privé. Si tu vis dans Telegram, c’est un point pour Telvin Bot\xa0: <a href="/fr/alerte-vinted-telegram">alerte Vinted sur Telegram, que choisir</a>.</p>'
+    '<p><strong>La recherche.</strong> Dans SNYPD, tu colles le lien d’une recherche Vinted et tous ses filtres sont gardés (marque, taille, état, prix, catégorie).</p>'
+    '<p><strong>Le remboursement.</strong> Chez Telvin Bot, la rétractation de 14 jours est perdue dès que le service commence. SNYPD rembourse intégralement dans les 14 jours suivant le premier paiement, même après usage.</p>',
+    'tu veux tes alertes dans Telegram, ou l’achat en un clic depuis l’alerte.',
+    'tu veux des notifications push ou Discord, un prix typique sur tes recherches (Pro et Elite), et un remboursement utilisable après avoir essayé.',
+    [('Telvin Bot envoie-t-il des notifications push\xa0?',
+      'Son site indique Telegram uniquement (lu le %s). SNYPD envoie en push sur téléphone et ordinateur, et sur Discord.' % _VS_READ),
+     ('Quelle est la différence entre SNYPD et Telvin Bot\xa0?',
+      'Le canal et l’achat\xa0: Telvin Bot alerte sur Telegram et vend l’achat en un clic sur son offre la plus chère\xa0; SNYPD alerte en push et sur Discord et n’achète rien.')])
+
+GUIDES['vsvinotify'] = _vs(
+    'Vinotify', '/fr/snypd-vs-vinotify', 'https://www.vinotify.me/pricing/',
+    'Vinotify est une application qui envoie des alertes et des baisses de prix, dans l’app et par e-mail. SNYPD est une application web qui envoie en notification push et sur Discord, avec des données de prix sur Pro et Elite. '
+    'Vinotify affiche de 3,49\xa0€ à 21,99\xa0€ par mois\xa0; SNYPD de @@price:solo@@ à @@price:elite@@ par mois, ou @@price:pass@@ en une fois pour @@pass_days@@ jours.',
+    '<ul><li><strong>Ce qu’il fait</strong>\xa0: alertes et alertes de baisse de prix.</li>'
+    '<li><strong>Ton compte Vinted</strong>\xa0: non précisé.</li>'
+    '<li><strong>Où arrivent les alertes</strong>\xa0: son app et l’e-mail.</li>'
+    '<li><strong>Données de prix</strong>\xa0: non précisé.</li>'
+    '<li><strong>Prix</strong>\xa0: de 3,49\xa0€ à 21,99\xa0€ par mois.</li>'
+    '<li><strong>Gratuit</strong>\xa0: 1 recherche, qui expire après 14 jours.</li>'
+    '<li><strong>Remboursement</strong>\xa0: rétractation de 14 jours, moins ce que tu as utilisé.</li></ul>',
+    '<p><strong>App ou application web.</strong> Vinotify s’installe depuis un magasin d’applications. SNYPD est une application web\xa0: rien à télécharger, elle fonctionne sur iPhone, Android, Windows et Mac\xa0; sur iPhone, les notifications demandent de l’ajouter à l’écran d’accueil.</p>'
+    '<p><strong>Les baisses de prix.</strong> Vinotify les annonce\xa0; SNYPD alerte sur les nouvelles annonces, pas sur la baisse de prix d’une annonce existante. Ce que Vinted fait lui-même\xa0: <a href="{pricedrop}">notification de baisse de prix sur Vinted</a>.</p>'
+    '<p><strong>Le plan gratuit.</strong> Chez Vinotify, la recherche gratuite expire après 14 jours. Chez SNYPD, elle n’a pas de limite de durée, mais après les @@trial_days@@ premiers jours elle n’est vérifiée que tableau de bord ouvert.</p>',
+    'tu veux une app installée, des alertes par e-mail ou le suivi des baisses de prix.',
+    'tu revends et tu veux des alertes push ou Discord, le lien de recherche Vinted repris avec tous ses filtres, et un prix typique sur Pro et Elite.',
+    [('Vinotify est-il gratuit\xa0?',
+      'Son site indique un plan gratuit avec 1 recherche qui expire après 14 jours (lu le %s). Le plan Free de SNYPD comprend 1 recherche sans limite de durée\xa0: 24h/24 pendant les @@trial_days@@ premiers jours, puis tant que le tableau de bord est ouvert.' % _VS_READ),
+     ('Quelle est la différence entre SNYPD et Vinotify\xa0?',
+      'Vinotify est une app avec alertes par e-mail et baisses de prix\xa0; SNYPD est une application web avec alertes push et Discord et des données de prix pour les revendeurs.')])

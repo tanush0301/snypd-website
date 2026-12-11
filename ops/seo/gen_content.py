@@ -943,6 +943,17 @@ def page_bot(lang):
   <p>Des projets open source sur GitHub que tu héberges toi-même, qui postent en général sur Discord ou Telegram. Gratuits, mais c’est toi qui gères le serveur et qui répares quand Vinted change quelque chose. Ce que « gratuit » veut dire pour chaque option : <a href="/fr/bot-vinted-gratuit">bot Vinted gratuit</a>.</p>
   <p>Les prix, canaux d’alerte et plans gratuits de chaque outil sont côte à côte dans le <a href="{SLUGS['compare']['fr']}">comparatif des bots Vinted</a>. Le fonctionnement d’un monitor, étape par étape : <a href="{SLUGS['monitor']['fr']}">qu’est-ce qu’un monitor Vinted ?</a></p>
 </section>
+<section id="face-a-face">
+  <h2>SNYPD face aux autres outils, en bref</h2>
+  <p>D’après le site de chaque outil, lu le 10 décembre 2026 :</p>
+  <ul>
+    <li><strong>VINTI</strong> : alertes et achat automatique ; pour acheter, tu lies ton compte Vinted ; de 9,99 € à 79,99 € par mois, 3 mois minimum. <a href="/fr/snypd-vs-vinti">SNYPD ou VINTI</a></li>
+    <li><strong>Telvin Bot</strong> : alertes sur Telegram uniquement, achat en un clic sur son offre la plus chère ; de 4,90 € à 24,90 € par mois. <a href="/fr/snypd-vs-telvin-bot">SNYPD ou Telvin Bot</a></li>
+    <li><strong>Vinotify</strong> : une app, alertes et baisses de prix, dans l’app et par e-mail ; de 3,49 € à 21,99 € par mois. <a href="/fr/snypd-vs-vinotify">SNYPD ou Vinotify</a></li>
+    <li><strong>SNYPD</strong> : alertes uniquement, en notification push et sur Discord, sans jamais ton compte Vinted ; @@price:pass@@ en une fois pour @@pass_days@@ jours, ou de @@price:solo@@ à @@price:elite@@ par mois, remboursé intégralement sous 14 jours.</li>
+  </ul>
+  <p>Nous ne reprenons aucune promesse de vitesse. SNYPD vérifie une recherche environ toutes les 30 secondes à une minute, sur tous les plans.</p>
+</section>
 <section id="automatisation">
   <h2>Automatisation Vinted : côté acheteur, pas côté vendeur</h2>
   <p>« Automatisation Vinted » désigne le plus souvent des outils pour vendeurs : ils republient ou remontent tes articles, envoient des offres aux personnes qui les ont mis en favoris, ou rédigent tes descriptions. Ils travaillent sur ta propre boutique, donc ils agissent sur ton compte Vinted.</p>
@@ -2463,7 +2474,7 @@ for _k, _g in cg.GUIDES.items():
 
 
 # Guides whose header opens with the direct answer instead of a description of the page.
-GUIDE_ANSWER_FIRST = {'saved', 'alertguide', 'telegram', 'gratuit', 'pushdiscord', 'ukus', 'freebot', 'botuk', 'botus', 'discordprice'}
+GUIDE_ANSWER_FIRST = {'saved', 'alertguide', 'telegram', 'gratuit', 'pushdiscord', 'ukus', 'freebot', 'botuk', 'botus', 'discordprice', 'vsvinti', 'vstelvin', 'vsvinotify'}
 # Screenshot shown under the opening of a guide (default: the feed).
 GUIDE_SHOT = {'saved': 'hunts'}
 

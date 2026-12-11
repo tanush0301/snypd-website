@@ -68,6 +68,9 @@ PAGES = [
     ('/fr/alerte-vinted-nouvelle-annonce', 'fr/alerte-vinted-nouvelle-annonce.html', None),
     ('/fr/alerte-vinted-telegram', 'fr/alerte-vinted-telegram.html', None),
     ('/fr/bot-vinted-gratuit', 'fr/bot-vinted-gratuit.html', None),
+    ('/fr/snypd-vs-vinti', 'fr/snypd-vs-vinti.html', None),
+    ('/fr/snypd-vs-telvin-bot', 'fr/snypd-vs-telvin-bot.html', None),
+    ('/fr/snypd-vs-vinotify', 'fr/snypd-vs-vinotify.html', None),
     # English-only guide (22 Nov 2026).
     ('/vinted-alerts-push-vs-discord', 'vinted-alerts-push-vs-discord.html', None),
     ('/vinted-alerts-uk-us', 'vinted-alerts-uk-us.html', None),
