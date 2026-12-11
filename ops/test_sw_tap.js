@@ -106,8 +106,18 @@ function handoff(u) {
   r = await tap(calm, 'android');
   check('calm summary opens the dashboard', r.all[0] === calm.url, r);
 
+  // daily alert limit notice for free accounts (push.py free cap, 11 Dec 2026): opens the plans page
+  const cap = { title: 'Daily alert limit reached', body: 'Free sends up to 20 alerts a day. More alerts tomorrow. Paid plans have no daily limit.',
+    url: 'https://www.snypd.store/plans?src=push&cap=1' };
+  for (const d of ['android', 'iphone', 'desktop']) {
+    r = await tap(cap, d);
+    check(d + ': limit notice opens the plans page', r.all.length === 1 && r.all[0] === cap.url, r);
+  }
+  r = await tap(cap, 'iphone', { openTab: true });
+  check('limit notice navigates the open app to the plans page', r.navigated[0] === cap.url && r.opened.length === 0, r);
+
   // anything else never leaves SNYPD
-  const D = 'https://www.snypd.store/dashboard';
+  const D ='https://www.snypd.store/dashboard';
   for (const bad of ['', undefined, '/items/123-relative', 'https://evil.example/items/1-x', 'http://www.vinted.fr/items/1-x',
     'https://www.vinted.fr/member/55', 'https://www.vinted.fr.evil.example/items/1-x', 'javascript:alert(1)',
     'https://user:pw@www.vinted.fr/items/1-x', 'https://www.vinted.fr:8443/items/1-x', 'https://www.vinted.fr/items/1-x/../../member']) {
