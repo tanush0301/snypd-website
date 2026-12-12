@@ -82,11 +82,12 @@ const NEW = 'plan=free&hunts=0&boot=1&joined=fresh';
     // which then reads "Show the steps again" (before: "Show me how" until the first tap).
     ok(await vis(page, '#ios-guide'), 'the Home Screen guide opened by itself');
     ok(/show the steps again/i.test(await tc(page, '#wiz-enable-alerts')), 'main button for the iPhone choice: ' + await tc(page, '#wiz-enable-alerts'));
-    // Known since 12 Dec 2026: with the guide's short line under the choices, the main button ends at about 710 px
-    // on this 664 px screen (it was on the first screen before 29 Nov). Not fixed here; the check below only
-    // requires that the button can be scrolled fully into view.
-    const b = await page.$eval('#wiz-enable-alerts', e => { e.scrollIntoView({ block: 'end' }); const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; });
-    ok(b.top >= 0 && b.bottom <= 664, 'the main button can be scrolled into view: ' + JSON.stringify(b));
+    // 12 Dec 2026: with the guide's short line under the choices the main button ended at 710 px on this 664 px
+    // screen; the alerts step's phone spacing was tightened so it is on the first screen again, without scrolling.
+    const b = await page.$eval('#wiz-enable-alerts', e => Math.round(e.getBoundingClientRect().bottom));
+    // 4 px of spare room required: an exact fit (664) would break with the smallest rendering difference.
+    ok(b <= 660, 'the main button is on the first phone screen with room to spare: ' + b);
+    ok(await vis(page, '#wiz-alert-result') && await vis(page, '#wiz-trial-note'), 'the short line and the plan note are still shown');
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
     await shot(page, 'alert-choice-iphone');
     await closeGuide(page);
