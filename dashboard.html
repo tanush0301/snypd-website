@@ -1313,6 +1313,15 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
 
 /* Elite upsell (Ledger 2j) - real copy, no invented "N found overnight"
    count. Free/Kickstart/Pro only; never shown to an already-Elite account. */
+/* One notice at a time on phones (12 Dec 2026): the hunter-statistics note, the email question and the feedback
+   offer were each added on their own and together pushed the first listing to 1054 px on an 844 px screen.
+   On a phone only the first of them that is due is shown (statistics note, then email, then feedback); answering
+   it reveals the next. Each card's own logic is unchanged; wider screens are unchanged. */
+@media (max-width: 600px) {
+  body:has(#stats-note:not([style*="display:none"]):not([style*="display: none"])) #email-optin-card,
+  body:has(#stats-note:not([style*="display:none"]):not([style*="display: none"])) #fb-elite-card,
+  body:has(#email-optin-card:not([style*="display:none"]):not([style*="display: none"])) #fb-elite-card { display: none !important; }
+}
 /* First days (19 Nov 2026): a new account sees listings first. See the data-first-days block
    after joinedAt: three cards move below the feed; here the alerts card is compact on phones. */
 @media (max-width: 600px) {
