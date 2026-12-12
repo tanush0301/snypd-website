@@ -73,7 +73,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   eq(s.price, 'Typical asking price \u20AC49 \u00b7 the cheapest quarter \u20AC30.50 or less (about \u20AC18.50 under typical)', 'prices + gap');
   ok(/SNYPD rated each find against these prices\. Solo or a Hunt Pass keeps that price check/.test(s.text), 'what keeps it');
   ok(!/cheapest quarter \(Only the cheap ones\)/.test(s.text), 'no busy line for a normal hunt');
-  eq(s.links, [['Keep it: Solo \u20AC5.99/month', '/plans?checkout=solo'], ['Hunt Pass \u20AC3.99 once', '/plans?checkout=pass']], 'Solo + Pass links');
+  eq(s.links, [['Keep it: Solo \u20AC5.99/month', '/plans?checkout=solo&via=recap'], ['Hunt Pass \u20AC3.99 once', '/plans?checkout=pass&via=recap']], 'Solo + Pass links');
   eq(s.requests, 1, 'one hunt-report request on load');
   ok(!/listing_id|\/items\//.test(await page.$eval('#trial-recap', e => e.innerHTML)), 'no single listing on the card');
   await page.close();

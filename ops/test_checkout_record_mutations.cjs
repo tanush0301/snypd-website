@@ -13,9 +13,9 @@ const root = path.join(__dirname, '..');
 const PAGE = 'ops/test_checkout_record_page.cjs', CORE = 'ops/test_checkout_record_core.cjs';
 const MUTATIONS = [
   ['plans.html', "    if (typeof coFromTrack === 'function') coFromTrack(name, params || {});", '', PAGE, 'track() no longer feeds the record'],
-  ['plans.html', "      if (!o.hidden && !coDone[k]) track('plans_checkout_close'", "      if (false) track('plans_checkout_close'", PAGE, 'closes not recorded'],
+  ['plans.html', "        track('plans_checkout_close', { plan: k, secs:", "        if (false) track('plans_checkout_close', { plan: k, secs:", PAGE, 'closes not recorded'],
   ['plans.html', "          if (!busy && !loaded) { loaded = true; track('plans_checkout_loaded', { plan: k }); }", '', PAGE, 'form loaded not recorded'],
-  ['plans.html', "      if (!o.hidden && !coDone[k]) track(", "      if (!o.hidden) track(", PAGE, 'close after a payment counted as a close'],
+  ['plans.html', "      if (!o.hidden && !coDone[k]) {", "      if (!o.hidden) {", PAGE, 'close after a payment counted as a close'],
   ['plans.html', "coTrack({ k: 'paid' }); if (coRec) coRec.flush(); }", "coTrack({ k: 'paid' }); }", PAGE, 'payment waits for the debounce'],
   ['plans.html', "      coQueue.splice(0).forEach(function (ev) { coRec.track(ev); });", '', PAGE, 'events from before the start are lost'],
   ['plans.html', "        load: function () { return sb.auth.getUser().then(function (r) { return stored(r && r.data && r.data.user); }); },", '', PAGE, 'no re-read before writing'],

@@ -9,7 +9,9 @@
  *   SnypdCheckoutRecord.device(ua, platform, touchPoints, standalone) -> 'ios-safari' | 'ios-other' | 'ios-inapp' |
  *       'ios-app' | 'android' | 'android-inapp' | 'android-app' | 'desktop' | 'desktop-app'  (same as first-session.js)
  *   SnypdCheckoutRecord.source(search, referrer, origin) -> 'email' | 'signup' | 'site:<page>' | 'dash' | 'account' |
- *       'auth' | 'site' | 'other' | 'direct'
+ *       'auth' | 'site' | 'other' | 'direct' | 'dash:<card>' (12 Dec 2026: a dashboard plan link tagged via=<card>:
+ *       ffp first-find card, recap trial recap, intent plan picked at sign-up, claim claim receipt) |
+ *       'keep' (the keep-plan line on the plans page, after a closed checkout)
  *   SnypdCheckoutRecord.merge(prev, ev, nowIso) -> next      (pure; never mutates prev)
  *   SnypdCheckoutRecord.create({ prev, save, load, now, setTimeout, clearTimeout, wait, cap }) -> { track, flush, state }
  *       load() returns the record as stored right now (another device may have written since this page loaded)
@@ -20,6 +22,7 @@
  *   src where the last open came from | src1 where the first open came from | d device at the last open
  *   ap 1/0 Apple Pay could pay on this device at the last open (set only when the page could tell)
  *   ld payment form finished loading | fb hosted fallback shown | c closed without a result
+ *   lm milliseconds from the last open until the payment form finished loading (max 60000; 12 Dec 2026)
  *   cs seconds the last closed checkout was open (max 3600) | r last result: paid | failed | canceled | rt when
  *   Counters stop at 99.
  * Pure ASCII.
@@ -35,7 +38,8 @@
     'android-app': 1, 'desktop': 1, 'desktop-app': 1 };
   var RESULTS = { paid: 1, failed: 1, canceled: 1 };
   var COUNTERS = { load: 'ld', fallback: 'fb' };
-  var SRC_RE = /^(email|signup|dash|account|auth|site|other|direct|site:[a-z0-9.-]{1,40})$/;
+  var SRC_RE = /^(email|signup|dash|account|auth|site|other|direct|keep|site:[a-z0-9.-]{1,40}|dash:(ffp|recap|intent|claim))$/;
+  var VIA = { ffp: 1, recap: 1, intent: 1, claim: 1 };  // keep-plan: dashboard plan links carry via=<card>
   var MAX = 99;
 
   function device(ua, platform, touchPoints, standalone) {
@@ -57,7 +61,10 @@
     try { q = new URLSearchParams(String(search || '')); } catch (e) { q = null; }
     if (q) {
       if (q.get('promo')) return 'email';                    // trial-ended email links carry ?promo=
-      if (q.get('checkout') && !q.has('status')) return 'signup';  // homepage plan button -> sign-up -> here
+      if (q.get('checkout') && !q.has('status')) {
+        var via = String(q.get('via') || '');
+        return VIA[via] === 1 ? 'dash:' + via : 'signup';  // untagged: homepage plan button -> sign-up -> here
+      }
       var from = String(q.get('from') || '').toLowerCase();
       if (/^[a-z0-9.-]{1,40}$/.test(from)) return 'site:' + from;  // consent.js tags our own links with from=<page>
     }
@@ -104,6 +111,10 @@
       if (ev.ap === 0 || ev.ap === 1) n.ap = ev.ap;
     } else if (COUNTERS[kind]) {
       inc(n, COUNTERS[kind]);
+      if (kind === 'load') {
+        var ms = ev.ms == null || ev.ms === '' ? NaN : Number(ev.ms);
+        if (isFinite(ms) && ms >= 0) n.lm = Math.min(60000, Math.round(ms));
+      }
     } else if (kind === 'close') {
       inc(n, 'c');
       var s = ev.secs == null || ev.secs === '' ? NaN : Number(ev.secs);

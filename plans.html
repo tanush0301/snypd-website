@@ -232,6 +232,9 @@
   .foot nav { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; }
   .foot nav a, .foot nav span { font-size: 12px; padding: 10px 0; }
 
+  /* Plan kept after a closed checkout (keep-plan) */
+  .card[data-kept] { outline: 2px solid #00E5A0; outline-offset: 2px; }
+  #keep-plan a { white-space: nowrap; display: inline-block; min-height: 44px; line-height: 44px; padding: 0 14px; border: 1px solid #00E5A0; }
   /* Embedded Whop checkout */
   .whop-embed-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(3,3,3,.82); display: flex; align-items: center; justify-content: center; padding: 24px; }
   .whop-embed-box { position: relative; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; background: #0F0F11; border: 1px solid #26262A; padding: 48px 20px 20px; }
@@ -343,6 +346,10 @@
     </div>
     <div class="youplan" id="pay-retry" hidden>
       <span>Payment not completed. You were not charged. You can try again below.</span>
+    </div>
+    <div class="youplan" id="keep-plan" hidden>
+      <span id="keep-plan-text"></span>
+      <a id="keep-plan-open" href="/plans">Continue to payment &rarr;</a>
     </div>
     <div class="youplan" id="promo-note" hidden>
       <span>Code applied at checkout for Solo, Kickstart and Pro:</span> <b id="promo-code"></b>
@@ -724,7 +731,7 @@
   // Signed-in accounts only, on the account's own Auth metadata (user_metadata.co): which plan's checkout
   // was opened and from where, the device, whether the payment form loaded, and how it ended. Fed by this
   // page's track() calls; started at the end of this script. Shows nothing, changes nothing, never blocks.
-  var coRec = null, coQueue = [], coOpenedAt = {}, coDone = {};
+  var coRec = null, coQueue = [], coOpenedAt = {}, coDone = {}, coSrcNext = null;
   var coSearch0 = location.search, coRef0 = document.referrer;  // before openRequested() rewrites the address
   function coTrack(ev) {
     try { if (coRec) coRec.track(ev); else if (coQueue.length < 10) coQueue.push(ev); } catch (e) {}
@@ -740,12 +747,13 @@
           var standalone = window.navigator.standalone === true
             || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
           ev.d = R.device(navigator.userAgent, navigator.platform, navigator.maxTouchPoints, standalone);
-          ev.src = R.source(coSearch0, coRef0, location.origin);
+          ev.src = coSrcNext || R.source(coSearch0, coRef0, location.origin);
+          coSrcNext = null;
           if (window.ApplePaySession && ApplePaySession.canMakePayments) ev.ap = ApplePaySession.canMakePayments() ? 1 : 0;
         }
       } catch (e) {}
       coTrack(ev);
-    } else if (name === 'plans_checkout_loaded') coTrack({ k: 'load' });
+    } else if (name === 'plans_checkout_loaded') coTrack({ k: 'load', ms: coOpenedAt[k] ? Date.now() - coOpenedAt[k] : null });
     else if (name === 'plans_checkout_fallback') coTrack({ k: 'fallback' });
     else if (name === 'plans_checkout_close') coTrack({ k: 'close', secs: p.secs });
     else if (name === 'plans_checkout_complete') { coDone[k] = true; coTrack({ k: 'paid' }); if (coRec) coRec.flush(); }
@@ -1070,7 +1078,7 @@
           if (!busy && !loaded) { loaded = true; track('plans_checkout_loaded', { plan: k }); }
         },
         onComplete: function (c) {
-          if (c && c.result === 'payment') track('plans_checkout_complete', { plan: k });
+          if (c && c.result === 'payment') { track('plans_checkout_complete', { plan: k }); keepForget(); }
         }
       };
       if (promo && PROMO_PLANS[k]) opts.promoCode = promo;
@@ -1119,10 +1127,55 @@
     track('plans_checkout_open', { plan: k });
     return true;
   }
+  // ----- Keep the chosen plan after a closed checkout (12 Dec 2026) ------------------------------
+  // Closing the payment form used to leave the top of this page with no trace of the plan. Now one line
+  // names the plan and its price and reopens the form on a tap; the plan's card is brought into view.
+  // Kept for this tab only (sessionStorage, 30 min), so a reload still shows it. Never opens by itself.
+  var KEEP_KEY = 'snypd_keep_plan', KEEP_MS = 30 * 60 * 1000;
+  function keepPlan(k, fresh) {
+    var box = $('keep-plan');
+    if (!box || !WHOP_PLANS[k] || !auth.signedIn || auth.plan !== 'free') return;
+    $('keep-plan-text').textContent = checkoutText('You picked') + ' ' + NAMES[k] + ': ' + PRICE[k] + ' '
+      + checkoutText(k === 'pass' ? 'once, no subscription.' : 'a month, cancel any time.') + ' ' + checkoutText('Nothing was charged.');
+    var a = $('keep-plan-open');
+    a.textContent = checkoutText('Continue to payment') + ' \u2192';
+    a.setAttribute('data-keep', k);
+    a.href = withAff('https://whop.com/checkout/' + WHOP_PLANS[k]);
+    box.hidden = false;
+    document.querySelectorAll('[data-plan-card]').forEach(function (c) { c.removeAttribute('data-kept'); });
+    var card = $('card-' + k);
+    if (card) card.setAttribute('data-kept', '');
+    if (!fresh) return;
+    try { sessionStorage.setItem(KEEP_KEY, JSON.stringify({ k: k, t: Date.now() })); } catch (e) {}
+    track('plans_keep_shown', { plan: k });
+    try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
+  }
+  function keepForget() {
+    try { sessionStorage.removeItem(KEEP_KEY); } catch (e) {}
+    var box = $('keep-plan');
+    if (box) box.hidden = true;
+  }
+  function keepRestore() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem(KEEP_KEY) || 'null');
+      if (s && WHOP_PLANS[s.k] && Date.now() - s.t < KEEP_MS) keepPlan(s.k, false);
+      else if (s) sessionStorage.removeItem(KEEP_KEY);
+    } catch (e) {}
+  }
+  $('keep-plan-open').addEventListener('click', function (e) {
+    var k = this.getAttribute('data-keep');
+    if (!k) return;
+    track('plans_keep_click', { plan: k });
+    coSrcNext = 'keep';
+    if (openCheckout(k, this.href)) e.preventDefault(); else coSrcNext = null;
+  });
   function closeCheckouts() {
     document.querySelectorAll('[data-whop-embed-overlay]').forEach(function (o) {
       var k = o.getAttribute('data-whop-embed-overlay');
-      if (!o.hidden && !coDone[k]) track('plans_checkout_close', { plan: k, secs: coOpenedAt[k] ? Math.round((Date.now() - coOpenedAt[k]) / 1000) : null });
+      if (!o.hidden && !coDone[k]) {
+        track('plans_checkout_close', { plan: k, secs: coOpenedAt[k] ? Math.round((Date.now() - coOpenedAt[k]) / 1000) : null });
+        keepPlan(k, true);
+      }
       o.hidden = true;
     });
     document.body.style.overflow = '';
@@ -1218,7 +1271,7 @@
   }
 
   paintAll();
-  loadPlan().catch(function () { auth.plan = null; auth.planError = true; }).then(function () { paintAll(); openRequested(); });
+  loadPlan().catch(function () { auth.plan = null; auth.planError = true; }).then(function () { paintAll(); openRequested(); keepRestore(); });
 
   // ----- Phone sticky bar -----------------------------------------------------
   // Shown once the plan cards have scrolled away, hidden again at the final

@@ -8,7 +8,7 @@ REPO, MODE = sys.argv[1], sys.argv[2]
 LIVE = MODE == 'live'
 UPDATED = '9 October 2026'
 # A page whose text changed later carries its own date (privacy: hunter statistics, 7 Nov 2026).
-UPDATED_BY_SLUG = {'privacy': '24 November 2026', 'terms': '20 November 2026'}  # terms: check speed wording (20 Nov, measured median 30 s); PayPal + Discord alerts (14 Nov)
+UPDATED_BY_SLUG = {'privacy': '12 December 2026', 'cookies': '12 December 2026', 'terms': '20 November 2026'}  # terms: check speed wording (20 Nov, measured median 30 s); PayPal + Discord alerts (14 Nov)
 EMAIL = 'heysnypd@gmail.com'   # = the live pages since 1 Nov 2026 (c537565 edited the HTML by hand)
 DISCORD = 'https://discord.gg/gjKD4auXhK'
 
@@ -202,6 +202,7 @@ necessary = [
     ('<code>snypd_ui_lang</code><br>local storage, SNYPD; <code>snypd-prefs</code> cache storage, SNYPD', 'The language you chose for the sign-up pages and dashboard (English or French), or French when you came from a French page. The same choice is saved on your account, and a copy lets alert notifications use that language.', 'Until you clear your browser'),
     ('<code>snypd_last_email</code><br>local storage, SNYPD', 'The email you last signed in with on this device, so a timed-out session can take you back to a log-in screen with it filled in.', 'Until you sign out'),
     ('<code>snypd_plan_intent</code>, <code>snypd_plan_intent_done</code><br>local storage, SNYPD', 'Remembers which paid plan you picked before signing up, so its checkout opens once your account exists.', 'Removed once checkout opens; the "done" marker stays until you clear your browser'),
+    ('<code>snypd_keep_plan</code><br>session storage, SNYPD', 'Only if you close a checkout on the plans page without paying: which plan it was, so the page can show it again with a button to reopen the checkout.', '30 minutes, or until you pay or close the tab'),
     ('<code>snypd_refer</code><br>local storage, SNYPD', 'Only if you arrived through a friend\'s SNYPD invite link: the invite code, so the bonus days you were offered are added when you sign up. Not used for ads or tracking.', 'Read for 60 days; stays until you clear your browser'),
     ('<code>snypd_manual_paused</code>, <code>snypd_sidebar_focus</code>, <code>snypd_claim_hint_dismissed</code>, <code>snypd_reconcile_snooze_until</code>, <code>snypd_last_tier_seen</code>, <code>snypd_mr_recent</code><br>local storage, SNYPD', 'Dashboard settings you chose: whether monitoring is paused, tips you dismissed, a snoozed reminder, the last rank you saw and your recent Market Report searches.', 'Until you clear your browser'),
     ('Service worker and push subscription<br>your browser', 'Only if you turn on alerts: lets your browser receive SNYPD notifications through its own push service.', 'Until you turn alerts off'),

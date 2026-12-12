@@ -85,8 +85,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const b = await block(page);
     eq(b.lead, lead, 'lead plan on vinted.' + site);
     eq(b.buttons, lead === 'solo'
-      ? [['solo', '/plans?checkout=solo'], ['pass', '/plans?checkout=pass']]
-      : [['pass', '/plans?checkout=pass'], ['solo', '/plans?checkout=solo']], 'button order and links on vinted.' + site);
+      ? [['solo', '/plans?checkout=solo&via=claim'], ['pass', '/plans?checkout=pass&via=claim']]
+      : [['pass', '/plans?checkout=pass&via=claim'], ['solo', '/plans?checkout=solo&via=claim']], 'button order and links on vinted.' + site);
     await ctx.close();
   }
 

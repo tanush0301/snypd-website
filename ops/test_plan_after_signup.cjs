@@ -70,7 +70,7 @@ const KEY = 'snypd_checkout_after_hunt';
   ok(s.shown, 'plan line shown right away');
   eq(s.title, TITLE, 'title');
   eq(s.text, 'Solo: \u20ac5.99/month, renewed monthly until you cancel. Paid access starts when your payment is activated.', 'Solo line');
-  eq([s.btn, s.href], ['Start Solo', '/plans?checkout=solo'], 'button opens the Solo checkout');
+  eq([s.btn, s.href], ['Start Solo', '/plans?checkout=solo&via=intent'], 'button opens the Solo checkout');
   ok(s.stored !== null, 'the choice is kept until the user taps');
   await page.evaluate(() => { document.addEventListener('click', e => e.preventDefault(), true); document.querySelector('#elite-banner a.btn').click(); });
   eq((await state(page)).stored, null, 'tapping the button clears the stored choice');
@@ -79,12 +79,12 @@ const KEY = 'snypd_checkout_after_hunt';
   // ---- 2. Hunt Pass and Pro wording
   page = await open('plan=free&trial=1', fresh('pass'));
   s = await state(page);
-  eq([s.path, s.shown, s.btn, s.href], ['/dashboard.html', true, 'Start Hunt Pass', '/plans?checkout=pass'], 'Hunt Pass: shown, no redirect');
+  eq([s.path, s.shown, s.btn, s.href], ['/dashboard.html', true, 'Start Hunt Pass', '/plans?checkout=pass&via=intent'], 'Hunt Pass: shown, no redirect');
   eq(s.text, 'Hunt Pass: \u20ac3.99 once for 30 days, with no automatic renewal. Paid access starts when your payment is activated.', 'Hunt Pass line');
   await page.ctx.close();
   page = await open('plan=free&trial=1', fresh('pro'));
   s = await state(page);
-  eq([s.path, s.shown, s.btn, s.href], ['/dashboard.html', true, 'Start Pro', '/plans?checkout=pro'], 'Pro: shown, no redirect');
+  eq([s.path, s.shown, s.btn, s.href], ['/dashboard.html', true, 'Start Pro', '/plans?checkout=pro&via=intent'], 'Pro: shown, no redirect');
   eq(s.text, 'You picked Pro at sign-up. Start it now and your hunt keeps running 24/7 when the trial ends.', 'Pro line');
   await page.ctx.close();
 

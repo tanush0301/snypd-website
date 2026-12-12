@@ -1311,6 +1311,15 @@ FR.update({
     "CONTINUE TO WHOP": "CONTINUER SUR WHOP"
 })
 
+# Plan kept after a closed checkout (12 Dec 2026): keep these keys aligned with plans.html keepPlan().
+FR.update({
+    "You picked": "Tu as choisi",
+    "once, no subscription.": "une fois, sans abonnement.",
+    "a month, cancel any time.": "par mois, résiliable à tout moment.",
+    "Nothing was charged.": "Rien n’a été débité.",
+    "Continue to payment": "Continuer vers le paiement",
+})
+
 # ---------------------------------------------------------------- price check on Feed cards (Session 66, 4 Nov 2026)
 FR.update({
     'Sort': 'Trier',

@@ -3430,8 +3430,8 @@ const HEARTBEAT_URL = (() => {
     if (!url || window.SNYPD_ACTIVATING || window.SNYPD_PLAN_PROMPT) return;
     const soloFirst = /\/\/(www\.)?vinted\.(co\.uk|com)\//.test(url);
     const sp = t => '<span>' + t + '</span>';
-    const solo = (cls) => '<a class="btn ' + cls + '" data-ffp="solo" href="/plans?checkout=solo">' + sp('Solo &euro;5.99/month') + '</a>';
-    const pass = (cls) => '<a class="btn ' + cls + '" data-ffp="pass" href="/plans?checkout=pass">' + sp('Hunt Pass &euro;3.99 once') + '</a>';
+    const solo = (cls) => '<a class="btn ' + cls + '" data-ffp="solo" href="/plans?checkout=solo&via=ffp">' + sp('Solo &euro;5.99/month') + '</a>';
+    const pass = (cls) => '<a class="btn ' + cls + '" data-ffp="pass" href="/plans?checkout=pass&via=ffp">' + sp('Hunt Pass &euro;3.99 once') + '</a>';
     box.setAttribute('data-lead', soloFirst ? 'solo' : 'pass');
     box.innerHTML = '<div class="trial-recap__k">' + sp('Keep this hunt running after the trial') + '</div>'
       + '<div class="trial-recap__t">' + sp(soloFirst
@@ -3496,8 +3496,8 @@ const HEARTBEAT_URL = (() => {
       + (showGap ? ' (' + sp('about') + ' <b>' + h(money(gap)) + '</b> ' + sp('under typical') + ')' : '') + '</div>'
       + (rc.busy ? '<div class="trial-recap__t">' + sp('With this many finds, Solo can alert you only for the cheapest quarter (Only the cheap ones).') + '</div>' : '')
       + '<div class="trial-recap__t">' + sp('SNYPD rated each find against these prices. Solo or a Hunt Pass keeps that price check on every find and in your alerts; Pro adds the weekly hunt report and the Market board.') + '</div>'
-      + '<div class="trial-recap__a"><a class="btn btn-prim" href="/plans?checkout=solo"><span>Keep it: Solo &euro;5.99/month</span></a>'
-      + '<a class="btn btn-ghost" href="/plans?checkout=pass"><span>Hunt Pass &euro;3.99 once</span></a></div>'
+      + '<div class="trial-recap__a"><a class="btn btn-prim" href="/plans?checkout=solo&via=recap"><span>Keep it: Solo &euro;5.99/month</span></a>'
+      + '<a class="btn btn-ghost" href="/plans?checkout=pass&via=recap"><span>Hunt Pass &euro;3.99 once</span></a></div>'
       // Referral (migration 085): one quiet line under the paid options, never above them.
       + '<div class="trial-recap__t"><a href="/account?src=trial#ref-card" style="color:var(--success);text-decoration:none">'
       + sp('Or invite a friend: you get 3 extra days of 24/7 when their hunt finds a listing.') + '</a></div>';
@@ -3561,7 +3561,7 @@ const HEARTBEAT_URL = (() => {
           : 'You picked ' + PLAN_NAMES[intent.plan] + ' at sign-up. Start it now and your hunt keeps running 24/7 when the trial ends.';
       if (a) {
         a.textContent = 'Start ' + PLAN_NAMES[intent.plan];
-        a.href = '/plans?checkout=' + intent.plan;
+        a.href = '/plans?checkout=' + intent.plan + '&via=intent';
         a.addEventListener('click', () => localStorage.removeItem('snypd_checkout_after_hunt'));
       }
       eliteBanner.style.display = '';
@@ -6994,8 +6994,8 @@ const HEARTBEAT_URL = (() => {
           if (!r.error && r.data && r.data[0]) url = String(r.data[0].vinted_url || '');
           const soloFirst = /\/\/(www\.)?vinted\.(co\.uk|com)\//.test(url);
           const spn = t => '<span>' + t + '</span>';
-          const solo = (cls) => '<a class="btn ' + cls + '" data-cpl="solo" href="/plans?checkout=solo">' + spn('Solo &euro;5.99/month') + '</a>';
-          const pass = (cls) => '<a class="btn ' + cls + '" data-cpl="pass" href="/plans?checkout=pass">' + spn('Hunt Pass &euro;3.99 once') + '</a>';
+          const solo = (cls) => '<a class="btn ' + cls + '" data-cpl="solo" href="/plans?checkout=solo&via=claim">' + spn('Solo &euro;5.99/month') + '</a>';
+          const pass = (cls) => '<a class="btn ' + cls + '" data-cpl="pass" href="/plans?checkout=pass&via=claim">' + spn('Hunt Pass &euro;3.99 once') + '</a>';
           planBox.setAttribute('data-lead', soloFirst ? 'solo' : 'pass');
           planBox.innerHTML = '<div style="font-size:13px;color:var(--text-primary)">' + spn('You found this one with SNYPD. Keep the next one coming.') + '</div>'
             + '<div style="font-size:12px;color:var(--text-muted)">' + spn(soloFirst
