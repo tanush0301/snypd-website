@@ -1317,7 +1317,7 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
    after joinedAt: three cards move below the feed; here the alerts card is compact on phones. */
 @media (max-width: 600px) {
   body[data-first-days] #alerts-setup-card { padding: 10px 12px; gap: 8px; }
-  body[data-first-days] #alerts-setup-card .elite-banner__text { display: none; }
+  body[data-first-days] #alerts-setup-card:not([data-kind="blocked"]) .elite-banner__text { display: none; }
 }
 body[data-first-days] #email-optin-card,
 body[data-first-days] #dc-join,
@@ -2259,9 +2259,10 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
 <div class="elite-banner" id="alerts-setup-card" style="display:none" aria-labelledby="alerts-setup-title">
   <div>
     <div class="elite-banner__title" id="alerts-setup-title">Finish setting up alerts on this device</div>
-    <div class="elite-banner__text">Get a push when your hunts find something, without keeping SNYPD open.</div>
+    <div class="elite-banner__text" id="alerts-setup-text">Get a push when your hunts find something, without keeping SNYPD open.</div>
   </div>
   <div class="controls" style="margin:0;flex-wrap:wrap"><button class="btn btn-prim" id="alerts-setup-resume" type="button">Set up alerts</button>
+  <button class="btn btn-ghost" id="alerts-setup-discord" type="button" hidden>Use Discord instead</button>
   <button class="btn btn-ghost" id="alerts-setup-later" type="button">Not now</button></div>
 </div>
 <!-- Marketing-email consent, asked once (19 Oct 2026). Shown only to accounts with no
@@ -2888,7 +2889,8 @@ const HEARTBEAT_URL = (() => {
       const readAlerts = () => {
         if (!window.SNYPD.alertsStatus) return;
         window.SNYPD.alertsStatus().then((s) => {
-          const al = s && AL[s.state];
+          // A closed browser question keeps the state "off"; it is recorded as its own outcome (12 Dec 2026).
+          const al = s && (s.state === 'off' && s.dismissed === true ? 'dismissed' : AL[s.state]);
           if (al && (tried || al === 'on')) t.track({ al });
         }).catch(() => {});
       };
@@ -4503,7 +4505,17 @@ const HEARTBEAT_URL = (() => {
 
       const setupCard = document.getElementById('alerts-setup-card');
       const resumeSetup = document.getElementById('alerts-setup-resume');
-      if (resumeSetup) resumeSetup.addEventListener('click', window.SNYPD.showAlertsStep);
+      // Blocked case (12 Dec 2026): the button retries alerts directly. If the browser still blocks, the card says so.
+      let blockedRetryFailed = false;
+      if (resumeSetup) resumeSetup.addEventListener('click', async () => {
+        if (!setupCard || setupCard.dataset.kind !== 'blocked') { window.SNYPD.showAlertsStep(); return; }
+        resumeSetup.disabled = true;
+        let res = null;
+        try { if (typeof window.SNYPD.enableAlerts === 'function') res = await window.SNYPD.enableAlerts(); } catch (e) { console.error('SNYPD: blocked retry failed', e); }
+        resumeSetup.disabled = false;
+        blockedRetryFailed = !(res && res.ok);
+        paintAlertSetup().catch(console.error);
+      });
       const SNOOZE_KEY = 'snypd_alerts_card_snooze';
       function cardSnoozed() { try { return Number(localStorage.getItem(SNOOZE_KEY) || 0) > Date.now(); } catch (e) { return false; } }
       const laterSetup = document.getElementById('alerts-setup-later');
@@ -4520,8 +4532,39 @@ const HEARTBEAT_URL = (() => {
         if (version !== paintVersion) return;
         // Only states the user can act on here; blocked = the chip, on = nothing, a browser without push = its own note.
         const actionable = status.state === 'off' || status.state === 'error' || status.state === 'ios-install';
-        setupCard.style.display = (actionable && !cardSnoozed() && !noChannelShown) ? '' : 'none';
+        // Blocked by the browser (12 Dec 2026): the chip alone left these users with no way forward. The card
+        // now gives the steps to re-allow and offers Discord. Hidden when Discord is already connected; if that
+        // lookup fails the card still shows, without the Discord button.
+        const blocked = status.state === 'denied';
+        const titleEl = document.getElementById('alerts-setup-title'), textEl = document.getElementById('alerts-setup-text');
+        const discordBtn = document.getElementById('alerts-setup-discord');
+        let showBlocked = false, offerDiscord = false;
+        if (blocked && !cardSnoozed() && !noChannelShown) {
+          showBlocked = true;
+          try {
+            const dc = await sb.from('discord_links').select('enabled').maybeSingle();
+            if (version !== paintVersion) return;
+            if (dc && !dc.error) {
+              if (dc.data && dc.data.enabled) showBlocked = false; else offerDiscord = true;
+            }
+          } catch (e) { console.error('SNYPD: alerts card Discord check failed', e); }
+        }
+        if (titleEl) titleEl.textContent = blocked ? 'Notifications are blocked in this browser' : 'Finish setting up alerts on this device';
+        if (textEl) textEl.textContent = blocked
+          ? (blockedRetryFailed ? 'Still blocked. ' : 'Your browser will not ask again. ') + 'Open the site settings from the icon next to the address bar, set Notifications to Allow, then press the button.' + (offerDiscord ? ' Or get your alerts in Discord instead.' : '')
+          : 'Get a push when your hunts find something, without keeping SNYPD open.';
+        if (resumeSetup) resumeSetup.textContent = blocked ? 'I allowed them' : 'Set up alerts';
+        if (discordBtn) discordBtn.hidden = !(blocked && offerDiscord);
+        setupCard.dataset.kind = blocked ? 'blocked' : 'setup';
+        setupCard.style.display = (((actionable && !cardSnoozed() && !noChannelShown)) || showBlocked) ? '' : 'none';
       }
+      const setupDiscord = document.getElementById('alerts-setup-discord');
+      if (setupDiscord) setupDiscord.addEventListener('click', () => {
+        const tab = document.querySelector('[data-view="profile"]'); if (tab) tab.click();
+        const b = document.getElementById('prof-discord-btn'); if (b && !b.disabled) b.click();
+        try { document.getElementById('prof-discord-row').scrollIntoView({ block: 'center' }); } catch (e) {}
+      });
+      window.addEventListener('snypd:discord-changed', () => { paintAlertSetup().catch(console.error); });
       window.addEventListener('snypd:alerts-changed', () => { paintAlertSetup().catch(console.error); });
       window.addEventListener('snypd:hunts-changed', () => {
         // The event also fires for pause/delete, so recheck rather than assume
@@ -4852,6 +4895,23 @@ const HEARTBEAT_URL = (() => {
               resultEl.style.display = 'block';
             }
             enableBtn.textContent = 'Show the steps again';
+            return;
+          }
+
+          // Blocked by the browser (12 Dec 2026): it will not ask again, so a bare "Try again" can only fail.
+          // Say how to re-allow, name the retry for what it needs, and put Discord forward when it can be used.
+          if (res && res.state === 'denied') {
+            const dRow = document.getElementById('wiz-discord-row'), dBtn = document.getElementById('wiz-discord-btn');
+            const discordOk = !!dRow && dRow.style.display !== 'none' && !!dBtn && !dBtn.hidden;
+            if (resultEl) {
+              resultEl.textContent = 'Your browser has blocked notifications for snypd.store, so it will not ask again. '
+                + 'To allow them, open the site settings from the icon next to the address bar, set Notifications to Allow, then tap the button below.'
+                + (discordOk ? ' Or get your alerts in Discord instead.' : '')
+                + ' Your hunt keeps running in the meantime.';
+              resultEl.style.display = 'block';
+            }
+            if (discordOk) dBtn.className = 'btn btn-prim';
+            enableBtn.textContent = 'I allowed them, try again';
             return;
           }
 
@@ -9143,6 +9203,14 @@ const HEARTBEAT_URL = (() => {
     show('Working...', true);
     try {
       var perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (perm === 'default') {
+        // The browser's question was closed without an answer (12 Dec 2026): nothing is blocked and the
+        // browser will ask again, so this stays "off" and is only flagged as dismissed for the wizard and the record.
+        show('Enable alerts', false);
+        say('The browser question was closed, so alerts are still off. Press the button again and choose Allow.');
+        setPushState({ ready: true, state: 'off', message: '', dismissed: true });
+        return { ok: false, state: 'dismissed', message: 'The browser question was closed, so alerts are still off. Tap Try again and choose Allow.' };
+      }
       if (perm !== 'granted') {
         show('Enable alerts', false);
         say('Notifications are blocked for this site. Turn them back on in your '
@@ -9389,7 +9457,7 @@ const HEARTBEAT_URL = (() => {
   // real subscription.
   window.SNYPD.alertsStatus = async function () {
     try { await initPromise; } catch (e) { /* already recorded in pushState */ }
-    return { ready: pushState.ready, state: pushState.state, message: pushState.message };
+    return { ready: pushState.ready, state: pushState.state, message: pushState.message, dismissed: pushState.dismissed === true };
   };
   // init() can announce its state before alertsStatus (just above) exists: an iPhone without the Home Screen app
   // and browsers without push return early. Announce once more when the start-up check is done, so the alerts
@@ -9417,7 +9485,11 @@ const HEARTBEAT_URL = (() => {
         setPushState({ ready: false, state: 'error', message: 'Could not reach the alert service. Try again shortly.' });
       });
       await initPromise;
-      if (pushState.ready && pushState.state !== 'on') {
+      // Already allowed in the browser settings (12 Dec 2026): no question will open, so there is no
+      // activation to lose and the subscription can be made in this same tap.
+      var allowedNow = false;
+      try { allowedNow = Notification.permission === 'granted'; } catch (e) { allowedNow = false; }
+      if (pushState.ready && pushState.state !== 'on' && !allowedNow) {
         return { ok: false, state: 'off', message: 'Alerts are ready to set up. Tap Try again to allow notifications.' };
       }
     }

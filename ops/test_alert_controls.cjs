@@ -125,7 +125,7 @@ async function xpUnit() {
   page = await open('plan=elite&pr=1', 'denied');
   s = await read(page);
   eq([s.state, s.card, s.chip, s.chipText, s.chipHref, s.test, s.notify, s.guide, s.note],
-    ['denied', false, true, 'Alerts blocked: how to fix', '/vinted-alerts-on-your-phone', false, false, false, ''], 'denied: one chip linking to the guide');
+    ['denied', true, true, 'Alerts blocked: how to fix', '/vinted-alerts-on-your-phone', false, false, false, ''], 'denied: the chip linking to the guide, plus the card with the steps (12 Dec 2026; details in test_alerts_refused.cjs)');
   await page.close();
 
   // ---- 3. alerts on: chip; Test this device until a test succeeded here, then only in Profile

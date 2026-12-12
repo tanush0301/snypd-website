@@ -20,6 +20,8 @@ select fs->>'dev' as first_device,
        count(*) filter (where (fs->>'al_try')::int >= 1) as tapped_turn_on,
        count(*) filter (where fs->>'al1' = 'ios') as shown_home_screen_text,
        count(*) filter (where fs->>'al1' = 'denied') as refused_permission,
+       -- 12 Dec 2026: the browser's question closed without an answer (before this date it was counted as denied)
+       count(*) filter (where fs->>'al1' = 'dismissed') as closed_browser_question,
        count(*) filter (where fs ? 'app') as opened_installed_app,
        count(*) filter (where fs->>'al' = 'on') as alerts_on,
        count(*) filter (where fs->>'later' = '1' and coalesce(fs->>'al', '') <> 'on') as later_and_still_off

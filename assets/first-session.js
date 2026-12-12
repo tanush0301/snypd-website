@@ -18,7 +18,8 @@
  *   wz highest wizard step seen: 1 words, 2 alert style, 3 alerts
  *   src where the first hunt was saved: 'quick' (wizard form) or 'sheet' (Filters) | max 1/0 | min none/def/own
  *   werr times step 1 refused the form (for example minimum above maximum) | hw times the words warning showed
- *   al latest alerts result: on | denied | ios (shown the Home Screen text) | unsup | err ; stays 'on' once on
+ *   al latest alerts result: on | denied | dismissed (browser question closed, nothing blocked; from 12 Dec 2026)
+ *   | ios (shown the Home Screen text) | unsup | err ; stays 'on' once on
  *   al1 first result | al_try taps on "Turn on alerts" | later 1 = tapped "Set this up later"
  *   al_on when alerts first came on | al_dev on which device
  *   card set-up card: shown < snooze < resume | vol broad/coach card: shown, or the last button (calm, apply, edit,
@@ -35,7 +36,8 @@
   var WINDOW_MS = 7 * 86400000;
   // The wizard's pre-filled minimum in each site's currency (dashboard.html FLOOR_BY_CURRENCY).
   var DEFAULT_FLOORS = [30, 25, 35, 130, 750, 350, 220, 12000, 150];
-  var AL = { on: 1, denied: 1, ios: 1, unsup: 1, err: 1 };
+  // dismissed (12 Dec 2026): the browser's question was closed without an answer; nothing is blocked.
+  var AL = { on: 1, denied: 1, dismissed: 1, ios: 1, unsup: 1, err: 1 };
   var CARD_RANK = { shown: 1, snooze: 2, resume: 3 };
   // iPhone Home Screen guide: the furthest step reached (shown < share sheet opened from the guide).
   var IG_RANK = { shown: 1, share: 2 };
