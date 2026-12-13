@@ -107,6 +107,78 @@ const IDS = ['stats-note', 'email-optin-card', 'fb-elite-card'];
     await ctx.close();
   }
 
+  // ---- 5. Shared slot for all five optional cards (12 Dec 2026): free account in its trial with a referral code
+  const IDS5 = ['stats-note', 'email-optin-card', 'fb-elite-card', 'ref-announce-card', 'dc-join'];
+  const shown5 = p => p.evaluate(ids => ids.filter(i => { const e = document.getElementById(i); return !!e && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }), IDS5);
+  const refSeen = p => p.evaluate(() => !!localStorage.getItem('snypd_ref_announce_v1'));
+  const Q5 = 'plan=free&trial=1&pr=1&refcode=1';
+  {
+    const { page, ctx } = await open(PHONE, Q5);
+    await wait(2500);                                   // the referral card's own 1.5 s delay and its code lookup
+    eq(await shown5(page), ['stats-note'], 'phone, five due: only the statistics note');
+    eq(await refSeen(page), false, 'the waiting referral card is not marked as seen');
+    eq(await page.$eval('#ref-announce-card', e => e.style.display), 'none', 'the waiting referral card is not switched on');
+    await page.click('#stats-note-ok'); await wait(300);
+    eq(await shown5(page), ['email-optin-card'], 'then only the email question');
+    eq(await refSeen(page), false, 'referral card still not marked as seen');
+    await page.click('#email-optin-no'); await wait(600);
+    eq(await shown5(page), ['fb-elite-card'], 'then only the feedback offer');
+    eq(await refSeen(page), false, 'referral card still not marked as seen behind the feedback offer');
+    await page.click('#fb-elite-no'); await wait(400);
+    eq(await shown5(page), ['ref-announce-card'], 'then only the referral announcement');
+    eq(await refSeen(page), true, 'the referral card is marked as seen once it is on screen');
+    await page.click('#ref-announce-close'); await wait(300);
+    eq(await shown5(page), ['dc-join'], 'then only the Discord invite');
+    await page.click('#dc-join-no'); await wait(300);
+    eq(await shown5(page), [], 'then none of the five');
+    await ctx.close();
+  }
+
+  // ---- 6. Phone, nothing ahead of it: the referral card shows at once, the Discord invite waits behind it
+  {
+    const { page, ctx } = await open(PHONE, Q5 + '&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false })));
+    await page.evaluate(() => { localStorage.setItem('snypd_stats_note_v1', '1'); localStorage.setItem('snypd_fb_elite_20261207', '1'); localStorage.removeItem('snypd_ref_announce_v1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#list .card', { timeout: 15000 });
+    await wait(5000);
+    eq(await shown5(page), ['ref-announce-card'], 'phone, nothing ahead: the referral announcement, Discord invite behind it');
+    eq(await refSeen(page), true, 'and it is marked as seen');
+    await ctx.close();
+  }
+
+  // ---- 6b. Phone, only two due: the Discord invite waits behind the statistics note alone, and behind the email question alone
+  {
+    const { page, ctx } = await open(PHONE, Q5 + '&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false })));
+    await page.evaluate(() => { localStorage.setItem('snypd_fb_elite_20261207', '1'); localStorage.setItem('snypd_ref_announce_v1', '1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#list .card', { timeout: 15000 });
+    await wait(4000);
+    eq(await shown5(page), ['stats-note'], 'phone, statistics note + Discord invite due: only the statistics note');
+    await page.click('#stats-note-ok'); await wait(300);
+    eq(await shown5(page), ['dc-join'], 'then the Discord invite');
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open(PHONE, Q5);
+    await page.evaluate(() => { localStorage.setItem('snypd_stats_note_v1', '1'); localStorage.setItem('snypd_fb_elite_20261207', '1'); localStorage.setItem('snypd_ref_announce_v1', '1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#list .card', { timeout: 15000 });
+    await wait(4000);
+    eq(await shown5(page), ['email-optin-card'], 'phone, email question + Discord invite due: only the email question');
+    await page.click('#email-optin-no'); await wait(600);
+    eq(await shown5(page), ['dc-join'], 'then the Discord invite');
+    await ctx.close();
+  }
+
+  // ---- 7. Desktop: all five shown at once, as before
+  {
+    const { page, ctx } = await open({ width: 1280, height: 900 }, Q5);
+    await wait(2500);
+    eq(await shown5(page), IDS5, 'desktop: all five shown as before');
+    eq(await refSeen(page), true, 'desktop: the referral card is marked as seen at once, as before');
+    await ctx.close();
+  }
+
   eq(errors, [], 'no page errors');
   await browser.close(); server.close();
   console.log('all ' + passed + ' one-notice checks pass');

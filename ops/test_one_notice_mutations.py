@@ -1,4 +1,4 @@
-"""Deliberate breaks of the one-notice-at-a-time rule: each must make ops/test_one_notice.cjs fail.
+"""Deliberate breaks of the one-optional-card-at-a-time rule on phones: each must make ops/test_one_notice.cjs fail.
 Run from the repo root: python ops/test_one_notice_mutations.py
 Edits dashboard.html in place and always restores it.
 """
@@ -12,22 +12,43 @@ src = raw.decode("utf-8")
 VIS = ':not([style*="display:none"]):not([style*="display: none"]))'
 STATS = "body:has(#stats-note" + VIS
 EMAIL = "body:has(#email-optin-card" + VIS
+FB = "body:has(#fb-elite-card" + VIS
+REF = "body:has(#ref-announce-card" + VIS
+LAST = REF + " #dc-join { display: none !important; }"
+MEDIA = "@media (max-width: 600px) {\n  " + STATS + " #email-optin-card,"
 
 MUTS = [
     ("statistics note does not hold back the email question",
      STATS + " #email-optin-card,", "body:has(#nope) #email-optin-card,"),
     ("statistics note does not hold back the feedback offer",
      STATS + " #fb-elite-card,", "body:has(#nope) #fb-elite-card,"),
+    ("statistics note does not hold back the Discord invite",
+     STATS + " #dc-join,", "body:has(#nope) #dc-join,"),
     ("email question does not hold back the feedback offer",
-     EMAIL + " #fb-elite-card { display: none !important; }", "body:has(#nope) #fb-elite-card { display: none !important; }"),
+     EMAIL + " #fb-elite-card,", "body:has(#nope) #fb-elite-card,"),
+    ("email question does not hold back the Discord invite",
+     EMAIL + " #dc-join,", "body:has(#nope) #dc-join,"),
+    ("feedback offer does not hold back the Discord invite",
+     FB + " #dc-join,", "body:has(#nope) #dc-join,"),
+    ("referral announcement does not hold back the Discord invite",
+     LAST, "body:has(#nope) #dc-join { display: none !important; }"),
     ("rule also applies on wide screens",
-     "@media (max-width: 600px) {\n  " + STATS + " #email-optin-card,",
-     "@media (max-width: 6000px) {\n  " + STATS + " #email-optin-card,"),
+     MEDIA, MEDIA.replace("600px", "6000px")),
     ("rule never applies",
-     "@media (max-width: 600px) {\n  " + STATS + " #email-optin-card,",
-     "@media (max-width: 60px) {\n  " + STATS + " #email-optin-card,"),
-    ("a held-back card stays hidden after the one before it is answered",
-     EMAIL + " #fb-elite-card { display: none !important; }", "body #fb-elite-card { display: none !important; }"),
+     MEDIA, MEDIA.replace("600px", "60px")),
+    ("a held-back card stays hidden after the ones before it are answered",
+     LAST, "body #dc-join { display: none !important; }"),
+    ("referral announcement does not wait on phones",
+     "if (!waiting()) show();", "if (true) show();"),
+    ("referral announcement never shows after waiting",
+     "const mo = new MutationObserver(() => { if (!waiting()) { mo.disconnect(); show(); } });",
+     "const mo = new MutationObserver(() => {});"),
+    ("referral announcement also waits on wide screens",
+     "!!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches) && ahead.some",
+     "ahead.some"),
+    ("referral announcement does not wait for the feedback offer",
+     "['stats-note', 'email-optin-card', 'fb-elite-card'].map(i => document.getElementById(i)).filter(Boolean)",
+     "['stats-note', 'email-optin-card'].map(i => document.getElementById(i)).filter(Boolean)"),
 ]
 
 

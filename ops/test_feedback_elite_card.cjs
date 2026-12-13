@@ -91,7 +91,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await ctx.close();
 
   // 6. Phone: no sideways scroll; French.
-  ({ page, ctx } = await open('plan=free', { width: 390, height: 664, isMobile: true, hasTouch: true }));
+  // Since 12 Dec 2026 a phone shows one optional card at a time (ops/test_one_notice.cjs covers the order):
+  // here the statistics note and the email question, which come before this card, are already answered.
+  ({ page, ctx } = await open('plan=free&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false })), { width: 390, height: 664, isMobile: true, hasTouch: true }));
+  await page.evaluate(() => { try { localStorage.setItem('snypd_stats_note_v1', '1'); } catch (e) {} });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await wait(8000);
+  await page.evaluate(() => document.querySelectorAll('#snypd-offer-pop, .snypd-offer-pop').forEach(e => e.remove()));
   s = await state(page);
   ok(s.shown && s.overflow <= 0, 'phone: card shown, no sideways scroll');
   await ctx.close();

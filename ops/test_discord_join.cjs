@@ -45,6 +45,10 @@ const KEY = 'snypd_dc_join_v1';
     const page = await browser.newPage();
     await page.setViewport(vp || { width: 390, height: 844 });
     page.on('pageerror', e => errors.push(q + ': ' + e.message));
+    // Since 12 Dec 2026 a phone shows one optional card at a time and the Discord invite is last in line
+    // (ops/test_one_notice.cjs covers the order). Here the cards ahead of it are already answered.
+    await page.evaluateOnNewDocument(() => { try { localStorage.setItem('snypd_stats_note_v1', '1'); localStorage.setItem('snypd_fb_elite_20261207', '1'); } catch (e) {} });
+    q += '&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false }));
     await page.goto(base + '/dashboard.html?' + q, { waitUntil: 'domcontentloaded' });
     await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
     await page.waitForSelector('#dc-join', { timeout: 10000 });

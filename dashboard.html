@@ -1316,11 +1316,19 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
 /* One notice at a time on phones (12 Dec 2026): the hunter-statistics note, the email question and the feedback
    offer were each added on their own and together pushed the first listing to 1054 px on an 844 px screen.
    On a phone only the first of them that is due is shown (statistics note, then email, then feedback); answering
-   it reveals the next. Each card's own logic is unchanged; wider screens are unchanged. */
+   it reveals the next. Each card's own logic is unchanged; wider screens are unchanged.
+   Extended the same day to the referral announcement and the Discord invite: with those a 40-day-old account's
+   first listing still started at 920 to 1289 px. Order: statistics note, email, feedback, referral, Discord.
+   The referral announcement marks itself as seen when it is switched on, so on phones its own logic waits for
+   the three cards before it (see referralAnnounceCard) instead of being switched on while hidden. */
 @media (max-width: 600px) {
   body:has(#stats-note:not([style*="display:none"]):not([style*="display: none"])) #email-optin-card,
   body:has(#stats-note:not([style*="display:none"]):not([style*="display: none"])) #fb-elite-card,
-  body:has(#email-optin-card:not([style*="display:none"]):not([style*="display: none"])) #fb-elite-card { display: none !important; }
+  body:has(#stats-note:not([style*="display:none"]):not([style*="display: none"])) #dc-join,
+  body:has(#email-optin-card:not([style*="display:none"]):not([style*="display: none"])) #fb-elite-card,
+  body:has(#email-optin-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join,
+  body:has(#fb-elite-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join,
+  body:has(#ref-announce-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join { display: none !important; }
 }
 /* First days (19 Nov 2026): a new account sees listings first. See the data-first-days block
    after joinedAt: three cards move below the feed; here the alerts card is compact on phones. */
@@ -7556,9 +7564,20 @@ const HEARTBEAT_URL = (() => {
         } catch (e) { /* share cancelled */ }
       });
       document.getElementById('ref-announce-close').addEventListener('click', done);
-      card.style.display = '';
-      try { localStorage.setItem('snypd_ref_announce_v1', String(Date.now())); } catch (e) {}
-      if (window.gtag) try { gtag('event', 'referral_shown', { src: 'announce' }); } catch (e) {} try { sb.rpc('referral_track', { p_event: 'shown', p_src: 'announce' }).then(() => {}, () => {}); } catch (e) {}
+      const show = () => {
+        card.style.display = '';
+        try { localStorage.setItem('snypd_ref_announce_v1', String(Date.now())); } catch (e) {}
+        if (window.gtag) try { gtag('event', 'referral_shown', { src: 'announce' }); } catch (e) {} try { sb.rpc('referral_track', { p_event: 'shown', p_src: 'announce' }).then(() => {}, () => {}); } catch (e) {}
+      };
+      // Phones (12 Dec 2026): one optional card at a time. While the statistics note, the email question or the
+      // feedback offer is up, this card is not switched on, so it is not marked as seen before anyone saw it.
+      const ahead = ['stats-note', 'email-optin-card', 'fb-elite-card'].map(i => document.getElementById(i)).filter(Boolean);
+      const waiting = () => !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches) && ahead.some(el => el.style.display !== 'none');
+      if (!waiting()) show();
+      else {
+        const mo = new MutationObserver(() => { if (!waiting()) { mo.disconnect(); show(); } });
+        ahead.forEach(el => mo.observe(el, { attributes: true, attributeFilter: ['style'] }));
+      }
     } catch (e) { /* referral is optional */ }
   })();
 
