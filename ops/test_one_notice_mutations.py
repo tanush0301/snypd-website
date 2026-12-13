@@ -49,6 +49,14 @@ MUTS = [
     ("referral announcement does not wait for the feedback offer",
      "['stats-note', 'email-optin-card', 'fb-elite-card'].map(i => document.getElementById(i)).filter(Boolean)",
      "['stats-note', 'email-optin-card'].map(i => document.getElementById(i)).filter(Boolean)"),
+    ("referral announcement does not wait for the email lookup",
+     "if (phone && window.SNYPD && window.SNYPD.emailCardDecided) {", "if (false) {"),
+    ("email card does not signal its decision",
+     "(window.SNYPD = window.SNYPD || {}).emailCardDecided = (async function emailOptinCard() {",
+     "(async function emailOptinCard() {"),
+    ("referral announcement waits for ever on a lookup that never answers",
+     "await Promise.race([window.SNYPD.emailCardDecided, new Promise(r => setTimeout(r, 6000))]);",
+     "await Promise.race([window.SNYPD.emailCardDecided, new Promise(() => {})]);"),
 ]
 
 

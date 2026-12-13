@@ -170,6 +170,38 @@ const IDS = ['stats-note', 'email-optin-card', 'fb-elite-card'];
     await ctx.close();
   }
 
+  // ---- 6c. Phone, slow email lookup (13 Dec 2026): the referral card waits for the email card's decision
+  {
+    const { page, ctx } = await open(PHONE, Q5 + '&slowuser=6000');
+    await page.evaluate(() => { localStorage.setItem('snypd_stats_note_v1', '1'); localStorage.setItem('snypd_fb_elite_20261207', '1'); localStorage.removeItem('snypd_ref_announce_v1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#list .card', { timeout: 15000 });
+    await wait(2500);                                   // past the referral card's own 1.5 s delay, before the lookup answers
+    ok(!(await shown5(page)).includes('ref-announce-card'), 'slow email lookup: the referral card is not shown while the lookup runs');
+    eq(await refSeen(page), false, 'slow email lookup: the referral card is not marked as seen while it waits');
+    await wait(6000);
+    eq(await shown5(page), ['email-optin-card'], 'slow email lookup: only the email question once the lookup answered');
+    eq(await refSeen(page), false, 'slow email lookup: referral card still not marked as seen behind the email question');
+    await page.click('#email-optin-no'); await wait(600);
+    eq(await shown5(page), ['ref-announce-card'], 'then the referral announcement');
+    eq(await refSeen(page), true, 'and now it is marked as seen');
+    await ctx.close();
+  }
+
+  // ---- 6d. Phone, email lookup that does not answer in time: the referral card gives up waiting after 6 s
+  {
+    const { page, ctx } = await open(PHONE, Q5 + '&slowuser=60000');
+    await page.evaluate(() => { localStorage.setItem('snypd_stats_note_v1', '1'); localStorage.setItem('snypd_fb_elite_20261207', '1'); localStorage.removeItem('snypd_ref_announce_v1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#list .card', { timeout: 15000 });
+    await wait(3000);
+    eq(await refSeen(page), false, 'unanswered lookup: the referral card first waits');
+    await wait(7500);
+    eq(await shown5(page), ['ref-announce-card'], 'unanswered lookup: the referral card shows after giving up waiting');
+    eq(await refSeen(page), true, 'unanswered lookup: and is marked as seen');
+    await ctx.close();
+  }
+
   // ---- 7. Desktop: all five shown at once, as before
   {
     const { page, ctx } = await open({ width: 1280, height: 900 }, Q5);

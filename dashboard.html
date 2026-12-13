@@ -2959,7 +2959,9 @@ const HEARTBEAT_URL = (() => {
   // Marketing-email consent card (19 Oct 2026). Either answer is saved to user_metadata,
   // so the card never returns; resend-contacts-sync (Supabase cron) mirrors it to Resend
   // hourly. The same wording/version is used by the sign-up checkbox and /account.
-  (async function emailOptinCard() {
+  // emailCardDecided (13 Dec 2026) settles when this card has decided to show or not, after its account lookup.
+  // On phones the referral announcement waits for it, so a slow lookup cannot put both cards up together.
+  (window.SNYPD = window.SNYPD || {}).emailCardDecided = (async function emailOptinCard() {
     const card = document.getElementById('email-optin-card');
     if (!card) return;
     const OPTIN_TEXT = 'v2 2026-10-19: Product updates, Vinted tips and occasional offers';
@@ -7573,6 +7575,12 @@ const HEARTBEAT_URL = (() => {
       // feedback offer is up, this card is not switched on, so it is not marked as seen before anyone saw it.
       const ahead = ['stats-note', 'email-optin-card', 'fb-elite-card'].map(i => document.getElementById(i)).filter(Boolean);
       const waiting = () => !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches) && ahead.some(el => el.style.display !== 'none');
+      // 13 Dec 2026: the email question switches on only after its account lookup. On phones wait for that
+      // decision first (at most 6 s, so a lookup that never answers cannot block this card for good).
+      const phone = !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
+      if (phone && window.SNYPD && window.SNYPD.emailCardDecided) {
+        try { await Promise.race([window.SNYPD.emailCardDecided, new Promise(r => setTimeout(r, 6000))]); } catch (e) {}
+      }
       if (!waiting()) show();
       else {
         const mo = new MutationObserver(() => { if (!waiting()) { mo.disconnect(); show(); } });

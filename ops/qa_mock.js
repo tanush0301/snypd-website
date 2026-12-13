@@ -585,7 +585,12 @@
       // ?meta=<json> seeds user_metadata (e.g. {} = no marketing choice yet). getUser reads the
       // live copy; updateUser merges like Supabase Auth and logs to window.__qa_auth_updates;
       // ?update_fail=1 makes updateUser return an error.
-      getUser: function () { return Promise.resolve({ data: { user: qaUser() }, error: null }); },
+      // ?slowuser=<ms> delays the answer (13 Dec 2026: the email card's lookup can be slower than the referral card's delay).
+      getUser: function () {
+        var slow = Number(params.get('slowuser')) || 0;
+        if (!slow) return Promise.resolve({ data: { user: qaUser() }, error: null });
+        return new Promise(function (r) { setTimeout(function () { r({ data: { user: qaUser() }, error: null }); }, slow); });
+      },
       updateUser: function (attrs) {
         window.__qa_auth_updates.push(JSON.parse(JSON.stringify(attrs)));
         if (params.get('update_fail') === '1') return Promise.resolve({ data: null, error: { message: 'QA mock: update failed' } });
