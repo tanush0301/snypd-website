@@ -1350,10 +1350,16 @@ body[data-first-days] #claim-hint { margin-top: 16px; }
   body[data-phone-first] #alerts-setup-card:not([data-kind="blocked"]) .elite-banner__text,
   body[data-phone-first] #elite-banner:not([data-offer]) > div > .elite-banner__text { display: none; }
 }
-body[data-phone-first] #email-optin-card,
-body[data-phone-first] #fb-elite-card,
-body[data-phone-first] #dc-join,
-body[data-phone-first] #claim-hint { margin-top: 16px; }
+body[data-feed-first] #email-optin-card,
+body[data-feed-first] #fb-elite-card,
+body[data-feed-first] #dc-join,
+body[data-feed-first] #claim-hint { margin-top: 16px; }
+/* Computer first screen (16 Dec 2026): on wide screens the statistics note is one row (text left, buttons right). */
+@media (min-width: 900px) {
+  body[data-feed-first] #stats-note { flex-wrap: nowrap; }
+  body[data-feed-first] #stats-note > div:first-child { flex: 1 1 0; min-width: 0; }
+  body[data-feed-first] #stats-note > .email-optin__actions { flex: none; flex-wrap: nowrap; }
+}
 /* First-session v2 (20 Nov 2026): one main button at a time. While the alerts set-up card is showing, the plans
    banner's own button is quiet (the card comes first in the page, so a sibling rule is enough). */
 /* First-session polish (21 Nov 2026): while the alerts set-up card shows, the old text-only iPhone notice is hidden
@@ -1736,6 +1742,7 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
     }
     /* Phone first screen (16 Dec 2026): on phones the button sits in the header row beside Stop (moved there by
        the data-phone-first block), so it no longer floats over texts and buttons. */
+    body[data-feed-first] .filter-pill { position: static; transform: none; padding: 0 18px; height: 38px; }
     body[data-phone-first] .filter-pill { position: static; transform: none; padding: 0 12px; height: 36px; font-size: 12px; }
     #filter-sheet-overlay { align-items: flex-end; justify-content: stretch; padding: 0; background: rgba(8,9,10,0.62); }
     .filter-sheet {
@@ -2879,8 +2886,10 @@ const HEARTBEAT_URL = (() => {
   // Phone first screen (16 Dec 2026): on a phone the feed started one to two screens down under stacked
   // notices. The optional cards and the claim hint sit below the feed (same elements, same behaviour).
   try {
-    if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
-      document.body.setAttribute('data-phone-first', '1');
+    if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) document.body.setAttribute('data-phone-first', '1');
+    // Computer first screen (16 Dec 2026): the same order on every screen width (data-feed-first).
+    {
+      document.body.setAttribute('data-feed-first', '1');
       const anchor = document.getElementById('msg');
       ['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {
         const el = document.getElementById(id);

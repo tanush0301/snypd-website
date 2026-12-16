@@ -125,15 +125,16 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.pillRight <= 320 && s.pillInControls, 'small phone: Filters button inside the screen (right ' + s.pillRight + ')');
   ok(s.hdH <= 110, 'small phone: header at most two lines: ' + s.hdH + ' px');
 
-  // 6. Wider screens are unchanged.
+  // 6. Wider screens: the phone-only parts stay off (compact cards, hidden status chip). Since the computer first
+  // screen change (16 Dec 2026, ops/test_desk_first.cjs) the card order and the Filters button follow the phone.
   p = await open('plan=free&trial=1&broad=1&joined=new&seedcalm=1', DESK);
   s = await state(p);
   ok(s.phone === null, 'desktop: phone layout off');
-  ok(s.pillPos === 'fixed' && !s.pillInControls, 'desktop: Filters button floats as before');
+  ok(s.pillPos === 'static' && s.pillInControls, 'desktop: Filters button sits in the header row');
   ok(s.statusChip, 'desktop: status chip shown');
   ok(s.bannerShown && s.bannerText, 'desktop: banner keeps its text');
   ok(s.alertsShown ? s.alertsText : true, 'desktop: alerts card keeps its text');
-  ok(!s.after.email && !s.after.hint, 'desktop: email question and claim hint stay before the feed');
+  ok(s.after.email && s.after.hint, 'desktop: email question and claim hint sit after the feed');
   ok(s.overflow <= 0, 'desktop: no sideways scroll');
 
   ok(errors.length === 0, 'no page errors: ' + errors.join(' | '));

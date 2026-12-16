@@ -106,11 +106,12 @@ const MOVED = ['email-optin-card', 'dc-join', 'claim-hint'];
   if (s.setupShown) ok(!s.setupTextShown, 'older account, phone: alerts card is compact');
   ok(s.overflow <= 0, 'older account, phone: no sideways scroll');
 
-  // 3b. Older account on a computer: nothing moves.
+  // 3b. Older account on a computer: since the computer first screen change (16 Dec 2026, ops/test_desk_first.cjs)
+  // the optional cards sit below the feed on every screen width; the alerts card keeps its text.
   s = await open('trial=1&broad=1', null, 'old-account-desktop.png');
   console.log('old desktop      ', brief(s));
   ok(s.flag === null, 'older account, desktop: not flagged');
-  MOVED.forEach(id => ok(s.cards[id].exists && !s.cards[id].afterList, id + ' stays above the feed for an older account on a computer'));
+  MOVED.forEach(id => ok(s.cards[id].exists && s.cards[id].afterList, id + ' sits after the feed for an older account on a computer'));
   if (s.setupShown) ok(s.setupTextShown, 'older account, desktop: alerts card keeps its second line');
 
   // 4. New account on a computer: cards move, the alerts card keeps its text.

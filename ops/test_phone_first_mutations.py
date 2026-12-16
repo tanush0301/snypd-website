@@ -11,16 +11,16 @@ src = open(os.path.join(root, "dashboard.html"), "rb").read().decode("utf-8")
 test = os.path.join(root, "ops", "test_phone_first.cjs")
 
 MUTANTS = [
-    ("phone layout never on", "window.matchMedia('(max-width: 600px)').matches) {\r\n      document.body.setAttribute('data-phone-first', '1');",
-     "false) {\r\n      document.body.setAttribute('data-phone-first', '1');"),
-    ("phone layout on every screen", "if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {\r\n      document.body.setAttribute('data-phone-first', '1');",
-     "if (true) {\r\n      document.body.setAttribute('data-phone-first', '1');"),
+    ("phone layout never on", "window.matchMedia('(max-width: 600px)').matches) document.body.setAttribute('data-phone-first', '1');",
+     "false) document.body.setAttribute('data-phone-first', '1');"),
+    ("phone layout on every screen", "if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) document.body.setAttribute('data-phone-first', '1');",
+     "if (true) document.body.setAttribute('data-phone-first', '1');"),
     ("cards not moved", "['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {", "[].forEach(id => {"),
     ("claim hint stays on top", "['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {", "['email-optin-card', 'fb-elite-card', 'dc-join'].forEach(id => {"),
     ("email question stays on top", "['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {", "['fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {"),
     ("statistics note moved too", "['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {", "['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint', 'stats-note'].forEach(id => {"),
     ("Filters button not moved", "if (pill && stopBtn && stopBtn.parentNode) stopBtn.parentNode.appendChild(pill);", ""),
-    ("Filters button still floats", "body[data-phone-first] .filter-pill { position: static; transform: none;", "body[data-phone-first] .filter-pill { transform: none;"),
+    # "Filters button still floats" moved to ops/test_desk_first_mutations.py: the every-width rule now sets it.
     ("status chip kept", "  body[data-phone-first] #dashboard-panel #status-chip { display: none !important; }", ""),
     # outside the phone-only style block, so it really applies on every screen
     ("status chip hidden on desktop too", "/* Phone first screen (16 Dec 2026): see the data-phone-first block after joinedAt. */",
