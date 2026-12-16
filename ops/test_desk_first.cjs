@@ -142,6 +142,40 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.offer === '1' && s.bannerShown && s.bannerText, 'offer banner keeps its text');
   ok(s.covered.length === 0 && s.overflow <= 0, 'offer: nothing covered, no sideways scroll');
 
+  // 6b. Shorter 72 h offer (16 Dec 2026), recent account (no statistics note): listings on a 720 px screen, the
+  // banner's button right of the text, the summary's plan buttons beside its price line. Same texts and links.
+  p = await open('plan=free&trial=ended&broad=1&seedcalm=1&joined=new', LAPTOP);
+  s = await state(p);
+  const o = await p.evaluate(() => {
+    const vis = e => !!e && e.getClientRects().length > 0;
+    const b = document.getElementById('elite-banner'), rc = document.getElementById('trial-recap');
+    const br = b.getBoundingClientRect();
+    const see = b.querySelector(':scope > a.btn'), sr = see.getBoundingClientRect();
+    const txt = b.querySelector(':scope > div > .elite-banner__text'), tr = txt.getBoundingClientRect();
+    const acts = rc.querySelector('.trial-recap__a'), ar = vis(acts) ? acts.getBoundingClientRect() : null;
+    const price = rc.querySelector('.trial-recap__p'), pr = vis(price) ? price.getBoundingClientRect() : null;
+    const links = Array.from(rc.querySelectorAll('.trial-recap__a a')).map(a => a.getAttribute('href'));
+    return { h: Math.round(br.height), seeShown: vis(see), seeHref: see.getAttribute('href'), seeRightOfText: sr.left >= tr.right - 1 || sr.left > br.left + br.width * 0.7,
+      seeInside: sr.right <= br.right && sr.bottom <= br.bottom + 1 && sr.top >= br.top - 1,
+      recapShown: vis(rc), actsBeside: !!(ar && pr) && ar.left >= pr.right - 1 && ar.top < pr.bottom + 60 && ar.bottom > pr.top - 60,
+      actsInside: !!ar && ar.right <= br.right && ar.bottom <= br.bottom, actsClearOfSee: !!ar && ar.right <= sr.left,
+      links, text: txt.textContent, refLine: /invite a friend/i.test(rc.textContent), typical: /Typical asking price/.test(rc.textContent) };
+  });
+  ok(s.statsShown === false, 'recent account in the offer window has no statistics note');
+  ok(s.firstTop !== null && s.firstTop <= 620 && s.firstTop < s.screen - 80, 'offer, recent account: first listing on a 720 px screen, got ' + s.firstTop);
+  ok(o.h <= 245, 'offer banner at most 245 px tall, got ' + o.h);
+  ok(o.seeShown && o.seeRightOfText && o.seeInside, 'See plans sits right of the offer text, inside the banner');
+  ok(o.seeHref === '/plans?promo=STAY50', 'See plans keeps the offer link: ' + o.seeHref);
+  ok(o.recapShown && o.typical && o.refLine, 'trial summary keeps its price line and the invite line');
+  ok(o.actsBeside && o.actsInside && o.actsClearOfSee, 'plan buttons sit beside the price line, inside the banner, clear of See plans');
+  ok(o.links.join(' ') === '/plans?checkout=solo&via=recap /plans?checkout=pass&via=recap', 'plan buttons keep their links: ' + o.links.join(' '));
+  ok(/STAY50/.test(o.text) && /2\.99/.test(o.text) && /3\.99/.test(o.text), 'offer text keeps the prices and the code');
+  ok(s.covered.length === 0 && s.overflow <= 0, 'offer, recent account: nothing covered, no sideways scroll');
+  // tablet width: the offer may stack, nothing overflows
+  p = await open('plan=free&trial=ended&broad=1&seedcalm=1&joined=new', TABLET);
+  s = await state(p);
+  ok(s.bannerShown && s.bannerText && s.overflow <= 0, 'offer on a tablet: text kept, no sideways scroll (overflow ' + s.overflow + ')');
+
   // 7. Tablet width: the statistics note may wrap, nothing overflows.
   p = await open('plan=free&trial=old&broad=1&seedcalm=1', TABLET);
   s = await state(p);

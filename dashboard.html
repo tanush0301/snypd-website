@@ -1359,6 +1359,14 @@ body[data-feed-first] #claim-hint { margin-top: 16px; }
   body[data-feed-first] #stats-note { flex-wrap: nowrap; }
   body[data-feed-first] #stats-note > div:first-child { flex: 1 1 0; min-width: 0; }
   body[data-feed-first] #stats-note > .email-optin__actions { flex: none; flex-wrap: nowrap; }
+  /* Shorter 72 h offer (16 Dec 2026): the banner's button sits right of the text instead of under it, and the
+     trial summary's plan buttons sit beside its price lines. Same texts, same links. */
+  body[data-feed-first] #elite-banner[data-offer] { flex-wrap: nowrap; }
+  body[data-feed-first] #elite-banner[data-offer] > div:first-child { flex: 1 1 0; min-width: 0; }
+  body[data-feed-first] #elite-banner[data-offer] > a.btn { flex: none; }
+  body[data-feed-first] #elite-banner[data-offer] #trial-recap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  body[data-feed-first] #elite-banner[data-offer] #trial-recap > * { grid-column: 1; }
+  body[data-feed-first] #elite-banner[data-offer] #trial-recap > .trial-recap__a { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin-top: 0; flex-direction: column; flex-wrap: nowrap; }
 }
 /* First-session v2 (20 Nov 2026): one main button at a time. While the alerts set-up card is showing, the plans
    banner's own button is quiet (the card comes first in the page, so a sibling rule is enough). */

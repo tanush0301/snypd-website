@@ -30,6 +30,14 @@ MUTANTS = [
     # the phone-only rules also need the phone marker, so the break must use the every-width marker to bite
     ("alerts card compact on a computer", "/* Computer first screen (16 Dec 2026): on wide screens the statistics note is one row (text left, buttons right). */",
      "body[data-feed-first] #alerts-setup-card .elite-banner__text { display: none; }"),
+    # shorter 72 h offer
+    # the no-wrap rule and the text-block rule back each other up (either one alone keeps the button on the right),
+    # so the break removes the pair
+    ("offer: See plans wraps under the text", "  body[data-feed-first] #elite-banner[data-offer] { flex-wrap: nowrap; }\r\n  body[data-feed-first] #elite-banner[data-offer] > div:first-child { flex: 1 1 0; min-width: 0; }", ""),
+    ("offer: summary not a grid", "#trial-recap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }", "#trial-recap { display: block; }"),
+    ("offer: plan buttons under the price line", ".trial-recap__a { grid-column: 2; grid-row: 1 / span 6;", ".trial-recap__a { grid-column: 1;"),
+    ("offer: See plans loses the offer link", "      if (offerBtn) offerBtn.href = '/plans?promo=' + OFFER_CODE;", ""),
+    ("offer: Solo button loses its link", "href=\"/plans?checkout=solo&via=recap\"><span>Keep it: Solo", "href=\"/plans\"><span>Keep it: Solo"),
     ("plan banner compact on a computer", "/* Phone first screen (16 Dec 2026): see the data-phone-first block after joinedAt. */",
      "body[data-feed-first] #elite-banner > div > .elite-banner__text { display: none; }"),
 ]
