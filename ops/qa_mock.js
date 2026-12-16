@@ -762,8 +762,11 @@
       if (fwq === '404') return Promise.resolve(new Response('Not Found', { status: 404 }));
       if (fwq === 'error') return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
       if (fwq === 'retry') return Promise.resolve(new Response(JSON.stringify({ changed: false, tick: 0, retry: 60 }), { status: 200 }));
+      // ?fwh=<ms>: how long an unanswered wait is held (default 1500; the real server holds 25 s).
+      // ?fwt=old: a marker from a minute before the page opened already exists (first-find fix, 16 Dec 2026).
+      if (params.get('fwt') === 'old' && !window.__feedTick) window.__feedTick = Date.now() - 60000;
       return new Promise(function (resolve) {
-        var fwEnd = Date.now() + 1500;
+        var fwEnd = Date.now() + (parseInt(params.get('fwh') || '', 10) || 1500);
         (function fwPoll() {
           var tick = window.__feedTick || 0;
           if (tick > fwSince) return resolve(new Response(JSON.stringify({ changed: true, tick: tick }), { status: 200 }));
