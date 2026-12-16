@@ -1825,3 +1825,14 @@ for _k, _v in {
         'Tu as trouvé celle-ci avec SNYPD. Reçois aussi la prochaine.',
 }.items():
     FR.setdefault(_k, _v)
+
+# ===== First-minute fixes (16 Dec 2026): wait text of an empty feed, Free banner after the trial.
+for _k, _v in {
+    'Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.':
+        'Vérification de Vinted en cours. La première vérification prend quelques secondes' + NB + '; les nouvelles annonces s’affichent ici dès leur mise en ligne.',
+    'Free checks only while this page is open':
+        'Free ne vérifie que lorsque cette page est ouverte',
+    'Keep this tab open to get new listings. Solo keeps one search running 24/7 for €5.99/month, or €3.99 once for a 30-day Hunt Pass.':
+        'Garde cet onglet ouvert pour recevoir les nouvelles annonces. Solo garde une recherche active 24h/24 pour 5,99' + NB + '€/mois, ou le Pass 30 jours pour 3,99' + NB + '€ en une fois.',
+}.items():
+    FR.setdefault(_k, _v)

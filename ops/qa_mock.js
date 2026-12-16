@@ -133,8 +133,11 @@
         // ?trial=ending: 6 h left; ?trial=ended: ended 20 h ago (trial-end summary, Session 70).
         free_trial_started_at: params.get('trial') === '1' ? new Date(now - 86400000).toISOString()
           : params.get('trial') === 'ending' ? new Date(now - 66 * 3600000).toISOString()
+          : params.get('trial') === 'old' ? new Date(now - 10 * 86400000).toISOString()
           : params.get('trial') === 'ended' ? new Date(now - 92 * 3600000).toISOString() : null,
+        // ?trial=old: ended 7 days ago, past the 72 h offer (first-minute fix, 16 Dec 2026).
         trial_ends_at: params.get('trial') === '1' ? new Date(now + 2 * 86400000).toISOString()
+          : params.get('trial') === 'old' ? new Date(now - 7 * 86400000).toISOString()
           : params.get('trial') === 'ending' ? new Date(now + 6 * 3600000).toISOString()
           : params.get('trial') === 'ended' ? new Date(now - 20 * 3600000).toISOString() : null,
         is_founding_member: true,
@@ -810,6 +813,9 @@
     if (u.indexOf('/api/v1/hunt-examples') !== -1) {
       window.__exRequests = (window.__exRequests || []).concat([{ auth: ((opts && opts.headers) || {}).Authorization || null }]);
       var exq = params.get('ex') || '3';
+      // ?ex=lateN: nothing for the first N requests, then three examples (first-minute fix, 16 Dec 2026).
+      var exLate = /^late(\d+)$/.exec(exq);
+      if (exLate) exq = window.__exRequests.length > Number(exLate[1]) ? '3' : '0';
       if (exq === 'error') return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
       var exNow = Math.floor(Date.now() / 1000);
       var exRow = function (i) { return { listing_id: 9000 + i, title: exq === 'html' ? '<img src=x onerror=window.__xss=1>Jumper' : 'Example jumper ' + i,

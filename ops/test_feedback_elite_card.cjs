@@ -57,7 +57,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   });
 
   // 1. Old account sees it, with the right link.
-  let { page, ctx } = await open('plan=free');
+  let { page, ctx } = await open('broad=1&plan=free');
   let s = await state(page);
   ok(s.shown, 'a 40-day-old account sees the card');
   ok(/1 week of Elite/.test(s.title), 'title names the reward');
@@ -68,12 +68,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   s = await state(page);
   ok(!s.shown && s.stored === '1', 'No thanks hides the card and remembers it');
   await page.close();
-  ({ page } = await open('plan=free', null, ctx));
+  ({ page } = await open('broad=1&plan=free', null, ctx));
   ok(!(await state(page)).shown, 'card stays hidden after a reload');
   await ctx.close();
 
   // 3. Tap on Join hides it too.
-  ({ page, ctx } = await open('plan=elite'));
+  ({ page, ctx } = await open('broad=1&plan=elite'));
   await page.evaluate(() => { document.getElementById('fb-elite-join').addEventListener('click', e => e.preventDefault()); });
   await page.click('#fb-elite-join'); await wait(600);
   s = await state(page);
@@ -81,19 +81,19 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await ctx.close();
 
   // 4. New account (1 hour old): not shown.
-  ({ page, ctx } = await open('plan=free&joined=fresh'));
+  ({ page, ctx } = await open('broad=1&plan=free&joined=fresh'));
   ok(!(await state(page)).shown, 'an account younger than 3 days does not see it');
   await ctx.close();
 
   // 5. After the end date: not shown.
-  ({ page, ctx } = await open('plan=free', null, null, Date.parse('2026-12-22T10:00:00Z')));
+  ({ page, ctx } = await open('broad=1&plan=free', null, null, Date.parse('2026-12-22T10:00:00Z')));
   ok(!(await state(page)).shown, 'not shown after 21 Dec 2026');
   await ctx.close();
 
   // 6. Phone: no sideways scroll; French.
   // Since 12 Dec 2026 a phone shows one optional card at a time (ops/test_one_notice.cjs covers the order):
   // here the statistics note and the email question, which come before this card, are already answered.
-  ({ page, ctx } = await open('plan=free&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false })), { width: 390, height: 664, isMobile: true, hasTouch: true }));
+  ({ page, ctx } = await open('broad=1&plan=free&meta=' + encodeURIComponent(JSON.stringify({ marketing_opt_in: false })), { width: 390, height: 664, isMobile: true, hasTouch: true }));
   await page.evaluate(() => { try { localStorage.setItem('snypd_stats_note_v1', '1'); } catch (e) {} });
   await page.reload({ waitUntil: 'domcontentloaded' });
   await wait(8000);
@@ -101,7 +101,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   s = await state(page);
   ok(s.shown && s.overflow <= 0, 'phone: card shown, no sideways scroll');
   await ctx.close();
-  ({ page, ctx } = await open('plan=free&lang=fr'));
+  ({ page, ctx } = await open('broad=1&plan=free&lang=fr'));
   await page.evaluate(() => { try { localStorage.setItem('snypd_lang', 'fr'); } catch (e) {} });
   await page.reload({ waitUntil: 'domcontentloaded' }); await wait(8000);
   s = await state(page);

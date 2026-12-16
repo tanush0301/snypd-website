@@ -1330,6 +1330,8 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
   body:has(#fb-elite-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join,
   body:has(#ref-announce-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join { display: none !important; }
 }
+/* First-minute fix (16 Dec 2026): no promotion above an empty feed. */
+body:has(#empty[style*="display: block"]) #fb-elite-card { display: none !important; }
 /* First days (19 Nov 2026): a new account sees listings first. See the data-first-days block
    after joinedAt: three cards move below the feed; here the alerts card is compact on phones. */
 @media (max-width: 600px) {
@@ -3354,8 +3356,8 @@ const HEARTBEAT_URL = (() => {
     const offerEnd = trialEnd + 3 * 864e5;
     // After the 72 h offer: say plainly that the hunt is paused in the background.
     if (Date.now() >= offerEnd && tTitle && tText) {
-      tTitle.textContent = 'Your hunt is paused in the background';
-      tText.textContent = 'Free only checks while this tab is open. Solo keeps one search running 24/7 for \u20ac5.99/month, or \u20ac3.99 once for a 30-day Hunt Pass.';
+      tTitle.textContent = 'Free checks only while this page is open';
+      tText.textContent = 'Keep this tab open to get new listings. Solo keeps one search running 24/7 for \u20ac5.99/month, or \u20ac3.99 once for a 30-day Hunt Pass.';
     }
     if (Date.now() >= trialEnd && Date.now() < offerEnd && tTitle && tText) {
       const fr = !!(window.SNYPD_I18N && SNYPD_I18N.lang === 'fr');
@@ -6406,7 +6408,8 @@ const HEARTBEAT_URL = (() => {
   // uploaded in the last 30 minutes, so a new account saw an empty feed. The backend returns
   // the newest older listings of the account's own searches; they are shown below the empty
   // message, marked as already on Vinted, without Claim, and never send an alert.
-  var exCache = null, exAt = 0, exBusy = false, exWanted = false, exPainted = '';
+  var exCache = null, exAt = 0, exBusy = false, exWanted = false, exPainted = '', exRetries = 0;
+  const EX_RETRY_MS = 8000, EX_RETRY_MAX = 4;
   const EX_REFRESH_MS = 60000;
   function exValid(r) {
     return !!r && (typeof r.listing_id === 'number' || typeof r.listing_id === 'string') && typeof r.uploaded_ts === 'number';
@@ -6471,6 +6474,13 @@ const HEARTBEAT_URL = (() => {
       } finally {
         exBusy = false;
         paintExamples();
+        // First-minute fix (16 Dec 2026): the server stores examples a few seconds after a search's
+        // first check, so an empty answer is asked again shortly, a few times, while the feed is empty.
+        if (Array.isArray(exCache) && exCache.length) exRetries = 0;
+        else if (exWanted && exRetries < EX_RETRY_MAX) {
+          exRetries++;
+          setTimeout(() => { if (exWanted) { exAt = 0; showExamples(); } }, EX_RETRY_MS);
+        }
       }
     })();
   }
@@ -6518,7 +6528,7 @@ const HEARTBEAT_URL = (() => {
       // exists, it's just older than DASHBOARD_MAX_AGE_MIN.
       msg = `Quiet right now — last match ${relativeMinutesAgo(lastMatchTs)} ago.`;
     } else {
-      msg = 'No results yet. Sniping is running…';
+      msg = 'Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.';
     }
     empty.innerHTML = EMPTY_ICON + msg;
     empty.style.display = 'block';
