@@ -1341,6 +1341,19 @@ body:has(#empty[style*="display: block"]) #fb-elite-card { display: none !import
 body[data-first-days] #email-optin-card,
 body[data-first-days] #dc-join,
 body[data-first-days] #claim-hint { margin-top: 16px; }
+/* Phone first screen (16 Dec 2026): see the data-phone-first block after joinedAt. */
+@media (max-width: 600px) {
+  /* The top bar already shows the status; without the duplicate chip, Details, Stop and Filters fit on one line. */
+  body[data-phone-first] #dashboard-panel #status-chip { display: none !important; }
+  body[data-phone-first] #alerts-setup-card,
+  body[data-phone-first] #elite-banner { padding: 10px 12px; gap: 8px; }
+  body[data-phone-first] #alerts-setup-card:not([data-kind="blocked"]) .elite-banner__text,
+  body[data-phone-first] #elite-banner:not([data-offer]) > div > .elite-banner__text { display: none; }
+}
+body[data-phone-first] #email-optin-card,
+body[data-phone-first] #fb-elite-card,
+body[data-phone-first] #dc-join,
+body[data-phone-first] #claim-hint { margin-top: 16px; }
 /* First-session v2 (20 Nov 2026): one main button at a time. While the alerts set-up card is showing, the plans
    banner's own button is quiet (the card comes first in the page, so a sibling rule is enough). */
 /* First-session polish (21 Nov 2026): while the alerts set-up card shows, the old text-only iPhone notice is hidden
@@ -1721,6 +1734,9 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
       border: 1px solid var(--border-hover); padding: 12px 24px;
       font-family: var(--font); cursor: pointer;
     }
+    /* Phone first screen (16 Dec 2026): on phones the button sits in the header row beside Stop (moved there by
+       the data-phone-first block), so it no longer floats over texts and buttons. */
+    body[data-phone-first] .filter-pill { position: static; transform: none; padding: 0 12px; height: 36px; font-size: 12px; }
     #filter-sheet-overlay { align-items: flex-end; justify-content: stretch; padding: 0; background: rgba(8,9,10,0.62); }
     .filter-sheet {
       width: 100%; max-width: 520px; margin: 0 auto;
@@ -2860,6 +2876,21 @@ const HEARTBEAT_URL = (() => {
       });
     }
   } catch (e) { console.warn('SNYPD: first-days layout skipped', e); }
+  // Phone first screen (16 Dec 2026): on a phone the feed started one to two screens down under stacked
+  // notices. The optional cards and the claim hint sit below the feed (same elements, same behaviour).
+  try {
+    if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
+      document.body.setAttribute('data-phone-first', '1');
+      const anchor = document.getElementById('msg');
+      ['email-optin-card', 'fb-elite-card', 'dc-join', 'claim-hint'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor);
+      });
+      // The Filters button joins the header row beside Stop instead of floating over the page.
+      const pill = document.getElementById('filter-pill'), stopBtn = document.getElementById('btn-stop');
+      if (pill && stopBtn && stopBtn.parentNode) stopBtn.parentNode.appendChild(pill);
+    }
+  } catch (e) { console.warn('SNYPD: phone layout skipped', e); }
   set('user-bar', `Logged in as ${email}`);
   // UI language (assets/i18n.js): a choice saved on the account follows the user to
   // other devices; flipping the switch saves it there before the page reloads.
@@ -3366,6 +3397,7 @@ const HEARTBEAT_URL = (() => {
         until = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(offerEnd));
       } catch (e) { until = new Date(offerEnd).toLocaleString(); }
       tTitle.textContent = 'Your trial ended: 50% off your first month';
+      eliteBanner.setAttribute('data-offer', '1');
       // Phase 1 (20 Oct 2026): Whop cannot widen an existing code (its API only toggles a code's status), so the
       // offer moves to a new 50%-first-month code covering Solo, Kickstart and Pro (OFFER_CODE). SNYPD50 stays
       // active for the links already sent. Solo's total is checked in Whop's checkout before release. The pass

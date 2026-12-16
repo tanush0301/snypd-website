@@ -100,9 +100,18 @@ const MOVED = ['email-optin-card', 'dc-join', 'claim-hint'];
   console.log('old phone        ', brief(s));
   ok(s.flag === null, 'older account is not flagged');
   ok(s.firstInList, 'older account: a feed listing is drawn');
-  MOVED.forEach(id => ok(s.cards[id].exists && !s.cards[id].afterList, id + ' stays above the feed for an older account'));
-  if (s.setupShown) ok(s.setupTextShown, 'older account: alerts card keeps its second line');
-  if (s.firstTop != null && MOVED.some(id => s.cards[id].shown)) ok(freshFirst < s.firstTop, 'new account sees its first listing higher (' + freshFirst + ' vs ' + s.firstTop + ')');
+  // Since the phone first screen change (16 Dec 2026, ops/test_phone_first.cjs) every account's optional cards sit
+  // below the feed on a phone and the alerts card is compact there; an older account is unchanged on wider screens.
+  MOVED.forEach(id => ok(s.cards[id].exists && s.cards[id].afterList, id + ' sits after the feed for an older account on a phone'));
+  if (s.setupShown) ok(!s.setupTextShown, 'older account, phone: alerts card is compact');
+  ok(s.overflow <= 0, 'older account, phone: no sideways scroll');
+
+  // 3b. Older account on a computer: nothing moves.
+  s = await open('trial=1&broad=1', null, 'old-account-desktop.png');
+  console.log('old desktop      ', brief(s));
+  ok(s.flag === null, 'older account, desktop: not flagged');
+  MOVED.forEach(id => ok(s.cards[id].exists && !s.cards[id].afterList, id + ' stays above the feed for an older account on a computer'));
+  if (s.setupShown) ok(s.setupTextShown, 'older account, desktop: alerts card keeps its second line');
 
   // 4. New account on a computer: cards move, the alerts card keeps its text.
   s = await open('joined=fresh&trial=1&broad=1', null, 'first-days-desktop.png');
