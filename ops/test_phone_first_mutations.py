@@ -22,7 +22,9 @@ MUTANTS = [
     ("Filters button not moved", "if (pill && stopBtn && stopBtn.parentNode) stopBtn.parentNode.appendChild(pill);", ""),
     ("Filters button still floats", "body[data-phone-first] .filter-pill { position: static; transform: none;", "body[data-phone-first] .filter-pill { transform: none;"),
     ("status chip kept", "  body[data-phone-first] #dashboard-panel #status-chip { display: none !important; }", ""),
-    ("status chip hidden on desktop too", "  body[data-phone-first] #dashboard-panel #status-chip { display: none !important; }", "  #dashboard-panel #status-chip { display: none !important; }"),
+    # outside the phone-only style block, so it really applies on every screen
+    ("status chip hidden on desktop too", "/* Phone first screen (16 Dec 2026): see the data-phone-first block after joinedAt. */",
+     "#dashboard-panel #status-chip { display: none !important; }"),
     ("alerts card keeps its second line", "  body[data-phone-first] #alerts-setup-card:not([data-kind=\"blocked\"]) .elite-banner__text,\r\n", ""),
     ("banner keeps its text", "  body[data-phone-first] #elite-banner:not([data-offer]) > div > .elite-banner__text { display: none; }", "  body[data-phone-first] #elite-banner-x > div > .elite-banner__text { display: none; }"),
     ("offer loses its text", "body[data-phone-first] #elite-banner:not([data-offer]) > div > .elite-banner__text", "body[data-phone-first] #elite-banner > div > .elite-banner__text"),
