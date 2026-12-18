@@ -8934,6 +8934,7 @@ const HEARTBEAT_URL = (() => {
 
   let adsTimer = null;
   let hbTimer  = null;
+  let dashboardRunId = 0;
 
   // If user clicks Stop, we respect it and won’t auto-start until Start is clicked again.
   let manualPaused = (localStorage.getItem('snypd_manual_paused') === 'true');
@@ -8993,14 +8994,17 @@ const HEARTBEAT_URL = (() => {
     if (manualPaused) return;
 
     running = true;
+    const runId = ++dashboardRunId;
     setStatus('running');
     btnStart.disabled = true;
     btnStart.textContent = 'Running…';
 
     await sendHeartbeat();
+    if (!running || runId !== dashboardRunId) return;
     hbTimer = setInterval(sendHeartbeat, 30000);
 
     await loadAds();
+    if (!running || runId !== dashboardRunId) return;
     // A hidden tab shows nothing, so it asks Supabase for nothing (each
     // request is a logged edge request, item 30); the heartbeat above keeps
     // running, and the visibilitychange handler below refreshes the feed the
@@ -9020,6 +9024,7 @@ const HEARTBEAT_URL = (() => {
     }
 
     running = false;
+    ++dashboardRunId;
     setStatus(statusLabel);
 
     if (hbTimer)  clearInterval(hbTimer);
