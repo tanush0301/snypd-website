@@ -126,9 +126,10 @@ async function show(data) {
 
 /* Notification tap (11 Nov 2026, website outreach/47; replaces the unfinished codex/iphone-notification-handoff).
  * Two bugs before: (1) with a SNYPD tab open, the tap only focused that tab and never opened the listing;
- * (2) on iPhone, a link opened BY CODE from a Home Screen app goes to Safari (logged out), never to the Vinted
- * app: iOS hands a universal link to the app only on a real user tap. So on iPhone/iPad the tap opens our own
- * /open-vinted page, whose big button is that real tap. Only https www.vinted.<tld>/items/<id> links are allowed;
+ * (2) iPhone/iPad were sent to our own /open-vinted page first, on the belief that iOS hands a universal link to
+ * the app only on a real user tap. Reversed 19 Dec 2026: on the founder's iPhone that page opened in the browser
+ * and its button stayed there, while the direct link used to open the Vinted app. Every device now opens the
+ * listing directly; /open-vinted is only the fallback. Only https www.vinted.<tld>/items/<id> links are allowed;
  * keep VINTED_RE in step with open-vinted.html. */
 const VINTED_RE = /^(www\.)?vinted\.(be|fr|nl|de|it|es|pt|at|lu|ie|co\.uk|com|pl|cz|sk|lt|lv|ee|fi|se|dk|hu|ro|hr|si|gr)$/;
 
@@ -145,12 +146,6 @@ function tapTarget(raw) {
     }
   } catch (e) {}
   return new URL(DEFAULT_URL, self.location.origin);
-}
-
-function isAppleMobile() {
-  const ua = String((self.navigator && self.navigator.userAgent) || '');
-  // iPadOS reports a Mac user agent; the service worker has no touch info, so "Mobile/" in it is the tell.
-  return /iPhone|iPad|iPod/.test(ua) || /Macintosh.*Mobile\//.test(ua);
 }
 
 async function openOwnPage(target) {
@@ -174,14 +169,10 @@ self.addEventListener('notificationclick', (event) => {
     event.waitUntil(openOwnPage(target));
     return;
   }
-  if (isAppleMobile()) {
-    const page = new URL('/open-vinted', self.location.origin);
-    page.hash = new URLSearchParams({ url: target.href, lang: data.lang === 'fr' ? 'fr' : 'en' }).toString();
-    event.waitUntil(openOwnPage(page));
-    return;
-  }
-  // Android/desktop: open the listing itself during the tap (Android hands vinted.* links to the app when it is
-  // installed); never stop at focusing a SNYPD tab. If that fails, the handoff page still offers the link.
+  // Every device (iPhone included since 19 Dec 2026): open the listing itself during the tap; iOS and Android hand
+  // vinted.* links to the Vinted app when it is installed. The 11 Nov iPhone detour via /open-vinted showed the
+  // page in the browser and its button stayed there (founder's iPhone, 19 Dec). Never stop at focusing a SNYPD tab.
+  // If opening fails, the handoff page still offers the link.
   event.waitUntil((async () => {
     try { if (self.clients.openWindow && await self.clients.openWindow(target.href)) return; } catch (e) {}
     const page = new URL('/open-vinted', self.location.origin);

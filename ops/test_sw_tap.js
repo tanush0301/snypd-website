@@ -63,8 +63,8 @@ function handoff(u) {
   const L = 'https://www.vinted.fr/items/7001234567-veste-carhartt';
   const find = { title: 'New find', body: '25.00 EUR - Veste', url: L, count: 1 };
 
-  // single find: the listing itself
-  for (const d of ['android', 'desktop']) {
+  // single find: the listing itself on every device (iPhone/iPad too since 19 Dec 2026)
+  for (const d of ['android', 'desktop', 'iphone', 'ipad']) {
     let r = await tap(find, d);
     check(d + ': opens the Vinted listing', r.opened.length === 1 && r.opened[0] === L, r);
     check(d + ': notification closed', r.closed);
@@ -74,14 +74,12 @@ function handoff(u) {
     const h = r.opened.length > 1 ? handoff(r.opened[1]) : {};
     check(d + ': if the listing cannot open, the hand-off page carries it', h.path === '/open-vinted' && h.url === L, r);
   }
-  // iPhone / iPad: hand-off page with the listing
+  // iPhone / iPad: a normal tap never shows the hand-off page (19 Dec 2026: it stayed in the browser)
   for (const d of ['iphone', 'ipad']) {
     let r = await tap(find, d);
-    let h = r.all.length === 1 ? handoff(r.all[0]) : {};
-    check(d + ': opens the hand-off page with the listing', h.path === '/open-vinted' && h.url === L, r);
+    check(d + ': no hand-off page on a normal tap', r.all.length === 1 && r.all[0].indexOf('/open-vinted') === -1, r);
     r = await tap(find, d, { openTab: true });
-    h = r.navigated.length === 1 ? handoff(r.navigated[0]) : {};
-    check(d + ': open app goes to the hand-off page', h.path === '/open-vinted' && h.url === L && r.opened.length === 0, r);
+    check(d + ': open SNYPD app is not sent to the hand-off page', r.navigated.length === 0 && r.opened[0] === L, r);
   }
   // every Vinted site the scraper stamps
   for (const tld of ['be', 'fr', 'nl', 'de', 'it', 'es', 'pt', 'at', 'lu', 'ie', 'co.uk', 'com', 'pl', 'cz', 'sk', 'lt',
