@@ -507,6 +507,23 @@ def cta(lang):
             '<a class="ct-btn ct-ghost" href="/plans">VOIR LES TARIFS</a></div></div>')
 
 
+DISCORD_DEALS = 'https://discord.gg/EBDkKgW89B'  # tracked invite "site-home" (homepage + bot pages)
+
+
+def discord_box(lang):
+    if lang == 'fr':
+        return ('<div class="lg-box"><p><strong>Des bonnes affaires Vinted, gratuitement, classées par marque.</strong> '
+                'Le Discord SNYPD publie des trouvailles de marque affichées sous le prix habituel de la même recherche, '
+                'environ 30 minutes après les utilisateurs SNYPD. Gratuit, sans compte SNYPD. '
+                'Ce sont des prix demandés, pas des prix de vente.</p>'
+                '<div class="ct-actions"><a class="ct-btn ct-ghost" href="%s" rel="noopener">REJOINDRE LE DISCORD</a></div></div>' % DISCORD_DEALS)
+    return ('<div class="lg-box"><p><strong>Free Vinted deals, sorted by brand.</strong> '
+            'The SNYPD Discord posts branded finds priced below what the same search usually shows, '
+            'about 30 minutes after SNYPD users get them. Free to join, no SNYPD account needed. '
+            'Prices are asking prices, not sold prices.</p>'
+            '<div class="ct-actions"><a class="ct-btn ct-ghost" href="%s" rel="noopener">JOIN THE DISCORD</a></div></div>' % DISCORD_DEALS)
+
+
 # ------------------------------------------------------------------ shared facts
 PLANS_ROWS = {
     'en': [['Free', '<span class="ct-num">@@price:free@@</span>', '@@searches:free@@', 'First @@trial_days@@ days, then only while your dashboard is open', 'No'],
@@ -905,6 +922,10 @@ def page_bot(lang):
   <p>An email address for your SNYPD account. No Vinted password and no Vinted login. A browser extension is not needed either. An optional <a href="https://chromewebstore.google.com/detail/midjfdncgmkfcfcapcnlkbalfaggmhil" rel="noopener">Chrome extension</a> sets up an alert for the Vinted search open in your tab, in one click, and reads only the address of that tab. SNYPD reads public listings with its own systems: the same search results anyone can open on Vinted without an account.</p>
   <p>Because SNYPD never signs in as you, nothing it does happens on your Vinted account. When you buy, you buy through Vinted like any other buyer.</p>
 </section>
+<section id="discord">
+  <h2>Free deals in the SNYPD Discord</h2>
+  {discord_box('en')}
+</section>
 <section id="faq">
   <h2>Questions</h2>
   {faq_html(faq)}
@@ -917,7 +938,7 @@ def page_bot(lang):
                     'SNYPD is a Vinted bot and monitor that watches your searches and sends a push alert when a matching listing appears. It never logs in, buys or messages for you.',
                     'VINTED BOT &amp; MONITOR', 'A Vinted bot and monitor that alerts you and never touches your account.',
                     'Most Vinted bots are sold on buying for you, which means acting as you. SNYPD does the other part of the job: it keeps watching your Vinted searches and tells you when something new matches, so you decide and buy on Vinted yourself.',
-                    [('answer', 'In one paragraph'), ('kinds', 'Three kinds of bot'), ('automation', 'Automation'), ('how', 'How it works'), ('speed', 'How fast'), ('pricing', 'What it costs'), ('account', 'Your Vinted account'), ('faq', 'Questions')],
+                    [('answer', 'In one paragraph'), ('kinds', 'Three kinds of bot'), ('automation', 'Automation'), ('how', 'How it works'), ('speed', 'How fast'), ('pricing', 'What it costs'), ('account', 'Your Vinted account'), ('discord', 'Free Discord'), ('faq', 'Questions')],
                     body, [faq_ld(faq)])
     faq = [
         ('Est-ce que SNYPD achète à ma place ?', 'Non. SNYPD trouve les nouvelles annonces et t’alerte. Tu ouvres l’annonce sur Vinted et tu achètes ou fais une offre toi-même, avec le paiement normal de Vinted.'),
@@ -985,6 +1006,10 @@ def page_bot(lang):
   <p>Une adresse e-mail pour ton compte SNYPD. Pas de mot de passe Vinted, pas de connexion Vinted. Aucune extension de navigateur n’est nécessaire non plus. Une <a href="https://chromewebstore.google.com/detail/midjfdncgmkfcfcapcnlkbalfaggmhil" rel="noopener">extension Chrome</a> facultative crée en un clic une alerte pour la recherche Vinted ouverte dans ton onglet, et ne lit que l’adresse de cet onglet. SNYPD lit les annonces publiques avec ses propres systèmes : les mêmes résultats de recherche que n’importe qui peut ouvrir sur Vinted sans compte.</p>
   <p>Comme SNYPD ne se connecte jamais à ta place, rien de ce qu’il fait ne se passe sur ton compte Vinted. Quand tu achètes, tu achètes sur Vinted comme n’importe quel acheteur.</p>
 </section>
+<section id="discord">
+  <h2>Des affaires gratuites sur le Discord SNYPD</h2>
+  {discord_box('fr')}
+</section>
 <section id="questions">
   <h2>Questions</h2>
   {faq_html(faq)}
@@ -997,7 +1022,7 @@ def page_bot(lang):
                 'SNYPD est un bot Vinted qui surveille tes recherches et t’envoie une alerte push quand une annonce correspond. Sans accès à ton compte, sans achat auto.',
                 'BOT VINTED', 'Un bot Vinted qui t’alerte, sans jamais toucher à ton compte.',
                 'La plupart des bots Vinted se vendent sur l’achat automatique, donc sur le fait d’agir à ta place. SNYPD fait l’autre partie du travail : il surveille tes recherches Vinted et te prévient quand un nouvel article correspond. Tu décides et tu achètes toi-même sur Vinted.',
-                [('resume', 'En un paragraphe'), ('types', 'Trois types de bot'), ('automatisation', 'Automatisation'), ('fonctionnement', 'Fonctionnement'), ('vitesse', 'Vitesse'), ('prix', 'Prix'), ('compte', 'Ton compte Vinted'), ('questions', 'Questions')],
+                [('resume', 'En un paragraphe'), ('types', 'Trois types de bot'), ('automatisation', 'Automatisation'), ('fonctionnement', 'Fonctionnement'), ('vitesse', 'Vitesse'), ('prix', 'Prix'), ('compte', 'Ton compte Vinted'), ('discord', 'Discord gratuit'), ('questions', 'Questions')],
                 body, [faq_ld(faq)])
 
 

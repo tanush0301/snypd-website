@@ -388,6 +388,7 @@
   .hw-rank { display: block; font-size: 12px; color: #00E5A0; margin-top: 2px; }
   .hw-open { display: block; font-size: 12px; color: #A6ADB1; margin-top: 5px; }
   .hw-cta { align-self: flex-start; }
+  .hp-dc-cta { align-self: flex-start; }
   @media (max-width: 699.98px) { .hw-vis { min-height: 0; } .hw-cta { display: none; } }
 
   /* Homepage v11: sample stock list */
@@ -400,6 +401,15 @@
   .hp-stk-row.head span:first-child { color: #6B7074; }
   .hp-stk-row .g { color: #00E5A0; }
   .hp-stk-row .m { color: #8B9094; }
+  .hp-dc-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, 2.6fr); gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1D1D20; align-items: center; font-variant-numeric: tabular-nums; }
+  .hp-dc-row:last-child { border-bottom: 0; }
+  .hp-dc-row span:first-child { color: #FFFFFF; }
+  .hp-dc-row .g { color: #00E5A0; }
+  .hp-dc-row .m { color: #8B9094; }
+  @media (max-width: 700px) {
+    .hp-dc-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 12px; font-size: 12px; }
+    .hp-dc-row .g { grid-column: 1 / -1; }
+  }
   .hp-stk-sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 16px; color: #8B9094; }
   .hp-stk-sum b { font-weight: 400; color: #00E5A0; }
   @media (max-width: 699.98px) {
@@ -754,7 +764,7 @@
         <li><b id="stat-accounts">940+</b> konton</li>
         <li><b id="stat-bought">433</b> köp noterade av användare med &ldquo;I bought it&rdquo; <span class="asof">(27 nov. 2026)</span></li>
         <li><b>~30 s</b> mellan kontrollerna (uppmätt median)</li>
-        <li><b id="stat-listings">19&nbsp;181&nbsp;774</b> annonser som matchade användarnas sökningar <span id="stat-listings-asof">Uppdaterad 11 dec. 2026</span></li>
+        <li><b id="stat-listings">19&nbsp;937&nbsp;784</b> annonser som matchade användarnas sökningar <span id="stat-listings-asof">Uppdaterad 19 dec. 2026</span></li>
         <li><b>0</b> Vinted-inloggningar: bara offentliga annonser</li>
       </ul>
     </div>
@@ -1017,6 +1027,23 @@
         </div>
       </div>
       <p class="hp-rs-foot">Dina siffror är de du själv skriver in. SNYPD läser inte ditt Vinted-konto.</p>
+    </div>
+  </div>
+
+  <div id="discord" class="hp-sec alt">
+    <div class="hp-wrap">
+      <div class="hp-head">
+        <span class="hp-eyebrow">GRATIS &middot; DISCORD</span>
+        <h2 class="hp-h2">Gratis Vinted-fynd, per märke.</h2>
+        <p class="hp-lead">Märkesfynd som är billigare än vad samma sökning brukar visa, upplagda i SNYPD:s Discord ungefär 30 minuter efter att SNYPD-användare har fått dem.</p>
+      </div>
+      <div class="hp-stk hp-dc" id="discord-sample" aria-hidden="true">
+        <div class="hp-stk-top"><span>#RALPH-LAUREN</span><b>EXEMPEL</b></div>
+        <div class="hp-dc-row"><span>Kabelstickad tröja Polo Ralph Lauren</span><span class="m">Mycket bra</span><span>14&nbsp;&euro;</span><span class="g">Billigare än 81% av veckans fynd</span></div>
+        <div class="hp-dc-row"><span>Carhartt Detroit jacket</span><span class="m">Bra</span><span>38&nbsp;&euro;</span><span class="g">Billigare än 77% av veckans fynd</span></div>
+      </div>
+      <a class="hp-btn hp-dc-cta" id="discord-cta" href="https://discord.gg/EBDkKgW89B" rel="noopener">GÅ MED I DISCORD</a>
+      <p class="hp-rs-foot">Gratis. Inget SNYPD-konto behövs. Begärda priser, inte försäljningspriser.</p>
     </div>
   </div>
 

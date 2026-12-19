@@ -84,14 +84,52 @@ const KEY = 'snypd_dc_join_v1';
   await page.evaluate(k => localStorage.removeItem(k), KEY);
   await page.close();
 
-  // 3. never outside a running trial
-  for (const q of ['plan=elite', 'plan=free', 'plan=free&trial=ended']) {
+  // 3. never on a paid plan
+  page = await open('plan=elite');
+  s = await state(page);
+  ok(!s.shown, 'plan=elite: card not shown');
+  ok(!s.stored, 'plan=elite: nothing remembered');
+  await page.close();
+
+  // 3b. Free account after the trial (19 Dec 2026): shown once, own wording, own invite, own key
+  const FREE_KEY = 'snypd_dc_free_v1';
+  const freeState = page => page.evaluate(k => ({ free: !!localStorage.getItem(k),
+    text: document.getElementById('dc-join-text').textContent.trim() }), FREE_KEY);
+  for (const q of ['plan=free', 'plan=free&trial=ended', 'plan=free&trial=old']) {
     page = await open(q);
     s = await state(page);
-    ok(!s.shown, q + ': card not shown');
-    ok(!s.stored, q + ': nothing remembered');
+    let f = await freeState(page);
+    ok(s.shown, q + ': card shown to a Free account after the trial');
+    eq(s.title, 'Free Vinted deals in the SNYPD Discord', q + ': Free wording in the title');
+    eq(s.href, 'https://discord.gg/h2j97GPckv', q + ': Free-account invite link');
+    eq([s.target, s.rel], ['_blank', 'noopener'], q + ': opens in a new tab, noopener');
+    ok(/about 30 minutes after SNYPD users/.test(f.text), q + ': states the 30-minute delay');
+    ok(!/sold price|instant|real-time|fastest/i.test(s.title + ' ' + f.text), q + ': no forbidden claim');
+    ok(!s.stored && !f.free, q + ': nothing remembered before a choice');
+    ok(s.sw <= s.vw, q + ': no sideways scroll at 390');
+    await page.click('#dc-join-no');
+    s = await state(page);
+    f = await freeState(page);
+    ok(!s.shown && f.free, q + ': Not now hides the card and remembers it under the Free key');
+    ok(!s.stored, q + ': the trial key is left alone');
+    await page.close();
+    page = await open(q);
+    s = await state(page);
+    ok(!s.shown, q + ': stays hidden on the next visit');
+    await page.evaluate(k => localStorage.removeItem(k), FREE_KEY);
     await page.close();
   }
+
+  // 3c. answering the trial card does not silence the Free card later, and the reverse
+  page = await open('plan=free&trial=1');
+  await page.evaluate(k => localStorage.setItem(k, '1'), FREE_KEY);
+  await page.close();
+  page = await open('plan=free&trial=1');
+  s = await state(page);
+  ok(s.shown, 'running trial: the Free key does not hide the trial card');
+  eq(s.href, 'https://discord.gg/zESz4DAtP3', 'running trial keeps its own invite');
+  await page.evaluate(k => localStorage.removeItem(k), FREE_KEY);
+  await page.close();
 
   // 4. Join: remembered too; desktop width
   page = await open('plan=free&trial=1', { width: 1440, height: 900 });

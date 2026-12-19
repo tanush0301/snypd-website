@@ -493,6 +493,22 @@
   } catch (e) {}
 })();
 
+/* Discord corner card (19 Dec 2026): loads /assets/discord-card.js, which holds the card itself
+   (closable, shown once after 8 s and 40% scroll, never while the cookie bar is open). Guide and
+   price pages only: not on a homepage, /plans, sign-up, login, account, dashboard, admin, start,
+   invite, legal or support pages, and not on the two bot pages that carry the Discord section. */
+(function () {
+  try {
+    var p = location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
+    if (/^(|index|fr|de|nl|it|es|pl|sv|(fr\/)?(index|start|support)|plans|signup|login|account|reset-password|dashboard|admin|invite|open-vinted|privacy|terms|cookies|affiliate|filters|404|vinted-bot|fr\/bot-vinted)$/.test(p)) return;
+    if (/^(account|dashboard|admin)\//.test(p)) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = '/assets/discord-card.js';
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
+
 /* Not about consent: keeps campaign tags (utm_*, e.g. from a Meta ad) and a Whop
    partner code (a=<Whop username>, from a partner's link) on links to other SNYPD
    pages, so the sign-up page can save them with the new account (assets/auth.js)

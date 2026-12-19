@@ -3364,14 +3364,26 @@ const HEARTBEAT_URL = (() => {
     if (okB) okB.addEventListener('click', done);
     if (prB) prB.addEventListener('click', () => { done(); const t = document.querySelector('[data-view="profile"]'); if (t) t.click(); });
   })();
-  // Discord invite: once per device, only while a free trial is running.
+  // Discord invite: once per device while a free trial is running; since 19 Dec 2026 also once per
+  // device for a Free account after the trial (own wording, own invite, own key snypd_dc_free_v1).
   (function dcJoinCard() {
     const card = document.getElementById('dc-join');
     if (!card) return;
-    let seen = false;
-    try { seen = !!localStorage.getItem('snypd_dc_join_v1'); } catch (e) {}
     const inTrial = effectivePlan === 'free' && profile.free_trial_started_at && trialEndMs(profile) > Date.now();
-    if (seen || !inTrial) return;
+    const freeAfter = effectivePlan === 'free' && !inTrial && !bonusActive(profile);
+    if (!inTrial && !freeAfter) return;
+    const DC_KEY = freeAfter ? 'snypd_dc_free_v1' : 'snypd_dc_join_v1';
+    let seen = false;
+    try { seen = !!localStorage.getItem(DC_KEY); } catch (e) {}
+    if (seen) return;
+    if (freeAfter) {
+      const put = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
+      const link = document.getElementById('dc-join-go');
+      if (link) link.setAttribute('href', 'https://discord.gg/h2j97GPckv');
+      put('dc-join-title', uiFr() ? 'Bonnes affaires Vinted gratuites sur le Discord SNYPD' : 'Free Vinted deals in the SNYPD Discord');
+      put('dc-join-text', uiFr() ? 'Le Discord SNYPD publie des trouvailles de marque affich\u00e9es sous le prix habituel de la m\u00eame recherche, environ 30 minutes apr\u00e8s les utilisateurs SNYPD. Gratuit.' : 'The SNYPD Discord posts branded finds priced below what the same search usually shows, about 30 minutes after SNYPD users get them. Free to join.');
+      if (uiFr()) { put('dc-join-go', 'Rejoindre le Discord'); put('dc-join-no', 'Pas maintenant'); }
+    } else
     if (uiFr()) {
       const set = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
       set('dc-join-title', 'Rejoins le Discord SNYPD');
@@ -3380,7 +3392,7 @@ const HEARTBEAT_URL = (() => {
       set('dc-join-no', 'Pas maintenant');
     }
     card.style.display = '';
-    const done = () => { try { localStorage.setItem('snypd_dc_join_v1', String(Date.now())); } catch (e) {} card.style.display = 'none'; };
+    const done = () => { try { localStorage.setItem(DC_KEY, String(Date.now())); } catch (e) {} card.style.display = 'none'; };
     const go = document.getElementById('dc-join-go');
     const no = document.getElementById('dc-join-no');
     if (go) go.addEventListener('click', done);

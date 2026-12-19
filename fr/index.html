@@ -388,6 +388,7 @@
   .hw-rank { display: block; font-size: 12px; color: #00E5A0; margin-top: 2px; }
   .hw-open { display: block; font-size: 12px; color: #A6ADB1; margin-top: 5px; }
   .hw-cta { align-self: flex-start; }
+  .hp-dc-cta { align-self: flex-start; }
   @media (max-width: 699.98px) { .hw-vis { min-height: 0; } .hw-cta { display: none; } }
 
   /* Homepage v11: sample stock list */
@@ -400,6 +401,15 @@
   .hp-stk-row.head span:first-child { color: #6B7074; }
   .hp-stk-row .g { color: #00E5A0; }
   .hp-stk-row .m { color: #8B9094; }
+  .hp-dc-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, 2.6fr); gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1D1D20; align-items: center; font-variant-numeric: tabular-nums; }
+  .hp-dc-row:last-child { border-bottom: 0; }
+  .hp-dc-row span:first-child { color: #FFFFFF; }
+  .hp-dc-row .g { color: #00E5A0; }
+  .hp-dc-row .m { color: #8B9094; }
+  @media (max-width: 700px) {
+    .hp-dc-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 12px; font-size: 12px; }
+    .hp-dc-row .g { grid-column: 1 / -1; }
+  }
   .hp-stk-sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 16px; color: #8B9094; }
   .hp-stk-sum b { font-weight: 400; color: #00E5A0; }
   @media (max-width: 699.98px) {
@@ -754,7 +764,7 @@
         <li><b id="stat-accounts">940+</b> comptes</li>
         <li><b id="stat-bought">433</b> achats not&eacute;s par les utilisateurs avec &laquo;&nbsp;Je l&rsquo;ai achet&eacute;&nbsp;&raquo; <span class="asof">(27 nov. 2026)</span></li>
         <li><b>~30 s</b> entre deux v&eacute;rifications (m&eacute;diane mesur&eacute;e)</li>
-        <li><b id="stat-listings">19&#8239;181&#8239;774</b> annonces correspondant aux recherches des utilisateurs <span id="stat-listings-asof">Au 11 d&eacute;c. 2026</span></li>
+        <li><b id="stat-listings">19&#8239;937&#8239;784</b> annonces correspondant aux recherches des utilisateurs <span id="stat-listings-asof">Au 19 d&eacute;c. 2026</span></li>
         <li><b>0</b> connexion &agrave; Vinted&nbsp;: annonces publiques uniquement</li>
       </ul>
     </div>
@@ -1017,6 +1027,23 @@
         </div>
       </div>
       <p class="hp-rs-foot">Tes chiffres sont ceux que tu saisis. SNYPD ne lit pas ton compte Vinted.</p>
+    </div>
+  </div>
+
+  <div id="discord" class="hp-sec alt">
+    <div class="hp-wrap">
+      <div class="hp-head">
+        <span class="hp-eyebrow">GRATUIT &middot; DISCORD</span>
+        <h2 class="hp-h2">Des bons plans Vinted gratuits, par marque.</h2>
+        <p class="hp-lead">Des trouvailles de marque moins ch&egrave;res que ce que la m&ecirc;me recherche affiche d&rsquo;habitude, publi&eacute;es sur le Discord SNYPD environ 30 minutes apr&egrave;s que les utilisateurs SNYPD les ont re&ccedil;ues.</p>
+      </div>
+      <div class="hp-stk hp-dc" id="discord-sample" aria-hidden="true">
+        <div class="hp-stk-top"><span>#RALPH-LAUREN</span><b>EXEMPLE</b></div>
+        <div class="hp-dc-row"><span>Pull torsad&eacute; Polo Ralph Lauren</span><span class="m">Tr&egrave;s bon &eacute;tat</span><span>14&nbsp;&euro;</span><span class="g">Moins cher que 81&nbsp;% des trouvailles de la semaine</span></div>
+        <div class="hp-dc-row"><span>Carhartt Detroit jacket</span><span class="m">Bon &eacute;tat</span><span>38&nbsp;&euro;</span><span class="g">Moins cher que 77&nbsp;% des trouvailles de la semaine</span></div>
+      </div>
+      <a class="hp-btn hp-dc-cta" id="discord-cta" href="https://discord.gg/EBDkKgW89B" rel="noopener">REJOINDRE LE DISCORD</a>
+      <p class="hp-rs-foot">Gratuit. Pas besoin de compte SNYPD. Prix demand&eacute;s, pas prix de vente.</p>
     </div>
   </div>
 
