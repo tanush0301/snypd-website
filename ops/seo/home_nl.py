@@ -273,7 +273,7 @@ T = {
     "Cheaper than 81% of this week's finds": 'Goedkoper dan 81% van de vondsten van deze week',
     "Cheaper than 77% of this week's finds": 'Goedkoper dan 77% van de vondsten van deze week',
     'JOIN THE DISCORD': 'WORD LID VAN DE DISCORD',
-    'Free to join. No SNYPD account needed. Asking prices, not sold prices.': 'Gratis. Geen SNYPD-account nodig. Vraagprijzen, geen verkoopprijzen.',
+    'Free to join. No SNYPD account needed. Asking prices only.': 'Gratis. Geen SNYPD-account nodig. Alleen vraagprijzen.',
     'QUESTIONS': 'VRAGEN',
     'Before you start.': 'Voor je begint.',
     'Does SNYPD touch my Vinted account?': 'Komt SNYPD aan mijn Vinted-account?',

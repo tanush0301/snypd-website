@@ -274,7 +274,7 @@ T = {
     "Cheaper than 81% of this week's finds": 'Meno caro dell&rsquo;81% degli annunci trovati questa settimana',
     "Cheaper than 77% of this week's finds": 'Meno caro del 77% degli annunci trovati questa settimana',
     'JOIN THE DISCORD': 'ENTRA NEL DISCORD',
-    'Free to join. No SNYPD account needed. Asking prices, not sold prices.': 'Gratis. Non serve un account SNYPD. Prezzi richiesti, non prezzi di vendita.',
+    'Free to join. No SNYPD account needed. Asking prices only.': 'Gratis. Non serve un account SNYPD. Solo prezzi richiesti.',
     'QUESTIONS': 'DOMANDE',
     'Before you start.': 'Prima di iniziare.',
     'Does SNYPD touch my Vinted account?': 'SNYPD tocca il mio account Vinted?',

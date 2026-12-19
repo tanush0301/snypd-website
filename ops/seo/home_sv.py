@@ -269,7 +269,7 @@ T = {
     "Cheaper than 81% of this week's finds": 'Billigare än 81% av veckans fynd',
     "Cheaper than 77% of this week's finds": 'Billigare än 77% av veckans fynd',
     'JOIN THE DISCORD': 'GÅ MED I DISCORD',
-    'Free to join. No SNYPD account needed. Asking prices, not sold prices.': 'Gratis. Inget SNYPD-konto behövs. Begärda priser, inte försäljningspriser.',
+    'Free to join. No SNYPD account needed. Asking prices only.': 'Gratis. Inget SNYPD-konto behövs. Endast begärda priser.',
     'QUESTIONS': 'FRÅGOR',
     'Before you start.': 'Innan du börjar.',
     'Does SNYPD touch my Vinted account?': 'Rör SNYPD mitt Vinted-konto?',
