@@ -31,7 +31,9 @@ async function tap(payload, device, opts) {
     clients: {
       claim() {},
       matchAll: async () => clientList,
-      openWindow: async (u) => { opened.push(u); if (opts.openFails && String(u).indexOf('https://www.snypd.store/') !== 0) throw new Error('blocked'); return {}; },
+      openWindow: async (u) => { opened.push(u); if (opts.openFails && String(u).indexOf('https://www.snypd.store/') !== 0) throw new Error('blocked');
+        // real browsers answer null for a page of another site, even when it opened
+        return (opts.openNull && String(u).indexOf('https://www.snypd.store/') !== 0) ? null : {}; },
     },
     registration: { showNotification: async (title, o) => { shown.push(o); } },
     navigator: { language: 'en-GB', userAgent: UA[device] },
@@ -63,8 +65,8 @@ function handoff(u) {
   const L = 'https://www.vinted.fr/items/7001234567-veste-carhartt';
   const find = { title: 'New find', body: '25.00 EUR - Veste', url: L, count: 1 };
 
-  // single find: the listing itself on every device (iPhone/iPad too since 19 Dec 2026)
-  for (const d of ['android', 'desktop', 'iphone', 'ipad']) {
+  // single find: the listing itself (Android, computer)
+  for (const d of ['android', 'desktop']) {
     let r = await tap(find, d);
     check(d + ': opens the Vinted listing', r.opened.length === 1 && r.opened[0] === L, r);
     check(d + ': notification closed', r.closed);
@@ -73,13 +75,21 @@ function handoff(u) {
     r = await tap(find, d, { openFails: true });
     const h = r.opened.length > 1 ? handoff(r.opened[1]) : {};
     check(d + ': if the listing cannot open, the hand-off page carries it', h.path === '/open-vinted' && h.url === L, r);
+    r = await tap(find, d, { openNull: true });
+    check(d + ': a null answer for the opened listing does not add a second screen', r.all.length === 1 && r.all[0] === L, r);
   }
-  // iPhone / iPad: a normal tap never shows the hand-off page (19 Dec 2026: it stayed in the browser)
+  // iPhone / iPad: exactly one screen, the hand-off page with the listing; the Vinted website is never opened by
+  // code (19 Dec 2026: that showed the website first and the hand-off page after it)
   for (const d of ['iphone', 'ipad']) {
     let r = await tap(find, d);
-    check(d + ': no hand-off page on a normal tap', r.all.length === 1 && r.all[0].indexOf('/open-vinted') === -1, r);
+    let h = r.all.length === 1 ? handoff(r.all[0]) : {};
+    check(d + ': opens only the hand-off page with the listing', h.path === '/open-vinted' && h.url === L, r);
+    check(d + ': never opens the Vinted website by code', r.all.every((u) => u.indexOf('https://www.snypd.store/') === 0), r);
     r = await tap(find, d, { openTab: true });
-    check(d + ': open SNYPD app is not sent to the hand-off page', r.navigated.length === 0 && r.opened[0] === L, r);
+    h = r.navigated.length === 1 ? handoff(r.navigated[0]) : {};
+    check(d + ': open app goes to the hand-off page', h.path === '/open-vinted' && h.url === L && r.opened.length === 0, r);
+    r = await tap(find, d, { openFails: true });
+    check(d + ': still one SNYPD screen when other sites cannot open', r.all.length === 1 && r.all[0].indexOf('https://www.snypd.store/open-vinted') === 0, r);
   }
   // every Vinted site the scraper stamps
   for (const tld of ['be', 'fr', 'nl', 'de', 'it', 'es', 'pt', 'at', 'lu', 'ie', 'co.uk', 'com', 'pl', 'cz', 'sk', 'lt',
