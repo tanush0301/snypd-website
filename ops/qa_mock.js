@@ -811,6 +811,23 @@
       else for (var oni = 1; oni <= Math.min(80, parseInt(onq, 10) || (onq === 'html' ? 1 : 0)); oni++) onRows.push(onRow(oni));
       return Promise.resolve(new Response(JSON.stringify({ items: onRows }), { status: 200 }));
     }
+    // Alert list (19 Dec 2026, GET /api/v1/alert-finds?id=<id>; the page asks only with ?alert=<id>). ?af=N = N finds
+    // (default 3), ?af=0 none, ?af=error = 503, ?af=bad = malformed items plus one good one, ?af=html = markup in a title.
+    if (u.indexOf('/api/v1/alert-finds') !== -1) {
+      var afId = null;
+      try { afId = new URL(u, location.href).searchParams.get('id'); } catch (e) {}
+      window.__afRequests = (window.__afRequests || []).concat([{ id: afId, auth: ((opts && opts.headers) || {}).Authorization || null }]);
+      var afq = params.get('af') || '3';
+      if (afq === 'error') return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
+      var afRow = function (i) { return { title: afq === 'html' ? '<img src=x onerror=window.__xss=1>Bag' : 'Alert bag ' + i,
+        price: String(20 + i) + '.00 EUR', brand: 'Longchamp', size: 'M', status: 'Good', image: '',
+        url: 'https://www.vinted.fr/items/' + (8000 + i) + '-alert-bag', r: 90 - i }; };
+      var afRows = [];
+      if (afq === 'bad') afRows = [null, 'x', { title: 'no link' }, { url: 5 }, { url: 'javascript:alert(1)' }, { url: 'https://evil.example/items/1-x' },
+        { url: 'https://www.vinted.fr/member/5' }, { url: '/items/77-relative' }, afRow(1)];
+      else for (var afi = 1; afi <= Math.min(20, parseInt(afq, 10) || (afq === 'html' ? 1 : 0)); afi++) afRows.push(afRow(afi));
+      return Promise.resolve(new Response(JSON.stringify({ items: afRows, ts: Math.floor(Date.now() / 1000) - 600 }), { status: 200 }));
+    }
     // Example listings under an empty feed (19 Nov 2026, GET /api/v1/hunt-examples). ?ex=N = N examples (default 3),
     // ?ex=0 none, ?ex=error = 503, ?ex=bad = malformed rows plus one good one, ?ex=html = markup in a title.
     if (u.indexOf('/api/v1/hunt-examples') !== -1) {

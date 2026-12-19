@@ -258,6 +258,11 @@ FR = {
     'The best finds from last night. Some may already be sold.': 'Les meilleures trouvailles de la nuit. Certaines sont peut-être déjà vendues.',
     "Last night's finds are no longer listed here. New finds appear below as they are posted.":
         'Les trouvailles de la nuit ne sont plus affichées ici. Les nouvelles annonces apparaissent ci-dessous dès leur mise en ligne.',
+    # alert list (tap on a push for 2+ finds, 19 Dec 2026)
+    'From this alert': 'Dans cette alerte',
+    'The finds from the alert you tapped. Some may already be sold.': 'Les trouvailles de l’alerte que tu as touchée. Certaines sont peut-être déjà vendues.',
+    'The finds from this alert are no longer listed here. New finds appear below as they are posted.':
+        'Les trouvailles de cette alerte ne sont plus affichées ici. Les nouvelles annonces apparaissent ci-dessous dès leur mise en ligne.',
     'A hunt is one saved Vinted search. SNYPD checks it about every 30 seconds to a minute and every new match lands here, newest first.':
         'Une recherche SNYPD, c’est une recherche Vinted enregistrée. SNYPD la vérifie environ toutes les 30 secondes à une minute et chaque nouvelle annonce arrive ici, la plus récente en premier.',
     'Add your first hunt': 'Ajoute ta première recherche',

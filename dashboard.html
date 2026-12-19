@@ -2493,6 +2493,16 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
 </div>
 <div id="overnight-list" class="list"></div>
 </div>
+<div id="alert-finds" style="display:none;scroll-margin-top:120px">
+<div style="margin:18px 0 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div>
+<div id="alert-finds-title" style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-primary)">From this alert</div>
+<div id="alert-finds-sub" class="muted" style="margin-top:6px;max-width:60ch">The finds from the alert you tapped. Some may already be sold.</div>
+</div>
+<button class="btn btn-ghost" type="button" id="alert-finds-hide">Hide</button>
+</div>
+<div id="alert-finds-list" class="list"></div>
+</div>
 <div class="empty" id="empty" style="display:none">No results yet. Press “Start Sniping Now”.</div>
 <div id="examples" style="display:none">
 <div style="margin:18px 0 10px">
@@ -8552,6 +8562,63 @@ const HEARTBEAT_URL = (() => {
     try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
   }
 
+  // Alert list (19 Dec 2026): a push for 2+ finds links here with ?alert=<id> (backend push.py _alert_keep).
+  // Its finds are read from the backend and shown above the feed, each a link the user taps (on iPhone that
+  // tap is what reaches the Vinted app). A push for one find never comes here. Any failure = the block stays hidden.
+  let alertFindsChecked = false;
+  async function noteAlertFinds() {
+    if (alertFindsChecked) return;
+    alertFindsChecked = true;
+    let id = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      id = q.get('alert') || '';
+      if (q.has('alert')) {
+        q.delete('alert');
+        const qs = q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e) { id = ''; }
+    if (!/^[A-Za-z0-9_-]{8,24}$/.test(id)) return;
+    const box = document.getElementById('alert-finds');
+    const lst = document.getElementById('alert-finds-list');
+    const sub = document.getElementById('alert-finds-sub');
+    const hide = document.getElementById('alert-finds-hide');
+    if (!box || !lst || !sub) return;
+    if (hide) hide.addEventListener('click', () => { box.style.display = 'none'; });
+    let items = null, sentAt = 0;
+    try {
+      const t = session && session.access_token;
+      if (!t) return;
+      const res = await fetch('https://api.snypd.store/api/v1/alert-finds?id=' + encodeURIComponent(id),
+        { headers: { Authorization: 'Bearer ' + t } });
+      if (!res.ok) return;
+      const j = await res.json();
+      items = (j && Array.isArray(j.items)) ? j.items : null;
+      sentAt = (j && typeof j.ts === 'number' && j.ts > 0) ? j.ts : 0;
+    } catch (e) {
+      console.warn('SNYPD: alert finds not loaded', e);
+      return;
+    }
+    if (!items) return;
+    const cards = [];
+    for (const it of items) {
+      if (!it || typeof it !== 'object' || typeof it.url !== 'string') continue;
+      const href = vintedListingUrl({ url: it.url });
+      if (!href || !/\/items\/[0-9]+/.test(href) || href.indexOf(it.url.split('?')[0]) !== 0) continue;
+      cards.push(Object.assign({}, it, { href, ts: sentAt }));
+      if (cards.length >= 5) break;
+    }
+    if (cards.length) {
+      lst.innerHTML = cards.map(overnightCardHTML).join('');
+    } else {
+      lst.innerHTML = '';
+      sub.textContent = 'The finds from this alert are no longer listed here. New finds appear below as they are posted.';
+    }
+    box.style.display = '';
+    try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+
   async function noteBroadHunt(feed) {
     const card = document.getElementById('broad-hunt');
     const text = document.getElementById('broad-hunt-text');
@@ -8719,6 +8786,7 @@ const HEARTBEAT_URL = (() => {
       hasActiveHunts = feed.huntCount > 0;
       feedEligibleCount = feed.eligibleCount;
       if (!overnightChecked) noteOvernight().catch(e => console.error('SNYPD: overnight list failed', e));
+      if (!alertFindsChecked) noteAlertFinds().catch(e => console.error('SNYPD: alert finds failed', e));
       if (!sellersLoaded) loadHiddenSellers();
       if (!floodChecked) await noteFloodOffer().catch(e => console.error('SNYPD: flood offer failed', e));
       if (!coachList) loadCoach().catch(e => console.error('SNYPD: hunt coach failed', e));

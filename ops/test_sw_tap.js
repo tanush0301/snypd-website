@@ -114,6 +114,15 @@ function handoff(u) {
   r = await tap(calm, 'android');
   check('calm summary opens the dashboard', r.all[0] === calm.url, r);
 
+  // alert for 2+ finds (19 Dec 2026, push.py _alert_keep): opens the dashboard with its list, never one listing
+  const group = { title: '3 new finds', body: '25.00 EUR - Veste & 2 more', url: 'https://www.snypd.store/dashboard?src=push&alert=AbCd_1234-xyZ', count: 3 };
+  for (const d of ['android', 'iphone', 'ipad', 'desktop']) {
+    r = await tap(group, d);
+    check(d + ': grouped alert opens the dashboard with its list', r.all.length === 1 && r.all[0] === group.url, r);
+    r = await tap(group, d, { openTab: true });
+    check(d + ': grouped alert navigates the open app to its list', r.navigated[0] === group.url && r.opened.length === 0, r);
+  }
+
   // daily alert limit notice for free accounts (push.py free cap, 11 Dec 2026): opens the plans page
   const cap = { title: 'Daily alert limit reached', body: 'Free sends up to 20 alerts a day. More alerts tomorrow. Paid plans have no daily limit.',
     url: 'https://www.snypd.store/plans?src=push&cap=1' };
