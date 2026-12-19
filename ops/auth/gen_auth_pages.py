@@ -27,8 +27,8 @@ PAGES = {
                   # queries that the homepage answers better. Not in the sitemap.
                   index=False),
     'signup': dict(file='signup.html', title='Sign up free - SNYPD Vinted Monitor',
-                   desc='Create a free SNYPD account: one Vinted search free with no time limit, 24/7 for the first '
-                        '%d days. Get a push alert when a new Vinted listing matches your filters.' % plans.TRIAL_DAYS,
+                   desc='Create a free SNYPD account: one Vinted search free, checked 24/7 for the first '
+                        '%d days. Get a push alert when a new listing matches your filters.' % plans.TRIAL_DAYS,
                    index=True),
     'reset': dict(file='reset-password.html', title='Set a new password - SNYPD',
                   desc='Set a new password for your SNYPD account.', index=False),

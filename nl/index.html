@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNYPD - Vinted bot en monitor: melding bij nieuwe artikelen</title>
-<meta name="description" content="Vinted bot en monitor voor resellers: SNYPD houdt je zoekopdrachten in de gaten en meldt het zodra een nieuw artikel past. Geen autobuy, geen Vinted-login nodig. Gratis plan.">
+<meta name="description" content="Krijg een pushmelding zodra een nieuw Vinted-artikel bij je zoekopdracht past, ongeveer elke 30 seconden tot een minuut. Geen Vinted-login. Gratis starten.">
 <link rel="canonical" href="https://www.snypd.store/nl">
 <!--home-alternates-->
 <link rel="alternate" hreflang="en" href="https://www.snypd.store/">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.snypd.store/">
 <!--/home-alternates-->
 <meta property="og:title" content="SNYPD - Vinted bot en monitor: melding bij nieuwe artikelen">
-<meta property="og:description" content="Vinted bot en monitor voor resellers: SNYPD houdt je zoekopdrachten in de gaten en meldt het zodra een nieuw artikel past. Geen autobuy, geen Vinted-login nodig. Gratis plan.">
+<meta property="og:description" content="Krijg een pushmelding zodra een nieuw Vinted-artikel bij je zoekopdracht past, ongeveer elke 30 seconden tot een minuut. Geen Vinted-login. Gratis starten.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.snypd.store/nl">
 <meta property="og:site_name" content="SNYPD">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="SNYPD - Vinted bot en monitor, melding bij nieuwe artikelen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SNYPD - Vinted bot en monitor: melding bij nieuwe artikelen">
-<meta name="twitter:description" content="Vinted bot en monitor voor resellers: SNYPD houdt je zoekopdrachten in de gaten en meldt het zodra een nieuw artikel past. Geen autobuy, geen Vinted-login nodig. Gratis plan.">
+<meta name="twitter:description" content="Krijg een pushmelding zodra een nieuw Vinted-artikel bij je zoekopdracht past, ongeveer elke 30 seconden tot een minuut. Geen Vinted-login. Gratis starten.">
 <meta name="twitter:image" content="https://www.snypd.store/assets/og/og-v5.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
@@ -56,6 +56,7 @@
   [hidden] { display: none !important; }
   @media (max-width: 699.98px) { .dc-desk { display: none !important; } }
   @media (min-width: 700px) { .dc-mob { display: none !important; } }
+  @media (max-width: 1159.98px) { .dc-wide { display: none !important; } }
   /* Pro price on phones: keep "/ mo incl. VAT" together and, when it has to move
      under the price, drop it directly below instead of leaving a 64px-tall gap. */
   @media (max-width: 699.98px) { .dc-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .12em; row-gap: 6px; } }
@@ -695,6 +696,9 @@
           <a href="#how" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">ZO WERKT HET</a>
           <a href="https://discord.gg/gjKD4auXhK" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">DISCORD</a>
           <a href="/plans" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">PRIJZEN</a>
+          <a class="dc-wide" href="/nl/vinted-prijzen" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">PRIJSGIDS</a>
+          <a class="dc-wide" href="/nl/vinted-bot-vergelijken" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">VERGELIJKEN</a>
+          <a class="dc-wide" href="/faq" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">FAQ</a>
         </div>
         <a class="dc-desk" href="/login" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">INLOGGEN</a>
       <span class="dc-mob" style="flex:1;"></span>
@@ -704,6 +708,9 @@
       <nav id="mobile-menu" class="dc-mob" hidden aria-label="Menu" style="border-top:1px solid #1D1D20;background:#0A0A0B;display:flex;flex-direction:column;">
         <a href="#how" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">ZO WERKT HET</a>
         <a href="/plans" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">PRIJZEN</a>
+        <a href="/nl/vinted-prijzen" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">PRIJSGIDS</a>
+        <a href="/nl/vinted-bot-vergelijken" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">VERGELIJKEN</a>
+        <a href="/faq" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">FAQ</a>
         <a href="https://discord.gg/gjKD4auXhK" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">DISCORD</a>
         <a href="/login" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;">INLOGGEN</a>
       </nav>
@@ -764,7 +771,7 @@
         <li><b id="stat-accounts">940+</b> accounts</li>
         <li><b id="stat-bought">433</b> aankopen genoteerd door gebruikers met &ldquo;I bought it&rdquo; <span class="asof">(27 nov. 2026)</span></li>
         <li><b>~30 s</b> tussen twee controles (gemeten mediaan)</li>
-        <li><b id="stat-listings">19.937.784</b> artikelen die pasten bij zoekopdrachten van gebruikers <span id="stat-listings-asof">Per 19 dec. 2026</span></li>
+        <li><b id="stat-listings">19.961.362</b> artikelen die pasten bij zoekopdrachten van gebruikers <span id="stat-listings-asof">Per 19 dec. 2026</span></li>
         <li><b>0</b> Vinted-logins: alleen openbare artikelen</li>
       </ul>
     </div>

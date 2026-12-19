@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNYPD - Bot Vinted et alertes pour les nouvelles annonces</title>
-<meta name="description" content="Bot et monitor Vinted pour les revendeurs&nbsp;: SNYPD surveille tes recherches et te pr&eacute;vient quand une nouvelle annonce correspond. Pas d&rsquo;achat automatique, pas de connexion Vinted. Plan gratuit.">
+<meta name="description" content="Reçois une alerte push quand une nouvelle annonce Vinted correspond à ta recherche, environ toutes les 30 secondes à une minute. Sans connexion Vinted. Gratuit.">
 <link rel="canonical" href="https://www.snypd.store/fr">
 <!--home-alternates-->
 <link rel="alternate" hreflang="en" href="https://www.snypd.store/">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.snypd.store/">
 <!--/home-alternates-->
 <meta property="og:title" content="SNYPD - Bot Vinted et alertes pour les nouvelles annonces">
-<meta property="og:description" content="Bot et monitor Vinted pour les revendeurs&nbsp;: SNYPD surveille tes recherches et te pr&eacute;vient quand une nouvelle annonce correspond. Pas d&rsquo;achat automatique, pas de connexion Vinted. Plan gratuit.">
+<meta property="og:description" content="Reçois une alerte push quand une nouvelle annonce Vinted correspond à ta recherche, environ toutes les 30 secondes à une minute. Sans connexion Vinted. Gratuit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.snypd.store/fr">
 <meta property="og:site_name" content="SNYPD">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="SNYPD - bot et monitor Vinted, alertes pour les nouvelles annonces">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SNYPD - Bot Vinted et alertes pour les nouvelles annonces">
-<meta name="twitter:description" content="Bot et monitor Vinted pour les revendeurs&nbsp;: SNYPD surveille tes recherches et te pr&eacute;vient quand une nouvelle annonce correspond. Pas d&rsquo;achat automatique, pas de connexion Vinted. Plan gratuit.">
+<meta name="twitter:description" content="Reçois une alerte push quand une nouvelle annonce Vinted correspond à ta recherche, environ toutes les 30 secondes à une minute. Sans connexion Vinted. Gratuit.">
 <meta name="twitter:image" content="https://www.snypd.store/assets/og/og-v5.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
@@ -56,6 +56,7 @@
   [hidden] { display: none !important; }
   @media (max-width: 699.98px) { .dc-desk { display: none !important; } }
   @media (min-width: 700px) { .dc-mob { display: none !important; } }
+  @media (max-width: 1159.98px) { .dc-wide { display: none !important; } }
   /* Pro price on phones: keep "/ mo incl. VAT" together and, when it has to move
      under the price, drop it directly below instead of leaving a 64px-tall gap. */
   @media (max-width: 699.98px) { .dc-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .12em; row-gap: 6px; } }
@@ -695,6 +696,9 @@
           <a href="#how" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">COMMENT &Ccedil;A MARCHE</a>
           <a href="https://discord.gg/gjKD4auXhK" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">DISCORD</a>
           <a href="/plans" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">TARIFS</a>
+          <a class="dc-wide" href="/fr/guide-prix-vinted" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">GUIDE DES PRIX</a>
+          <a class="dc-wide" href="/fr/comparatif-bot-vinted" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">COMPARATIF</a>
+          <a class="dc-wide" href="/fr/faq" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">FAQ</a>
         </div>
         <a class="dc-desk" href="/login" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">SE CONNECTER</a>
       <span class="dc-mob" style="flex:1;"></span>
@@ -704,6 +708,9 @@
       <nav id="mobile-menu" class="dc-mob" hidden aria-label="Menu" style="border-top:1px solid #1D1D20;background:#0A0A0B;display:flex;flex-direction:column;">
         <a href="#how" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">COMMENT &Ccedil;A MARCHE</a>
         <a href="/plans" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">TARIFS</a>
+        <a href="/fr/guide-prix-vinted" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">GUIDE DES PRIX</a>
+        <a href="/fr/comparatif-bot-vinted" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">COMPARATIF</a>
+        <a href="/fr/faq" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">FAQ</a>
         <a href="https://discord.gg/gjKD4auXhK" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">DISCORD</a>
         <a href="/login" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;">SE CONNECTER</a>
       </nav>
@@ -764,7 +771,7 @@
         <li><b id="stat-accounts">940+</b> comptes</li>
         <li><b id="stat-bought">433</b> achats not&eacute;s par les utilisateurs avec &laquo;&nbsp;Je l&rsquo;ai achet&eacute;&nbsp;&raquo; <span class="asof">(27 nov. 2026)</span></li>
         <li><b>~30 s</b> entre deux v&eacute;rifications (m&eacute;diane mesur&eacute;e)</li>
-        <li><b id="stat-listings">19&#8239;937&#8239;784</b> annonces correspondant aux recherches des utilisateurs <span id="stat-listings-asof">Au 19 d&eacute;c. 2026</span></li>
+        <li><b id="stat-listings">19&#8239;961&#8239;362</b> annonces correspondant aux recherches des utilisateurs <span id="stat-listings-asof">Au 19 d&eacute;c. 2026</span></li>
         <li><b>0</b> connexion &agrave; Vinted&nbsp;: annonces publiques uniquement</li>
       </ul>
     </div>

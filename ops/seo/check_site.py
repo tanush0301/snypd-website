@@ -124,6 +124,16 @@ EUR = r'(?:€\s?(\d+(?:[.,]\d{2})?)|(\d+(?:[.,]\d{2})?)\s?€)'
 PRICE_NEAR = re.compile(r'\b(Solo|SOLO|Kickstart|KICKSTART|Pro|PRO|Elite|ELITE|Hunt Pass|HUNT PASS|Pass 30 jours|PASS 30 JOURS)\b(?:\s?\(|[\s:,]| | (?:at|à|kostet|costs?|coûte|cuesta|costa|for|est|ist|is|plan,?|tarif|piano|abonnement)\b){0,4}\s*' + EUR)
 
 
+# Meta descriptions (19 Dec 2026): Google cuts a snippet to fit the screen, so a description over DESC_MAX
+# characters loses its ending. The pages in DESC_GUARDED were rewritten to fit and must stay that way (error);
+# the rest of the sitemap is reported as one warning with a count until those pages are shortened too.
+DESC_MAX = 160
+DESC_GUARDED = {'index.html', 'fr/index.html', 'de/index.html', 'nl/index.html', 'it/index.html', 'es/index.html',
+                'pl/index.html', 'sv/index.html', 'vinted-bot.html', 'plans.html', 'vinted-price-guide.html',
+                'vinted-bot-comparison.html', 'vinted-price-checker.html', 'vinted-notifications-not-working.html',
+                'signup.html', 'vinted-sold-items.html'}
+
+
 def files():
     """HTML that is or would be deployed: tracked + untracked-not-ignored, minus ops/
     (.vercelignore) and folders that must never be committed (CLAUDE.md: marketing/)."""
@@ -238,6 +248,7 @@ def main():
     locs = [u[len(SITE):] or '/' for u in re.findall(r'<loc>([^<]+)</loc>', sm)]
     by_url = {url_of(rel): rel for rel in pages}
     titles = {}
+    long_desc = []
     for u in locs:
         rel = by_url.get(u)
         if not rel:
@@ -248,6 +259,17 @@ def main():
         if not t:
             errors.append(f'{rel}: no <title>')
         titles.setdefault(t, []).append(rel)
+        d = re.search(r'<meta name="description" content="([^"]*)"', pages[rel])
+        d = html.unescape(d.group(1)).strip() if d else ''
+        if not d:
+            errors.append(f'{rel}: no meta description')
+        elif len(d) > DESC_MAX:
+            if rel in DESC_GUARDED:
+                errors.append(f'{rel}: meta description is {len(d)} characters (max {DESC_MAX})')
+            else:
+                long_desc.append(rel)
+    if long_desc:
+        warns.append(f'{len(long_desc)} sitemap pages have a meta description over {DESC_MAX} characters')
     for t, rels in titles.items():
         if t and len(rels) > 1:
             errors.append(f'duplicate title "{t}": {", ".join(rels)}')

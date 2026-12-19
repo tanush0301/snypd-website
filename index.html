@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts</title>
-<meta name="description" content="Vinted bot and monitor for resellers: SNYPD watches your saved searches and alerts you to new matching listings. No autobuy, no Vinted login needed. Free plan.">
+<meta name="description" content="Get a push alert when a new Vinted listing matches your search. SNYPD checks about every 30 seconds to a minute. No Vinted login, no autobuy. Free to start.">
 <link rel="canonical" href="https://www.snypd.store/">
 <!--home-alternates-->
 <link rel="alternate" hreflang="en" href="https://www.snypd.store/">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.snypd.store/">
 <!--/home-alternates-->
 <meta property="og:title" content="SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts">
-<meta property="og:description" content="Vinted bot and monitor for resellers: SNYPD watches your saved searches and alerts you to new matching listings. No autobuy, no Vinted login needed. Free plan.">
+<meta property="og:description" content="Get a push alert when a new Vinted listing matches your search. SNYPD checks about every 30 seconds to a minute. No Vinted login, no autobuy. Free to start.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.snypd.store/">
 <meta property="og:site_name" content="SNYPD">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="SNYPD - Vinted bot and monitor for new listing alerts">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts">
-<meta name="twitter:description" content="Vinted bot and monitor for resellers: SNYPD watches your saved searches and alerts you to new matching listings. No autobuy, no Vinted login needed. Free plan.">
+<meta name="twitter:description" content="Get a push alert when a new Vinted listing matches your search. SNYPD checks about every 30 seconds to a minute. No Vinted login, no autobuy. Free to start.">
 <meta name="twitter:image" content="https://www.snypd.store/assets/og/og-v5.png">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
@@ -56,6 +56,7 @@
   [hidden] { display: none !important; }
   @media (max-width: 699.98px) { .dc-desk { display: none !important; } }
   @media (min-width: 700px) { .dc-mob { display: none !important; } }
+  @media (max-width: 1159.98px) { .dc-wide { display: none !important; } }
   /* Pro price on phones: keep "/ mo incl. VAT" together and, when it has to move
      under the price, drop it directly below instead of leaving a 64px-tall gap. */
   @media (max-width: 699.98px) { .dc-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .12em; row-gap: 6px; } }
@@ -695,6 +696,9 @@
           <a href="#how" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">HOW IT WORKS</a>
           <a href="https://discord.gg/gjKD4auXhK" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">DISCORD</a>
           <a href="/plans" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">PRICING</a>
+          <a class="dc-wide" href="/vinted-price-guide" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">PRICE GUIDE</a>
+          <a class="dc-wide" href="/vinted-bot-comparison" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">COMPARE</a>
+          <a class="dc-wide" href="/faq" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">FAQ</a>
         </div>
         <a class="dc-desk" href="/login" style="font-size:12px;letter-spacing:.1em;color:#8B9094;padding:14px 10px;">LOG IN</a>
       <span class="dc-mob" style="flex:1;"></span>
@@ -704,6 +708,9 @@
       <nav id="mobile-menu" class="dc-mob" hidden aria-label="Menu" style="border-top:1px solid #1D1D20;background:#0A0A0B;display:flex;flex-direction:column;">
         <a href="#how" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">HOW IT WORKS</a>
         <a href="/plans" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">PRICING</a>
+        <a href="/vinted-price-guide" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">PRICE GUIDE</a>
+        <a href="/vinted-bot-comparison" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">COMPARE</a>
+        <a href="/faq" data-close-menu style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">FAQ</a>
         <a href="https://discord.gg/gjKD4auXhK" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #1D1D20;">DISCORD</a>
         <a href="/login" style="font-size:13px;letter-spacing:.1em;color:#E8EAEB;min-height:52px;padding:0 20px;display:flex;align-items:center;">LOG IN</a>
       </nav>
@@ -764,7 +771,7 @@
         <li><b id="stat-accounts">940+</b> accounts</li>
         <li><b id="stat-bought">433</b> purchases logged by users with &ldquo;I bought it&rdquo; <span class="asof">(27 Nov 2026)</span></li>
         <li><b>~30 s</b> between checks (measured median)</li>
-        <li><b id="stat-listings">19,937,784</b> listings matched to users' searches <span id="stat-listings-asof">As of 19 Dec 2026</span></li>
+        <li><b id="stat-listings">19,961,362</b> listings matched to users' searches <span id="stat-listings-asof">As of 19 Dec 2026</span></li>
         <li><b>0</b> Vinted logins: public listings only</li>
       </ul>
     </div>

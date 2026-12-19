@@ -935,7 +935,7 @@ def page_bot(lang):
   {cta('en')}
 </section>"""
         return page('bot', 'en', 'Vinted Bot & Monitor: New Listing Alerts, No Autobuy | SNYPD',
-                    'SNYPD is a Vinted bot and monitor that watches your searches and sends a push alert when a matching listing appears. It never logs in, buys or messages for you.',
+                    'Paste a Vinted search link and get a push alert for each new matching listing, about every 30 seconds to a minute. SNYPD never logs in or buys for you.',
                     'VINTED BOT &amp; MONITOR', 'A Vinted bot and monitor that alerts you and never touches your account.',
                     'Most Vinted bots are sold on buying for you, which means acting as you. SNYPD does the other part of the job: it keeps watching your Vinted searches and tells you when something new matches, so you decide and buy on Vinted yourself.',
                     [('answer', 'In one paragraph'), ('kinds', 'Three kinds of bot'), ('automation', 'Automation'), ('how', 'How it works'), ('speed', 'How fast'), ('pricing', 'What it costs'), ('account', 'Your Vinted account'), ('discord', 'Free Discord'), ('faq', 'Questions')],
@@ -1450,7 +1450,7 @@ def page_compare(lang):
   {cta('en')}
 </section>"""
         return page('compare', 'en', 'Best Vinted Bot & Monitor 2026: %d Tools Compared | SNYPD' % (cd.others_count() + 1),
-                    'SNYPD vs %d Vinted bots and alert apps (Souk, Telvin, V-Tools, InstantAlert, Vinotify, VINTI, Resell Vault and more): price data, account, alerts, refunds, from each tool’s own site.' % cd.others_count(),
+                    'SNYPD vs %d Vinted bots and alert apps, including Souk, Telvin, V-Tools and VINTI: prices, alerts, account access and refunds, from each tool’s own site.' % cd.others_count(),
                     'VINTED BOTS &amp; MONITORS COMPARED &middot; CHECKED ' + COMPARE_CHECKED_SHORT['en'], 'Best Vinted bots and monitors in 2026: SNYPD and %d others compared' % cd.others_count(),
                     'SNYPD alerts you to new Vinted listings, shows the typical Vinted asking price of what you&rsquo;re looking at, and never touches your Vinted account. Here is how that compares with %d other Vinted tools, point by point, with the source for every fact.' % cd.others_count(),
                     None, body, [faq_ld(faq), compare_itemlist('en')], head_extra='<ul class="glance" aria-label="SNYPD at a glance"><li><span>&#10003;</span>Price data included</li><li><span>&#10003;</span>No Vinted login, ever</li><li><span>&#10003;</span>Alerts on your phone</li><li><span>&#10003;</span>14-day refund</li></ul>')
@@ -2129,7 +2129,7 @@ _VH = {'en': 'https://www.vinted.co.uk/help/', 'fr': 'https://www.vinted.fr/help
 NOTWORK = {
     'en': dict(
         title='Vinted saved search notifications not working? Why, and the fix | SNYPD',
-        desc='Vinted saved searches do not send a push for each new listing: Vinted only shows a "+" counter in the search bar. What Vinted does notify you about, the settings to check, and how to get a push for every new match.',
+        desc='Vinted saved searches show a "+" counter, not a push for each new listing. What Vinted does notify you about, the settings to check, and a fix.',
         eyebrow='VINTED NOTIFICATIONS', h1='Vinted not notifying you about new listings? Here is why.',
         lead='Vinted&rsquo;s saved searches do not send a push notification for every new listing. Vinted&rsquo;s own help centre describes only a counter in the search bar. Below: what Vinted does notify you about, the settings to check if other notifications stopped too, and how to get a push for every new match.',
         toc=[('short', 'Short answer'), ('notifies', 'What Vinted notifies'), ('settings', 'Check your settings'), ('every', 'A push for every listing'), ('faq', 'Questions')],

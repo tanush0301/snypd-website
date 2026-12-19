@@ -60,7 +60,7 @@ NB = ' '
 COPY = {
     'en': dict(
         title='Can you see sold items on Vinted? What you can see (2026) | SNYPD',
-        desc='What Vinted’s help centre says you can and can’t see about sold items, why a listed price isn’t always the price paid, and typical asking prices for {items} popular items.',
+        desc='What Vinted lets you see about sold items, why a listed price isn’t always the price paid, and typical asking prices for {items} popular items.',
         eyebrow='VINTED PRICES', h1='Can you see sold items and sold prices on Vinted?',
         lead='No. Vinted has no search for sold items and no record of what an item sold for: its help centre describes neither. Below: what Vinted says it shows, quoted from its help centre, why the price on a listing is not always the price paid, and how to check a price with asking prices instead.',
         toc=[('answer', 'Short answer'), ('shows', 'What Vinted shows'), ('paid', 'Listed vs paid price'), ('asking', 'Asking prices'),

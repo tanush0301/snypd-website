@@ -11,8 +11,7 @@ ASOF = 'Al %s %s %s'
 MONTHS = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
 
 TITLE = 'SNYPD - Bot e monitor Vinted: avvisi per i nuovi annunci'
-DESCRIPTION = ('Bot e monitor Vinted per reseller: SNYPD controlla le tue ricerche e ti avvisa quando compare un nuovo annuncio '
-               'adatto. Niente acquisto automatico, nessun login Vinted. Piano gratuito.')
+DESCRIPTION = 'Ricevi una notifica push quando un nuovo annuncio Vinted corrisponde alla tua ricerca, circa ogni 30 secondi - un minuto. Nessun login Vinted. Inizia gratis.'
 OG_ALT = 'SNYPD - Bot e monitor Vinted, avvisi per i nuovi annunci'
 LD = {
     'SNYPD is a Vinted monitor from Belgium that checks your Vinted searches about every 30 seconds to a minute and sends a push alert when a new matching listing appears; it never logs in to your Vinted account and never buys for you.':
@@ -91,6 +90,8 @@ T = {
     'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': TITLE,
     'HOW IT WORKS': 'COME FUNZIONA',
     'PRICING': 'PREZZI',
+    'PRICE GUIDE': 'GUIDA PREZZI',
+    'COMPARE': 'CONFRONTO',
     'LOG IN': 'ACCEDI',
     'START FREE': 'PROVA GRATIS',
     'START': 'PROVA',
