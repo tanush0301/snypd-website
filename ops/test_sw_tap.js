@@ -91,6 +91,18 @@ function handoff(u) {
     r = await tap(find, d, { openFails: true });
     check(d + ': still one SNYPD screen when other sites cannot open', r.all.length === 1 && r.all[0].indexOf('https://www.snypd.store/open-vinted') === 0, r);
   }
+  // 20 Dec 2026: a second alert tapped while the hand-off page is still open must load that page fresh with the
+  // NEW listing (changing only the hash did not reload it, so the button kept the first listing)
+  for (const d of ['iphone', 'ipad']) {
+    const L2 = 'https://www.vinted.co.uk/items/7009999999-second-find';
+    const a = await tap(find, d, { openTab: true });
+    await new Promise(res => setTimeout(res, 5));
+    const b = await tap(Object.assign({}, find, { url: L2 }), d, { openTab: true });
+    const ua = a.navigated[0] || '', ub = b.navigated[0] || '';
+    check(d + ': each tap loads the page with a unique address', ua && ub && ua.split('#')[0] !== ub.split('#')[0], [ua, ub]);
+    check(d + ': second tap carries the second listing', handoff(ub).url === L2 && handoff(ub).path === '/open-vinted', ub);
+  }
+
   // every Vinted site the scraper stamps
   for (const tld of ['be', 'fr', 'nl', 'de', 'it', 'es', 'pt', 'at', 'lu', 'ie', 'co.uk', 'com', 'pl', 'cz', 'sk', 'lt',
     'lv', 'ee', 'fi', 'se', 'dk', 'hu', 'ro', 'hr', 'si', 'gr']) {

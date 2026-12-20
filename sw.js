@@ -176,6 +176,9 @@ self.addEventListener('notificationclick', (event) => {
   // iPadOS reports a Mac user agent; the service worker has no touch info, so "Mobile/" in it is the tell.
   if (/iPhone|iPad|iPod/.test(ua) || /Macintosh.*Mobile\//.test(ua)) {
     const own = new URL('/open-vinted', self.location.origin);
+    // 20 Dec 2026: a unique query per tap makes navigate() load the page fresh. Changing only the hash of an open
+    // /open-vinted page did not reload it, so the button kept the first listing for every later alert.
+    own.searchParams.set('t', String(Date.now()));
     own.hash = new URLSearchParams({ url: target.href, lang: data.lang === 'fr' ? 'fr' : 'en' }).toString();
     event.waitUntil(openOwnPage(own));
     return;

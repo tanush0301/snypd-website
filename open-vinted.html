@@ -34,8 +34,11 @@
 /* Notification handoff (sw.js, outreach/47). iOS opens the Vinted app only from a real tap on a universal link,
    never from a link opened by code, so this page exists to be that tap. Only https www.vinted.<tld>/items/<id>
    links are accepted (keep VINTED_RE in step with sw.js); anything else shows the dashboard instead. */
+/* 20 Dec 2026: read again on every hash change and every show. A second alert tapped while this page was still
+   open changed only the part after '#', which does not reload the page, so the button kept the FIRST listing. */
 (function () {
   var VINTED_RE = /^(www\.)?vinted\.(be|fr|nl|de|it|es|pt|at|lu|ie|co\.uk|com|pl|cz|sk|lt|lv|ee|fi|se|dk|hu|ro|hr|si|gr)$/;
+  function render() {
   var q = new URLSearchParams(location.hash.slice(1));
   var fr = q.get('lang') === 'fr' || (!q.get('lang') && /^fr/i.test(navigator.language || ''));
   var ok = null;
@@ -45,6 +48,10 @@
         /^\/items\/[0-9]+(?:-[^\/]*)?\/?$/.test(u.pathname)) ok = u.origin + u.pathname;
   } catch (e) {}
   var go = document.getElementById('go');
+  go.href = '/dashboard';
+  go.hidden = false;
+  document.getElementById('d').hidden = false;
+  document.getElementById('n').hidden = true;
   if (fr) {
     document.documentElement.lang = 'fr';
     document.title = 'Ouvrir sur Vinted - SNYPD';
@@ -60,6 +67,10 @@
     document.getElementById('d').hidden = true;
     document.getElementById('n').hidden = false;
   }
+  }
+  render();
+  window.addEventListener('hashchange', render);
+  window.addEventListener('pageshow', render);
 })();
 </script>
 </body>
