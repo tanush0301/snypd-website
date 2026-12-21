@@ -909,6 +909,7 @@ def page_bot(lang):
 </section>
 <section id="speed">
   <h2>How fast is it?</h2>
+  <p><strong>You get the alert within a few seconds of SNYPD finding a match.</strong></p>
   <p>SNYPD checks each active search about every 30 seconds to a minute. {SPEED_MEASURED['en']} {VINTED_LAG['en']} Searches that keep producing new items stay at that pace; searches that go quiet slow down, up to about 5 minutes between checks, and speed back up as soon as they find something. The speed is the same on every plan: paying buys more searches and 24/7 watching, not faster checks.</p>
   <p>Some tools advertise alerts in milliseconds. SNYPD does not make that claim. What it does promise is that a paid search keeps running when your laptop is closed and your phone is in your pocket, which is when most finds are missed.</p>
 </section>
