@@ -71,6 +71,8 @@ FR = {
     'Hide password': 'Masquer le mot de passe',
     'SHOW': 'AFFICHER',
     'HIDE': 'MASQUER',
+    'Vinted is not letting us check these sites right now. Your searches are saved and we keep trying; they start by themselves:':
+        'Vinted ne nous laisse pas vérifier ces sites pour le moment. Tes recherches sont enregistrées et on continue d’essayer' + NB + '; elles démarreront toutes seules' + NB + ':',
     'Email me product updates, Vinted tips and occasional offers.': 'Envoie-moi par e-mail les nouveautés du produit, des astuces Vinted et des offres ponctuelles.',
     # "How did you find SNYPD?" on /signup (27 Oct 2026); brand names (ChatGPT, Claude, TikTok...) stay as they are.
     'HOW DID YOU FIND SNYPD?': 'COMMENT AS-TU CONNU SNYPD' + NB + '?',

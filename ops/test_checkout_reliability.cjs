@@ -4,7 +4,15 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'plans.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'plans.html'), 'utf8').replace(/\r\n/g, '\n');
+// Helpers of the "keep your plan" line (12 Dec 2026): every sandbox below gets them unless it brings its own.
+const runNew = vm.runInNewContext;
+const STUBS = { $: () => ({ addEventListener() {}, getAttribute: () => null, setAttribute() {}, style: {}, hidden: true }),
+  coSrcNext: null, coSrc: null, keepPlan() {}, keepClear() {}, keepRestore() {} };
+vm.runInNewContext = (code, ctx = {}, ...rest) => {
+  for (const k of Object.keys(STUBS)) if (!(k in ctx)) ctx[k] = STUBS[k];
+  return runNew(code, ctx, ...rest);
+};
 function section(from, to) {
   const a = html.indexOf(from), b = html.indexOf(to, a);
   assert(a >= 0 && b > a, 'Missing source section: ' + from);
@@ -12,7 +20,7 @@ function section(from, to) {
 }
 const load = section('  function norm(p) {', '  // Homepage START');
 const requested = section('  function openRequested() {', '\n  paintAll();');
-const startup = section('  paintAll();\n  loadPlan()', '  // ----- Phone sticky bar');
+const startup = section('  paintAll();\n  loadPlan().catch(', '  // ----- Phone sticky bar');
 const cta = section('  function ctaFor(k) {', '  // These CTAs');
 let checks = 0;
 async function journey(responses, options = {}) {
@@ -40,7 +48,7 @@ async function journey(responses, options = {}) {
     storedEmail: null, WHOP_PLANS: {pass:'plan_test'}, URLSearchParams, Date,
     location: {pathname:'/plans',search:'?checkout=pass&lang=fr',hash:''},
     history: {replaceState(){calls.history++;}},
-    withAff: x => x, paintAll(){}, openCheckout(){calls.opens++;}
+    withAff: x => x, paintAll(){}, keepRestore(){}, keepPlan(){}, keepClear(){}, openCheckout(){calls.opens++;}
   };
   await vm.runInNewContext(load + requested + cta + startup, g);
   return {g,calls};
@@ -142,12 +150,12 @@ async function journey(responses, options = {}) {
   assert(!html.split('heysnypd@gmail.com').join('').includes('snypd@gmail.com')); checks++;
   assert(!html.includes('help@snypd.store')); checks++;
   assert(html.includes('mailto:heysnypd@gmail.com')); checks++;
-  const generator=fs.readFileSync(path.join(root,'ops/seo/gen_regions.py'),'utf8');
+  const generator=fs.readFileSync(path.join(root,'ops/seo/gen_regions.py'), 'utf8').replace(/\r\n/g, '\n');
   assert(!generator.split('heysnypd@gmail.com').join('').includes('snypd@gmail.com')); checks++;
   assert(!generator.includes('help@snypd.store')); checks++;
   // Source and generated dictionaries must include every new visible string.
-  const fr=fs.readFileSync(path.join(root,'ops/i18n/fr.py'),'utf8');
-  const asset=fs.readFileSync(path.join(root,'assets/i18n.js'),'utf8');
+  const fr=fs.readFileSync(path.join(root,'ops/i18n/fr.py'), 'utf8').replace(/\r\n/g, '\n');
+  const asset=fs.readFileSync(path.join(root,'assets/i18n.js'), 'utf8').replace(/\r\n/g, '\n');
   const dictionary=JSON.parse(asset.match(/  var DICT = ([\s\S]*?);\r?\n\s*var PATTERNS/)[1]).fr;
   for(const key of ['RELOAD TO CHECK PLAN','CHECKING YOUR PLAN','PLAN UNAVAILABLE',
     'Checkout could not load here. Continue on Whop using your SNYPD account email:',

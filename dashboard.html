@@ -2503,6 +2503,7 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
 </div>
 <div id="alert-finds-list" class="list"></div>
 </div>
+<div class="muted" id="vinted-waiting" role="status" hidden style="margin:0 0 12px;padding:10px 12px;border-left:2px solid var(--text-muted)"><span>Vinted is not letting us check these sites right now. Your searches are saved and we keep trying; they start by themselves:</span> <b id="vinted-waiting-sites" data-i18n-skip></b></div>
 <div class="empty" id="empty" style="display:none">No results yet. Press “Start Sniping Now”.</div>
 <div id="examples" style="display:none">
 <div style="margin:18px 0 10px">
@@ -8965,7 +8966,18 @@ const HEARTBEAT_URL = (() => {
   let hbKnowsChecks = false;      // the backend sent the "searches" field
   let hbLastOkMs = null;          // last successful check
   let hbNoAnswerSinceMs = null;   // searches are checked but none has an answer yet, since
+  // Countries where Vinted gives SNYPD no session right now (heartbeat "waiting"). The other searches keep working.
+  function paintWaiting(list) {
+    const el = document.getElementById('vinted-waiting');
+    if (!el) return;
+    const sites = (Array.isArray(list) ? list : []).filter(m => /^[a-z.]{2,6}$/.test(String(m))).slice(0, 4).map(m => 'vinted.' + m);
+    el.hidden = !sites.length;
+    if (!sites.length) return;
+    const names = document.getElementById('vinted-waiting-sites');
+    if (names.textContent !== sites.join(', ')) names.textContent = sites.join(', ');
+  }
   function noteHeartbeatAnswer(j) {
+    try { paintWaiting(j && j.waiting); } catch (e) {}
     if (!j || typeof j.searches !== 'number') { hbKnowsChecks = false; return; }
     hbKnowsChecks = true;
     if (typeof j.last_ok === 'number' && typeof j.now === 'number') {
@@ -8979,11 +8991,12 @@ const HEARTBEAT_URL = (() => {
   }
 
   async function sendHeartbeat() {
+    const refresh = typeof huntsJustChanged !== 'undefined' && huntsJustChanged; if (refresh) huntsJustChanged = false;
     try {
       const response = await fetch(HEARTBEAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: uid })
+        body: JSON.stringify(refresh ? { user_id: uid, refresh: true } : { user_id: uid })
       });
       if (!response.ok) throw new Error(`Heartbeat HTTP ${response.status}`);
       heartbeatMisses = 0;
@@ -8999,6 +9012,9 @@ const HEARTBEAT_URL = (() => {
       show('err-chip', true);
     }
   }
+  var huntsJustChanged = false;
+  // A saved, edited, paused or removed search is picked up in seconds, not at the next minute's re-read.
+  window.addEventListener('snypd:hunts-changed', () => { if (running) { huntsJustChanged = true; sendHeartbeat(); } });
 
   async function sendStop() {
     try {

@@ -1000,6 +1000,7 @@
 "View listing":"Voir l\u2019annonce",
 "View plans":"Voir les plans",
 "Vinted alerts on your phone":"Les alertes Vinted sur ton t\u00e9l\u00e9phone",
+"Vinted is not letting us check these sites right now. Your searches are saved and we keep trying; they start by themselves:":"Vinted ne nous laisse pas v\u00e9rifier ces sites pour le moment. Tes recherches sont enregistr\u00e9es et on continue d\u2019essayer\u00a0; elles d\u00e9marreront toutes seules\u00a0:",
 "Vinted listings matched for SNYPD hunters so far.":"annonces Vinted trouv\u00e9es pour les utilisateurs de SNYPD jusqu\u2019ici.",
 "Vinted only shows listings that contain all of:":"Vinted ne montre que les annonces qui contiennent tous ces mots\u00a0:",
 "Vinted only shows listings that contain every word you typed. A quick check of your hunt words often fixes this.":"Vinted n\u2019affiche que les annonces qui contiennent tous les mots tap\u00e9s. V\u00e9rifier les mots de ta recherche r\u00e8gle souvent \u00e7a.",

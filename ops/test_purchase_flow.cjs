@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const auth = read('assets/auth.js'), plans = read('plans.html'), dashboard = read('dashboard.html');
 function between(src, from, to) {
   const a = src.indexOf(from), b = src.indexOf(to, a);
@@ -18,7 +18,7 @@ const choose = between(auth, "  var plan = (qs.get('plan')", '  /* A price-guide
 const header = between(auth, '  function tpl() {', "    if (v === 'forgot')") + '\nreturn out.join(\'\');\n}';
 let checks = 0;
 function signupHeader(plan, view = 'signup') {
-  const scope = {plan, H1:'', STACK:'', S:{view, status:'idle',errors:{},founding:null}};
+  const scope = {plan, huntIntentLine: () => '', H1:'', STACK:'', S:{view, status:'idle',errors:{},founding:null}};
   vm.runInNewContext(names + terms + header, scope);
   return scope.tpl();
 }
@@ -53,7 +53,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
   for (const [want,id] of [['pass','plan_zLbAN08OXSJYo'],['solo','plan_zYBunt6RBlsUg']]) {
     let clicked=false, fallbackHref=null;
-    const scope={URLSearchParams,auth:{signedIn:true,plan:'free'},storedEmail:'test@example.invalid',WHOP_PLANS:{[want]:id},
+    const scope={$:()=>({addEventListener(){},style:{},getAttribute:()=>null}),keepPlan(){},keepClear(){},coSrcNext:null,URLSearchParams,auth:{signedIn:true,plan:'free'},storedEmail:'test@example.invalid',WHOP_PLANS:{[want]:id},
       norm:p=>p===want?p:null,location:{search:'?checkout='+want,pathname:'/plans',hash:'',href:''},
       history:{replaceState(){}},SNYPD:{},track(){},withAff:url=>url+'?a=partner',
       document:{activeElement:{},body:{style:{}},querySelector:()=>({hidden:true,querySelector:()=>({focus(){clicked=true;}})})},
@@ -92,7 +92,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
   }
   // The homepage's purchase path retains the selected Pass, like the other offers.
   // v9 homepage: the Pass is a one-line text link, still carrying plan=pass to sign-up.
-  assert.match(read('index.html'),/href="\/signup\?plan=pass"[^>]*>Hunt Pass<\/a>/);checks++;
+  assert.match(read('index.html'),/href="\/signup\?plan=pass"[^>]*>(?:GET )?Hunt Pass\s*<\/a>/i);checks++;
   const g={document:{documentElement:{hasAttribute:()=>true,getAttribute:()=>null,setAttribute(){}},
       readyState:'complete',querySelectorAll:()=>[],addEventListener(){},head:{appendChild(){}},createElement:()=>({})},
     location:{search:'?lang=fr',href:'https://www.snypd.store/signup?plan=pass&lang=fr'},
