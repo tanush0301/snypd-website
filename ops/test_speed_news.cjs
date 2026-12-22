@@ -78,6 +78,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     ok(s.fits, name + ': fits');
     ok(!s.below && s.afterAlerts, name + ': above the listings, under the alerts card');
     await shot(p, name, 'speed-news');
+    const wait1 = await p.evaluate(() => { const e = document.getElementById('empty'); return e.style.display === 'none' ? '' : e.textContent; });
+    if (wait1) ok(name.startsWith('free') ? /about a minute|environ une minute/.test(wait1) : /a few seconds/.test(wait1), name + ': honest waiting text: ' + wait1);
     await p.evaluate(() => document.getElementById('speed-news-no').click());
     ok(!(await strip(p)).shown && await p.evaluate(() => !!localStorage.getItem('snypd_speed_news_v1')), name + ': closed for good');
   }));

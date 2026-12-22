@@ -191,6 +191,7 @@
 "Check typical prices before buying":"V\u00e9rifie les prix typiques avant d\u2019acheter",
 "Check your email":"Regarde tes e-mails",
 "Check your inbox":"Regarde ta bo\u00eete mail",
+"Checking Vinted now. The first check can take about a minute; new listings show here as they are posted.":"V\u00e9rification de Vinted en cours. La premi\u00e8re v\u00e9rification peut prendre environ une minute\u00a0; les nouvelles annonces s\u2019affichent ici d\u00e8s leur mise en ligne.",
 "Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.":"V\u00e9rification de Vinted en cours. La premi\u00e8re v\u00e9rification prend quelques secondes\u00a0; les nouvelles annonces s\u2019affichent ici d\u00e8s leur mise en ligne.",
 "Checking our listings\u2026":"Je regarde nos annonces\u2026",
 "Checking real listings across every condition\u2026":"Analyse des vraies annonces dans tous les \u00e9tats\u2026",

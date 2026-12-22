@@ -3383,6 +3383,7 @@ const HEARTBEAT_URL = (() => {
     if (okB) okB.addEventListener('click', done);
     if (prB) prB.addEventListener('click', () => { done(); const t = document.querySelector('[data-view="profile"]'); if (t) t.click(); });
   })();
+  if (effectivePlan === 'free' && profile.free_trial_started_at && !(trialEndMs(profile) > Date.now()) && !bonusActive(profile)) document.body.setAttribute('data-normal-pace', '1');
   // News strip (22 Dec 2026): new searches start in seconds. Once per device, for accounts older than the release.
   // Paying customers get no code; a Free account after its trial reads that the speed is on paid plans.
   (function speedNews() {
@@ -6628,7 +6629,10 @@ const HEARTBEAT_URL = (() => {
       // exists, it's just older than DASHBOARD_MAX_AGE_MIN.
       msg = `Quiet right now — last match ${relativeMinutesAgo(lastMatchTs)} ago.`;
     } else {
-      msg = 'Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.';
+      // A Free account after its trial is picked up at the normal pace (SEARCH_REFRESH_PAID_ONLY on the server).
+      msg = document.body.hasAttribute('data-normal-pace')
+        ? 'Checking Vinted now. The first check can take about a minute; new listings show here as they are posted.'
+        : 'Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.';
     }
     empty.innerHTML = EMPTY_ICON + msg;
     empty.style.display = 'block';

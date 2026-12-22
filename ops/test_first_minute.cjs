@@ -70,7 +70,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let s = await state(p);
   if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'first-minute-wait-desktop.png') });
   ok(s.emptyShown, 'empty box shown');
-  ok(/^Checking Vinted now\. The first check takes a few seconds; new listings show here as they are posted\.$/.test(s.emptyText), 'wait text: ' + s.emptyText);
+  ok(/^Checking Vinted now\. The first check can take about a minute; new listings show here as they are posted\.$/.test(s.emptyText), 'wait text: ' + s.emptyText);
   ok(!/No results yet/.test(s.body), 'old wait text gone');
   ok(!s.examples && s.n === 0, 'no examples yet');
   ok(s.requests === 1, 'one request so far, got ' + s.requests);
@@ -119,7 +119,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   p = await open(FREE + 'broad=1');
   s = await state(p);
   ok(s.feedCards > 0 && !s.emptyShown, 'feed has cards');
-  ok(s.fb, 'feedback offer shown when the feed has listings');
+  // The offer itself ended on 21 Dec 2026 23:00 UTC (END in feedbackEliteCard).
+  ok(s.fb === (Date.now() < Date.parse('2026-12-21T23:00:00Z')), 'feedback offer with listings only until its end date');
   ok(s.requests === 0, 'no examples request');
   ok(s.bannerTitle === 'Free checks only while this page is open', 'banner title with listings');
 

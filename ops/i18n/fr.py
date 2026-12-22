@@ -1846,6 +1846,8 @@ for _k, _v in {
 
 # ===== First-minute fixes (16 Dec 2026): wait text of an empty feed, Free banner after the trial.
 for _k, _v in {
+    'Checking Vinted now. The first check can take about a minute; new listings show here as they are posted.':
+        'V\u00e9rification de Vinted en cours. La premi\u00e8re v\u00e9rification peut prendre environ une minute' + NB + '; les nouvelles annonces s\u2019affichent ici d\u00e8s leur mise en ligne.',
     'Checking Vinted now. The first check takes a few seconds; new listings show here as they are posted.':
         'Vérification de Vinted en cours. La première vérification prend quelques secondes' + NB + '; les nouvelles annonces s’affichent ici dès leur mise en ligne.',
     'Free checks only while this page is open':
