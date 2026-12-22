@@ -74,8 +74,11 @@ FR = {
     'Checking Vinted': 'V\u00e9rification sur Vinted',
     'First check done': 'Premi\u00e8re v\u00e9rification termin\u00e9e',
     'The first check can take about a minute.': 'La premi\u00e8re v\u00e9rification peut prendre environ une minute.',
-    'New: your searches now start in seconds.': 'Nouveau\u00a0: tes recherches d\u00e9marrent maintenant en quelques secondes.',
-    'New: on every paid plan, your searches start in seconds.': 'Nouveau\u00a0: avec chaque abonnement payant, tes recherches d\u00e9marrent en quelques secondes.',
+    'Your searches now start in seconds': 'Tes recherches d\u00e9marrent maintenant en quelques secondes',
+    'Save or change a search and we start checking Vinted for it within seconds. Before, it often took about a minute.': 'Enregistre ou modifie une recherche\u00a0: on commence \u00e0 v\u00e9rifier Vinted en quelques secondes. Avant, il fallait souvent environ une minute.',
+    'On paid plans, searches now start in seconds': 'Avec un abonnement payant, les recherches d\u00e9marrent maintenant en quelques secondes',
+    'On every paid plan, we start checking Vinted within seconds after you save or change a search. On Free it can take about a minute.': 'Avec chaque abonnement payant, on commence \u00e0 v\u00e9rifier Vinted quelques secondes apr\u00e8s l\u2019enregistrement ou la modification d\u2019une recherche. Avec Free, cela peut prendre environ une minute.',
+    'See the plans': 'Voir les abonnements',
     '50% off your first month with FAST50, until 5 January': '-50\u00a0% sur ton premier mois avec FAST50, jusqu\u2019au 5 janvier',
     'Vinted is not letting us check these sites right now. Your searches are saved and we keep trying; they start by themselves:':
         'Vinted ne nous laisse pas vérifier ces sites pour le moment. Tes recherches sont enregistrées et on continue d’essayer' + NB + '; elles démarreront toutes seules' + NB + ':',

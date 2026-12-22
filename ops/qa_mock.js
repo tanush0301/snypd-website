@@ -102,6 +102,8 @@
   // ---- toggle plan via ?plan=free|elite in the test URL ----
   var params = new URLSearchParams(location.search);
   var PLAN = params.get('plan') || 'elite';
+  // The speed news popup covers the page: only tests that ask for it (speedpop=1) get it.
+  if (params.get('speedpop') !== '1') { try { localStorage.setItem('snypd_speed_pop_v1', '1'); } catch (e) {} }
   // Feedback questions (migration 081): ids already answered or skipped, from ?fbdone=A,B1 (empty by default).
   var FB_DONE = (params.get('fbdone') || '').split(',').filter(Boolean);
   // ?hunts=0 seeds an account with no saved searches - the brand-new-user

@@ -1,5 +1,5 @@
 /*
- * Browser test (22 Dec 2026): the news strip #speed-news (who sees it, with which text, with or without the code)
+ * Browser test (22 Dec 2026): the news popup #speed-pop (who sees it, when it stays away, with or without the code)
  * and the live moment #first-check ("done" only when the new search was really answered). REAL dashboard.html.
  *   node ops/test_speed_news.cjs   (SHOT_DIR=<folder> also saves screenshots)
  */
@@ -32,7 +32,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
   const errors = [];
-  async function run(name, q, lang, width, counts) {
+  async function run(name, q, lang, width, counts, extra) {
     const ctx = await browser.createBrowserContext();
     const page = await ctx.newPage();
     await page.setViewport({ width, height: 900 });
@@ -51,40 +51,63 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       };
       Object.defineProperty(window, 'fetch', { configurable: true, get: () => wrapped, set: f => { inner = f; } });
     }, lang, counts);
-    await page.goto(base + '/dashboard.html?' + q, { waitUntil: 'domcontentloaded' });
+    if (extra) await page.evaluateOnNewDocument(extra);
+    await page.goto(base + '/dashboard.html?speedpop=1&' + q, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__hb > 0, { timeout: 20000 });
     await wait(2500);
     return page;
   }
-  const strip = page => page.evaluate(() => {
-    const e = document.getElementById('speed-news'), b = e.getBoundingClientRect(), a = document.getElementById('speed-news-offer');
-    const up = id => { const x = document.getElementById(id); return !!x && x.getBoundingClientRect().height > 0; };
-    return { on: !e.hidden, shown: b.height > 0, text: document.getElementById('speed-news-text').textContent.trim(), code: !a.hidden, href: a.getAttribute('href'),
-      below: !!(document.getElementById('list').compareDocumentPosition(e) & 4), afterAlerts: !!(document.getElementById('alerts-setup-card').compareDocumentPosition(e) & 4), fits: b.right <= document.documentElement.clientWidth, blockers: ['alerts-setup-card', 'no-channel-card', 'broad-hunt', 'words-card', 'empty'].filter(up) };
+  const pop = page => page.evaluate(() => {
+    const e = document.getElementById('speed-pop'), h = id => document.getElementById(id).getBoundingClientRect().height > 0, b = e.querySelector('.filter-sheet').getBoundingClientRect();
+    return { shown: b.height > 0, title: document.getElementById('speed-pop-title').textContent.trim(), text: document.getElementById('speed-pop-text').textContent.trim(), code: h('speed-pop-offer'), plans: h('speed-pop-plans'),
+      href: document.getElementById('speed-pop-plans').getAttribute('href'), fits: b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight + 1, locked: document.body.style.overflow === 'hidden', seen: !!localStorage.getItem('snypd_speed_pop_v1') };
   });
   const shot = async (page, name, id) => { if (!process.env.SHOT_DIR) return; await page.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'center' }), id); await wait(250); await page.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png') }); };
   const C = { searches: 2, answered: 2 };
   await Promise.all([
-    ['paid', 'plan=elite', 'en', 1280, true, false, /your searches now start in seconds/],
-    ['trial', 'plan=free&trial=1', 'en', 390, true, true, /your searches now start in seconds/],
-    ['free', 'plan=free&trial=old', 'en', 390, true, true, /on every paid plan/],
-    ['free-broad', 'plan=free&trial=old&broad=1', 'en', 390, true, true, /on every paid plan/],
-    ['free-fr', 'plan=free&trial=old', 'fr', 390, true, true, /abonnement payant/],
-  ].map(async ([name, q, lang, w, on, code, re]) => {
-    const p = await run(name, q, lang, w, C), s = await strip(p);
+    ['paid', 'plan=elite', 'en', 1280, false, /^Your searches now start in seconds/],
+    ['trial', 'plan=free&trial=1', 'en', 390, true, /^Your searches now start in seconds/],
+    ['free', 'plan=free&trial=old', 'en', 390, true, /^On paid plans/],
+    ['free-fr', 'plan=free&trial=old', 'fr', 390, true, /^Avec un abonnement payant/],
+    ['paid-fr', 'plan=elite', 'fr', 390, false, /^Tes recherches/],
+  ].map(async ([name, q, lang, w, code, re]) => {
+    const p = await run(name, q, lang, w, C);
+    await p.bringToFront();
+    await p.waitForFunction(() => document.getElementById('speed-pop').style.display === 'flex', { timeout: 20000 });
+    const s = await pop(p);
     console.log(name, JSON.stringify(s));
-    ok(s.on === on && s.code === code && re.test(s.text), name + ': right text and code');
-    ok(s.shown, name + ': really visible');
-    ok(s.fits, name + ': fits');
-    ok(!s.below && s.afterAlerts, name + ': above the listings, under the alerts card');
-    await shot(p, name, 'speed-news');
-    const wait1 = await p.evaluate(() => { const e = document.getElementById('empty'); return e.style.display === 'none' ? '' : e.textContent; });
-    if (wait1) ok(name.startsWith('free') ? /about a minute|environ une minute/.test(wait1) : /a few seconds/.test(wait1), name + ': honest waiting text: ' + wait1);
-    await p.evaluate(() => document.getElementById('speed-news-no').click());
-    ok(!(await strip(p)).shown && await p.evaluate(() => !!localStorage.getItem('snypd_speed_news_v1')), name + ': closed for good');
+    ok(s.shown && s.fits && s.locked && s.seen, name + ': visible, fits, page locked, remembered');
+    ok(re.test(s.title), name + ': right title');
+    ok(s.code === code && s.plans === code && s.href === '/plans?promo=FAST50', name + ': code only for Free accounts');
+    if (process.env.SHOT_DIR) await p.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png') });
+    if (name === 'trial') await p.keyboard.press('Escape'); else await p.evaluate(() => document.getElementById('speed-pop-no').click());
+    await wait(200);
+    ok(!(await pop(p)).shown && await p.evaluate(() => document.body.style.overflow !== 'hidden'), name + ': closes and unlocks the page');
+    if (name === 'paid') {
+      await p.reload({ waitUntil: 'domcontentloaded' }); await wait(8000);
+      ok(!(await pop(p)).shown, 'never a second time on this device');
+    }
   }));
-  const fresh = await run('fresh', 'plan=free&trial=1&joined=fresh', 'en', 390, C);
-  console.log('fresh account', JSON.stringify(await strip(fresh)));
+  await Promise.all([
+    ['fresh account', 'plan=free&trial=1&joined=fresh'], ['from an alert', 'plan=elite&src=push&alert=x'], ['after a payment', 'plan=elite&activated=pro'],
+  ].map(async ([name, q]) => {
+    const p = await run(name, q, 'en', 390, C); await wait(6000);
+    ok(!(await pop(p)).shown, name + ': stays away');
+  }));
+  const busy = await run('already tapping', 'plan=elite', 'en', 390, C, () => {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => document.body.click(), 300));
+  });
+  await wait(6000);
+  const b = await pop(busy);
+  ok(!b.shown && !b.seen, 'someone already tapping is not interrupted and gets it next visit');
+  const over = await run('other popup', 'plan=elite', 'en', 390, C, () => {
+    document.addEventListener('DOMContentLoaded', () => { document.getElementById('ios-guide').style.display = 'flex'; });
+  });
+  await wait(5000);
+  ok(!(await pop(over)).shown, 'never over another popup');
+  await over.evaluate(() => { document.getElementById('ios-guide').style.display = 'none'; });
+  await wait(5000);
+  ok((await pop(over)).shown, 'comes once the other popup is closed');
 
   const moment = page => page.evaluate(() => { const e = document.getElementById('first-check'); const v = n => !e.querySelector('[data-fc="' + n + '"]').hidden; return { shown: e.getBoundingClientRect().height > 0, done: v(3), slow: v(4) }; });
   const p = await run('moment', 'plan=elite', 'en', 390, C);

@@ -224,7 +224,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // ---- 4. French + phone
   page = await open('plan=elite&pr=1&lang=fr', { width: 390, height: 844, isMobile: true, hasTouch: true });
-  await page.click('#list .card .mkt-check');
+  await page.$eval('#list .card .mkt-check', e => e.scrollIntoView({ block: 'center' })); await page.click('#list .card .mkt-check');
   await waitAnswer(page);
   await wait(500);
   txt = await sheetText(page);

@@ -1330,8 +1330,6 @@ body:not(.pr-free) .card[data-pr-cheap], body.pr-free .card.pr-open[data-pr-chea
   body:has(#fb-elite-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join,
   body:has(#ref-announce-card:not([style*="display:none"]):not([style*="display: none"])) #dc-join { display: none !important; }
 }
-#speed-news[hidden],
-body:has(#vinted-waiting:not([hidden])) #speed-news,body:has(#first-check:not([hidden])) #speed-news { display: none !important; }
 /* First-minute fix (16 Dec 2026): no promotion above an empty feed. */
 body:has(#empty[style*="display: block"]) #fb-elite-card { display: none !important; }
 /* First days (19 Nov 2026): a new account sees listings first. See the data-first-days block
@@ -2232,6 +2230,24 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
   </div>
 </div>
 
+<!-- Speed news popup (22 Dec 2026): once per device, for accounts older than the release. Logic: speedNews(). -->
+<div class="wiz-overlay" id="speed-pop" style="display:none;align-items:flex-end;justify-content:stretch;padding:0;background:rgba(8,9,10,0.62)" role="dialog" aria-modal="true" aria-labelledby="speed-pop-title">
+  <div class="filter-sheet" data-sheet style="max-width:520px">
+    <div class="filter-sheet__handle"></div>
+    <div class="wiz-eyebrow" style="margin:0;color:var(--success)">New</div>
+    <div class="wiz-title" id="speed-pop-title" style="margin:0">Your searches now start in seconds</div>
+    <p class="wiz-sub" id="speed-pop-text" style="margin:0">Save or change a search and we start checking Vinted for it within seconds. Before, it often took about a minute.</p>
+    <div style="border:1px solid var(--border);padding:14px;font-size:13px;color:var(--text-primary);display:flex;flex-wrap:wrap;gap:8px">
+      <span>Saved</span><span aria-hidden="true">&rarr;</span><span>Checking Vinted</span><span aria-hidden="true">&rarr;</span><span style="color:var(--success)">First check done</span>
+    </div>
+    <div id="speed-pop-offer" hidden style="font-size:13px;color:var(--success)">50% off your first month with FAST50, until 5 January</div>
+    <div class="filter-sheet__footer">
+      <button class="btn btn-ghost" id="speed-pop-no" type="button" style="flex:1">Close</button>
+      <a class="btn btn-prim" id="speed-pop-plans" href="/plans?promo=FAST50" hidden style="flex:2;text-align:center">See the plans</a>
+    </div>
+  </div>
+</div>
+
 <div class="wiz-overlay" id="claim-receipt-overlay" style="align-items:flex-end;justify-content:stretch;padding:0;background:rgba(8,9,10,0.62)">
   <div class="filter-sheet" data-sheet style="max-width:520px">
     <div class="filter-sheet__handle"></div>
@@ -2505,9 +2521,6 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
 </div>
 <div id="alert-finds-list" class="list"></div>
 </div>
-<div class="muted" id="speed-news" hidden style="margin:0 0 12px;padding:10px 12px;border-left:2px solid #00E5A0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between">
-<span><span id="speed-news-text">New: your searches now start in seconds.</span> <a id="speed-news-offer" href="/plans?promo=FAST50" hidden style="color:#00E5A0">50% off your first month with FAST50, until 5 January</a></span>
-<button class="btn btn-ghost" id="speed-news-no" type="button">Close</button></div>
 <div class="muted" id="first-check" role="status" hidden style="margin:0 0 12px;padding:10px 12px;border-left:2px solid #00E5A0">
 <span data-fc="1">Saved</span> <span data-fc="2">&rarr; <span class="fc-now">Checking Vinted</span></span> <b data-fc="3" hidden>&rarr; <span>First check done</span></b><span data-fc="4" hidden>. <span>The first check can take about a minute.</span></span></div>
 <style>@media (prefers-reduced-motion: no-preference){#first-check[data-busy] .fc-now{animation:fcpulse 1.1s ease-in-out infinite}}@keyframes fcpulse{50%{opacity:.35}}</style>
@@ -3205,7 +3218,7 @@ const HEARTBEAT_URL = (() => {
      onboarding path, not a dismissible sheet, and it has its own explicit
      "set this up later" exit. */
   (function overlayKeyboardAndScrollLock() {
-    const DISMISSIBLE = ['claim-receipt-overlay', 'reconcile-sheet', 'filter-sheet-overlay'];
+    const DISMISSIBLE = ['speed-pop', 'claim-receipt-overlay', 'reconcile-sheet', 'filter-sheet-overlay'];
     const isOpen = (el) => el && getComputedStyle(el).display !== 'none';
     const anyOpen = () => ['wiz-overlay', ...DISMISSIBLE]
       .some(id => isOpen(document.getElementById(id)));
@@ -3384,23 +3397,43 @@ const HEARTBEAT_URL = (() => {
     if (prB) prB.addEventListener('click', () => { done(); const t = document.querySelector('[data-view="profile"]'); if (t) t.click(); });
   })();
   if (effectivePlan === 'free' && profile.free_trial_started_at && !(trialEndMs(profile) > Date.now()) && !bonusActive(profile)) document.body.setAttribute('data-normal-pace', '1');
-  // News strip (22 Dec 2026): new searches start in seconds. Once per device, for accounts older than the release.
+  // Speed news popup (22 Dec 2026): new searches start in seconds. Once per device, for accounts older than the release.
   // Paying customers get no code; a Free account after its trial reads that the speed is on paid plans.
+  // Never over another popup, a running first check or a refused-country notice, and not on arrival from an alert or a payment.
   (function speedNews() {
-    const el = document.getElementById('speed-news');
+    const el = document.getElementById('speed-pop');
     if (!el) return;
-    const KEY = 'snypd_speed_news_v1', RELEASED = Date.UTC(2026, 11, 22, 17, 8), CODE_END = 1799189940000;
+    const KEY = 'snypd_speed_pop_v1', RELEASED = Date.UTC(2026, 11, 22, 17, 8), CODE_END = 1799189940000;
     let born = NaN;
     try { if (localStorage.getItem(KEY)) return; born = Date.parse(session.user.created_at); } catch (e) { return; }
     if (!(born < RELEASED) || Date.now() > CODE_END) return;
+    if (/[?&](src|alert|mode|activated|checkout)=/.test(location.search)) return;
     const free = effectivePlan === 'free';
     const inTrial = free && ((profile.free_trial_started_at && trialEndMs(profile) > Date.now()) || bonusActive(profile));
-    if (free && !inTrial) document.getElementById('speed-news-text').textContent = 'New: on every paid plan, your searches start in seconds.';
-    if (free) document.getElementById('speed-news-offer').hidden = false;
-    const done = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} el.hidden = true; };
-    document.getElementById('speed-news-no').addEventListener('click', done);
-    document.getElementById('speed-news-offer').addEventListener('click', done);
-    el.hidden = false;
+    if (free && !inTrial) {
+      document.getElementById('speed-pop-title').textContent = 'On paid plans, searches now start in seconds';
+      document.getElementById('speed-pop-text').textContent = 'On every paid plan, we start checking Vinted within seconds after you save or change a search. On Free it can take about a minute.';
+    }
+    if (free) ['speed-pop-offer', 'speed-pop-plans'].forEach(id => { document.getElementById(id).hidden = false; });
+    const up = x => !!x && getComputedStyle(x).display !== 'none';
+    const busy = () => document.visibilityState !== 'visible' || Array.from(document.querySelectorAll('.wiz-overlay')).some(up)
+      || !!document.querySelector('.mr-sheet__box') || up(document.getElementById('first-check')) || up(document.getElementById('vinted-waiting'))
+      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+    const close = () => { el.style.display = 'none'; };
+    document.getElementById('speed-pop-no').addEventListener('click', close);
+    el.addEventListener('click', e => { if (e.target === el) close(); });
+    // Someone already tapping or typing is not interrupted: the popup then waits for the next visit.
+    let quiet = 0, tries = 0, touched = false;
+    ['pointerdown', 'click', 'keydown'].forEach(n => document.addEventListener(n, () => { touched = true; }, { capture: true, once: true }));
+    const timer = setInterval(() => {
+      if (touched || ++tries > 60) { clearInterval(timer); return; }
+      quiet = busy() ? 0 : quiet + 1;
+      if (quiet < 3) return;
+      clearInterval(timer);
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { return; }
+      el.style.display = 'flex';
+      document.getElementById('speed-pop-no').focus({ preventScroll: true });
+    }, 1000);
   })();
   // Discord invite: once per device while a free trial is running; since 19 Dec 2026 also once per
   // device for a Free account after the trial (own wording, own invite, own key snypd_dc_free_v1).
