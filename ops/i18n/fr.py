@@ -71,6 +71,12 @@ FR = {
     'Hide password': 'Masquer le mot de passe',
     'SHOW': 'AFFICHER',
     'HIDE': 'MASQUER',
+    'Checking Vinted': 'V\u00e9rification sur Vinted',
+    'First check done': 'Premi\u00e8re v\u00e9rification termin\u00e9e',
+    'The first check can take about a minute.': 'La premi\u00e8re v\u00e9rification peut prendre environ une minute.',
+    'New: your searches now start in seconds.': 'Nouveau\u00a0: tes recherches d\u00e9marrent maintenant en quelques secondes.',
+    'New: on every paid plan, your searches start in seconds.': 'Nouveau\u00a0: avec chaque abonnement payant, tes recherches d\u00e9marrent en quelques secondes.',
+    '50% off your first month with FAST50, until 5 January': '-50\u00a0% sur ton premier mois avec FAST50, jusqu\u2019au 5 janvier',
     'Vinted is not letting us check these sites right now. Your searches are saved and we keep trying; they start by themselves:':
         'Vinted ne nous laisse pas vérifier ces sites pour le moment. Tes recherches sont enregistrées et on continue d’essayer' + NB + '; elles démarreront toutes seules' + NB + ':',
     'Email me product updates, Vinted tips and occasional offers.': 'Envoie-moi par e-mail les nouveautés du produit, des astuces Vinted et des offres ponctuelles.',
@@ -1799,6 +1805,11 @@ FR.setdefault('YOUR SEARCH', 'TA RECHERCHE')
 # /plans offer HUNTERS50 (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro and Elite,
 # code expires 9 Dec 2026 23:59 Brussels. Exact keys (the price is part of the text). Remove after the offer ends.
 FR.update({
+    'Code applied at checkout for Solo, Kickstart, Pro and Elite, until 5 January:': 'Code appliqu\u00e9 au paiement pour Solo, Kickstart, Pro et Elite, jusqu\u2019au 5 janvier' + NB + ':',
+    '50% off your first month with FAST50, then \u20ac5.99 / mo. Offer ends 5 January.': '-50' + NB + '% sur ton premier mois avec FAST50, puis 5,99' + NB + '\u20ac / mois. L\u2019offre se termine le 5 janvier.',
+    '50% off your first month with FAST50, then \u20ac14.99 / mo. Offer ends 5 January.': '-50' + NB + '% sur ton premier mois avec FAST50, puis 14,99' + NB + '\u20ac / mois. L\u2019offre se termine le 5 janvier.',
+    '50% off your first month with FAST50, then \u20ac24.99 / mo. Offer ends 5 January.': '-50' + NB + '% sur ton premier mois avec FAST50, puis 24,99' + NB + '\u20ac / mois. L\u2019offre se termine le 5 janvier.',
+    '50% off your first month with FAST50, then \u20ac34.99 / mo. Offer ends 5 January.': '-50' + NB + '% sur ton premier mois avec FAST50, puis 34,99' + NB + '\u20ac / mois. L\u2019offre se termine le 5 janvier.',
     'Code applied at checkout for Kickstart, Pro and Elite, until 9 December:': 'Code appliqu\u00e9 au paiement pour Kickstart, Pro et Elite, jusqu\u2019au 9 d\u00e9cembre' + NB + ':',
     '50% off your first 3 months with HUNTERS50, then \u20ac14.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 14,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',
     '50% off your first 3 months with HUNTERS50, then \u20ac24.99 / mo. Offer ends 9 December.': '-50' + NB + '% sur tes 3 premiers mois avec HUNTERS50, puis 24,99' + NB + '\u20ac / mois. L\u2019offre se termine le 9 d\u00e9cembre.',

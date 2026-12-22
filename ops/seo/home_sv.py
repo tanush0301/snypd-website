@@ -93,6 +93,10 @@ T = {
     'YOU&rsquo;RE NOT SLOW. YOU&rsquo;RE OUTNUMBERED.': 'DU ÄR INTE LÅNGSAM. DE ÄR FLER.',
     'New Vinted listings,': 'Nya Vinted-annonser,',
     'sent to you.': 'skickade till dig.',
+    'New: your search starts in seconds, on every paid plan and during your free trial.':
+        'Nyhet: din sökning startar inom några sekunder, med alla betalplaner och under din gratis provperiod.',
+    '50% off your first month with FAST50, until 5 January':
+        '50&nbsp;% rabatt på första månaden med FAST50, till och med 5 januari',
     'SNYPD checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
         'SNYPD kontrollerar dina Vinted-sökningar ungefär var 30:e sekund till en gång i minuten. Livliga sökningar får ett prisbetyg.',
     'Checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':

@@ -97,6 +97,10 @@ T = {
     'YOU&rsquo;RE NOT SLOW. YOU&rsquo;RE OUTNUMBERED.': 'JE BENT NIET TRAAG. ZE ZIJN MET MEER.',
     'New Vinted listings,': 'Nieuwe Vinted-artikelen,',
     'sent to you.': 'naar jou gestuurd.',
+    'New: your search starts in seconds, on every paid plan and during your free trial.':
+        'Nieuw: je zoekopdracht start binnen seconden, met elk betaald abonnement en tijdens je gratis proefperiode.',
+    '50% off your first month with FAST50, until 5 January':
+        '50% korting op je eerste maand met FAST50, tot en met 5 januari',
     'SNYPD checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
         'SNYPD controleert je Vinted-zoekopdrachten ongeveer elke 30 seconden tot een minuut. Drukke zoekopdrachten krijgen een prijsbeoordeling.',
     'Checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
