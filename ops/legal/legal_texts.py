@@ -53,9 +53,22 @@ def privacy_body(email, discord):
   </ul>
   <h3>ALERTS</h3>
   <p>If you turn on alerts, the push address your browser creates, its encryption keys and your browser's user-agent string.</p>
+  <p>If you connect your Discord account for alerts: your Discord account number and username, the private thread we made for you, whether alerts are on, and when and how many we sent you that day. We also give you a role in our Discord server that matches your plan. Other members can see that role, so they can see that you have a paid plan.</p>
   <h3>BROWSER EXTENSION</h3>
   <p>Our Chrome extension "SNYPD: watch this Vinted search" reads the address of the tab you are on, and only when you click its button. From that address it takes the search words, the Vinted site, the price range and the filters you set there (such as brand, size and condition), and shows them to you. If you then click "Watch this search", it opens our sign-up page with those in the link, plus a tag that names the extension as the source. Our site keeps them in your browser for at most one day, to fill in your first search, and removes them once that form has opened. If you sign up, the search words and that source tag are saved with your account; the filters are saved only as part of the search you save. The extension does not read the content of pages, keeps no list of the pages you visit, stores nothing and sends nothing on its own.</p>
   <p>We use this information only to set up the search you asked for. We do not sell it, do not pass it to anyone except the providers listed under "Who helps us", do not use it for advertising and do not use it to judge creditworthiness. Our use of information received from the extension follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
+  <h3>DISCORD APP</h3>
+  <p>The Snypd app opens inside Discord. The first time, Discord asks whether the app may see your basic profile. If you say yes, we keep your Discord account number and your display name, and nothing else from that profile. The app does not ask Discord for your email address, messages or friends.</p>
+  <p>While you use the app, we store:</p>
+  <ul>
+    <li>Which finds you have seen, and whether you called each one "Worth it" or "Too much".</li>
+    <li>The finds you saved.</li>
+    <li>Your day streak: the last day you swiped and how many days in a row.</li>
+    <li>Your guess and your points, if you play the price game.</li>
+  </ul>
+  <p>Other people see your answers only as a percentage, and only once at least 10 people have answered. If you finish in the top three of the price game, other players see your display name and your guess. The monthly points list shows the names of members who have points.</p>
+  <p>If your Discord account is connected to a SNYPD account, the app also checks which plan you have, so it can show you the right finds. The app sets no cookies. It remembers on your device that you have seen the swipe hint.</p>
+  <p>The app and its photos load through Discord's servers. When you open it, our access logs also note Discord's numbers for the server and channel you opened it in.</p>
   <h3>PAYMENTS</h3>
   <p>Payments are handled by <strong>Whop</strong>. We never see your card details. Whop tells us your membership and plan, its status, the renewal date and the email address used at checkout, so we can give your account the right plan.</p>
   <h3>TECHNICAL</h3>
@@ -74,6 +87,7 @@ def privacy_body(email, discord):
   <h2>Why, and the legal basis</h2>
   <ul>
     <li><strong>To run the service you signed up for</strong>: your account, searches, alerts, dashboard, plan and payments. Legal basis: the contract with you (GDPR article 6(1)(b)).</li>
+    <li><strong>To run the Snypd app in Discord</strong>, using the app data above. Legal basis: providing the service you ask for when you open it (article 6(1)(b)).</li>
     <li><strong>To keep SNYPD secure and working</strong>: server logs, sign-in records, preventing abuse and fixing faults. Legal basis: our legitimate interest in a secure, working service (article 6(1)(f)).</li>
     <li><strong>To see which pages are read and where visitors come from</strong>, as page-view totals counted without cookies. Legal basis: our legitimate interest in knowing what works on our website (article 6(1)(f)).</li>
     <li><strong>To see which ads and links bring sign-ups</strong>, using the campaign tags above. Legal basis: our legitimate interest in knowing which marketing works (article 6(1)(f)).</li>
@@ -105,7 +119,7 @@ def privacy_body(email, discord):
     <li><strong>Meta</strong>: the Meta Pixel, only with your consent. It tells Meta which SNYPD pages you visit and that a sign-up happened, so we can see which Facebook or Instagram ads work.</li>
     <li><strong>Google</strong>: sign in with Google, Google Analytics (only with consent) and, in Chrome, delivery of alerts. Other browsers deliver alerts through their maker's push service, such as Apple, Mozilla or Microsoft.</li>
     <li><strong>jsDelivr</strong>: delivers the sign-in library to your browser.</li>
-    <li><strong>Discord</strong>: only if you join our <a href="{discord}">Discord server</a>.</li>
+    <li><strong>Discord</strong>: runs our <a href="{discord}">Discord server</a>, delivers the alerts you send there and opens the Snypd app. Only if you join our server, connect your account or open the app. Discord also handles your data under its own privacy policy.</li>
     <li><strong>Gmail</strong> (Google): if you email us.</li>
   </ul>
   <p>We may also disclose data if the law requires it, or to protect our rights in a dispute.</p>
@@ -121,6 +135,8 @@ def privacy_body(email, discord):
     <li><strong>Listings shown in your feed</strong>: removed automatically within an hour.</li>
     <li><strong>Market-price data</strong>: 14 days after a listing was last seen.</li>
     <li><strong>Push address</strong>: until you turn alerts off, or your browser tells us the address no longer works.</li>
+    <li><strong>Connected Discord account</strong>: until you disconnect it or your SNYPD account is deleted.</li>
+    <li><strong>Discord app</strong>, all removed automatically: the finds you have seen, 2 days after your last swipe; your answers, 3 days after the last answer on that find; the finds you saved, when you remove them or 60 days after you last saved one; your day streak, 40 days after your last swipe; your price game guesses, 14 days after the round ends, and your points, 70 days after the last round you could score in; your display name, 70 days after you last opened the app.</li>
     <li><strong>Server logs</strong>, including access logs: emptied automatically on the 1st of every month, so they are never more than about a month old.</li>
     <li><strong>Payment records</strong>: as long as tax law requires, which in Belgium is up to 10 years.</li>
     <li><strong>Emails and support messages</strong>: as long as needed to help you, then up to one year.</li>
@@ -129,6 +145,7 @@ def privacy_body(email, discord):
 <section id="rights">
   <h2>Your rights</h2>
   <p>You can ask us to show you the data we hold about you, correct it, delete it, limit how we use it, or give it to you in a portable format. You can object to uses based on our legitimate interest, and withdraw consent at any time without affecting what happened before. Email <a href="mailto:{email}">{email}</a> from the address on your account. We answer within one month.</p>
+  <p>If you use only the Discord app and have no SNYPD account, write to us from your Discord account in our server, so we know the data is yours.</p>
   <p>If you think we handle your data wrongly, you can complain to the Belgian Data Protection Authority (<a href="https://www.dataprotectionauthority.be">dataprotectionauthority.be</a>) or the authority where you live.</p>
 </section>
 <section id="security">
