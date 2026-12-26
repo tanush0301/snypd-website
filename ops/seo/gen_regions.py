@@ -91,7 +91,7 @@ def cmp_groups():
             ('Runs with your dashboard closed',
              'Free: 24/7 for the first %d days after you save your first search, then only while your dashboard is open.' % d,
              [W('First %d days only' % d) if not p else Y for p in paid]),
-            ('Check speed', 'About every %d s (measured median), up to 5 min on quiet searches. Same on every plan.' % plans.MEDIAN_S,
+            ('Check speed', 'About every 30 seconds to a minute. Same on every plan.',
              [T('Same')] * n),
             ('Every Vinted site in Europe and the US', '26 sites. Prices in that site’s currency.', [Y] * n),
         ]),
@@ -156,7 +156,7 @@ def faqs():
     d, r, h, x = plans.TRIAL_DAYS, plans.REFUND_DAYS, plans.TRIAL_HOURS, plans.TRIAL_EXT_DAYS
     return [
         ('Is Free actually free?', 'Yes. No card and no time limit. One search: for the first %d days after you save it, it runs 24/7 with alerts like a paid plan; after that it is checked while your dashboard is open.' % d),
-        ('Do paid plans find listings faster?', 'No. Every plan checks about every %d seconds (measured median), up to 5 minutes on quiet searches. Paid plans add searches and keep checking with your dashboard closed.' % plans.MEDIAN_S),
+        ('Do paid plans find listings faster?', 'No. Every plan checks about every 30 seconds to a minute. Paid plans add searches and keep checking with your dashboard closed.'),
         ('Is there a free trial?', 'Yes. Free runs your first search 24/7 with alerts for %d days (%d h), counted from when you save it, with no card. If it finds nothing in that time, we add %d more days once. After that, Free keeps that one search for as long as you like, checked while your dashboard is open.' % (d, h, x)),
         ('Does the price include VAT?', 'Yes. %s, %s, %s and %s a month are the full prices, VAT included. Buying for a company? Tick "buying on behalf of a company" at checkout.' % (so, k, pr, el)),
         ('How do I pay?', 'By card, PayPal, or Apple Pay or Google Pay on devices that support them, through Whop’s secure checkout on this page. '

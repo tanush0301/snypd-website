@@ -873,8 +873,8 @@ FR.update({
     'Free: 24/7 for the first 3 days after you save your first search, then only while your dashboard is open.':
         'Free' + NB + ': 24h/24 pendant les 3 premiers jours après ta première recherche enregistrée, puis seulement tant que ton tableau de bord est ouvert.',
     'Check speed': 'Vitesse de vérification',
-    'About every 60 s (measured median), up to 5 min on quiet searches. Same on every plan.':
-        'Environ toutes les 60 s (médiane mesurée), jusqu’à 5 min sur les recherches calmes. Pareil sur tous les plans.',
+    'About every 30 seconds to a minute. Same on every plan.':
+        'Environ toutes les 30 secondes à une minute. Pareil sur tous les plans.',
     'Same': 'Pareil',
     'Push notifications': 'Notifications push',
     'Phone and desktop. On iPhone, add SNYPD to your Home Screen first.': 'Téléphone et ordinateur. Sur iPhone, ajoute d’abord SNYPD à ton écran d’accueil.',
@@ -944,8 +944,8 @@ FR.update({
     'Yes. Free runs your first search 24/7 with alerts for 3 days (72 h), counted from when you save it, with no card. If it finds nothing in that time, we add 2 more days once. After that, Free keeps that one search for as long as you like, checked while your dashboard is open.':
         'Oui. Free fait tourner ta première recherche 24h/24 avec les alertes pendant 3 jours (72' + NB + 'h), à compter de son enregistrement, sans carte. Si elle ne trouve rien pendant ce temps, on ajoute 2 jours de plus, une seule fois. Ensuite, Free garde cette recherche aussi longtemps que tu veux, vérifiée tant que ton tableau de bord est ouvert.',
     'Do paid plans find listings faster?': 'Les plans payants trouvent-ils les annonces plus vite' + NB + '?',
-    'No. Every plan checks about every 60 seconds (measured median), up to 5 minutes on quiet searches. Paid plans add searches and keep checking with your dashboard closed.':
-        'Non. Tous les plans vérifient environ toutes les 60 secondes (médiane mesurée), jusqu’à 5 minutes sur les recherches calmes. Les plans payants ajoutent des recherches et continuent de vérifier tableau de bord fermé.',
+    'No. Every plan checks about every 30 seconds to a minute. Paid plans add searches and keep checking with your dashboard closed.':
+        'Non. Tous les plans vérifient environ toutes les 30 secondes à une minute. Les plans payants ajoutent des recherches et continuent de vérifier tableau de bord fermé.',
     'Do you need my Vinted login?': 'Vous avez besoin de mes identifiants Vinted' + NB + '?',
     'Never. SNYPD reads public listings only. It never logs in, buys or messages anyone.': 'Jamais. SNYPD lit uniquement les annonces publiques. Il ne se connecte jamais, n’achète rien et n’écrit à personne.',
     'How do I pay?': 'Comment je paie' + NB + '?',
