@@ -2,8 +2,8 @@
  * Sign-up page shows the carried search (22 Nov 2026).   node ops/test_signup_carried_search.cjs
  * Serves the repo's own files; every other host is blocked except the sign-in library (as in test_auth_small_phone).
  * Checks: the "YOUR SEARCH" line shows words, site and price; markup in the words stays text; the filters are stored;
- * a malformed filter list stores nothing and shows no line; no line without a search; French label; on phones the line is
- * left out (it pushed the submit button under the cookie bar) and the button stays above the bar; no sideways scroll; no page errors.
+ * a malformed filter list stores nothing and shows no line; no line without a search; French label; on phones the line
+ * replaces the sentence under the heading and the button stays above the cookie bar; no sideways scroll; no page errors.
  */
 'use strict';
 const assert = require('node:assert/strict');
@@ -92,7 +92,7 @@ const F = 'brand_ids:53,88;size_ids:207';
   const LONG = '?hunt=' + enc('ralph lauren polo bear knit jumper navy blue vintage 90s rare xl') + '&site=vinted.co.uk&min=10&max=45.5&f=' + enc(F);
   for (const [w, h] of [[320, 568], [339, 600], [360, 640], [375, 553], [390, 664]]) for (const [name, q] of [['short', Q], ['long', LONG], ['short fr', Q.replace('lang=en', 'lang=fr')], ['long fr', LONG + '&lang=fr']]) {
     r = await open(q, w, h);
-    ok(r.line === null && r.intent && r.intent.q, w + 'x' + h + ' ' + name + ': no line on a phone, the search is still stored');
+    ok(r.line && r.line.indexOf(r.intent.q.slice(0, 20)) > 0 && r.kids === 0 && r.lineH > 0 && r.lineH < 26, w + 'x' + h + ' ' + name + ': the search shows on one line and is stored (' + r.line + ', ' + r.lineH + ' px)');
     ok(r.submit <= r.bar, w + 'x' + h + ' ' + name + ': submit above the cookie bar (' + r.submit + ' vs ' + r.bar + ', line ' + r.lineH + ' px)');
     ok(!r.over, w + 'x' + h + ' ' + name + ': no sideways scroll');
   }

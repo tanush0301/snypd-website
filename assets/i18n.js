@@ -361,6 +361,7 @@
 "Free Discord community":"Communaut\u00e9 Discord gratuite",
 "Free checks only while this page is open":"Free ne v\u00e9rifie que lorsque cette page est ouverte",
 "Free days":"Jours offerts",
+"Free for 3 days. No card.":"Gratuit 3 jours. Sans carte.",
 "Free has no time limit. Upgrade here when it pays for itself.":"Free n\u2019a pas de limite de dur\u00e9e. Passe \u00e0 un plan payant ici quand il est rentable.",
 "Free only checks while this tab is open. Paid plans keep hunting 24/7, tab closed or not.":"Free ne v\u00e9rifie que lorsque cet onglet est ouvert. Les plans payants cherchent 24h/24, onglet ouvert ou ferm\u00e9.",
 "Free only checks while this tab is open. Solo keeps one search running 24/7 for \u20ac5.99/month, or \u20ac3.99 once for a 30-day Hunt Pass.":"Free ne v\u00e9rifie que lorsque cet onglet est ouvert. Solo garde une recherche active 24h/24 pour 5,99\u00a0\u20ac/mois, ou le Pass 30 jours pour 3,99\u00a0\u20ac en une fois.",

@@ -1804,6 +1804,7 @@ for _k, _v in {
 }.items():
     FR.setdefault(_k, _v)
 FR.setdefault('YOUR SEARCH', 'TA RECHERCHE')
+FR.setdefault('Free for 3 days. No card.', 'Gratuit 3 jours. Sans carte.')
 
 # /plans offer HUNTERS50 (29 Nov 2026, founder-approved): 50% off the first 3 payments of Kickstart, Pro and Elite,
 # code expires 9 Dec 2026 23:59 Brussels. Exact keys (the price is part of the text). Remove after the offer ends.
