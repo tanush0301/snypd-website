@@ -43,7 +43,7 @@ T = {
         never=[
             'Never asks for your Vinted password and never signs in to your Vinted account.',
             'Never buys, makes offers or messages sellers. Every purchase is yours to make on Vinted.',
-            'No Telegram, Discord or email alerts: push notifications and the dashboard only.',
+            'No Telegram or email alerts. Alerts come as push notifications, and also in Discord on paid plans, the Hunt Pass and during the free trial.',
         ],
         h_how='How it works', h_never='What SNYPD never does', h_where='Where it works', h_plans='Plans', h_who='Who runs SNYPD',
         where='Every Vinted site in Europe and the US: 26 sites. Alerts arrive on your phone or computer. On iPhone they work after you add SNYPD to your Home Screen, because Apple only allows web push there.',
@@ -72,7 +72,7 @@ T = {
         never=[
             'Ne demande jamais ton mot de passe Vinted et ne se connecte jamais à ton compte Vinted.',
             'N’achète rien, ne fait pas d’offre et n’envoie aucun message aux vendeurs. Chaque achat, c’est toi qui le fais sur Vinted.',
-            'Pas d’alertes Telegram, Discord ou e-mail' + NB + ': notifications push et tableau de bord uniquement.',
+            'Pas d’alertes Telegram ni e-mail. Les alertes arrivent en notification push, et aussi sur Discord avec les plans payants, le Hunt Pass et pendant l’essai gratuit.',
         ],
         h_how='Comment ça marche', h_never='Ce que SNYPD ne fait jamais', h_where='Où ça marche', h_plans='Plans', h_who='Qui gère SNYPD',
         where=('Tous les sites Vinted d’Europe et des États-Unis' + NB + ': 26 sites. Les alertes arrivent sur ton téléphone ou ton ordinateur. '
