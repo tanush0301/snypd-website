@@ -412,6 +412,7 @@
       if (f.op === 'lte') return val != null && val <= f.val;
       if (f.op === 'in') return f.val.indexOf(val) !== -1;
       if (f.op === 'not_is_null') return val != null;
+      if (f.op === 'is') return f.val === null ? val == null : val === f.val;
       return true;
     });
   }
@@ -455,7 +456,7 @@
     var op = 'select';
     var payload = null;
     var singleMode = null; // 'single' | 'maybeSingle'
-    var countHead = false;
+    var countHead = false, rangeN = null;
 
     var builder = {
       select: function (cols, opts) {
@@ -473,6 +474,8 @@
       },
       order: function (col, opts) { order.push({ col: col, asc: !opts || opts.ascending !== false }); return builder; },
       limit: function (n) { limitN = n; return builder; },
+      is: function (col, val) { filters.push({ col: col, op: 'is', val: val }); return builder; },
+      range: function (a, b) { rangeN = [a, b]; return builder; },
       single: function () { singleMode = 'single'; return builder; },
       maybeSingle: function () { singleMode = 'maybeSingle'; return builder; },
       insert: function (data) { op = 'insert'; payload = data; return builder; },
@@ -489,6 +492,8 @@
     };
 
     function execute() {
+      // window.__qaFail = { 'user_claims:insert': 1, 'rpc:stock_mark_sold': 1 }: that call is refused, as by a policy or a lost connection
+      if (window.__qaFail && window.__qaFail[table + ':' + op]) return { data: null, error: { code: 'QA', message: 'QA mock: refused' } };
       var rows = (STOCK && table === 'stock_history') ? STOCK.state.history : (DB[table] || (DB[table] = []));   // Stock history is read-only here, like the real select-own table
 
       // Column defaults + CHECKs that the real DB has (migrations 043, 064), so
@@ -561,6 +566,7 @@
         });
       });
       if (limitN != null) result = result.slice(0, limitN);
+      if (rangeN) result = result.slice(rangeN[0], rangeN[1] + 1);
 
       if (countHead) return { data: null, error: null, count: result.length };
       if (singleMode === 'single') return { data: result[0] || null, error: result[0] ? null : { message: 'No rows found' } };
@@ -605,10 +611,30 @@
     },
     from: function (table) { return makeBuilder(table); },
     rpc: function (name, args) {
+      if (window.__qaFail && window.__qaFail['rpc:' + name]) return Promise.resolve({ data: null, error: { code: 'QA', message: 'QA mock: refused' } });
+      // The new dashboard (27 Dec 2026). ?feedrpc=1: dashboard_feed() answers like production (migration 053), from this mock's rows.
+      if (name === 'dashboard_feed' && params.get('feedrpc') === '1') {
+        var want = (args && args.p_searches) || [], cut30 = Date.now() - 30 * min, act = (DB.user_searches || []).filter(function (r) { return r.is_active; });
+        var all = (DB.current_ads || []).filter(function (r) { var c = r.item_box && r.item_box.snypd_filter_contract; return c && want.indexOf(c.search) !== -1 && Date.parse(r.uploaded_at_ts) >= cut30; }).sort(function (a, b) { return Date.parse(b.uploaded_at_ts) - Date.parse(a.uploaded_at_ts); });
+        return Promise.resolve({ data: JSON.parse(JSON.stringify({ rows: all.slice(0, args.p_limit), count: all.length, hunts: act.map(function (r) { return r.vinted_url; }), first_seen: [], last_match_ts: null, newest_fetched_at: new Date().toISOString() })), error: null });
+      }
+      // ?days=0110...: my_days() (migration 094), one sign per day, the last one is today; 1 = opened. Streak given by ?streak=N. ?days=none = no such function.
+      if (name === 'my_days' && params.get('days') !== 'none') {
+        var marks = params.get('days') || '1', t0 = Math.floor(Date.now() / 86400000), iso = function (n) { return new Date(n * 86400000).toISOString().slice(0, 10); }, list = [];
+        for (var di = 29; di >= 0; di--) list.push({ day: iso(t0 - di), opened: di === 0 || marks.charAt(marks.length - 1 - di) === '1', finds: di < marks.length && iso(t0 - di) >= '2026-12-19' ? 12 + (di * 7) % 20 : 0 });
+        return Promise.resolve({ data: { today: iso(t0), first_day: iso(t0 - marks.length + 1), days: list, finds_total: list.reduce(function (a, x) { return a + x.finds; }, 0), days_opened: list.filter(function (x) { return x.opened; }).length, streak: Number(params.get('streak')) || 1, best: Number(params.get('best')) || Number(params.get('streak')) || 1, rest_day: null, rest_ready: true }, error: null });
+      }
+      // ?hours=1: my_hours() (migration 096), finds per half hour of the last 7 days
+      if (name === 'my_hours' && params.get('hours') === '1') { var hv = []; for (var hi = 0; hi < 48; hi++) hv.push(hi < 14 ? 1 : 4 + (hi * 5) % 17); return Promise.resolve({ data: { halves: hv }, error: null }); }
       // ?boot=1 serves dashboard_boot() like migration 054/068 (profile, searches, claims, dq, xp_total, streak, quota + stock_mode), so the page's REAL boot path
       // (including its Stock hook) is exercised. Off by default: the usual QA flows keep using the separate REST reads.
       // ?refcode=1: the account's own referral code, so the "plan is live" referral card can show (website outreach/62 move 2).
       if (name === 'my_referral_code' && params.get('refcode') === '1') return Promise.resolve({ data: 'qa2345', error: null });
+      // The switch between the dashboards (migration 095): ?dash=new|old, absent or none = no answer; ?dashchoose=0 = no own choice.
+      // A choice made with dash_choose holds in this tab. ?hang=1 = the first answer never comes on the new page.
+      var dashNow = function () { var s = null; try { s = sessionStorage.getItem('qa_dash'); } catch (e) {} s = s || params.get('dash'); return s === 'new' || s === 'old' ? { side: s, choose: params.get('dashchoose') !== '0' } : undefined; };
+      if (name === 'dash_choose') { try { sessionStorage.setItem('qa_dash', args.p_side); } catch (e) {} return Promise.resolve({ data: dashNow(), error: null }); }
+      if (name === 'dashboard_boot') { try { sessionStorage.setItem('qa_boots', String(Number(sessionStorage.getItem('qa_boots') || 0) + 1)); } catch (e) {} if (params.get('hang') === '1' && /dashboard-next/.test(location.pathname)) return new Promise(function () {}); }
       if (name === 'dashboard_boot' && params.get('boot') === '1') {
         var u0 = DB.users[0] || {}, searches = (DB.user_searches || []).slice().sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
         return Promise.resolve({ data: {
@@ -619,6 +645,7 @@
           searches: searches, claims: (DB.user_claims || []).slice(), dq: [], xp_total: (DB.xp_events || []).reduce(function (a, x) { return a + (x.xp || 0); }, 0),
           streak: ((DB.user_streak_state || [])[0] || {}).current_streak || null, quota: { quota_limit: PLAN === 'free' ? 1 : 5, used: searches.length },
           stock_mode: STOCK ? STOCK.mode() : undefined, stock_tab_hidden: STOCK ? STOCK.tabHidden() : false,
+          dash: dashNow(),
           feedback_done: params.get('fb081') === '0' ? undefined : FB_DONE.slice(),
           // ?fbfind=<hours ago> = first find of the trial; ?fbactive=<n> = active days in the last 14 (migration 081 feedback_signals)
           feedback_signals: params.get('fb081') === '0' ? undefined : { first_find_at: params.get('fbfind') ? new Date(Date.now() - Number(params.get('fbfind')) * 36e5).toISOString() : null, active_days_14: Number(params.get('fbactive') || 0) } }, error: null });
@@ -732,7 +759,7 @@
         dv = Date.now() - window.__pushFlakyAt < 3000 ? '0' : '1';
       }
       if (dv !== null && /^\d+$/.test(dv)) {
-        var dl = []; for (var di = 0; di < Number(dv); di++) dl.push({ id: 'dev' + di, user_agent: 'QA', created_at: new Date().toISOString() });
+        var dl = []; for (var di = 0; di < Number(dv); di++) dl.push({ id: 'dev' + di, endpoint: 'https://push.example/dev' + di, user_agent: params.get('devkind') === 'phone' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' : 'QA', created_at: new Date().toISOString() });
         return Promise.resolve(new Response(JSON.stringify({ configured: true, storage_ok: true, ready: true, devices: dl }), { status: 200 }));
       }
       return Promise.resolve(new Response(JSON.stringify({ status: 'ready', ready: true }), { status: 200 }));

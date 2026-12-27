@@ -103,7 +103,7 @@
     return e;
   }
   function busy() {
-    var nodes = document.querySelectorAll('.wiz-overlay,.mr-sheet');
+    var nodes = document.querySelectorAll('.wiz-overlay,.mr-sheet,dialog,#toast.on');
     for (var i = 0; i < nodes.length; i++) {
       try { if (getComputedStyle(nodes[i]).display !== 'none') return true; } catch (e) {}
     }

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-i18n-app>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<script src="/assets/dash-switch.js"></script>
+<script src="/assets/screen-report.js"></script>
+<script src="/assets/next/fr.js"></script>
+<script src="/assets/i18n.js"></script>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#121115"><title>SNYPD Dashboard</title>
+<link href="/manifest.webmanifest" rel="manifest"><link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SNYPD">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/next/app.css"><link rel="stylesheet" href="/assets/next/finds.css"><link rel="stylesheet" href="/assets/next/searches.css"><link rel="stylesheet" href="/assets/next/bought.css"><link rel="stylesheet" href="/assets/next/numbers.css"><link rel="stylesheet" href="/assets/next/prices.css"><link rel="stylesheet" href="/assets/next/me.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-finds" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></symbol>
+<symbol id="i-price" viewBox="0 0 24 24"><path d="M3.5 17.5 9 11l4 3.5 7.5-8.5"/><path d="M15.5 6h5v5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20c.8-3.6 3.7-5.5 7.2-5.5s6.400 1.900 7.200 5.500"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.500 10a5.500 5.500 0 0 1 11 0c0 5 2 6 2 6h-15s2-1 2-6M10 19.500a2.200 2.200 0 0 0 4 0"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bend" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage id="bendmap" x="0" y="0" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<a class="skip" href="#main">Skip to your finds</a>
+<header id="top"><div class="bar">
+  <a class="logo" href="#finds" aria-label="SNYPD, finds">SNYPD_</a>
+  <nav id="tabs" aria-label="Main">
+    <a href="#finds"><svg class="ic"><use href="#i-finds"/></svg><span>Finds</span><b class="dot" id="tab-new" hidden></b></a>
+    <a href="#searches"><svg class="ic"><use href="#i-search"/></svg><span>Searches</span></a>
+    <a href="#prices"><svg class="ic"><use href="#i-price"/></svg><span>Prices</span></a>
+    <a href="#bought"><svg class="ic"><use href="#i-bag"/></svg><span>Bought</span></a>
+  </nav>
+  <div class="right"><button id="live" class="live" type="button" aria-pressed="true"><i></i><span>Watching</span></button><a class="me" href="#profile" aria-label="Profile and alerts"><svg class="ic"><use href="#i-me"/></svg></a></div>
+</div></header>
+<button id="pill" class="pill" type="button" hidden></button>
+
+<main id="main" tabindex="-1">
+<section id="v-finds" class="view" aria-labelledby="w-title">
+  <div class="watch" id="watch">
+    <div id="stage" aria-hidden="true"></div>
+    <div class="w-head"><h1 id="w-title"><span id="w-n">0</span> <span id="w-word">fresh finds</span></h1><p id="w-sub"></p></div>
+  </div>
+  <div id="first" hidden>
+    <ol class="steps" id="steps" role="status" hidden><li>Saved</li><li>Checking Vinted</li><li>First check done</li></ol>
+    <div id="first-in"><form class="hunt" data-new><div class="f"><label for="q1">What are you hunting?</label><input id="q1" name="q" placeholder="e.g. ralph lauren jumper" autocomplete="off" autocapitalize="none" enterkeyhint="go" required></div><div class="f"><label for="m1">Max price in euros</label><span>&euro;</span><input id="m1" name="max" inputmode="decimal" placeholder="Max price" autocomplete="off"></div><button class="btn">Watch it for me</button></form>
+    <p class="hint cty"><label for="site1">Vinted in</label> <select id="site1"></select></p><p class="hint" id="kept1" hidden>Your other Vinted filters (brand, size, condition) are kept for this search.</p>
+    <p class="hint">Free for 3 days. No card, no Vinted password.</p>
+    <div class="chips wrapx" role="group" aria-label="Ideas"><button type="button" data-idea="ralph lauren jumper">ralph lauren jumper</button><button type="button" data-idea="nike dunk low">nike dunk low</button><button type="button" data-idea="carhartt detroit jacket">carhartt jacket</button><button type="button" data-idea="longchamp le pliage">longchamp bag</button></div>
+    <h2 class="h3 exh">Your finds will look like this</h2><div id="exfind" class="feed" inert></div></div>
+  </div>
+  <div class="cols" id="cols">
+    <div class="main">
+      <div class="chiprow"><div class="chips" id="chips" role="group" aria-label="Show finds from"></div><div class="seg vt" role="group" aria-label="Show as"><button type="button" data-look="photos">Photos</button><button type="button" data-look="list">List</button></div><button class="sq" id="sort" type="button" aria-label="Sort and filter finds"><svg class="ic"><use href="#i-sort"/></svg><span id="sort-t"></span></button></div>
+      <div id="notice-top"></div>
+      <div class="feed" id="feed" aria-live="polite"></div>
+      <div id="notice-low"></div>
+      <button class="btn q" id="feed-more" type="button" hidden></button>
+      <p class="fine" id="feed-end"></p>
+    </div>
+  </div>
+</section>
+
+<section id="v-searches" class="view" hidden aria-labelledby="s-title">
+  <div id="lanes" aria-hidden="true"></div>
+  <h1 id="s-title"></h1><p class="sub" id="s-sub"></p>
+  <form class="add" id="newsearch" novalidate><div class="f w"><label for="q2">What are you hunting? Words or a Vinted link</label><svg class="ic"><use href="#i-plus"/></svg><input id="q2" name="q" placeholder="Add a search or paste a link" autocomplete="off" autocapitalize="none" enterkeyhint="go"></div>
+    <div class="rest"><div class="f"><label for="m2">Max price</label><span class="cur">&euro;</span><input id="m2" name="max" inputmode="decimal" placeholder="Max price" autocomplete="off"></div><div class="f sel"><label for="site">Country</label><select id="site" name="site"></select></div><div class="f" hidden><label for="n2">Minimum price</label><span class="cur">&euro;</span><input id="n2" name="min" inputmode="decimal" placeholder="Min price" autocomplete="off"></div><button class="btn">Watch it for me</button></div></form>
+  <div id="tip" aria-live="polite"></div>
+  <div class="extra" id="extra"><button class="txt" type="button" data-min>Add a minimum price</button><button class="txt" type="button" data-help>Describe it instead</button></div>
+  <div class="full" id="full" tabindex="-1" hidden></div>
+  <div class="lhead" id="lhead"><p id="s-key"></p><div class="axis" aria-hidden="true"><span>30 min ago</span><span>20</span><span>10</span><span>now</span></div></div>
+  <div class="slist" id="slist"></div>
+  <a class="peek" id="peek" target="_blank" rel="noopener" hidden></a>
+</section>
+
+<section id="v-prices" class="view" hidden aria-labelledby="p-title">
+  <h1 id="p-title">What is it worth?</h1><p class="sub" id="p-sub"></p>
+  <form class="hunt two" id="pform" novalidate><div class="f"><label for="pq">Item or listing title</label><input id="pq" placeholder="e.g. carhartt detroit jacket" autocomplete="off" autocapitalize="none" enterkeyhint="search" maxlength="200"></div><button class="btn" aria-label="Check price">Check<span> price</span></button></form>
+  <p class="fine" id="p-left" hidden></p>
+  <div class="chips wrapx" id="pchips" role="group" aria-label="Your searches and earlier checks"></div>
+  <div class="ans" id="p-ans">
+    <div aria-live="polite"><h2 id="p-h"></h2><p class="sub" id="p-s"></p></div>
+    <div class="pw" id="p-w" hidden></div>
+    <div class="ag" id="p-g">
+      <div>
+        <div class="fd" id="fd"><div id="fc" aria-hidden="true"></div><i class="yl"></i><span class="yh" id="yh" role="slider" tabindex="0" aria-label="The price you see, in euros"></span><span class="ax" id="ax-lo"></span><span class="ax u" id="ax-t"></span><span class="ax" id="ax-hi"></span></div>
+        <p class="fine" id="p-key"></p>
+        <div class="vd" id="p-v"><div class="f"><label for="pvin">The price you see</label><span>&euro;</span><input id="pvin" inputmode="decimal" autocomplete="off" enterkeyhint="done"></div><h3 id="v-t"></h3><dl id="v-l"></dl><button class="btn w" id="p-go" type="button"></button></div>
+      </div>
+      <div class="cl" id="p-c"></div>
+    </div>
+  </div>
+  <section class="aq" id="p-q" hidden aria-labelledby="aq-t"><h2 id="aq-t">Ask about prices</h2><form class="hunt two" id="aqf" novalidate><div class="f"><label for="aqi">Your question</label><input id="aqi" maxlength="200" placeholder="e.g. are Samba prices going up?" autocomplete="off" enterkeyhint="send"></div><button class="btn q">Ask</button></form><div id="aqa" aria-live="polite"></div></section>
+  <div class="mvs" id="p-m"></div>
+</section>
+
+<section id="v-bought" class="view" hidden aria-labelledby="b-title">
+  <div id="flow" aria-hidden="true"></div>
+  <h1 id="b-title"><span id="b-n"></span> <span id="b-w"></span></h1><p class="sub" id="b-sub" aria-live="polite"></p>
+  <div id="b-ask"></div>
+  <div class="tools" id="b-tools" hidden><div class="seg" id="b-tabs" role="group" aria-label="Show"><button type="button" data-b="with"></button><button type="button" data-b="sold"></button><button type="button" data-b="nums">Numbers</button></div><div class="seg" id="n-rng" role="group" aria-label="Time" hidden><button type="button" data-range="7">7 days</button><button type="button" data-range="30">30 days</button><button type="button" data-range="0">All time</button></div><button class="sortb" id="b-sort" type="button"><svg class="ic"><use href="#i-sort"/></svg><span></span></button><div class="f" id="b-find" hidden><label for="b-q">Find an item you bought</label><svg class="ic"><use href="#i-search"/></svg><input id="b-q" type="search" placeholder="Find an item" autocomplete="off" autocapitalize="none" enterkeyhint="search"></div></div>
+  <div class="wear" id="blist"></div>
+  <button class="btn q" id="b-more" type="button" hidden></button>
+  <p class="endb"><button class="txt" id="b-csv" type="button" hidden>Export as CSV</button> <a class="txt" id="b-stock" href="#stock" hidden>Full stock list</a></p>
+  <div id="nums" hidden><div id="n-none" hidden><a class="btn" href="#searches">Add my first search</a></div><div class="river" id="n-riv"><div id="rv" aria-hidden="true"></div><div id="stns"></div></div><p class="fine" id="n-key"></p>
+    <div class="ng" id="n-more"><div><h2 id="n-streak"></h2><p class="sub" id="n-streak-s"></p><div class="days" id="days" role="slider" tabindex="0" aria-label="Day by day, the last 30 days" aria-valuemin="0" aria-valuemax="29"></div><p id="dayr"></p><p class="mk"><span>bought</span><span class="s">sold</span><span class="l">you looked in</span></p></div>
+    <div><h2>What stands out</h2><div class="rows" id="n-rows"></div></div></div></div>
+  <div class="noneb" id="b-none" hidden><article class="mine" inert><div class="ph"><img src="/assets/home/items/knit.webp" alt="" width="240" height="300"><span class="pl" style="--g:.7"><i></i><span>&euro;42 usual</span></span><span class="tagp">&euro;24</span></div><div class="fb"><p class="under">&euro;18 under usual</p><h3>Cable knit jumper</h3><p class="meta">Example</p></div></article><a class="btn" href="#finds">Go to my finds</a></div>
+</section>
+
+<section id="v-stock" class="view" hidden aria-labelledby="st-title">
+  <p><a class="txt" href="#bought">Back to Bought</a></p><h1 id="st-title">Full stock list</h1><p class="sub">Listed prices, fees, categories and import. Everything here is the same list as in Bought.</p>
+  <div id="stock-panel"></div>
+</section>
+
+<section id="v-profile" class="view" hidden aria-labelledby="me-title">
+  <h1 id="me-title"></h1><p class="sub" id="me-sub"></p>
+  <div class="mt">
+    <div>
+      <section class="wz" aria-label="Where your finds go"><div id="wc" aria-hidden="true"></div><a class="src" id="m-src" href="#searches"></a><div id="m-w"></div></section>
+      <section class="qz"><div class="qh"><h2>Quiet hours</h2><button class="sw" role="switch" data-sw="quiet" aria-label="Quiet hours"></button></div><p id="q-t"></p><div class="hrs" id="q-h" role="img"></div><p class="hl" aria-hidden="true"><span style="--x:.3333">08:00</span><span style="--x:.9583">23:00</span></p><p class="fine" id="q-n"></p></section>
+    </div>
+    <div>
+      <section id="m-p"></section>
+      <section id="m-i"></section>
+    </div>
+  </div>
+  <section class="yz"><h2>Your account</h2><div class="yg" id="m-y"></div><p class="links" id="m-l"></p></section>
+</section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sh-title"><div class="sh"><div class="sh-h"><h2 id="sh-title" tabindex="-1" autofocus></h2><button class="sq" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="sh-b"></div></div></dialog>
+<div class="ask" id="ask" role="status" hidden></div>
+<div class="toast" id="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
+<script src="/assets/search-contract.js"></script>
+<script src="/assets/hunt-words.js"></script>
+<script src="/assets/feedback.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>window.SNYPD = window.SNYPD || {}; if (window.supabase) SNYPD.supabase = supabase.createClient('https://igbuqanjocfmahlzzupc.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYnVxYW5qb2NmbWFobHp6dXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzMTY4OTgsImV4cCI6MjA3MTg5Mjg5OH0.iAF7dzPqrfbd3YZmnhKOTnMcNVslR5AMo8cBxxwpaJQ');</script>
+<script src="/assets/next/data.js"></script>
+<script src="/assets/next/reach.js"></script>
+<script src="/assets/next/own.js"></script>
+<script src="/assets/next/worth.js"></script>
+<script src="/assets/next/dots.js"></script>
+<script src="/assets/next/lights.js"></script>
+<script src="/assets/next/lanes.js"></script>
+<script src="/assets/next/flows.js"></script>
+<script src="/assets/next/river.js"></script>
+<script src="/assets/next/field.js"></script>
+<script src="/assets/next/wires.js"></script>
+<script src="/assets/next/rules.js"></script>
+<script src="/assets/next/app.js"></script>
+</body>
+</html>

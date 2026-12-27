@@ -500,7 +500,7 @@
 (function () {
   try {
     var p = location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
-    if (/^(|index|fr|de|nl|it|es|pl|sv|(fr\/)?(index|start|support)|plans|signup|login|account|reset-password|dashboard|admin|invite|open-vinted|privacy|terms|cookies|affiliate|filters|404|vinted-bot|fr\/bot-vinted)$/.test(p)) return;
+    if (/^(|index|fr|de|nl|it|es|pl|sv|(fr\/)?(index|start|support)|plans|signup|login|account|reset-password|dashboard(-next)?|admin|invite|open-vinted|privacy|terms|cookies|affiliate|filters|404|vinted-bot|fr\/bot-vinted)$/.test(p)) return;
     if (/^(account|dashboard|admin)\//.test(p)) return;
     var s = document.createElement('script');
     s.defer = true;
@@ -527,7 +527,7 @@
   var from = q.get('from'), FROM_OK = /^[a-z0-9.-]{1,80}$/, fromBasis = q.get('entry_basis') === 'nav-v1' ? 'nav-v1' : null;
   if (!(from && FROM_OK.test(from))) {
     from = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/\//g, '.') || 'home';
-    if (!FROM_OK.test(from) || /^(signup|login|reset-password|dashboard|account|admin|plans)(\.|$)/.test(from)) from = null;
+    if (!FROM_OK.test(from) || /^(signup|login|reset-password|dashboard(-next)?|account|admin|plans)(\.|$)/.test(from)) from = null;
     fromBasis = from ? 'nav-v1' : null;
   }
   if (!tags.length && !from) return;
@@ -545,7 +545,7 @@
     tags.forEach(function (t) { if (!u.searchParams.has(t[0])) u.searchParams.set(t[0], t[1]); });
     // Carry the first public page through ordinary internal navigation without
     // cookies/storage. Never decorate private pages, downloads or external sites.
-    var publicPage = !/^\/(dashboard|account|admin|reset-password|assets|ops|api)(\/|$)/.test(u.pathname)
+    var publicPage = !/^\/(dashboard(-next)?|account|admin|reset-password|assets|ops|api)(\/|$)/.test(u.pathname)
       && (!/\.[a-z0-9]+$/i.test(u.pathname) || /\.html$/i.test(u.pathname));
     if (from && publicPage && !u.searchParams.has('from')) {
       u.searchParams.set('from', from);
@@ -567,7 +567,7 @@
    are sent, so sign-in codes and reset tokens never leave the page; account pages
    are not counted at all. */
 (function () {
-  if (/^\/(account|reset-password|dashboard|admin)(\/|$)/.test(location.pathname)) return;
+  if (/^\/(account|reset-password|dashboard(-next)?|admin)(\/|$)/.test(location.pathname)) return;
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   window.va('beforeSend', function (ev) {
     try {

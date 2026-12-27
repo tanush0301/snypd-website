@@ -3,6 +3,7 @@
 
 <html lang="en" data-i18n-app>
 <head>
+<script src="/assets/dash-switch.js"></script>
 <script src="/assets/screen-report.js"></script>
 <script src="/assets/i18n.js"></script>
 <script src="/assets/search-contract.js"></script>
@@ -3280,6 +3281,8 @@ const HEARTBEAT_URL = (() => {
   } catch (e) {
     console.error('SNYPD: dashboard_boot RPC failed, using the separate reads', e);
   }
+  // New dashboard (assets/dash-switch.js): people the server gives the new page go there, with everything in the address.
+  try { if (boot && window.SNYPD_DASH && await window.SNYPD_DASH.answer(boot.data.dash, sb)) await new Promise(function () {}); } catch (e) { console.error('SNYPD: dashboard switch', e); }
   function fromBoot(reader) {
     if (!boot || bootUsed.has(reader) || Date.now() - boot.at > 60000) return null;
     bootUsed.add(reader);
