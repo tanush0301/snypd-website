@@ -105,6 +105,24 @@ function files() {
       await wait(700); const last = index.items.at(-1); eq(await p.$eval('#pay', e => e.textContent), '€' + Math.max(1, Math.floor(last.typical * 30 / 10000 + 1e-6)), 'the big number lands on the last choice');
       await p.evaluate(() => document.querySelector('.dc-b button').click()); await wait(300); ok(/€13 less/.test(await p.$eval('#dc-r', e => e.innerText)) || /€13/.test(await p.$eval('#dc-r', e => e.innerText)), 'the vote answers with the difference'); eq(p.errors, [], 'calculator: no page errors'); await p.done();
     },
+    // the 3D dashboard shows the real app: finds, searches, price answer (27 Dec 2026)
+    async dashboard() {
+      const look = () => { const o = q => +getComputedStyle(document.querySelector(q)).opacity, r = [...document.querySelectorAll('#rows .row')]; return { photos: r.map(e => e.querySelector('img').src.split('/').pop()), first: r[0].innerText.replace(/\s+/g, ' '), feed: o('.feed'), log: o('.log'), chart: o('.chart'), toast: Math.max(o('#toast'), o('#alert2')), answer: document.querySelector('.chart .ex').innerText.replace(/\s+/g, ' '), chips: [...document.querySelectorAll('.ch .sc u')].map(e => +e.textContent), all: +document.querySelector('.ch .all u').textContent, title: parseInt(document.querySelector('.hd.ex b').textContent), n: document.querySelectorAll('.sc').length, sub: parseInt(document.querySelector('.hd.ex span').textContent), run: parseInt(document.querySelector('.lh b').textContent), lanes: [...document.querySelectorAll('.ln')].map(e => [e.querySelectorAll('.tk').length, parseInt(e.querySelector('.ct').textContent)]), sparks: document.querySelectorAll('.spk').length }; };
+      const stops = p => p.evaluate(() => { const H = document.getElementById('how'), S = H.querySelector('.step').offsetHeight, y1 = H.getBoundingClientRect().top + scrollY, leg = (H.offsetHeight - S) / 1.52, s = window.__stops(); return innerWidth < 900 ? [y1 + leg * .4, y1 + leg * .88, y1 + leg * 1.42] : s.slice(1, 4); });
+      await Promise.all([390, 1440].map(async w => {
+        const p = await open('', { w }), n = w + ' px dashboard: '; await reject(p); let twice = 0; const seen = new Set();
+        for (let i = 0; i < 12; i++) { await wait(900); const s = await p.evaluate(look); if (new Set(s.photos).size !== s.photos.length || s.photos.length !== 5) twice++; seen.add(s.photos[0]); }
+        ok(!twice, n + 'five different photos at every moment'); ok(seen.size >= 2, n + 'new finds keep arriving: ' + [...seen]);
+        const s = await p.evaluate(look); eq([s.chips.reduce((a, b) => a + b, 0), s.title, s.sub, s.run], [s.all, s.all, s.n, s.n], n + 'finds and searches add up'); ok(s.lanes.every(l => l[0] === l[1]), n + 'every line shows as many finds as it says ' + JSON.stringify(s.lanes)); eq([s.log, s.chart], [0, 0], n + 'the first screen is the Finds page alone');
+        const [a, b, c] = await stops(p), go = async y => { await p.evaluate(v => scrollTo(0, v), y); await wait(1500); return p.evaluate(look); };
+        const one = await go(a); ok(one.log > .95 && one.feed < .05 && one.chart < .05, n + 'step 1 is the Searches page ' + [one.log, one.feed, one.chart]); if (w > 900) ok(await p.evaluate(() => getComputedStyle(document.querySelector('.tb span:nth-child(2)')).backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(document.querySelector('.tb span')).backgroundColor === 'rgba(0, 0, 0, 0)'), n + 'and its tab is the lit one');
+        await wait(9500); const one2 = await p.evaluate(look); ok(one2.lanes.every(l => l[0] === l[1] && l[0] <= 4) && one2.lanes.flat().reduce((x, y) => x + y) > one.lanes.flat().reduce((x, y) => x + y), n + 'a find runs into its line and is counted ' + JSON.stringify(one2.lanes)); ok(one2.sparks < 12, n + 'the sparks are cleared away: ' + one2.sparks);
+        const two = await go(b); ok(two.feed > .95 && two.chart > .95 && two.log < .05, n + 'step 2 is a find with its price answer ' + [two.feed, two.chart, two.log]); ok(two.photos[0] === 'knit.webp' && /€24/.test(two.first) && /€18 under usual/.test(two.first) && /€24 €18 under the usual price/.test(two.answer), n + 'and both say the same: ' + two.first + ' / ' + two.answer);
+        await wait(9500); eq((await p.evaluate(look)).photos, two.photos, n + 'the finds hold still while somebody reads'); const three = await go(c); ok(three.toast > .95 && three.log < .05, n + 'step 3 is the alert');
+        await go(0); await wait(9500); const back = await p.evaluate(look); ok(new Set(back.photos).size === 5 && back.photos[0] !== 'knit.webp', n + 'back at the top new finds arrive again: ' + back.photos);
+        await type(p, '#w', 'nike dunk low'); await wait(500); const own = await p.evaluate(() => { const v = e => e.offsetParent !== null, q = s => document.querySelector(s); return [v(q('#rows .row') || document.body), q('#q').textContent, q('#ka').textContent, [...document.querySelectorAll('.sc')].some(v), +getComputedStyle(q('.chart')).opacity]; }), it = index.items.find(i => i.id === 'nike-dunk-low'); eq(own, [false, 'Nike dunk low', '€' + it.typical / 100, false, 1], n + 'a typed search shows its own usual price and no sample items'); eq(p.errors, [], n + 'no page errors'); await p.done();
+      }));
+    },
     async phones() {
       for (const [w, h] of [[320, 568], [360, 640], [390, 701], [430, 932], [768, 1024]]) {
         const p = await open('', { w, h }), n = w + 'x' + h + ': ';
@@ -134,8 +152,8 @@ function files() {
     },
   };
   const names = process.argv[2] ? process.argv[2].split(',') : Object.keys(jobs);
-  // the two timing-sensitive parts run alone, the rest together
-  await Promise.all(names.filter(n => !/motion|statistics/.test(n)).map(n => jobs[n]().catch(e => failed.push(n + ' stopped: ' + e.message)))); for (const n of names.filter(n => /motion|statistics/.test(n))) await jobs[n]().catch(e => failed.push(n + ' stopped: ' + e.message));
+  // the timing-sensitive parts run alone, the rest together
+  await Promise.all(names.filter(n => !/motion|statistics|dashboard/.test(n)).map(n => jobs[n]().catch(e => failed.push(n + ' stopped: ' + e.message)))); for (const n of names.filter(n => /motion|statistics|dashboard/.test(n))) await jobs[n]().catch(e => failed.push(n + ' stopped: ' + e.message));
   await browser.close(); server.close();
   for (const f of failed) console.log('FAIL', f);
   console.log((failed.length ? 'FAILED ' + failed.length + ', passed ' : 'PASS: ') + passed + ' homepage checks'); process.exit(failed.length ? 1 : 0);
