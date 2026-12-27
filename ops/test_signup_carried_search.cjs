@@ -44,13 +44,13 @@ const F = 'brand_ids:53,88;size_ids:207';
     await page.setRequestInterception(true);
     page.on('request', r => (r.url().startsWith(base) || r.url().startsWith('data:') || /^https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@/.test(r.url()) ? r.continue() : r.abort()));
     await page.goto(base + '/signup' + query, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#au-form button[type=submit]', { timeout: 8000 });
+    await page.waitForSelector('#au-form [data-act=mail], #au-form button[type=submit]', { timeout: 8000 });
     await page.waitForSelector('.snc-bar', { timeout: 8000 });
     await wait(500);
     const r = await page.evaluate(() => {
       const c = document.querySelector('[data-carried-search]');
-      const s = [...document.querySelectorAll('#au-form button[type=submit]')].find(e => e.getClientRects().length);
-      return { line: c ? c.textContent.replace(/\s+/g, ' ').trim() : null, kids: c ? c.querySelectorAll('img,script,b,i').length : 0,
+      const s = [...document.querySelectorAll('#au-form [data-act=mail], #au-form button[type=submit]')].find(e => e.getClientRects().length); // phones: 'Continue with email' first since 27 Dec 2026
+      return { line: c ? [c.querySelector('b').textContent, c.querySelector('.mx').textContent].filter(Boolean).join(' \u00b7 ') : null, kids: c ? c.querySelectorAll('img,script,i').length + c.querySelectorAll('b').length - 1 : 0, h1: document.querySelector('#au-form h1').textContent,
         lineH: c ? Math.round(c.getBoundingClientRect().height) : 0,
         intent: JSON.parse(localStorage.getItem('snypd_hunt_intent') || 'null'),
         submit: Math.round(s.getBoundingClientRect().bottom), bar: Math.round(document.querySelector('.snc-bar').getBoundingClientRect().top),
@@ -64,13 +64,13 @@ const F = 'brand_ids:53,88;size_ids:207';
 
   // 1. the line and the stored search
   let r = await open(Q);
-  eq(r.line, 'YOUR SEARCH nike tech \u00b7 vinted.co.uk \u00b7 min 10 \u00b7 max 45.5', 'the line shows words, site and price');
+  eq(r.line, 'nike tech \u00b7 vinted.co.uk \u00b7 min 10 \u00b7 max 45.5', 'the line shows words, site and price');
   eq([r.intent.q, r.intent.site, r.intent.min, r.intent.max, r.intent.f], ['nike tech', 'vinted.co.uk', '10', '45.5', F], 'the search and its filters are stored');
   ok(!r.over, 'no sideways scroll');
 
   // 2. markup in the words stays text
   r = await open('?hunt=' + enc('<img src=x onerror=alert(1)><b>x</b>') + '&site=vinted.fr&min=&lang=en');
-  ok(r.line && r.line.indexOf('<img src=x onerror=alert(1)><b>x</b>') > 0 && r.kids === 0, 'markup shown as text: ' + r.line);
+  ok(r.line && r.line.indexOf('<img src=x onerror=alert(1)><b>x</b>') === 0 && r.kids === 0, 'markup shown as text: ' + r.line);
 
   // 3. malformed filters: nothing stored, no line
   r = await open('?hunt=nike&site=vinted.fr&min=&lang=en&f=' + enc('brand_ids:53;evil:1'));
@@ -82,17 +82,17 @@ const F = 'brand_ids:53,88;size_ids:207';
 
   // 5. legacy price-guide link (words + max, no site)
   r = await open('?hunt=adidas+samba&max=25');
-  eq(r.line, 'YOUR SEARCH adidas samba \u00b7 max 25', 'legacy link shows words and max');
+  eq(r.line, 'adidas samba \u00b7 max 25', 'legacy link shows words and max');
 
   // 6. French
   r = await open(Q.replace('lang=en', 'lang=fr'));
-  ok(/^TA RECHERCHE nike tech/.test(r.line || ''), 'French label: ' + r.line);
+  ok(/^nike tech/.test(r.line || '') && /^Commence/.test(r.h1), 'French page: ' + r.h1);
 
   // 7. phones: the submit button stays above the cookie bar with the line present (longest allowed words too)
   const LONG = '?hunt=' + enc('ralph lauren polo bear knit jumper navy blue vintage 90s rare xl') + '&site=vinted.co.uk&min=10&max=45.5&f=' + enc(F);
   for (const [w, h] of [[320, 568], [339, 600], [360, 640], [375, 553], [390, 664]]) for (const [name, q] of [['short', Q], ['long', LONG], ['short fr', Q.replace('lang=en', 'lang=fr')], ['long fr', LONG + '&lang=fr']]) {
     r = await open(q, w, h);
-    ok(r.line && r.line.indexOf(r.intent.q.slice(0, 20)) > 0 && r.kids === 0 && r.lineH > 0 && r.lineH < 26, w + 'x' + h + ' ' + name + ': the search shows on one line and is stored (' + r.line + ', ' + r.lineH + ' px)');
+    ok(r.line && r.line.indexOf(r.intent.q.slice(0, 20)) === 0 && r.kids === 0 && r.lineH > 0 && r.lineH < 32, w + 'x' + h + ' ' + name + ': the search shows on one line and is stored (' + r.line + ', ' + r.lineH + ' px)');
     ok(r.submit <= r.bar, w + 'x' + h + ' ' + name + ': submit above the cookie bar (' + r.submit + ' vs ' + r.bar + ', line ' + r.lineH + ' px)');
     ok(!r.over, w + 'x' + h + ' ' + name + ': no sideways scroll');
   }

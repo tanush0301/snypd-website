@@ -3,38 +3,17 @@
 <head>
 <meta charset="utf-8">
 <script src="/assets/i18n.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Log in to SNYPD</title>
 <meta name="description" content="Log in to your SNYPD dashboard to see new Vinted listings that match your saved searches.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/dm-mono.css">
-<link rel="preload" href="/assets/home/CabinetGrotesk-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<style>
-  @font-face { font-family: 'Cabinet Grotesk'; src: url('/assets/home/CabinetGrotesk-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
-  html, body { margin: 0; background: #0B0C0D; font-family: 'DM Mono', ui-monospace, monospace; }
-  a { color: #00E5A0; text-decoration: none; }
-  a:hover { color: #57FFC8; text-decoration: underline; }
-  button, input { font-family: inherit; }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #00E5A0; outline-offset: 2px; }
-  ::selection { background: #A200FF; color: #FFFFFF; }
-  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  /* The design's style-hover / style-focus attributes. They sit on top of
-     inline styles, so they need !important to win, as in the design. */
-  .h-brand:hover { background: var(--brand-hover) !important; }
-  .h-brandlink:hover { background: var(--brand-hover) !important; color: var(--brand-fg) !important; text-decoration: none !important; }
-  .h-ghost:hover { border-color: var(--border3) !important; }
-  .h-toggle:hover { color: var(--text-primary) !important; }
-  .f-in:focus { border-color: var(--success) !important; }
-  /* Phones: tighter form so the submit button sits above the cookie bar (first-session v2, 20 Nov 2026). */
-  @media (max-width: 600px) { #au-form { gap: 10px !important; } #au-form h1 { font-size: 30px !important; } .au-wrap { padding-top: 4px !important; align-items: flex-start !important; } }
-  /* Phones narrower than 390 px (21 Nov 2026): smaller fields and gaps, so the submit button clears the cookie bar. */
-  @media (max-width: 389px) { #au-form { gap: 6px !important; } #au-form h1 { font-size: 24px !important; } #au-form > div:first-child { gap: 6px !important; } #au-form .au-fbox { gap: 4px !important; } #au-form .au-fbox > div:first-child { min-height: 20px !important; } #au-form .au-fbox input { height: 44px !important; } #au-form button[data-act="google"], #au-form button[type="submit"] { height: 44px !important; } }
-  @media (max-width: 339px) { #au-form { gap: 4px !important; } #au-form h1 { font-size: 20px !important; } #au-form > div:first-child { gap: 4px !important; } #au-form > div:first-child > span { font-size: 12px !important; } #au-form .au-fbox > div:first-child { min-height: 16px !important; } #au-form .au-fbox input { height: 42px !important; } .au-wrap { padding-top: 0 !important; } }
-</style>
+<meta name="theme-color" content="#121115">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/auth.css">
+<link rel="stylesheet" href="/assets/comet-consent.css">
 <script>
   /* Capture the URL before the Supabase client reads (and clears) it, so an
      error sent back by Google or an email link can be shown. */
@@ -60,70 +39,14 @@
 </script>
 </head>
 <body>
-<div style="--bg:#0B0C0D;--panel:#0F1113;--panel-header:#101214;--border:#1E2225;--border-hover:#262B2F;--border3:#3A4147;--text-primary:#EDEFF0;--text-secondary:#A6ADB1;--text-muted:#7C8489;--text-caption:#5C6469;--brand:#A200FF;--brand-hover:#C54BFF;--brand-fg:#FFFFFF;--success:#00E5A0;--warning:#FFB020;--danger:#FF5C5C;--font:'DM Mono',ui-monospace,monospace;background:var(--bg);font-family:var(--font);color:var(--text-primary);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;">
-
-  <div style="height:64px;padding:0 clamp(16px,3vw,28px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;">
-    <a href="/" style="display:flex;align-items:center;gap:9px;color:var(--text-primary);min-height:44px;text-decoration:none;"><img src="/assets/home/logo.png" alt="" style="width:22px;height:22px;object-fit:contain;"><span style="font-size:15px;letter-spacing:.02em;">SNYPD<span style="color:var(--success);">_</span></span></a>
-    <div style="display:flex;align-items:center;gap:16px;"><span data-i18n-switch></span><a href="/" style="font-size:12px;letter-spacing:.1em;color:var(--text-secondary);min-height:44px;display:flex;align-items:center;">← BACK TO SITE</a></div>
-  </div>
-
-  <div style="flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));">
-
-    <div class="au-wrap" style="display:flex;justify-content:center;align-items:center;padding:clamp(28px,5vw,56px) clamp(20px,4vw,40px);">
-      <form id="au-form" novalidate aria-busy="false" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:20px;"></form>
-      <noscript><p style="max-width:400px;font-size:13px;line-height:1.6;color:#A6ADB1;">Logging in to SNYPD needs JavaScript. Turn it on for this site and reload the page.</p></noscript>
-    </div>
-
-    <div style="background:var(--panel);border-left:1px solid var(--border);padding:clamp(28px,4vw,48px) clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:24px;justify-content:center;">
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font-size:12px;letter-spacing:.14em;color:var(--text-muted);">EXAMPLE MATCHES</span><span style="font-size:12px;letter-spacing:.1em;color:var(--text-muted);">DASHBOARD LAYOUT · SAMPLE LISTINGS</span></div>
-        <span style="font-family:'Cabinet Grotesk',var(--font);font-weight:900;font-size:clamp(30px,3.4vw,40px);line-height:1;letter-spacing:-.04em;">What a match looks like.</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);">
-          <div style="background:var(--bg);display:flex;flex-direction:column;">
-            <span style="position:relative;display:block;">
-              <img src="/assets/home/catch-jordan1-travis-velvet.jpg" alt="Jordan 1 Travis Scott Velvet Brown" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
-              <span style="position:absolute;top:8px;left:8px;font-size:11px;letter-spacing:.1em;color:var(--text-primary);background:var(--bg);border:1px solid var(--border3);padding:3px 7px;">EXAMPLE MATCH</span>
-            </span>
-            <div style="padding:12px;display:flex;flex-direction:column;gap:6px;">
-              <span style="font-size:13px;line-height:1.35;color:var(--text-primary);">Jordan 1 Travis Scott Velvet Brown</span>
-              <span style="font-size:18px;color:var(--text-primary);">€225</span>
-              <span style="font-size:12px;line-height:1.5;color:var(--text-muted);">Jordan • 42,5 • vinted.be</span>
-            </div>
-          </div>
-          <div style="background:var(--bg);display:flex;flex-direction:column;">
-            <span style="position:relative;display:block;">
-              <img src="/assets/home/catch-jordan4-bred.jpeg" alt="Jordan 4 Bred OG" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
-              <span style="position:absolute;top:8px;left:8px;font-size:11px;letter-spacing:.1em;color:var(--text-primary);background:var(--bg);border:1px solid var(--border3);padding:3px 7px;">EXAMPLE MATCH</span>
-            </span>
-            <div style="padding:12px;display:flex;flex-direction:column;gap:6px;">
-              <span style="font-size:13px;line-height:1.35;color:var(--text-primary);">Jordan 4 Bred OG</span>
-              <span style="font-size:18px;color:var(--text-primary);">€140</span>
-              <span style="font-size:12px;line-height:1.5;color:var(--text-muted);">Jordan • 42 • vinted.be</span>
-            </div>
-          </div>
-          <div style="background:var(--bg);display:flex;flex-direction:column;">
-            <span style="position:relative;display:block;">
-              <img src="/assets/home/catch-supreme-99.webp" alt="Supreme 99 Football Top" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
-              <span style="position:absolute;top:8px;left:8px;font-size:11px;letter-spacing:.1em;color:var(--text-primary);background:var(--bg);border:1px solid var(--border3);padding:3px 7px;">EXAMPLE MATCH</span>
-            </span>
-            <div style="padding:12px;display:flex;flex-direction:column;gap:6px;">
-              <span style="font-size:13px;line-height:1.35;color:var(--text-primary);">Supreme 99 Football Top</span>
-              <span style="font-size:18px;color:var(--text-primary);">€120</span>
-              <span style="font-size:12px;line-height:1.5;color:var(--text-muted);">Supreme • L • vinted.be</span>
-            </div>
-          </div>
-      </div>
-      <div style="border:1px solid var(--border);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:6px;">
-        <span id="au-listings" style="font-family:'Cabinet Grotesk',var(--font);font-weight:900;font-size:32px;line-height:1;letter-spacing:-.03em;">20,701,804</span>
-        <span style="font-size:13px;line-height:1.5;color:var(--text-primary);">Vinted listings matched to users' searches since 17 Sept 2026</span>
-        <span id="au-asof" style="font-size:12px;color:var(--text-muted);">As of 27 Dec 2026</span>
-      </div>
-    </div>
-
-  </div>
-</div>
+<header class="top"><a class="logo" href="/">SNYPD_</a><div class="r"><span data-i18n-switch></span><a class="back" href="/">Back to site</a></div></header>
+<main class="mid solo" id="au-main">
+  <div class="line" id="au-line" hidden><div class="nm"><b></b><span class="mx"></span><span class="st"></span></div><div class="lane" aria-hidden="true"><canvas></canvas><i></i><i></i><i></i></div><div class="steps" aria-hidden="true"><span>Account</span><span>Email</span><span>Watching</span></div></div>
+  <div class="form"><form id="au-form" class="au" novalidate aria-busy="false"></form>
+  <noscript><p>Logging in to SNYPD needs JavaScript. Turn it on for this site and reload the page.</p></noscript></div>
+</main>
 <script src="/assets/search-contract.js"></script>
+<script src="/assets/auth-line.js"></script>
 <script src="/assets/auth.js" data-page="login"></script>
 </body>
 </html>

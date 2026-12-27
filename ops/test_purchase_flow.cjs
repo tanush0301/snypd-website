@@ -15,16 +15,16 @@ function between(src, from, to) {
 const names = auth.match(/  var PLAN_NAMES = [^;]+;/)[0];
 const terms = between(auth, '  var PLAN_TERMS = {', '  var LAST_EMAIL_KEY');
 const choose = between(auth, "  var plan = (qs.get('plan')", '  /* A price-guide');
-const header = between(auth, '  function tpl() {', "    if (v === 'forgot')") + '\nreturn out.join(\'\');\n}';
+const header = between(auth, '  function tpl() {', '    out.push(bannerHTML(banner()));') + '\nreturn out.join(\'\');\n}';
 let checks = 0;
 function signupHeader(plan, view = 'signup') {
-  const scope = {plan, huntIntentLine: () => '', H1:'', STACK:'', S:{view, status:'idle',errors:{},founding:null}};
+  const scope = {plan, IN_APP:false, window:{innerWidth:390}, RE_EMAIL:/@/, esc:String, S:{view, status:'idle',errors:{},email:'',founding:null}};
   vm.runInNewContext(names + terms + header, scope);
   return scope.tpl();
 }
 for (const view of ['signup','login','verify']) {
   const pass = signupHeader('pass',view), solo = signupHeader('solo',view);
-  assert.match(pass, /HUNT PASS/);
+  assert.match(pass, /Hunt Pass/);
   assert.match(pass, /€3\.99 once · 30 days · no automatic renewal/);
   assert.doesNotMatch(pass, /€5\.99|upgrade in one click/);
   assert.match(solo, /€5\.99\/month · renews monthly until you cancel/);

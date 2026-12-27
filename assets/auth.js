@@ -194,6 +194,7 @@
       try { history.replaceState(null, '', '/login?verify=1'); } catch (e) {}
     }
     render();
+    window.scrollTo(0, 0); /* a new step starts at its heading */
   }
 
   var tick = null;
@@ -265,17 +266,17 @@
       return h && typeof h.q === 'string' && Date.now() - Number(h.t) < 864e5 ? h.q.slice(0, 80) : null;
     } catch (e) { return null; }
   }
-  /* The same stored search as one line for the sign-up view: words, Vinted site, price bounds. */
-  function huntIntentLine() {
+  /* The same stored search for the line on the sign-up page: [words, Vinted site, price bounds]. */
+  function huntIntentParts() {
     try {
       var h = JSON.parse(lsGet('snypd_hunt_intent') || 'null');
-      if (!h || typeof h.q !== 'string' || !h.q.trim() || !(Date.now() - Number(h.t) < 864e5)) return '';
+      if (!h || typeof h.q !== 'string' || !h.q.trim() || !(Date.now() - Number(h.t) < 864e5)) return [];
       var parts = [h.q.trim().slice(0, 80)];
       if (typeof h.site === 'string' && /^vinted\.[a-z.]{2,6}$/.test(h.site)) parts.push(h.site);
       if (h.site && Number(h.min) > 0) parts.push('min ' + Number(h.min));
       if (Number(h.max) > 0) parts.push('max ' + Number(h.max));
-      return parts.join(' \u00b7 ');
-    } catch (e) { return ''; }
+      return parts;
+    } catch (e) { return []; }
   }
 
   /* Referral code (migration 085): snypd_refer = {c, t} set by consent.js from ?ref=, read for 60 days;
@@ -523,138 +524,106 @@
     return null;
   }
 
-  /* ---------- rendering: the design's markup, verbatim styles ---------- */
+  /* ---------- rendering: Comet style (27 Dec 2026), looks in assets/auth.css ---------- */
   var ID = 'au';
-  var H1 = "font-family:'Cabinet Grotesk',var(--font);font-weight:900;line-height:1;letter-spacing:-.04em;";
-  var STACK = 'display:flex;flex-direction:column;gap:12px;';
-  var SUB = 'font-size:13px;line-height:1.6;color:var(--text-secondary);';
-  var LINKBTN = 'background:none;border:none;padding:0;font-size:13px;color:var(--success);cursor:pointer;';
-  var BANNER = 'padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--text-primary);overflow-wrap:anywhere;';
-  var BIGBTN = 'height:52px;display:flex;align-items:center;justify-content:center;background:var(--brand);color:var(--brand-fg);font-size:13px;letter-spacing:.1em;text-decoration:none;';
-  var INPUT = 'width:100%;box-sizing:border-box;height:52px;background:var(--panel);border:1px solid ';
   var GOOGLE_SVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.150 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>';
 
   function attr(name, on) { return on ? ' ' + name : ''; }
 
   function bannerHTML(b) {
     if (!b) return '';
-    var action = b.act ? '<button type="button" data-act="' + b.act + '" style="align-self:flex-start;background:none;border:none;padding:0;min-height:32px;font-size:13px;color:var(--success);cursor:pointer;text-decoration:underline;">' + esc(b.label) + '</button>' : '';
-    if (b.tone === 'danger') return '<div role="alert" style="border:1px solid rgba(255,92,92,.45);background:rgba(255,92,92,.06);' + BANNER + '"><span><span style="color:var(--danger);">✕</span> ' + esc(b.text) + '</span>' + action + '</div>';
-    if (b.tone === 'warn') return '<div role="alert" style="border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.06);' + BANNER + '"><span><span style="color:var(--warning);">!</span> ' + esc(b.text) + '</span>' + action + '</div>';
-    if (b.tone === 'info') return '<div role="status" style="border:1px solid var(--border3);background:var(--panel);' + BANNER + '"><span>' + esc(b.text) + '</span>' + action + '</div>';
-    return '<div role="status" style="border:1px solid rgba(0,229,160,.42);background:rgba(0,229,160,.06);padding:12px 14px;font-size:13px;line-height:1.6;color:var(--text-primary);"><span style="color:var(--success);">✓</span> ' + esc(b.text) + '</div>';
+    var action = b.act ? '<button type="button" class="lk" data-act="' + b.act + '">' + esc(b.label) + '</button>' : '';
+    return '<div role="' + (b.tone === 'danger' || b.tone === 'warn' ? 'alert' : 'status') + '" class="say' + (b.tone === 'danger' ? ' bad' : '') + '"><span>' + esc(b.text) + '</span>' + action + '</div>';
   }
 
-  function errSpan(id, text) {
-    return '<span id="' + id + '" class="au-err" style="font-size:12px;line-height:1.5;color:var(--danger);">' + esc(text) + '</span>';
+  function errSpan(id, text) { return '<span id="' + id + '" class="au-err">' + esc(text) + '</span>'; }
+
+  /* one field: label (and hint or link) above, the box, the error below */
+  function field(key, name, label, type, more, right, inside, err, cls) {
+    var id = ID + '-' + key;
+    return '<div class="au-fbox"><div class="row"><label for="' + id + '">' + label + '</label>' + (right || '') + '</div>' +
+      '<div class="inp' + (cls ? ' ' + cls : '') + (err ? ' bad' : '') + '"><input id="' + id + '" name="' + name + '" type="' + type + '" ' + more + attr('readonly', S.status === 'loading' || S.status === 'slow') + ' aria-invalid="' + (err ? 'true' : 'false') + '">' + (inside || '') + '</div>' +
+      (err ? errSpan(id + 'e', err) : '') + '</div>';
   }
 
   function tpl() {
-    var v = S.view, st = S.status, er = S.errors || {};
-    var busy = st === 'loading' || st === 'slow';
-    var lock = busy || S.oauth;
-    var out = [];
+    var v = S.view, st = S.status, er = S.errors || {}, out = [];
+    var busy = st === 'loading' || st === 'slow', lock = busy || S.oauth;
     var isLogin = v === 'login', isSignup = v === 'signup';
+    /* Phones: two big buttons first, so both ways in sit above the cookie bar. The fields open on a tap. */
+    var choice = isSignup && !IN_APP && window.innerWidth < 600 && !S.mail && !S.email && !busy && !Object.keys(er).length;
+    var known = v === 'verify' && RE_EMAIL.test((S.email || '').trim()) && !er.email;
 
-    if (isLogin) out.push('<h1 style="margin:0 0 4px;' + H1 + 'font-size:clamp(40px,5vw,48px);">Log in</h1>');
-    if (isSignup) {
-      var carried = huntIntentLine();
-      // Phones: the search takes the place of the sentence, on one line. As an extra line it pushed the submit button under the cookie bar (375x553, French).
-      var sub = carried && window.innerWidth < 600
-        ? '<span data-carried-search style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span style="font-size:10px;letter-spacing:.12em;color:var(--success);">YOUR SEARCH</span> <span style="color:var(--text-primary);">' + esc(carried) + '</span></span><span style="display:block;">Free for 3 days. No card.</span>'
-        : 'Your first search runs 24/7 with alerts for 3 days. No card.';
-      out.push('<div style="' + STACK + '"><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);text-wrap:balance;">Start watching in a minute</h1><span style="font-size:13px;color:var(--text-secondary);min-width:0;">' + sub + '</span></div>');
-      if (carried && window.innerWidth >= 600) out.push('<div data-carried-search style="font-size:12px;line-height:1.5;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span style="font-size:10px;letter-spacing:.12em;color:var(--success);">YOUR SEARCH</span> <span style="color:var(--text-primary);">' + esc(carried) + '</span></div>');
-    }
+    if (isLogin) out.push('<h1>Log in</h1>');
+    if (isSignup) out.push('<h1>Start watching in a minute</h1><p class="sub">Free for 3 days. No card.</p>');
+    if (v === 'forgot') out.push('<h1>Reset your password</h1><p class="sub">Enter your account email. We\'ll send a link to set a new password.</p>');
+    if (v === 'forgot-sent') out.push('<h1>Check your inbox</h1><p class="sub">If an account exists for <b>' + esc(S.email) + '</b>, we\'ve sent a password reset link.</p>');
+    if (v === 'verify') out.push('<h1>Enter the code from your email</h1><p class="sub">' + (known ? '<span>We sent it to <b>' + esc(S.email) + '</b></span>' : '') + '<span>It can take a minute, and sometimes it lands in spam.</span></p>');
+    if (v === 'reset') out.push('<h1>Choose a new password</h1>');
+    if (v === 'reset-done') out.push('<h1>Password saved</h1><p class="sub">You\'re signed in with your new password.</p><a href="/dashboard" class="btn">Open my dashboard</a>');
+    if (v === 'reset-expired') out.push('<h1>This link no longer works</h1><p class="sub">Reset links work once and expire after a while. Send yourself a new one.</p><button type="button" data-act="forgot" class="btn">Send a new link</button>');
+
     if ((isSignup || isLogin || v === 'verify') && PLAN_NAMES[plan]) {
-      out.push('<div data-selected-offer style="border:1px solid var(--border-hover);background:var(--panel);padding:12px 14px;font-size:13px;line-height:1.6;color:var(--text-secondary);"><div style="font-size:10px;letter-spacing:.12em;color:var(--success);">SELECTED OFFER</div><div style="margin-top:4px;color:var(--text-primary);">' + PLAN_NAMES[plan] + '</div><div>' + PLAN_TERMS[plan] + '</div><div style="margin-top:8px;">Account first, then your hunt and secure checkout. Creating your account does not take a payment.</div></div>');
-    }
-    if (v === 'forgot') out.push('<div style="' + STACK + '"><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);">Reset your password</h1><span style="' + SUB + '">Enter your account email. We\'ll send a link to set a new password.</span></div>');
-    if (v === 'forgot-sent') out.push('<div style="' + STACK + '"><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);">Check your inbox</h1><span style="' + SUB + 'overflow-wrap:anywhere;">If an account exists for <span style="color:var(--text-primary);">' + esc(S.email) + '</span>, we\'ve sent a password reset link.</span></div>');
-    if (v === 'verify') out.push('<div style="' + STACK + '"><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);">Confirm your email</h1><span style="' + SUB + '">Enter your account email and the code from your latest SNYPD confirmation email. If an older email only has a link, request a new email below.</span></div>');
-    if (v === 'reset') out.push('<h1 style="margin:0 0 4px;' + H1 + 'font-size:clamp(36px,4.5vw,44px);">Set a new password</h1>');
-    if (v === 'reset-done') {
-      out.push('<div style="' + STACK + '"><span style="font-size:12px;letter-spacing:.14em;color:var(--success);">✓ SAVED</span><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);">Password updated</h1><span style="' + SUB + '">You\'re signed in with your new password.</span></div>');
-      out.push('<a href="/dashboard" class="h-brandlink" style="' + BIGBTN + '">OPEN DASHBOARD</a>');
-    }
-    if (v === 'reset-expired') {
-      out.push('<div style="' + STACK + '"><h1 style="margin:0;' + H1 + 'font-size:clamp(36px,4.5vw,44px);text-wrap:balance;">This reset link has expired</h1><span style="' + SUB + '">Reset links work once and expire after a while. Send yourself a new one.</span></div>');
-      out.push('<button type="button" data-act="forgot" class="h-brand" style="height:52px;width:100%;background:var(--brand);color:var(--brand-fg);border:none;font-size:13px;letter-spacing:.1em;cursor:pointer;">SEND A NEW LINK</button>');
+      out.push('<div data-selected-offer class="offer"><b>' + (plan === 'pass' ? 'Hunt Pass' : PLAN_NAMES[plan]) + '</b><span>' + PLAN_TERMS[plan] + '</span><small>Account first, then your hunt and secure checkout. Creating your account does not take a payment.</small></div>');
     }
 
     out.push(bannerHTML(banner()));
 
-
     /* Instagram/Facebook/TikTok open links in their own in-app browser, and Google
-       refuses sign-in there (disallowed_useragent). Most SNYPD visitors arrive from
-       Instagram, so there the email form comes first and Google is not offered. */
+       refuses sign-in there (disallowed_useragent), so there only the email form is offered. */
     if ((isLogin || isSignup) && IN_APP) {
-      out.push('<div role="note" style="border:1px solid var(--border-hover);background:var(--panel);padding:14px 16px;font-size:13px;line-height:1.55;color:var(--text-secondary);">You opened this inside Instagram or another app. Google sign-in does not work here, so use your email below. Prefer Google? Tap the <b style="color:var(--text-primary);font-weight:500;">...</b> menu at the top and open this page in your browser.</div>');
+      out.push('<div role="note" class="say">You opened this inside another app, where Google sign-in does not work. Use your email here, or open this page in your browser.</div>');
     } else if (isLogin || isSignup) {
-      out.push('<button type="button" data-act="google"' + attr('disabled', lock) + ' class="' + (isSignup ? 'h-brand' : 'h-ghost') + '" style="display:flex;align-items:center;justify-content:center;gap:12px;height:52px;width:100%;' + (isSignup ? 'background:var(--brand);border:1px solid var(--brand);color:var(--brand-fg);' : 'background:var(--panel);border:1px solid var(--border-hover);color:var(--text-primary);') + 'font-size:13px;letter-spacing:.08em;cursor:pointer;">' + GOOGLE_SVG + '<span>CONTINUE WITH GOOGLE</span></button>');
-      out.push('<div style="display:flex;align-items:center;gap:12px;"><span style="flex:1;height:1px;background:var(--border);"></span><span style="font-size:12px;letter-spacing:.12em;color:var(--text-muted);">OR</span><span style="flex:1;height:1px;background:var(--border);"></span></div>');
+      out.push('<button type="button" data-act="google" class="btn w"' + attr('disabled', lock) + '>' + GOOGLE_SVG + '<span>Continue with Google</span></button>');
+      out.push(choice ? '<button type="button" data-act="mail" class="btn q">Continue with email</button>' : '<div class="or"><span>or with email</span></div>');
     }
 
-    if (isLogin || isSignup || v === 'forgot' || v === 'verify') {
-      out.push('<div class="au-fbox" style="display:flex;flex-direction:column;gap:8px;"><label for="' + ID + '-em" style="font-size:12px;letter-spacing:.1em;color:var(--text-secondary);">EMAIL</label>' +
-        '<input id="' + ID + '-em" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" data-f="email"' + attr('readonly', busy) + ' aria-invalid="' + (er.email ? 'true' : 'false') + '" aria-describedby="' + ID + '-eme" class="f-in" style="' + INPUT + (er.email ? 'var(--danger)' : 'var(--border)') + ';color:var(--text-primary);font-size:16px;padding:0 14px;outline:none;border-radius:0;">' +
-        (er.email ? errSpan(ID + '-eme', er.email) : '') + '</div>');
+    if ((isLogin || isSignup || v === 'forgot' || v === 'verify') && !choice && !known) {
+      out.push(field('em', 'email', 'Email', 'email', 'autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" data-f="email" aria-describedby="' + ID + '-eme"', '', '', er.email));
     }
-
     if (v === 'verify') {
-      out.push('<div class="au-fbox" style="display:flex;flex-direction:column;gap:8px;"><label for="' + ID + '-code" style="font-size:12px;letter-spacing:.1em;color:var(--text-secondary);">CONFIRMATION CODE</label>' +
-        '<input id="' + ID + '-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" maxlength="20" data-f="code"' + attr('readonly', busy) + ' aria-invalid="' + (er.code ? 'true' : 'false') + '" aria-describedby="' + ID + '-codee" class="f-in" style="' + INPUT + (er.code ? 'var(--danger)' : 'var(--border)') + ';color:var(--text-primary);font-size:20px;letter-spacing:.15em;padding:0 14px;outline:none;border-radius:0;">' +
-        (er.code ? errSpan(ID + '-codee', er.code) : '') + '</div>');
+      out.push(field('code', 'code', 'Code', 'text', 'inputmode="numeric" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" maxlength="20" data-f="code" aria-describedby="' + ID + '-codee"', '', '', er.code, 'code'));
     }
-
-    if (isLogin || isSignup || v === 'reset') {
+    if ((isLogin || isSignup || v === 'reset') && !choice) {
       var hint = isSignup || v === 'reset';
       var described = [er.pw ? ID + '-pwe' : '', hint ? ID + '-pwh' : ''].filter(Boolean).join(' ');
-      out.push('<div class="au-fbox" style="display:flex;flex-direction:column;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;">' +
-        '<label for="' + ID + '-pw" style="font-size:12px;letter-spacing:.1em;color:var(--text-secondary);">' + (v === 'reset' ? 'NEW PASSWORD' : 'PASSWORD') + '</label>' +
-        (isLogin ? '<button type="button" data-act="forgot" style="background:none;border:none;padding:0 0 0 12px;min-height:32px;font-size:12px;color:var(--success);cursor:pointer;">Forgot password?</button>' : '') +
-        (hint ? '<span id="' + ID + '-pwh" style="font-size:12px;color:var(--text-muted);">At least 6 characters</span>' : '') +
-        '</div><div style="position:relative;">' +
-        '<input id="' + ID + '-pw" name="password" type="' + (S.show ? 'text' : 'password') + '" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '"' + (isLogin ? '' : ' minlength="6"') + ' data-f="pw"' + attr('readonly', busy) + ' aria-invalid="' + (er.pw ? 'true' : 'false') + '"' + (described ? ' aria-describedby="' + described + '"' : '') + ' class="f-in" style="' + INPUT + (er.pw ? 'var(--danger)' : 'var(--border)') + ';color:var(--text-primary);font-size:16px;padding:0 84px 0 14px;outline:none;border-radius:0;">' +
-        '<button type="button" data-act="toggle-pw" aria-label="' + (S.show ? 'Hide password' : 'Show password') + '" aria-pressed="' + (S.show ? 'true' : 'false') + '" aria-controls="' + ID + '-pw" class="h-toggle" style="position:absolute;top:4px;right:4px;height:44px;min-width:68px;background:none;border:none;color:var(--text-secondary);font-size:12px;letter-spacing:.1em;cursor:pointer;">' + (S.show ? 'HIDE' : 'SHOW') + '</button>' +
-        '</div>' + (er.pw ? errSpan(ID + '-pwe', er.pw) : '') + '</div>');
+      out.push(field('pw', 'password', v === 'reset' ? 'New password' : 'Password', S.show ? 'text' : 'password',
+        'autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '"' + (isLogin ? '' : ' minlength="6"') + ' data-f="pw"' + (described ? ' aria-describedby="' + described + '"' : ''),
+        isLogin ? '<button type="button" data-act="forgot" class="lk">Forgot password?</button>' : '<span id="' + ID + '-pwh" class="hint">At least 6 characters</span>',
+        '<button type="button" data-act="toggle-pw" class="show" aria-label="' + (S.show ? 'Hide password' : 'Show password') + '" aria-pressed="' + (S.show ? 'true' : 'false') + '" aria-controls="' + ID + '-pw">' + (S.show ? 'Hide' : 'Show') + '</button>', er.pw));
     }
-
     if (v === 'reset') {
-      out.push('<div class="au-fbox" style="display:flex;flex-direction:column;gap:8px;"><label for="' + ID + '-pw2" style="font-size:12px;letter-spacing:.1em;color:var(--text-secondary);">CONFIRM PASSWORD</label>' +
-        '<input id="' + ID + '-pw2" name="password2" type="' + (S.show ? 'text' : 'password') + '" autocomplete="new-password" minlength="6" data-f="pw2"' + attr('readonly', busy) + ' aria-invalid="' + (er.pw2 ? 'true' : 'false') + '" aria-describedby="' + ID + '-pw2e" class="f-in" style="' + INPUT + (er.pw2 ? 'var(--danger)' : 'var(--border)') + ';color:var(--text-primary);font-size:16px;padding:0 14px;outline:none;border-radius:0;">' +
-        (er.pw2 ? errSpan(ID + '-pw2e', er.pw2) : '') + '</div>');
+      out.push(field('pw2', 'password2', 'Once more', S.show ? 'text' : 'password', 'autocomplete="new-password" minlength="6" data-f="pw2" aria-describedby="' + ID + '-pw2e"', '', '', er.pw2));
     }
 
-
-    if (isLogin || isSignup || v === 'forgot' || v === 'reset' || v === 'verify') {
-      var labels = { verify: ['CONFIRM EMAIL', 'CONFIRMING…'], login: ['LOG IN', 'LOGGING IN…'], signup: ['CREATE ACCOUNT', 'CREATING ACCOUNT…'], forgot: ['SEND RESET LINK', 'SENDING…'], reset: ['SAVE PASSWORD', 'SAVING…'] }[v];
-      out.push('<div style="display:flex;flex-direction:column;gap:10px;"><button type="submit"' + attr('disabled', lock) + ' class="' + (isSignup && !IN_APP ? 'h-ghost' : 'h-brand') + '" style="height:52px;width:100%;' + (isSignup && !IN_APP ? 'background:var(--panel);color:var(--text-primary);border:1px solid var(--border-hover);' : 'background:var(--brand);color:var(--brand-fg);border:none;') + 'font-size:13px;letter-spacing:.1em;cursor:' + (busy ? 'progress' : 'pointer') + ';opacity:' + (busy ? 0.7 : 1) + ';">' + (busy ? labels[1] : labels[0]) + '</button>' +
-        (st === 'slow' ? '<span role="status" style="font-size:12px;line-height:1.6;color:var(--warning);">Still working. Your connection looks slow; keep this tab open.</span>' : '') +
-        (isSignup && LEGAL_LIVE ? '<span style="font-size:12px;line-height:1.6;color:var(--text-muted);">By creating an account you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span>' : '') +
-        '</div>');
+    if ((isLogin || isSignup || v === 'forgot' || v === 'reset' || v === 'verify') && !choice) {
+      var labels = { verify: ['Confirm', 'Checking\u2026'], login: ['Log in', 'Logging in\u2026'], signup: ['Create account', 'Creating account\u2026'], forgot: ['Send the link', 'Sending\u2026'], reset: ['Save password', 'Saving\u2026'] }[v];
+      out.push('<button type="submit" class="btn"' + attr('disabled', lock) + ' aria-busy="' + (busy ? 'true' : 'false') + '">' + (busy ? labels[1] : labels[0]) + '</button>' +
+        (st === 'slow' ? '<p role="status" class="small">Still working. Your connection looks slow; keep this tab open.</p>' : ''));
     }
 
-    if (isSignup) out.push('<label style="display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;"><input type="checkbox" name="marketing" data-f="marketing"' + attr('checked', S.marketing) + attr('disabled', busy) + ' style="width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:#00E5A0;cursor:pointer;"><span style="font-size:13px;color:var(--text-secondary);">Email me product updates, Vinted tips and occasional offers.</span></label>');
+    if (isSignup) {
+      out.push('<label class="chk"><input type="checkbox" name="marketing" data-f="marketing"' + attr('checked', S.marketing) + attr('disabled', busy) + '><span>Email me product updates, Vinted tips and occasional offers.</span></label>');
+      out.push('<p class="small">' + (LEGAL_LIVE ? '<span>By creating an account you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span> ' : '') + '<span>SNYPD never asks for your Vinted password.</span></p>');
+    }
 
     if (v === 'forgot-sent' || v === 'verify') {
-      var cd = S.cooldown, gmail = /@(gmail|googlemail)\.com$/i.test((S.email || '').trim());
-      out.push('<div style="display:flex;flex-direction:column;gap:10px;">' +
-        (gmail ? '<a href="https://mail.google.com/" target="_blank" rel="noopener" class="h-brandlink" style="' + BIGBTN + '">OPEN GMAIL</a>' : '') +
-        '<button type="button" data-act="resend"' + attr('disabled', cd > 0 || busy) + ' class="h-ghost" style="height:52px;width:100%;background:var(--panel);border:1px solid var(--border-hover);color:' + (cd > 0 ? 'var(--text-muted)' : 'var(--text-primary)') + ';font-size:13px;letter-spacing:.08em;cursor:pointer;">' +
-        (cd > 0 ? 'RESEND IN 0:' + String(cd).padStart(2, '0') : busy ? 'SENDING…' : (v === 'verify' ? 'RESEND EMAIL' : 'RESEND LINK')) + '</button>' +
-        '<span style="font-size:12px;line-height:1.6;color:var(--text-muted);">Nothing yet? Check spam or Promotions. It can take a minute.</span></div>');
+      var cd = S.cooldown;
+      if (/@(gmail|googlemail)\.com$/i.test((S.email || '').trim())) out.push('<a href="https://mail.google.com/" target="_blank" rel="noopener" class="btn q">Open Gmail</a>');
+      if (v === 'forgot-sent') out.push('<p class="small">Nothing yet? Check spam or Promotions. It can take a minute.</p>');
+      out.push('<div class="foot2"><button type="button" class="lk" data-act="resend"' + attr('disabled', cd > 0 || busy) + '>' + (cd > 0 ? 'Send again in ' + cd + ' s' : busy ? 'Sending\u2026' : 'Send it again') + '</button>' +
+        (v === 'verify' ? '<button type="button" class="lk" data-act="signup">Use another email</button>' : '') + '<button type="button" class="lk" data-act="login">Back to log in</button></div>');
     }
+    if (v === 'forgot') out.push('<div class="foot2"><button type="button" class="lk" data-act="login">Back to log in</button></div>');
 
-    if (isLogin) out.push('<span style="font-size:13px;color:var(--text-secondary);">No account? <a href="/signup">Create one free</a></span>');
-    if (isSignup) out.push('<span style="font-size:13px;color:var(--text-secondary);">Already have an account? <a href="/login">Log in</a></span>');
-    if (isLogin || isSignup) out.push('<span style="font-size:13px;color:var(--text-secondary);">Questions first? <a href="https://discord.gg/gjKD4auXhK" target="_blank" rel="noopener">Ask in the SNYPD Discord</a></span>');
-    if (v === 'forgot' || v === 'forgot-sent') out.push('<button type="button" data-act="login" style="align-self:flex-start;' + LINKBTN + 'min-height:44px;">← Back to log in</button>');
-    if (v === 'verify') out.push('<span style="font-size:13px;color:var(--text-secondary);">While you wait: <a href="https://discord.gg/gjKD4auXhK" target="_blank" rel="noopener">join the SNYPD Discord</a></span>');
-    if (v === 'verify') out.push('<button type="button" data-act="login" style="align-self:flex-start;' + LINKBTN + 'min-height:44px;">← Back to log in</button>');
-
-    out.push('<span style="font-size:12px;line-height:1.6;color:var(--text-muted);padding-top:16px;border-top:1px solid var(--border);"><span style="color:var(--success);">✓</span> Never asks for your Vinted password - never logs into your account - only reads public listings.</span>');
+    if (isLogin) out.push('<div class="foot2"><p>No account? <a class="lk" href="/signup">Create one free</a></p></div>');
+    if (isSignup) out.push('<div class="foot2"><p>Already have an account? <a class="lk" href="/login">Log in</a></p><p>Questions first? <a class="lk" href="https://discord.gg/gjKD4auXhK" target="_blank" rel="noopener">Ask in the SNYPD Discord</a></p></div>');
     return out.join('');
+  }
+
+  /* the line of light beside or above the form (assets/auth-line.js) */
+  function line() {
+    if (window.SNYPD_LINE) window.SNYPD_LINE({ view: S.view, hunt: huntIntentParts(), email: RE_EMAIL.test((S.email || '').trim()), pw: (S.pw || '').length, code: (S.code || '').trim().length, done: S.status === 'signed-in' });
   }
 
   function fieldEl(f) { return document.getElementById(ID + (f === 'email' ? '-em' : f === 'pw' ? '-pw' : f === 'code' ? '-code' : '-pw2')); }
@@ -679,6 +648,7 @@
       if (btn && !btn.disabled) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
     }
     document.title = TITLES[S.view] || document.title;
+    line();
   }
 
   /* As-you-type re-check after a failed submit, without rebuilding the
@@ -690,7 +660,7 @@
       var el = fieldEl(p[0]); if (!el) return;
       var msg = errors[p[0]], box = el.closest('.au-fbox'), span = box && box.querySelector('.au-err');
       el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      el.style.borderColor = msg ? 'var(--danger)' : 'var(--border)';
+      var wrap = el.closest('.inp'); if (wrap) wrap.classList.toggle('bad', !!msg);
       if (msg && !span && box) box.insertAdjacentHTML('beforeend', errSpan(ID + p[1], msg));
       else if (msg && span) span.textContent = msg;
       else if (!msg && span) span.parentNode.removeChild(span);
@@ -713,6 +683,7 @@
       pendingEmail(S.email.trim());
     }
     if (S.status === 'field-errors') recheck();
+    line();
   });
   form.addEventListener('change', function (e) {
     if (e.target.getAttribute('data-f') === 'marketing') S.marketing = e.target.checked;
@@ -723,6 +694,7 @@
     if (!b || b.disabled) return;
     var act = b.getAttribute('data-act');
     if (act === 'google') google();
+    else if (act === 'mail') { S.mail = true; render(); var em = fieldEl('email'); if (em) { em.focus(); em.closest('.au-fbox').scrollIntoView({ block: 'start' }); } } /* at once: an iPhone opens the keyboard only inside the tap */
     else if (act === 'toggle-pw') { S.show = !S.show; render(); }
     else if (act === 'forgot') go('forgot', { pw: '', pw2: '' });
     else if (act === 'login') go('login', { code: '', pw: '' });

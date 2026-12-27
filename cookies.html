@@ -17,93 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNYPD - Vinted monitor and new listing alerts for resellers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#121115">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/dm-mono.css">
-<link rel="preload" href="/assets/home/CabinetGrotesk-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<style>
-@font-face { font-family: 'Cabinet Grotesk'; src: url('/assets/home/CabinetGrotesk-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
-html, body { margin: 0; background: #0A0A0B; }
-body { font-family: 'DM Mono', ui-monospace, monospace; color: #E8EAEB; -webkit-font-smoothing: antialiased; }
-a { color: #00E5A0; text-decoration: none; }
-a:hover { color: #57FFC8; }
-a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offset: 2px; }
-::selection { background: #A200FF; color: #FFFFFF; }
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lg-cursor { animation: none !important; } }
-.lg-wrap { max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
-/* nav: same bar as the homepage */
-.lg-nav { position: sticky; top: 0; z-index: 30; background: rgba(10,10,11,.92); border-bottom: 1px solid #1D1D20; }
-.lg-nav-in { display: flex; align-items: center; gap: 10px 18px; padding-top: 8px; padding-bottom: 8px; }
-.lg-brand { display: flex; align-items: center; gap: 9px; color: #FFFFFF; min-height: 44px; }
-.lg-brand:hover { color: #FFFFFF; }
-.lg-brand img { width: 22px; height: 22px; object-fit: contain; display: block; }
-.lg-brand span { font-size: 15.5px; font-weight: 700; letter-spacing: .02em; }
-.lg-cursor { animation: blink 1.2s step-end infinite; }
-.lg-links { display: flex; gap: 4px; flex: 1; }
-.lg-navlink { font-size: 12px; letter-spacing: .1em; color: #8B9094; padding: 14px 10px; }
-.lg-navlink:hover { color: #FFFFFF; }
-.lg-cta { font-size: 12px; letter-spacing: .1em; color: #FFFFFF; background: #A200FF; padding: 14px 16px; }
-.lg-cta:hover { color: #FFFFFF; filter: brightness(1.18); }
-@media (max-width: 699.98px) { .lg-links { display: none; } .lg-nav-in { justify-content: space-between; } .lg-login { margin-left: auto; } }
-/* header */
-.lg-head { border-bottom: 1px solid #1D1D20; }
-.lg-head-in { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
-.lg-eyebrow { font-size: 11px; letter-spacing: .16em; color: #8B9094; }
-.lg-h1 { margin: 0; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(38px, 6.4vw, 64px); line-height: .95; letter-spacing: -.045em; color: #FFFFFF; }
-.lg-meta { font-size: 12px; color: #8B9094; }
-.lg-lead { margin: 6px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.7; color: #B8BCBF; }
-/* body */
-.lg-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-top: 40px; padding-bottom: 72px; align-items: start; }
-@media (max-width: 899.98px) { .lg-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; } }
-.lg-toc { position: sticky; top: 84px; border: 1px solid #1D1D20; background: #0C0C0D; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 899.98px) { .lg-toc { position: static; } }
-.lg-toc span { font-size: 11px; letter-spacing: .14em; color: #8B9094; margin-bottom: 8px; }
-.lg-toc a { font-size: 12px; line-height: 1.5; color: #B8BCBF; padding: 5px 0; }
-.lg-toc a:hover { color: #00E5A0; }
-.lg-doc { max-width: 760px; min-width: 0; }
-.lg-doc section { border-top: 1px solid #1D1D20; padding: 30px 0 6px; scroll-margin-top: 80px; }
-.lg-doc section:first-child { border-top: 0; padding-top: 0; }
-.lg-doc h2 { margin: 0 0 14px; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.05; letter-spacing: -.03em; color: #FFFFFF; }
-.lg-doc h3 { margin: 22px 0 8px; font-size: 12.5px; font-weight: 400; letter-spacing: .1em; color: #FFFFFF; }
-.lg-doc p, .lg-doc li { font-size: 13px; line-height: 1.75; color: #B8BCBF; }
-.lg-doc p { margin: 0 0 14px; }
-.lg-doc ul { margin: 0 0 14px; padding-left: 18px; }
-.lg-doc li { margin: 0 0 6px; }
-.lg-doc strong { font-weight: 400; color: #FFFFFF; }
-.lg-doc code { font-family: inherit; font-size: 12px; color: #FFFFFF; background: #141416; border: 1px solid #26262A; padding: 1px 5px; overflow-wrap: anywhere; }
-/* cookie / data rows */
-.lg-rows { border: 1px solid #1D1D20; margin: 0 0 18px; }
-.lg-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, .9fr); gap: 6px 18px; padding: 14px 16px; border-top: 1px solid #1D1D20; background: #0C0C0D; }
-.lg-row:first-child { border-top: 0; }
-.lg-row.lg-rh { background: #121214; }
-.lg-row.lg-rh span { font-size: 11px; letter-spacing: .12em; color: #8B9094; }
-.lg-row span { font-size: 12px; line-height: 1.6; color: #B8BCBF; min-width: 0; }
-.lg-row span:first-child { color: #FFFFFF; }
-@media (max-width: 699.98px) { .lg-row { grid-template-columns: minmax(0, 1fr); } .lg-row.lg-rh { display: none; } .lg-row span[data-l]:before { content: attr(data-l) ' '; color: #8B9094; font-size: 11px; letter-spacing: .1em; } }
-/* boxes and buttons */
-.lg-box { border: 1px solid #1D1D20; background: #0C0C0D; padding: 18px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 12px; }
-.lg-box.lg-mint { border-color: rgba(0,229,160,.38); background: rgba(0,229,160,.06); }
-.lg-box.lg-amber { border-color: rgba(255,176,32,.45); background: rgba(255,176,32,.06); }
-.lg-box p { margin: 0; }
-.lg-btn { align-self: flex-start; font-family: inherit; font-size: 12px; letter-spacing: .09em; color: #FFFFFF; background: #141416; border: 1px solid #3A3A40; padding: 13px 18px; min-height: 46px; cursor: pointer; border-radius: 0; }
-.lg-btn:hover { background: #1C1C1F; border-color: #55555C; }
-.lg-state { font-size: 12px; color: #8B9094; }
-.lg-state b { font-weight: 400; color: #FFFFFF; }
-.lg-form { white-space: pre-wrap; font-size: 12px; line-height: 1.7; color: #E8EAEB; background: #121214; border: 1px solid #26262A; padding: 16px; margin: 0 0 18px; }
-/* footer: same as the homepage */
-.lg-foot { border-top: 1px solid #1D1D20; }
-.lg-foot-in { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.lg-foot-a { display: flex; flex-direction: column; gap: 6px; }
-.lg-foot small { font-size: 11px; letter-spacing: .1em; color: #8B9094; }
-.lg-foot-t { font-size: 12px; color: #8B9094; }
-.lg-foot-l { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
-.lg-foot-l a, .lg-foot-l button { font-size: 12px; }
-.lg-foot-l button { font-family: inherit; color: #00E5A0; background: none; border: 0; padding: 0; cursor: pointer; }
-.lg-foot-l button:hover { color: #57FFC8; }
-</style>
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/comet.css">
+<link rel="stylesheet" href="/assets/read.css">
+<link rel="stylesheet" href="/assets/comet-consent.css">
 <!-- Cookie consent: Google Analytics, the Whop pixel and the Meta Pixel load only after the visitor agrees -->
 <script src="/assets/consent.js" data-ga="G-VBC0SXPR6F" data-whop="biz_FO7MS9yTf8rm6n"></script>
 <script>
@@ -114,36 +35,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
 </script>
 </head>
 <body>
-<header class="lg-nav">
-  <div class="lg-wrap lg-nav-in">
-    <a class="lg-brand" href="/"><img src="/assets/home/logo.png" alt="SNYPD"><span>SNYPD<span class="lg-cursor">_</span></span></a>
-    <nav class="lg-links" aria-label="Main">
-      <a class="lg-navlink" href="/#how">HOW IT WORKS</a>
-      <a class="lg-navlink" href="https://discord.gg/gjKD4auXhK">DISCORD</a>
-      <a class="lg-navlink" href="/#pricing">PRICING</a>
-    </nav>
-    <a class="lg-navlink lg-login" href="/login">LOG IN</a>
-    <a class="lg-cta" href="/signup">START FREE</a>
-  </div>
-</header>
-<main>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top wrap"><div class="bar"><a class="logo" href="/">SNYPD_</a><nav aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="https://discord.gg/gjKD4auXhK">Discord</a>
+      <a href="/#pricing">Pricing</a>
+    </nav><a class="login" href="/login">Log in</a><a class="btn w" href="/signup">Start free</a></div></header>
+<main id="main">
   <div class="lg-head">
     <div class="lg-wrap lg-head-in">
-      <span class="lg-eyebrow">LEGAL</span>
       <h1 class="lg-h1">Cookie policy</h1>
       <span class="lg-meta">Last updated 19 December 2026</span>
       <p class="lg-lead">What SNYPD stores on your device, why, and how to change your mind.</p>
     </div>
   </div>
   <div class="lg-wrap lg-grid">
-    <nav class="lg-toc" aria-label="On this page"><span>ON THIS PAGE</span><a href="#choice">Your choice</a><a href="#what">What this covers</a><a href="#necessary">Necessary</a><a href="#analytics">Analytics</a><a href="#marketing">Marketing</a><a href="#other">Other services</a><a href="#contact">Questions</a></nav>
+    <details class="toc" id="toc"><summary>On this page<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><nav aria-label="On this page"><a href="#choice">Your choice</a><a href="#what">What this covers</a><a href="#necessary">Necessary</a><a href="#analytics">Analytics</a><a href="#marketing">Marketing</a><a href="#other">Other services</a><a href="#contact">Questions</a></nav></details>
     <article class="lg-doc">
 
 <section id="choice">
   <h2>Your choice</h2>
   <div class="lg-box lg-mint">
     <p class="lg-state" id="lg-state">Checking your current choice...</p>
-    <button type="button" class="lg-btn" data-cookie-settings>OPEN COOKIE SETTINGS</button>
+    <button type="button" class="lg-btn" data-cookie-settings>Open cookie settings</button>
   </div>
   <p>Nothing in the analytics or marketing lists below runs until you say yes. You can change your mind at any time with the button above or the <strong>Cookie settings</strong> link in the homepage footer. Saying no later deletes the analytics and marketing cookies SNYPD can reach and reloads the page, so the scripts stop.</p>
 </section>
@@ -154,17 +68,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
 <section id="necessary">
   <h2>Necessary</h2>
   <p>Always on. SNYPD cannot sign you in, open your checkout or keep your dashboard settings without these. The law allows them without consent because they are needed for the service you asked for.</p>
-  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>sb-igbuqanjocfmahlzzupc-auth-token</code><br>local storage, Supabase</span><span data-l="WHAT IT DOES:">Keeps you signed in to your SNYPD account.</span><span data-l="HOW LONG:">Until you sign out</span></div><div class="lg-row"><span><code>snypd_consent</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">Remembers the cookie choice you made on this page or in the banner.</span><span data-l="HOW LONG:">Until you change it or clear your browser</span></div><div class="lg-row"><span><code>snypd_ui_lang</code><br>local storage, SNYPD; <code>snypd-prefs</code> cache storage, SNYPD</span><span data-l="WHAT IT DOES:">The language you chose for the sign-up pages and dashboard (English or French), or French when you came from a French page. The same choice is saved on your account, and a copy lets alert notifications use that language.</span><span data-l="HOW LONG:">Until you clear your browser</span></div><div class="lg-row"><span><code>snypd_last_email</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">The email you last signed in with on this device, so a timed-out session can take you back to a log-in screen with it filled in.</span><span data-l="HOW LONG:">Until you sign out</span></div><div class="lg-row"><span><code>snypd_plan_intent</code>, <code>snypd_plan_intent_done</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">Remembers which paid plan you picked before signing up, so its checkout opens once your account exists.</span><span data-l="HOW LONG:">Removed once checkout opens; the "done" marker stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_keep_plan</code><br>session storage, SNYPD</span><span data-l="WHAT IT DOES:">Only if you close a checkout on the plans page without paying: which plan it was, so the page can show it again with a button to reopen the checkout.</span><span data-l="HOW LONG:">30 minutes, or until you pay or close the tab</span></div><div class="lg-row"><span><code>snypd_refer</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">Only if you arrived through a friend's SNYPD invite link: the invite code, so the bonus days you were offered are added when you sign up. Not used for ads or tracking.</span><span data-l="HOW LONG:">Read for 60 days; stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_dc_card</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">Remembers that the small card about the free SNYPD Discord was shown, closed or followed on a guide or price page, so it is not shown to you again. Not used for ads or tracking; nothing is sent anywhere.</span><span data-l="HOW LONG:">Read for 30 days after the card was only shown; stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_manual_paused</code>, <code>snypd_sidebar_focus</code>, <code>snypd_claim_hint_dismissed</code>, <code>snypd_reconcile_snooze_until</code>, <code>snypd_last_tier_seen</code>, <code>snypd_mr_recent</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">Dashboard settings you chose: whether monitoring is paused, tips you dismissed, a snoozed reminder, the last rank you saw and your recent Market Report searches.</span><span data-l="HOW LONG:">Until you clear your browser</span></div><div class="lg-row"><span>Service worker and push subscription<br>your browser</span><span data-l="WHAT IT DOES:">Only if you turn on alerts: lets your browser receive SNYPD notifications through its own push service.</span><span data-l="HOW LONG:">Until you turn alerts off</span></div><div class="lg-row"><span>Whop checkout<br>cookies inside Whop's checkout frame</span><span data-l="WHAT IT DOES:">Loads only when you open a checkout on the plans page. Set by Whop, our payment provider, to process the payment and prevent fraud. Whop's checkout also runs Whop's own measurement script, and inside its frame Whop loads Google Ads, HubSpot and Snapchat tags.</span><span data-l="HOW LONG:">Set by Whop, see <a href="https://whop.com/privacy/">Whop's privacy policy</a></span></div></div>
+  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>sb-igbuqanjocfmahlzzupc-auth-token</code><br>local storage, Supabase</span><span data-l="What it does:">Keeps you signed in to your SNYPD account.</span><span data-l="How long:">Until you sign out</span></div><div class="lg-row"><span><code>snypd_consent</code><br>local storage, SNYPD</span><span data-l="What it does:">Remembers the cookie choice you made on this page or in the banner.</span><span data-l="How long:">Until you change it or clear your browser</span></div><div class="lg-row"><span><code>snypd_ui_lang</code><br>local storage, SNYPD; <code>snypd-prefs</code> cache storage, SNYPD</span><span data-l="What it does:">The language you chose for the sign-up pages and dashboard (English or French), or French when you came from a French page. The same choice is saved on your account, and a copy lets alert notifications use that language.</span><span data-l="How long:">Until you clear your browser</span></div><div class="lg-row"><span><code>snypd_last_email</code><br>local storage, SNYPD</span><span data-l="What it does:">The email you last signed in with on this device, so a timed-out session can take you back to a log-in screen with it filled in.</span><span data-l="How long:">Until you sign out</span></div><div class="lg-row"><span><code>snypd_plan_intent</code>, <code>snypd_plan_intent_done</code><br>local storage, SNYPD</span><span data-l="What it does:">Remembers which paid plan you picked before signing up, so its checkout opens once your account exists.</span><span data-l="How long:">Removed once checkout opens; the "done" marker stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_keep_plan</code><br>session storage, SNYPD</span><span data-l="What it does:">Only if you close a checkout on the plans page without paying: which plan it was, so the page can show it again with a button to reopen the checkout.</span><span data-l="How long:">30 minutes, or until you pay or close the tab</span></div><div class="lg-row"><span><code>snypd_refer</code><br>local storage, SNYPD</span><span data-l="What it does:">Only if you arrived through a friend's SNYPD invite link: the invite code, so the bonus days you were offered are added when you sign up. Not used for ads or tracking.</span><span data-l="How long:">Read for 60 days; stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_dc_card</code><br>local storage, SNYPD</span><span data-l="What it does:">Remembers that the small card about the free SNYPD Discord was shown, closed or followed on a guide or price page, so it is not shown to you again. Not used for ads or tracking; nothing is sent anywhere.</span><span data-l="How long:">Read for 30 days after the card was only shown; stays until you clear your browser</span></div><div class="lg-row"><span><code>snypd_manual_paused</code>, <code>snypd_sidebar_focus</code>, <code>snypd_claim_hint_dismissed</code>, <code>snypd_reconcile_snooze_until</code>, <code>snypd_last_tier_seen</code>, <code>snypd_mr_recent</code><br>local storage, SNYPD</span><span data-l="What it does:">Dashboard settings you chose: whether monitoring is paused, tips you dismissed, a snoozed reminder, the last rank you saw and your recent Market Report searches.</span><span data-l="How long:">Until you clear your browser</span></div><div class="lg-row"><span>Service worker and push subscription<br>your browser</span><span data-l="What it does:">Only if you turn on alerts: lets your browser receive SNYPD notifications through its own push service.</span><span data-l="How long:">Until you turn alerts off</span></div><div class="lg-row"><span>Whop checkout<br>cookies inside Whop's checkout frame</span><span data-l="What it does:">Loads only when you open a checkout on the plans page. Set by Whop, our payment provider, to process the payment and prevent fraud. Whop's checkout also runs Whop's own measurement script, and inside its frame Whop loads Google Ads, HubSpot and Snapchat tags.</span><span data-l="How long:">Set by Whop, see <a href="https://whop.com/privacy/">Whop's privacy policy</a></span></div></div>
 </section>
 <section id="analytics">
   <h2>Analytics</h2>
   <p>Only with your consent. Google receives your IP address and browser details when these load.</p>
-  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>_ga</code>, <code>_ga_VBC0SXPR6F</code><br>cookie, Google</span><span data-l="WHAT IT DOES:">Google Analytics 4: tells visits and visitors apart so we can see which pages are used and how people find SNYPD. On some pages it is loaded through Google Tag Manager, which runs nothing except this same Analytics property.</span><span data-l="HOW LONG:">Up to 2 years (most browsers cap this at 400 days)</span></div></div>
+  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>_ga</code>, <code>_ga_VBC0SXPR6F</code><br>cookie, Google</span><span data-l="What it does:">Google Analytics 4: tells visits and visitors apart so we can see which pages are used and how people find SNYPD. On some pages it is loaded through Google Tag Manager, which runs nothing except this same Analytics property.</span><span data-l="How long:">Up to 2 years (most browsers cap this at 400 days)</span></div></div>
 </section>
 <section id="marketing">
   <h2>Marketing</h2>
   <p>Only with your consent. Whop and Meta receive your IP address and browser details when their pixels load; Meta also receives which SNYPD pages you visit and, if you sign up, that a sign-up happened.</p>
-  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>_wuid</code>, <code>_wuid_link</code><br>cookie, Whop</span><span data-l="WHAT IT DOES:">Whop pixel: connects a sign-up or purchase to the ad or partner link that led to it.</span><span data-l="HOW LONG:">Up to 400 days</span></div><div class="lg-row"><span><code>_wuid</code>, <code>_wuid_link_domain</code>, <code>_wsc</code>, <code>_wsc_probed_at</code>, <code>_wfp</code>, <code>_wsc_probed</code><br>local and session storage, Whop</span><span data-l="WHAT IT DOES:">Used by the same Whop pixel for the same purpose.</span><span data-l="HOW LONG:">Until you clear your browser (<code>_wsc_probed</code>: until you close the tab)</span></div><div class="lg-row"><span><code>_fbp</code><br>cookie, Meta</span><span data-l="WHAT IT DOES:">Meta Pixel: tells visits apart so Meta can connect a SNYPD sign-up to the Facebook or Instagram ad that led to it.</span><span data-l="HOW LONG:">90 days</span></div><div class="lg-row"><span><code>_fbc</code><br>cookie, Meta</span><span data-l="WHAT IT DOES:">Meta Pixel: only set when you arrive by clicking a Facebook or Instagram ad; stores that click so the sign-up can be credited to the ad.</span><span data-l="HOW LONG:">90 days</span></div><div class="lg-row"><span><code>snypd_ref</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">The partner code from a partner link you arrived through, so the partner is credited if you sign up.</span><span data-l="HOW LONG:">Until you clear your browser</span></div><div class="lg-row"><span><code>snypd_aff</code><br>local storage, SNYPD</span><span data-l="WHAT IT DOES:">The Whop username of the partner whose link you arrived through, so Whop credits that partner if you subscribe.</span><span data-l="HOW LONG:">Read for 30 days; stays until you clear your browser</span></div></div>
+  <div class="lg-rows"><div class="lg-row lg-rh"><span>Name</span><span>What it does</span><span>How long</span></div><div class="lg-row"><span><code>_wuid</code>, <code>_wuid_link</code><br>cookie, Whop</span><span data-l="What it does:">Whop pixel: connects a sign-up or purchase to the ad or partner link that led to it.</span><span data-l="How long:">Up to 400 days</span></div><div class="lg-row"><span><code>_wuid</code>, <code>_wuid_link_domain</code>, <code>_wsc</code>, <code>_wsc_probed_at</code>, <code>_wfp</code>, <code>_wsc_probed</code><br>local and session storage, Whop</span><span data-l="What it does:">Used by the same Whop pixel for the same purpose.</span><span data-l="How long:">Until you clear your browser (<code>_wsc_probed</code>: until you close the tab)</span></div><div class="lg-row"><span><code>_fbp</code><br>cookie, Meta</span><span data-l="What it does:">Meta Pixel: tells visits apart so Meta can connect a SNYPD sign-up to the Facebook or Instagram ad that led to it.</span><span data-l="How long:">90 days</span></div><div class="lg-row"><span><code>_fbc</code><br>cookie, Meta</span><span data-l="What it does:">Meta Pixel: only set when you arrive by clicking a Facebook or Instagram ad; stores that click so the sign-up can be credited to the ad.</span><span data-l="How long:">90 days</span></div><div class="lg-row"><span><code>snypd_ref</code><br>local storage, SNYPD</span><span data-l="What it does:">The partner code from a partner link you arrived through, so the partner is credited if you sign up.</span><span data-l="How long:">Until you clear your browser</span></div><div class="lg-row"><span><code>snypd_aff</code><br>local storage, SNYPD</span><span data-l="What it does:">The Whop username of the partner whose link you arrived through, so Whop credits that partner if you subscribe.</span><span data-l="How long:">Read for 30 days; stays until you clear your browser</span></div></div>
 </section>
 <section id="other">
   <h2>Other services your browser contacts</h2>
@@ -192,15 +106,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
     </article>
   </div>
 </main>
-<footer class="lg-foot">
-  <div class="lg-wrap lg-foot-in">
-    <div class="lg-foot-a">
-      <small>SNYPD &middot; NOT AFFILIATED WITH VINTED</small>
-      <span class="lg-foot-t">Reads public listings only.</span>
-      <span class="lg-foot-l"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a></span>
-    </div>
-    <nav class="lg-foot-l" aria-label="Legal" style="align-items:flex-start;"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a></nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a><p>SNYPD · not affiliated with Vinted. Reads public listings only.</p></div></footer>
+<script src="/assets/comet.js"></script>
+<script src="/assets/read.js"></script>
 </body>
 </html>

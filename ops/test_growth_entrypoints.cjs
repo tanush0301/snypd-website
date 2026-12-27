@@ -33,8 +33,9 @@ for (const [file, re] of [['vinted-bot-comparison.html', /<h2>(\d+) reasons rese
   assert.equal((html.match(/class="rs-card"/g) || []).length, Number(m[1]), file + ': heading count != cards'); passed++;
 }
 
-assert(plans.indexOf('data-section="chooser"') < plans.indexOf('data-section="cards"'));
-assert.equal((plans.match(/id="q-goal"/g) || []).length, 1); passed++;
+// Design A (27 Dec 2026): no chooser in front of the plans any more; every plan is one row that opens.
+assert.equal((plans.match(/id="q-goal"/g) || []).length, 0);
+for (const plan of ['free', 'solo', 'kickstart', 'pro', 'elite', 'pass']) assert.equal(plans.split('id="card-' + plan + '"').length, 2, plan + ': exactly one row'); passed++;
 
 for (const file of ['index.html', 'plans.html', 'dashboard.html']) {
   const html = read(file);

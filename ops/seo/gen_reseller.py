@@ -45,7 +45,7 @@ def render():
                           published=content.PUBLISHED.get(key, content.UPDATED))
             rel = path.lstrip('/') + '.html'
             text = plans.fill(text, lang)
-            pages[rel] = g.stamp_modified(str(ROOT / rel), text)
+            pages[rel] = g.stamp_modified(str(ROOT / rel), g.comet_frame.dress(rel, text, g.SLUGS))
     return pages
 
 

@@ -47,10 +47,10 @@ const PAGES = ['/signup', '/signup?lang=fr', '/login', '/login?lang=fr'];
     page.on('request', r => (r.url().startsWith(base) || r.url().startsWith('data:') || /^https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@/.test(r.url()) ? r.continue() : r.abort()));
     await page.goto(base + u, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.snc-bar', { timeout: 6000 });
-    await page.waitForSelector('#au-form button[type=submit]', { timeout: 6000 });
+    await page.waitForSelector('#au-form [data-act=mail], #au-form button[type=submit]', { timeout: 6000 });
     await wait(500);
     const m = await page.evaluate(() => {
-      const s = [...document.querySelectorAll('#au-form button[type=submit]')].find(e => e.getClientRects().length);
+      const s = [...document.querySelectorAll('#au-form [data-act=mail], #au-form button[type=submit]')].find(e => e.getClientRects().length); // phones: 'Continue with email' first since 27 Dec 2026
       const g = document.querySelector('#au-form button[data-act="google"]');
       return { submit: Math.round(s.getBoundingClientRect().bottom), bar: Math.round(document.querySelector('.snc-bar').getBoundingClientRect().top),
         google: g ? Math.round(g.getBoundingClientRect().height) : 0, h1: document.querySelector('#au-form h1').textContent,

@@ -34,7 +34,7 @@ def render():
             pages[path.lstrip('/') + '.html'] = plans.fill(text, lang)
     for lang in ('de', 'es'):
         pages[g.SLUGS['checker'][lang].lstrip('/') + '.html'] = plans.fill(prices.page_checker(lang), lang)
-    return {rel: g.stamp_modified(str(ROOT / rel), '\n'.join(line.rstrip() for line in text.splitlines()) + '\n')
+    return {rel: g.stamp_modified(str(ROOT / rel), g.comet_frame.dress(rel, '\n'.join(line.rstrip() for line in text.splitlines()) + '\n', g.SLUGS))
             for rel, text in pages.items()}
 
 

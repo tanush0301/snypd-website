@@ -1,0 +1,32 @@
+/* Cookie bar, cookie settings and EN/FR switch in the Comet style (27 Dec 2026). Looks only: texts and choices stay in consent.js.
+   "Reject all" and "Accept all" look the same on purpose. */
+body .snc-bar,body .snc-panel{font-family:FunnelS,system-ui,sans-serif;color:#d2cedb}
+body .snc-bar{background:#1f1e24;border-top:1px solid #ffffff1f}
+body .snc-txt,body .snc-hd p,body .snc-row p{font-size:15px;line-height:1.45;color:#d2cedb}
+body .snc-txt b,body .snc-row h3{font-weight:600;color:#f5f3f8}
+body .snc-row h3{font-size:16px;letter-spacing:0}
+body .snc-txt a,body .snc-panel a{color:#f5f3f8;text-decoration:underline;text-underline-offset:3px}
+body .snc-btn,body .snc-link{font:600 15px/1.2 FunnelS,system-ui,sans-serif;letter-spacing:0;text-transform:lowercase}
+body .snc-btn::first-letter,body .snc-link::first-letter{text-transform:uppercase}
+body .snc-btn{display:inline-block;background:#ffffff1a;border:0;border-radius:10px;color:#f5f3f8}
+body .snc-link{color:#f5f3f8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body .snc-panel{background:#17161b;border:0;border-radius:20px}
+body .snc-hd,body .snc-row{border-color:#ffffff1f}
+body .snc-hd h2{font:600 26px/1.1 Funnel,system-ui,sans-serif;letter-spacing:-.03em;color:#f5f3f8}
+body .snc-sw span{background:#2a282f;border:0;border-radius:13px}
+body .snc-sw span:after{top:3px;border-radius:50%;background:#aaa5b5}
+body .snc-sw input:checked+span{background:#8a00da}
+body .snc-sw input:checked+span:after{background:#f7f5fa}
+body .snc-btn:focus-visible,body .snc-link:focus-visible,body .snc-sw input:focus-visible+span{outline-color:#fff}
+body .i18n-sw{min-width:40px;min-height:44px;padding:0 6px;border:0;font:400 15px/1 FunnelS,system-ui,sans-serif;letter-spacing:0;color:#aaa5b5;opacity:1}
+body .i18n-sw.is-on{color:#f5f3f8;font-weight:600}
+body [data-i18n-switch]{gap:0}
+@media(hover:hover) and (pointer:fine){body .snc-btn:hover{background:#ffffff2e}body .snc-link:hover,body .snc-txt a:hover,body .snc-panel a:hover{color:#fff}}
+@media(max-width:599.98px){body .snc-txt{font-size:15px;line-height:1.35}body .snc-btns .snc-btn,body .snc-btns .snc-link{letter-spacing:0}}
+@media(max-width:359.98px){body .snc-txt{font-size:14px}body .snc-btns .snc-btn,body .snc-btns .snc-link{font-size:14px}}
+/* the small Discord card on guides (assets/discord-card.js) */
+body .sdc{padding:18px 52px 18px 18px;border:0;border-radius:18px;background:#2a282f;color:#d2cedb;font:400 16px/1.45 FunnelS,system-ui,sans-serif;box-shadow:0 12px 34px #07040d99}
+body .sdc b{margin:0 0 4px;font:600 18px/1.25 Funnel,system-ui,sans-serif;color:#f5f3f8}
+body .sdc p{margin:0 0 14px;color:#d2cedb}
+body .sdc a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#f5f3f8;color:#17161b;font:600 15px/1.2 FunnelS,system-ui,sans-serif;letter-spacing:0}
+body .sdc button{top:6px;right:6px;width:44px;height:44px;color:#aaa5b5;font-size:22px}

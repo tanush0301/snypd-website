@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'ops', 'seo'))
 from gen_content import CSS, COMPARE_CSS, PLANS_HEAD, PLANS_ROWS, SITE, EMAIL, esc, figure, table  # noqa: E402
+import comet_frame  # noqa: E402  (the Comet look, ops/seo/comet_frame.py)
 import plans  # noqa: E402  (ops/seo/plans.py: fills @@trial_days@@, @@price:...@@ and the other plan tokens)
 
 NB = ' '
@@ -193,7 +194,7 @@ def build(lang):
 
 
 for lang in ('en', 'fr'):
-    html_out = plans.fill(build(lang), lang)
+    html_out = comet_frame.apply(plans.fill(build(lang), lang))
     path = os.path.join(ROOT, T[lang]['out'])
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html_out)

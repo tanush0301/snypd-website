@@ -20,7 +20,7 @@ function section(from, to) {
 }
 const load = section('  function norm(p) {', '  // Homepage START');
 const requested = section('  function openRequested() {', '\n  paintAll();');
-const startup = section('  paintAll();\n  loadPlan().catch(', '  // ----- Phone sticky bar');
+const startup = section('  paintAll();\n  loadPlan().catch(', '  // ----- Checkout record: start');
 const cta = section('  function ctaFor(k) {', '  // These CTAs');
 let checks = 0;
 async function journey(responses, options = {}) {
@@ -110,7 +110,7 @@ async function journey(responses, options = {}) {
     assert.equal(loading.textContent.includes('STAY50'),plan==='solo');
     assert.equal(link.href,'https://whop.com/checkout/plan_test?a=partner');
     assert(!link.href.includes('test@example.invalid'));
-    assert.equal(link.textContent,'CONTINUE TO WHOP');
+    assert.equal(link.textContent,'Continue to Whop');
     link.hidden=true;
     g.showHostedFallback(plan,link.href,overlay);
     assert.equal(link.hidden,false);
@@ -157,9 +157,9 @@ async function journey(responses, options = {}) {
   const fr=fs.readFileSync(path.join(root,'ops/i18n/fr.py'), 'utf8').replace(/\r\n/g, '\n');
   const asset=fs.readFileSync(path.join(root,'assets/i18n.js'), 'utf8').replace(/\r\n/g, '\n');
   const dictionary=JSON.parse(asset.match(/  var DICT = ([\s\S]*?);\r?\n\s*var PATTERNS/)[1]).fr;
-  for(const key of ['RELOAD TO CHECK PLAN','CHECKING YOUR PLAN','PLAN UNAVAILABLE',
+  for(const key of ['Reload to check your plan','Checking your plan','not available right now',
     'Checkout could not load here. Continue on Whop using your SNYPD account email:',
-    'Enter promo code','and check the total before paying.','CONTINUE TO WHOP']) {
+    'Enter promo code','and check the total before paying.','Continue to Whop']) {
     assert(fr.includes(key));assert(dictionary[key]);assert.notEqual(dictionary[key],key);checks++;
   }
   console.log('PASS: '+checks+' checkout reliability scenarios; no production requests.');

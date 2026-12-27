@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/assets/i18n.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNYPD Pricing - Vinted Bot Plans from Free to €34.99/month</title>
 <meta name="description" content="SNYPD plans from Free to Elite €34.99 a month, VAT included. Paid plans watch your Vinted searches 24/7 with the dashboard closed. Cancel any time.">
 <link rel="canonical" href="https://www.snypd.store/plans">
@@ -21,235 +21,14 @@
 <meta name="twitter:title" content="SNYPD Pricing - Vinted Bot Plans from Free to €34.99/month">
 <meta name="twitter:description" content="SNYPD plans from Free to Elite €34.99 a month, VAT included. Paid plans watch your Vinted searches 24/7 with the dashboard closed. Cancel any time.">
 <meta name="twitter:image" content="https://www.snypd.store/assets/og/og-v5.png">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#121115">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/dm-mono.css">
-<link rel="preload" href="/assets/home/CabinetGrotesk-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<style>
-  @font-face { font-family: 'Cabinet Grotesk'; src: url('/assets/home/CabinetGrotesk-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
-  :root { --nav-h: 61px; }
-  html, body { margin: 0; background: #0A0A0B; font-family: 'DM Mono', ui-monospace, monospace; color: #E8EAEB; }
-  *, *::before, *::after { box-sizing: border-box; }
-  a { color: #00E5A0; text-decoration: none; }
-  a:hover { color: #57FFC8; }
-  button, select, input { font-family: inherit; }
-  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid #00E5A0; outline-offset: 2px; }
-  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-  ::-webkit-scrollbar { width: 9px; height: 9px; }
-  ::-webkit-scrollbar-track { background: #0A0A0B; }
-  ::-webkit-scrollbar-thumb { background: #26262A; }
-  ::selection { background: #A200FF; color: #FFFFFF; }
-  [hidden] { display: none !important; }
-  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  @media (max-width: 699.98px) { .desk { display: none !important; } }
-  @media (min-width: 700px) { .mob { display: none !important; } }
-
-  .wrap { max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-  .band { border-top: 1px solid #1D1D20; }
-  .band--alt { background: #0C0C0D; }
-  .sec { padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 22px; }
-  .eyebrow { font-size: 11px; letter-spacing: .14em; color: #00E5A0; }
-  .label { font-size: 11px; letter-spacing: .14em; color: #8B9094; }
-  .muted { color: #8B9094; }
-  .display { margin: 0; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; color: #FFFFFF; letter-spacing: -.04em; line-height: 1; }
-  .h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: .95; letter-spacing: -.045em; max-width: 16ch; text-wrap: balance; }
-  .h2 { font-size: clamp(30px, 4.4vw, 44px); }
-
-  /* Buttons */
-  .btn { min-height: 50px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11.5px; letter-spacing: .08em; padding: 0 14px; color: #E8EAEB; background: #141416; border: 1px solid #26262A; cursor: pointer; }
-  .btn:hover { color: #E8EAEB; }
-  .btn--prim { color: #FFFFFF; background: #A200FF; border-color: #A200FF; font-size: 12px; }
-  .btn--prim:hover { color: #FFFFFF; }
-  .btn[aria-disabled="true"] { color: #5E6367; cursor: default; }
-  @media (hover: hover) and (pointer: fine) {
-    .btn { transition: background-color .15s ease, border-color .15s ease, filter .15s ease; }
-    .btn:not(.btn--prim):not([aria-disabled="true"]):hover { background-color: #1C1C1F; border-color: #3A3A40; }
-    .btn--prim:hover { filter: brightness(1.18); }
-  }
-
-  /* Nav */
-  .nav { position: sticky; top: 0; z-index: 30; background: #0A0A0B; border-bottom: 1px solid #1D1D20; }
-  .nav__in { padding-top: 8px; padding-bottom: 8px; display: flex; align-items: center; gap: 10px 18px; }
-  .nav__logo { display: flex; align-items: center; gap: 9px; color: #FFFFFF; min-height: 44px; }
-  .nav__logo:hover { color: #FFFFFF; }
-  .nav__logo img { width: 22px; height: 22px; object-fit: contain; display: block; }
-  .nav__word { font-size: 15.5px; font-weight: 700; letter-spacing: .02em; }
-  .nav__word span { animation: blink 1.2s step-end infinite; }
-  .nav__links { display: flex; gap: 4px; flex: 1; }
-  .nav__link { font-size: 12px; letter-spacing: .1em; color: #8B9094; padding: 14px 10px; }
-  .nav__link[aria-current="page"] { color: #FFFFFF; box-shadow: inset 0 -2px 0 #A200FF; }
-  .nav__cta { font-size: 12px; letter-spacing: .1em; color: #FFFFFF; background: #A200FF; padding: 14px 16px; }
-  .nav__cta:hover { color: #FFFFFF; }
-  .nav__menu { min-width: 64px; min-height: 46px; background: #141416; border: 1px solid #26262A; color: #E8EAEB; font-size: 12px; letter-spacing: .1em; padding: 0 12px; cursor: pointer; }
-  .mmenu { border-top: 1px solid #1D1D20; background: #0A0A0B; display: flex; flex-direction: column; }
-  .mmenu a { font-size: 13px; letter-spacing: .1em; color: #E8EAEB; min-height: 52px; padding: 0 20px; display: flex; align-items: center; border-bottom: 1px solid #1D1D20; }
-  .mmenu a:last-child { border-bottom: 0; }
-
-  /* Header */
-  .head { padding-top: 56px; padding-bottom: 30px; display: flex; flex-direction: column; gap: 18px; }
-  .head p { margin: 0; font-size: 14px; line-height: 1.65; color: #8B9094; max-width: 56ch; text-wrap: pretty; }
-  .youplan { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; border: 1px solid rgba(0,229,160,.38); background: rgba(0,229,160,.06); padding: 14px 16px; max-width: 640px; font-size: 12px; }
-  .youplan b { font-weight: 400; color: #00E5A0; letter-spacing: .08em; }
-
-  /* Plan cards */
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(212px, 100%), 1fr)); gap: 1px; background: #1D1D20; border: 1px solid #1D1D20; }
-  .card { background: #0A0A0B; padding: 26px 22px; display: flex; flex-direction: column; gap: 18px; }
-  .card--pro { background: #121214; outline: 1px solid #A200FF; outline-offset: -1px; }
-  .card__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 24px; flex-wrap: wrap; }
-  .card__name { margin: 0; font-size: 11px; font-weight: 400; letter-spacing: .14em; color: #8B9094; }
-  .card--pro .card__name { color: #FFFFFF; }
-  .card__tags { display: flex; gap: 6px; align-items: center; }
-  .tag-cur { font-size: 11px; letter-spacing: .1em; color: #00E5A0; }
-  .tag-pro { font-size: 10.5px; letter-spacing: .1em; color: #FFFFFF; background: #A200FF; padding: 4px 7px; }
-  .tag-once { font-size: 10.5px; letter-spacing: .1em; color: #00E5A0; border: 1px solid rgba(0,229,160,.38); padding: 3px 6px; }
-  .price { display: flex; flex-direction: column; gap: 6px; }
-  .price__amt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: 48px; line-height: 1; letter-spacing: -.04em; color: #FFFFFF; }
-  .price__per { font-family: 'DM Mono', monospace; font-weight: 400; font-size: 12.5px; letter-spacing: 0; color: #8B9094; white-space: nowrap; }
-  .price__sub { font-size: 11.5px; color: #8B9094; }
-  .card__for { font-size: 12.5px; color: #E8EAEB; line-height: 1.5; margin: 0; }
-  .card__worth { font-size: 11.5px; color: #8B9094; line-height: 1.55; margin: 0; padding-top: 10px; border-top: 1px solid #1D1D20; }
-  .feats { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid #1D1D20; display: flex; flex-direction: column; gap: 10px; }
-  .card--pro .feats { border-top-color: rgba(162,0,255,.3); }
-  .feats li { font-size: 12px; color: #E8EAEB; display: flex; gap: 9px; line-height: 1.45; }
-  .feats li::before { content: "\2713"; color: #00E5A0; flex: 0 0 auto; }
-  .feats li.part::before { content: "\25D0"; color: #FFB020; }
-  .feats li.hl { color: #00E5A0; }
-  .card .btn { margin-top: auto; }
-  .plus { font-size: 11px; letter-spacing: .06em; color: #8B9094; margin-bottom: -8px; }
-  /* Phones: every plan and price at a glance, so none is missed below the fold. */
-  .jump { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid #26262A; margin-bottom: 14px; }
-  .jump a { min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 9.5px; letter-spacing: .02em; color: #8B9094; background: #141416; border-left: 1px solid #26262A; }
-  .jump a:first-child { border-left: 0; }
-  .jump a b { font-weight: 400; color: #FFFFFF; font-size: 12px; }
-  .jump a.is-pro { background: #1A0F24; color: #FFFFFF; }
-  .card { scroll-margin-top: calc(var(--nav-h) + 12px); }
-  .proof { font-size: 11.5px; color: #8B9094; }
-  .proof b { font-weight: 400; color: #FFFFFF; }
-  /* Phones: the chosen plan and its price stay on screen with the button. */
-  .sbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #0A0A0B; border-top: 1px solid #26262A; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; box-shadow: 0 -8px 28px rgba(0,0,0,.6); }
-  .sbar__txt { flex: 1; min-width: 0; font-size: 12px; letter-spacing: .04em; color: #8B9094; line-height: 1.4; }
-  .sbar__txt b { font-weight: 400; color: #FFFFFF; }
-  .sbar .btn { min-height: 46px; padding: 0 18px; white-space: nowrap; }
-  .sbar-space { height: 76px; }
-  .under { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 14px; font-size: 11.5px; line-height: 1.6; }
-
-  /* Chooser */
-  .chooser { display: flex; flex-direction: row; flex-wrap: wrap; gap: 28px; }
-  .chooser__q { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #26262A; }
-  .seg button { min-height: 48px; border: 0; border-left: 1px solid #26262A; background: #141416; color: #8B9094; font-size: 12.5px; letter-spacing: .04em; cursor: pointer; }
-  .seg button:first-child { border-left: 0; }
-  .seg button[aria-pressed="true"] { background: #A200FF; color: #FFFFFF; }
-  .seg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .goals { display: flex; flex-direction: column; gap: 1px; background: #1D1D20; border: 1px solid #1D1D20; }
-  .goals button { min-height: 64px; background: #121214; border: 0; padding: 12px 15px; display: flex; flex-direction: column; justify-content: center; gap: 4px; cursor: pointer; text-align: left; color: #E8EAEB; }
-  .goals b { font-weight: 400; font-size: 12.5px; letter-spacing: .08em; }
-  .goals span { font-size: 12px; line-height: 1.45; color: #8B9094; }
-  .goals button[aria-pressed="true"] { background: #A200FF; color: #FFFFFF; }
-  .goals button[aria-pressed="true"] span { color: #F1E3FF; }
-  .toggles { display: flex; flex-direction: column; gap: 1px; background: #1D1D20; border: 1px solid #1D1D20; }
-  .toggles button { min-height: 56px; background: #121214; border: 0; padding: 0 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; text-align: left; font-size: 12.5px; color: #E8EAEB; }
-  .yn { font-size: 11px; letter-spacing: .1em; color: #8B9094; border: 1px solid #8B9094; padding: 4px 8px; min-width: 38px; text-align: center; }
-  .toggles button[aria-pressed="true"] .yn { color: #00E5A0; border-color: #00E5A0; }
-  .fit { flex: 1 1 320px; min-width: 0; background: #121214; border: 1px solid #A200FF; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
-  .fit__name { font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -.04em; color: #FFFFFF; }
-  .fit .feats { border-top: 0; padding-top: 0; gap: 9px; }
-  .fit .btn { margin-top: auto; min-height: 52px; }
-  .fit__alt { font-size: 12px; line-height: 1.5; color: #00E5A0; border: 1px solid rgba(0,229,160,.38); background: rgba(0,229,160,.06); padding: 12px 14px; }
-  .cmp-pass { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; border: 1px solid #1D1D20; padding: 14px 16px; font-size: 12px; line-height: 1.55; color: #A6ADB1; }
-  .cmp-pass__h { font-size: 11px; letter-spacing: .14em; color: #00E5A0; }
-
-  /* Comparison table: a real <table>. On phones one plan column shows at a time
-     (picked with the tabs above it); the table semantics stay intact. */
-  .tabs { position: sticky; top: var(--nav-h); z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid #26262A; background: #0A0A0B; }
-  .tabs button { min-height: 52px; border: 0; border-left: 1px solid #26262A; background: #141416; color: #8B9094; font-size: 9.5px; letter-spacing: .02em; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
-  .tabs button:first-child { border-left: 0; }
-  .tabs button[aria-pressed="true"] { background: #A200FF; color: #FFFFFF; }
-  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #1D1D20; table-layout: fixed; }
-  .cmp caption { text-align: left; }
-  .cmp th, .cmp td { text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid #1D1D20; }
-  .cmp thead th { position: sticky; top: var(--nav-h); z-index: 5; background: #0A0A0B; border-bottom-color: #26262A; padding: 16px; }
-  .cmp thead .pn { display: block; font-size: 11px; letter-spacing: .14em; color: #E8EAEB; }
-  .cmp thead .pp { display: block; margin-top: 4px; font-size: 12px; color: #8B9094; }
-  .cmp .col-feat { width: 34%; }
-  .cmp .pc { border-left: 1px solid #1D1D20; }
-  .cmp .is-pro { background-color: rgba(162,0,255,.05); }
-  .cmp thead th.is-pro { background: #150E1B; }
-  .cmp thead th.is-pro .pn { color: #FFFFFF; }
-  .cmp thead th.is-pro .pp { color: #E8EAEB; }
-  .cmp tr.grp th { padding: 22px 16px 10px; font-size: 11px; letter-spacing: .14em; color: #00E5A0; background: #0C0C0D; }
-  .cmp tbody th[scope="row"] { padding: 15px 16px; }
-  .cmp .fl { display: block; font-size: 12.5px; color: #E8EAEB; }
-  .cmp .fn { display: block; margin-top: 4px; font-size: 11.5px; color: #8B9094; line-height: 1.5; }
-  .cmp td { padding: 15px 16px; font-size: 12.5px; color: #FFFFFF; line-height: 1.45; }
-  .cmp .y { color: #00E5A0; }
-  .cmp .n { color: #5E6367; }
-  .cmp .w { color: #FFB020; }
-  .cmp tfoot td { border-bottom: 0; padding: 14px 10px; }
-  .cmp tfoot .btn { min-height: 46px; font-size: 11px; }
-  @media (hover: hover) and (pointer: fine) { .cmp tbody tr:not(.grp):hover > * { background-color: #0F0F11; } .cmp tbody tr:not(.grp):hover > .is-pro { background-color: #150F19; } }
-  @media (max-width: 699.98px) {
-    .cmp { table-layout: auto; }
-    .cmp thead { display: none; }
-    .cmp .col-feat { width: auto; }
-    .cmp tbody th[scope="row"] { padding: 14px; }
-    .cmp tr.grp th { padding: 18px 14px 8px; }
-    .cmp td { padding: 14px; text-align: right; width: 42%; }
-    .cmp .pc { border-left: 0; }
-    .cmp .is-pro { background-color: transparent; }
-    .cmp[data-show="0"] .c1, .cmp[data-show="0"] .c2, .cmp[data-show="0"] .c3, .cmp[data-show="0"] .c4,
-    .cmp[data-show="1"] .c0, .cmp[data-show="1"] .c2, .cmp[data-show="1"] .c3, .cmp[data-show="1"] .c4,
-    .cmp[data-show="2"] .c0, .cmp[data-show="2"] .c1, .cmp[data-show="2"] .c3, .cmp[data-show="2"] .c4,
-    .cmp[data-show="3"] .c0, .cmp[data-show="3"] .c1, .cmp[data-show="3"] .c2, .cmp[data-show="3"] .c4,
-    .cmp[data-show="4"] .c0, .cmp[data-show="4"] .c1, .cmp[data-show="4"] .c2, .cmp[data-show="4"] .c3 { display: none; }
-    .cmp tfoot { display: none; }
-  }
-
-  /* Billing tiles */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 1px; background: #1D1D20; border: 1px solid #1D1D20; }
-  .tile { background: #0A0A0B; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .tile h3 { margin: 0; font-size: 11px; font-weight: 400; letter-spacing: .14em; color: #8B9094; }
-  .tile p { margin: 0; font-size: 12.5px; color: #E8EAEB; line-height: 1.6; }
-
-  /* FAQ */
-  .faq { display: flex; flex-direction: row; flex-wrap: wrap; gap: 28px; }
-  .faq__intro { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; }
-  .faq__list { flex: 2 1 520px; min-width: 0; border-top: 1px solid #1D1D20; }
-  .faq details { border-bottom: 1px solid #1D1D20; }
-  .faq summary { list-style: none; min-height: 56px; padding: 12px 4px; display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer; font-size: 13px; color: #FFFFFF; line-height: 1.45; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: #8B9094; font-size: 15px; flex: 0 0 auto; }
-  .faq details[open] summary::after { content: "\2212"; }
-  .faq details p { margin: 0; padding: 0 4px 18px; font-size: 12.5px; line-height: 1.65; color: #8B9094; max-width: 62ch; }
-
-  /* Final CTA, footer */
-  .end { padding-top: 64px; padding-bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; gap: 26px; flex-wrap: wrap; }
-  .end .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-  .end .btn { min-height: 0; padding: 17px 28px; font-size: 13px; letter-spacing: .09em; }
-  .foot { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .foot nav { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; }
-  .foot nav a, .foot nav span { font-size: 12px; padding: 10px 0; }
-
-  /* Plan kept after a closed checkout (keep-plan) */
-  .card[data-kept] { outline: 2px solid #00E5A0; outline-offset: 2px; }
-  #keep-plan a { white-space: nowrap; display: inline-block; min-height: 44px; line-height: 44px; padding: 0 14px; border: 1px solid #00E5A0; }
-  /* Embedded Whop checkout */
-  .whop-embed-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(3,3,3,.82); display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .whop-embed-box { position: relative; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; background: #0F0F11; border: 1px solid #26262A; padding: 48px 20px 20px; }
-  .whop-embed-head { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 20px; font-size: 11px; letter-spacing: .14em; color: #8B9094; }
-  .whop-embed-close { width: 34px; height: 34px; border: 1px solid #26262A; background: #141416; color: #E8EAEB; font-size: 18px; line-height: 1; cursor: pointer; }
-  .whop-embed-note { margin: 0 0 14px; font-size: 11.5px; line-height: 1.6; color: #8B9094; }
-  /* Phones: the checkout fills the screen, one scroll instead of a box inside a box. */
-  @media (max-width: 699.98px) {
-    .whop-embed-overlay { padding: 0; align-items: stretch; }
-    .whop-embed-box { max-width: none; max-height: none; height: 100%; border: 0; padding: 52px 16px calc(16px + env(safe-area-inset-bottom)); }
-    .whop-embed-head { position: sticky; top: -52px; margin: -52px -16px 0; background: #0F1113; z-index: 1; border-bottom: 1px solid #1D1D20; }
-  }
-  .whop-embed-loading { padding: 40px 8px; text-align: center; color: #8B9094; font-size: 13px; }
-</style>
-
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/comet.css">
+<link rel="stylesheet" href="/assets/plans.css">
+<link rel="stylesheet" href="/assets/comet-consent.css">
 <script>
   /* supabase-js loads deferred (it no longer blocks the first paint). Code that needs the
      client waits for SNYPD.sbReady, which resolves to the client, or null if the library
@@ -309,264 +88,52 @@
 </script>
 </head>
 <body>
-
-<header class="nav" id="nav">
-  <div class="wrap nav__in">
-    <a class="nav__logo" href="/">
-      <img src="/assets/home/logo.png" alt="SNYPD">
-      <span class="nav__word">SNYPD<span aria-hidden="true">_</span></span>
-    </a>
-    <nav class="nav__links desk" aria-label="Main">
-      <a class="nav__link" href="/#how">HOW IT WORKS</a>
-      <a class="nav__link" href="https://discord.gg/gjKD4auXhK">DISCORD</a>
-      <a class="nav__link" href="/plans" aria-current="page">PRICING</a>
-    </nav>
-    <a class="nav__link desk" href="/login" data-auth-link>LOG IN</a>
-    <span class="mob" style="flex:1;"></span>
-    <a class="nav__cta" href="/signup" data-nav-cta>START FREE</a>
-    <button type="button" class="nav__menu mob" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
-  </div>
-  <nav class="mmenu mob" id="mobile-menu" aria-label="Menu" hidden>
-    <a href="/#how">HOW IT WORKS</a>
-    <a href="/plans" aria-current="page" style="color:#FFFFFF;">PRICING</a>
-    <a href="https://discord.gg/gjKD4auXhK">DISCORD</a>
-    <a href="/login" data-auth-link>LOG IN</a>
-  </nav>
-</header>
-
-<main>
-  <section class="wrap head" aria-labelledby="page-title" data-section="header">
-    <span class="eyebrow">PLANS &amp; PRICING</span>
-    <h1 class="display h1" id="page-title">Pick how much SNYPD watches.</h1>
-    <p>Same alert speed on every plan. Paid plans add searches and keep hunting with your dashboard closed. Prices per month, VAT included.</p>
-    <div class="youplan" id="youplan" hidden>
-      <span>Your plan: <b id="youplan-name">FREE</b></span>
-      <a id="youplan-manage" href="https://whop.com/@me/settings/orders/" hidden>Manage subscription &rarr;</a>
-      <a id="youplan-dash" href="/dashboard">Open dashboard &rarr;</a>
-    </div>
-    <div class="youplan" id="pay-retry" hidden>
-      <span>Payment not completed. You were not charged. You can try again below.</span>
-    </div>
-    <div class="youplan" id="keep-plan" hidden>
-      <span id="keep-plan-text"></span>
-      <a id="keep-plan-open" href="/plans">Continue to payment &rarr;</a>
-    </div>
-    <div class="youplan" id="promo-note" hidden>
-      <span>Code applied at checkout for Solo, Kickstart and Pro:</span> <b id="promo-code"></b>
-    </div>
-  </section>
-
-  <section class="band band--alt" aria-labelledby="chooser-title" data-section="chooser">
-    <div class="wrap sec chooser">
-      <div class="chooser__q">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <h2 class="display h2" id="chooser-title">Not sure? Start with your goal.</h2>
-          <span style="font-size:12.5px;" class="muted">We'll point at the smallest plan that fits.</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <span class="label" id="q-goal-l" style="letter-spacing:.12em;">WHAT ARE YOU HUNTING FOR?</span>
-          <div class="goals" role="group" aria-labelledby="q-goal-l" id="q-goal">
-            <button type="button" data-goal="one" aria-pressed="false"><b>ONE ITEM, THEN DONE</b><span>A console, a jacket in your size: find it and stop.</span></button>
-            <button type="button" data-goal="watch" aria-pressed="false"><b>ONE SEARCH, ONGOING</b><span>Keep watching the same search, month after month.</span></button>
-            <button type="button" data-goal="resell" aria-pressed="false"><b>STOCK TO RESELL</b><span>Several searches to source items you sell on.</span></button>
-          </div>
-        </div>
-        <div id="q-resell" style="display:flex;flex-direction:column;gap:10px;" hidden>
-          <span class="label" id="q-searches" style="letter-spacing:.12em;">HOW MANY SEARCHES?</span>
-          <div class="seg seg--3" role="group" aria-labelledby="q-searches" id="q-n">
-            <button type="button" data-n="2" aria-pressed="false">2</button>
-            <button type="button" data-n="5" aria-pressed="false">3&ndash;5</button>
-            <button type="button" data-n="10" aria-pressed="false">6&ndash;10</button>
-          </div>
-          <div class="toggles">
-            <button type="button" id="q-price" aria-pressed="false"><span>Check typical prices before buying</span><span class="yn" aria-hidden="true">NO</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="fit" aria-live="polite">
-        <span class="label">YOUR FIT</span>
-        <p class="muted" id="fit-empty" style="margin:0;font-size:12.5px;line-height:1.6;">Pick what you're hunting for and we'll show the plan that fits.</p>
-        <div id="fit-body" style="display:flex;flex-direction:column;gap:16px;flex:1;" hidden>
-          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
-            <span class="fit__name" id="fit-name"></span>
-            <span style="font-size:15px;color:#E8EAEB;" id="fit-price"></span>
-          </div>
-          <ul class="feats" id="fit-reasons"></ul>
-          <a class="fit__alt" id="fit-alt" href="#card-pass" hidden><!--plans:plans-fit-pass-->One item, no subscription? Hunt Pass: &euro;3.99 once, 30 days &rarr;<!--/plans:plans-fit-pass--></a>
-          <a class="fit__alt" id="fit-alt-solo" href="#card-solo" hidden></a>
-          <a class="btn btn--prim" id="fit-cta" data-cta-fit href="/signup">START FREE</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-bottom:40px;" aria-label="Plans" data-section="cards" id="plans">
-    <nav class="jump mob" aria-label="Jump to a plan">
-      <a href="#card-free">FREE<b><!--plans:price:free-->&euro;0<!--/plans:price:free--></b></a>
-      <a href="#card-solo">SOLO<b><!--plans:price:solo-->&euro;5.99<!--/plans:price:solo--></b></a>
-      <a href="#card-pass">PASS<b><!--plans:price:pass-->&euro;3.99<!--/plans:price:pass--></b></a>
-      <a href="#card-kickstart">KICKSTART<b><!--plans:price:kickstart-->&euro;14.99<!--/plans:price:kickstart--></b></a>
-      <a href="#card-pro" class="is-pro">PRO<b><!--plans:price:pro-->&euro;24.99<!--/plans:price:pro--></b></a>
-      <a href="#card-elite">ELITE<b><!--plans:price:elite-->&euro;34.99<!--/plans:price:elite--></b></a>
-    </nav>
-    <div class="cards">
-      <article class="card" id="card-free" data-plan-card="free" aria-labelledby="n-free">
-        <div class="card__top">
-          <h2 class="card__name" id="n-free">FREE</h2>
-          <span class="tag-cur" data-cur="free"></span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:free-->&euro;0<!--/plans:price:free--></span>
-          <span class="price__sub">No card. No time limit.</span>
-        </div>
-        <p class="card__for">Try SNYPD on one real search.</p>
-        <ul class="feats">
-          <li><!--plans:plans-free-searches-->1 active Vinted search<!--/plans:plans-free-searches--></li>
-          <li class="part"><!--plans:plans-free-trial-->24/7 for the first 3 days, then while your dashboard is open<!--/plans:plans-free-trial--></li>
-          <li>Matches in your dashboard</li>
-          <li class="part">Discord alerts during the 3-day trial</li>
-          <li>Free Discord community</li>
-        </ul>
-        <p class="card__worth">Worth it to test SNYPD on a real search before paying. After the trial it only checks while your dashboard is open.</p>
-        <a class="btn" data-cta="free" href="/signup">START FREE</a>
-      </article>
-
-      <article class="card" id="card-solo" data-plan-card="solo" aria-labelledby="n-solo">
-        <div class="card__top">
-          <h2 class="card__name" id="n-solo">SOLO</h2>
-          <span class="tag-cur" data-cur="solo"></span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:solo-->&euro;5.99<!--/plans:price:solo--><span class="price__per"> / mo</span></span>
-          <span class="price__sub">VAT incl. &middot; monthly &middot; cancel any time</span>
-        </div>
-        <p class="card__for">Your one search, watched around the clock.</p>
-        <span class="plus">Everything in Free, plus:</span>
-        <ul class="feats">
-          <li><!--plans:plans-solo-searches-->1 active Vinted search<!--/plans:plans-solo-searches--></li>
-          <li>Runs 24/7, dashboard closed</li>
-          <li>Push alerts around the clock</li>
-          <li class="hl">Discord alerts in your own private thread</li>
-        </ul>
-        <p class="card__worth">Worth it when you keep watching the same search for more than a month. Just one item to find? The Hunt Pass is cheaper.</p>
-        <a class="btn" data-cta="solo" href="/signup?plan=solo">START SOLO</a>
-      </article>
-
-      <article class="card" id="card-pass" data-plan-card="pass" aria-labelledby="n-pass">
-        <div class="card__top">
-          <h2 class="card__name" id="n-pass">HUNT PASS</h2>
-          <span class="card__tags">
-            <span class="tag-cur" data-cur="pass"></span>
-            <span class="tag-once">NO SUBSCRIPTION</span>
-          </span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:pass-->&euro;3.99<!--/plans:price:pass--><span class="price__per"> once</span></span>
-          <span class="price__sub">VAT incl. &middot; one-time payment &middot; nothing to cancel</span>
-        </div>
-        <p class="card__for"><!--plans:plans-pass-for-->One item to find? Pay once and hunt it for 30 days.<!--/plans:plans-pass-for--></p>
-        <span class="plus"><!--plans:plans-pass-plus-->Same as Solo, for 30 days:<!--/plans:plans-pass-plus--></span>
-        <ul class="feats">
-          <li>1 active Vinted search</li>
-          <li>Runs 24/7, dashboard closed</li>
-          <li>Push alerts around the clock</li>
-          <li class="hl">Discord alerts in your own private thread</li>
-          <li><!--plans:plans-pass-end-->Ends after 30 days: no renewal, nothing to cancel<!--/plans:plans-pass-end--></li>
-        </ul>
-        <p class="card__worth">Worth it when you want one specific item, like a console or a jacket in your size, and want to stop once you have it.</p>
-        <a class="btn" data-cta="pass" href="/signup?plan=pass">GET HUNT PASS</a>
-      </article>
-
-      <article class="card" id="card-kickstart" data-plan-card="kickstart" aria-labelledby="n-kickstart">
-        <div class="card__top">
-          <h2 class="card__name" id="n-kickstart">KICKSTART</h2>
-          <span class="tag-cur" data-cur="kickstart"></span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:kickstart-->&euro;14.99<!--/plans:price:kickstart--><span class="price__per"> / mo</span></span>
-          <span class="price__sub">VAT incl. &middot; monthly &middot; cancel any time</span>
-        </div>
-        <p class="card__for">For the one or two items you always hunt.</p>
-        <span class="plus">Everything in Solo, plus:</span>
-        <ul class="feats">
-          <li><!--plans:plans-kickstart-searches-->2 active Vinted searches, not 1<!--/plans:plans-kickstart-searches--></li>
-          <li>Paid Discord channels</li>
-        </ul>
-        <p class="card__worth">Worth it when you hunt two things at once, like two sizes or two brands, or one item on two Vinted sites.</p>
-        <a class="btn" data-cta="kickstart" href="/signup?plan=kickstart">START KICKSTART</a>
-      </article>
-
-      <article class="card card--pro" id="card-pro" data-plan-card="pro" aria-labelledby="n-pro">
-        <div class="card__top">
-          <h2 class="card__name" id="n-pro">PRO</h2>
-          <span class="card__tags">
-            <span class="tag-cur" data-cur="pro"></span>
-            <span class="tag-pro">BUILT FOR DAILY SOURCING</span>
-          </span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:pro-->&euro;24.99<!--/plans:price:pro--><span class="price__per"> / mo</span></span>
-          <span class="price__sub">VAT incl. &middot; monthly &middot; cancel any time</span>
-        </div>
-        <p class="card__for">For resellers sourcing every day.</p>
-        <span class="plus">Everything in Kickstart, plus:</span>
-        <ul class="feats">
-          <li><!--plans:plans-pro-searches-->5 active Vinted searches, not 2<!--/plans:plans-pro-searches--></li>
-          <li class="hl">Market Report: typical price by condition, before you buy</li>
-          <li><!--plans:plans-pro-mr-day-->Up to 100 price checks a day<!--/plans:plans-pro-mr-day--></li>
-        </ul>
-        <p class="card__worth">Worth it when you resell: several searches running, and a quick price check before you buy so you know there is margin.</p>
-        <a class="btn btn--prim" data-cta="pro" href="/signup?plan=pro">START PRO</a>
-      </article>
-
-      <article class="card" id="card-elite" data-plan-card="elite" aria-labelledby="n-elite">
-        <div class="card__top">
-          <h2 class="card__name" id="n-elite">ELITE</h2>
-          <span class="tag-cur" data-cur="elite"></span>
-        </div>
-        <div class="price">
-          <span class="price__amt"><!--plans:price:elite-->&euro;34.99<!--/plans:price:elite--><span class="price__per"> / mo</span></span>
-          <span class="price__sub">VAT incl. &middot; monthly &middot; cancel any time</span>
-        </div>
-        <p class="card__for">For hunting many brands, sizes or markets at once.</p>
-        <span class="plus">Everything in Pro, plus:</span>
-        <ul class="feats">
-          <li><!--plans:plans-elite-searches-->10 active Vinted searches, not 5<!--/plans:plans-elite-searches--></li>
-          <li><!--plans:plans-elite-per-search-->&euro;3.50 per search a month, the lowest of any plan<!--/plans:plans-elite-per-search--></li>
-        </ul>
-        <p class="card__worth">Worth it when 5 searches are not enough: many brands, sizes or Vinted sites at once, at the lowest price per search.</p>
-        <a class="btn" data-cta="elite" href="/signup?plan=elite">START ELITE</a>
-      </article>
-    </div>
-    <div class="under">
-      <span class="muted"><!--plans:plans-under-->Paid plans renew every month until you cancel. Cancel any time. Full refund within 14 days of your first payment. The Hunt Pass is paid once and does not renew.<!--/plans:plans-under--></span>
-    </div>
-    <p class="proof" id="proof" hidden><b id="proof-n"></b> Vinted listings matched for SNYPD hunters so far.</p>
-  </section>
-
-
-
-  <section class="band" id="compare" aria-labelledby="compare-title" data-section="compare">
-    <div class="wrap sec">
-      <h2 class="display h2" id="compare-title">Every detail, side by side.</h2>
-      <div class="tabs mob" role="group" aria-label="Show plan" id="cmp-tabs">
-        <button type="button" data-show="0" aria-pressed="false"><span>FREE</span><span><!--plans:price:free-->&euro;0<!--/plans:price:free--></span></button>
-        <button type="button" data-show="1" aria-pressed="false"><span>SOLO</span><span><!--plans:price:solo-->&euro;5.99<!--/plans:price:solo--></span></button>
-        <button type="button" data-show="2" aria-pressed="false"><span>KICKSTART</span><span><!--plans:price:kickstart-->&euro;14.99<!--/plans:price:kickstart--></span></button>
-        <button type="button" data-show="3" aria-pressed="true"><span>PRO</span><span><!--plans:price:pro-->&euro;24.99<!--/plans:price:pro--></span></button>
-        <button type="button" data-show="4" aria-pressed="false"><span>ELITE</span><span><!--plans:price:elite-->&euro;34.99<!--/plans:price:elite--></span></button>
-      </div>
-      <table class="cmp" id="cmp" data-show="3">
+<a class="skip" href="#main">Skip to the plans</a>
+<header class="top wrap"><div class="bar"><a class="logo" href="/">SNYPD_</a><nav aria-label="Main"><a href="/#how">How it works</a><a href="/plans" aria-current="page">Pricing</a><a href="/#resellers">For resellers</a><a href="/vinted-price-guide">Price guide</a><a href="/#questions">Questions</a></nav><a class="login" href="/login" data-auth-link>Log in</a><a class="btn w" href="/signup" data-nav-cta>Start free</a></div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="page-title" data-section="header"><h1 id="page-title">Pick how many searches you want</h1><p>Each line of light is one search. All plans check about every 30 seconds to a minute.</p>
+  <div class="youplan" id="youplan" hidden><span>Your plan: <b id="youplan-name">Free</b></span><a id="youplan-manage" href="https://whop.com/@me/settings/orders/" hidden>Manage subscription</a><a id="youplan-dash" href="/dashboard">Open dashboard</a></div>
+  <div class="youplan" id="pay-retry" role="status" hidden><span>Payment not completed. You were not charged. You can try again below.</span></div>
+  <div class="youplan" id="keep-plan" hidden><span id="keep-plan-text"></span><a id="keep-plan-open" href="/plans">Continue to payment</a></div>
+  <div class="youplan" id="promo-note" hidden><span>Code applied at checkout for Solo, Kickstart and Pro:</span> <b id="promo-code"></b></div>
+</section>
+<section class="wrap" id="plans" aria-label="Plans" data-section="cards">
+  <ul class="rows">
+  <li class="row" id="card-free" data-plan-card="free" data-n="free"><h3><button type="button" aria-expanded="false" aria-controls="pan-free"><span class="nm"><span id="n-free">Free</span><span class="tag-cur" data-cur="free"></span><small><!--plans:plans-n-free-->1 search<!--/plans:plans-n-free--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:free-->&euro;0<!--/plans:price:free--><small>no card</small></span></button></h3>
+    <div class="pan" id="pan-free"><div><div class="in"><ul><li>Day and night for 3 days, with alerts</li><li>Then only while your dashboard is open</li><li>No card, no time limit</li></ul><div class="go"><a class="btn" data-cta="free" href="/signup">Start free</a><div class="price"></div></div></div></div></div></li>
+  <li class="row open" id="card-solo" data-plan-card="solo" data-n="solo"><h3><button type="button" aria-expanded="true" aria-controls="pan-solo"><span class="nm"><span id="n-solo">Solo</span><span class="tag-cur" data-cur="solo"></span><small><!--plans:plans-n-solo-->1 search<!--/plans:plans-n-solo--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:solo-->&euro;5.99<!--/plans:price:solo--><small>a month</small></span></button></h3>
+    <div class="pan" id="pan-solo"><div><div class="in"><ul><li>Watched day and night, dashboard closed</li><li>Alerts on your phone, computer and Discord</li><li>Cancel any time</li></ul><div class="go"><a class="btn" data-cta="solo" href="/signup?plan=solo">Start Solo</a><div class="price"></div></div></div></div></div></li>
+  <li class="row" id="card-kickstart" data-plan-card="kickstart" data-n="kickstart"><h3><button type="button" aria-expanded="false" aria-controls="pan-kickstart"><span class="nm"><span id="n-kickstart">Kickstart</span><span class="tag-cur" data-cur="kickstart"></span><small><!--plans:plans-n-kickstart-->2 searches<!--/plans:plans-n-kickstart--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:kickstart-->&euro;14.99<!--/plans:price:kickstart--><small>a month</small></span></button></h3>
+    <div class="pan" id="pan-kickstart"><div><div class="in"><ul><li>Everything in Solo, for two searches</li><li>The paid Discord channels</li><li>Good for two sizes, brands or Vinted sites</li></ul><div class="go"><a class="btn" data-cta="kickstart" href="/signup?plan=kickstart">Start Kickstart</a><div class="price"></div></div></div></div></div></li>
+  <li class="row" id="card-pro" data-plan-card="pro" data-n="pro"><h3><button type="button" aria-expanded="false" aria-controls="pan-pro"><span class="nm"><span id="n-pro">Pro</span><span class="tag-cur" data-cur="pro"></span><small><!--plans:plans-n-pro-->5 searches<!--/plans:plans-n-pro--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:pro-->&euro;24.99<!--/plans:price:pro--><small>a month</small></span></button></h3>
+    <div class="pan" id="pan-pro"><div><div class="in"><ul><li>Everything in Kickstart, for five searches</li><li><!--plans:plans-pro-mr-day-->Up to 100 price checks a day<!--/plans:plans-pro-mr-day--></li><li>The Market board</li></ul><div class="go"><a class="btn" data-cta="pro" href="/signup?plan=pro">Start Pro</a><div class="price"></div></div></div></div></div></li>
+  <li class="row" id="card-elite" data-plan-card="elite" data-n="elite"><h3><button type="button" aria-expanded="false" aria-controls="pan-elite"><span class="nm"><span id="n-elite">Elite</span><span class="tag-cur" data-cur="elite"></span><small><!--plans:plans-n-elite-->10 searches<!--/plans:plans-n-elite--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:elite-->&euro;34.99<!--/plans:price:elite--><small>a month</small></span></button></h3>
+    <div class="pan" id="pan-elite"><div><div class="in"><ul><li>Everything in Pro, for ten searches</li><li>Many brands, sizes or Vinted sites at once</li><li><!--plans:plans-elite-per-search-->&euro;3.50 per search a month, the lowest of any plan<!--/plans:plans-elite-per-search--></li></ul><div class="go"><a class="btn" data-cta="elite" href="/signup?plan=elite">Start Elite</a><div class="price"></div></div></div></div></div></li>
+  </ul>
+  <div class="one"><h2>Only want one item?</h2><ul class="rows">
+  <li class="row" id="card-pass" data-plan-card="pass" data-n="pass"><h3><button type="button" aria-expanded="false" aria-controls="pan-pass"><span class="nm"><span id="n-pass">Hunt Pass</span><span class="tag-cur" data-cur="pass"></span><small><!--plans:plans-n-pass-->1 search<!--/plans:plans-n-pass--></small></span><canvas aria-hidden="true"></canvas><span class="pr"><!--plans:price:pass-->&euro;3.99<!--/plans:price:pass--><small>once</small></span></button></h3>
+    <div class="pan" id="pan-pass"><div><div class="in"><ul><li><!--plans:plans-pass-for-->One item to find? Pay once and hunt it for 30 days.<!--/plans:plans-pass-for--></li><li>Alerts on your phone, computer and Discord</li><li><!--plans:plans-pass-end-->Ends after 30 days: no renewal, nothing to cancel<!--/plans:plans-pass-end--></li></ul><div class="go"><a class="btn" data-cta="pass" href="/signup?plan=pass">Get the Hunt Pass</a><div class="price"></div></div></div></div></div></li>
+  </ul></div>
+  <p class="terms">VAT included. <!--plans:plans-under-->Paid plans renew every month until you cancel. Cancel any time. Full refund within 14 days of your first payment. The Hunt Pass is paid once and does not renew.<!--/plans:plans-under--></p>
+</section>
+<section class="com wrap" id="compare" aria-labelledby="compare-title" data-section="compare"><h2 id="compare-title">What comes with what</h2><div class="g">
+  <div><h3>Every plan</h3><ul><li>All 26 Vinted sites</li><li>Finds in your dashboard</li><li>Free Discord community</li></ul></div>
+  <div><h3>Solo and up, and the Hunt Pass</h3><ul><li>Runs with your dashboard closed</li><li>Phone and computer alerts, day and night</li><li>Alerts in your own Discord thread</li></ul></div>
+  <div><h3>Kickstart and up</h3><ul><li>Paid Discord channels</li></ul></div>
+  <div><h3>Pro and Elite</h3><ul><li><!--plans:plans-pro-mr-day-->Up to 100 price checks a day<!--/plans:plans-pro-mr-day--></li><li>Market board</li></ul></div></div>
+  <details class="full" id="full"><summary>Every detail, side by side<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+  <div class="tabs mob" role="group" aria-label="Show plan" id="cmp-tabs"><button type="button" data-show="0" aria-pressed="false"><span>Free</span><span><!--plans:price:free-->&euro;0<!--/plans:price:free--></span></button><button type="button" data-show="1" aria-pressed="true"><span>Solo</span><span><!--plans:price:solo-->&euro;5.99<!--/plans:price:solo--></span></button><button type="button" data-show="2" aria-pressed="false"><span>Kickstart</span><span><!--plans:price:kickstart-->&euro;14.99<!--/plans:price:kickstart--></span></button><button type="button" data-show="3" aria-pressed="false"><span>Pro</span><span><!--plans:price:pro-->&euro;24.99<!--/plans:price:pro--></span></button><button type="button" data-show="4" aria-pressed="false"><span>Elite</span><span><!--plans:price:elite-->&euro;34.99<!--/plans:price:elite--></span></button></div>
+  <table class="cmp" id="cmp" data-show="1">
         <caption class="sr">SNYPD plans compared. Prices per month, VAT included.</caption>
         <colgroup><col class="col-feat"><col><col><col><col><col></colgroup>
         <thead>
           <tr>
-            <th scope="col"><span class="label" style="letter-spacing:.12em;">FEATURE</span></th>
-            <th scope="col" class="pc c0"><span class="pn">FREE</span><span class="pp"><!--plans:price:free-->&euro;0<!--/plans:price:free--></span></th>
-            <th scope="col" class="pc c1"><span class="pn">SOLO</span><span class="pp"><!--plans:price-mo:solo-->&euro;5.99 / mo<!--/plans:price-mo:solo--></span></th>
-            <th scope="col" class="pc c2"><span class="pn">KICKSTART</span><span class="pp"><!--plans:price-mo:kickstart-->&euro;14.99 / mo<!--/plans:price-mo:kickstart--></span></th>
-            <th scope="col" class="pc c3 is-pro"><span class="pn">PRO</span><span class="pp"><!--plans:price-mo:pro-->&euro;24.99 / mo<!--/plans:price-mo:pro--></span></th>
-            <th scope="col" class="pc c4"><span class="pn">ELITE</span><span class="pp"><!--plans:price-mo:elite-->&euro;34.99 / mo<!--/plans:price-mo:elite--></span></th>
+            <th scope="col"><span class="sr">Feature</span></th>
+            <th scope="col" class="pc c0"><span class="pn">Free</span><span class="pp"><!--plans:price:free-->&euro;0<!--/plans:price:free--></span></th>
+            <th scope="col" class="pc c1"><span class="pn">Solo</span><span class="pp"><!--plans:price-mo:solo-->&euro;5.99 / mo<!--/plans:price-mo:solo--></span></th>
+            <th scope="col" class="pc c2"><span class="pn">Kickstart</span><span class="pp"><!--plans:price-mo:kickstart-->&euro;14.99 / mo<!--/plans:price-mo:kickstart--></span></th>
+            <th scope="col" class="pc c3 is-pro"><span class="pn">Pro</span><span class="pp"><!--plans:price-mo:pro-->&euro;24.99 / mo<!--/plans:price-mo:pro--></span></th>
+            <th scope="col" class="pc c4"><span class="pn">Elite</span><span class="pp"><!--plans:price-mo:elite-->&euro;34.99 / mo<!--/plans:price-mo:elite--></span></th>
           </tr>
         </thead>
         <tbody id="cmp-body"><!--plans:plans-cmp--><tr class="grp"><th scope="colgroup" colspan="6">MONITORING</th></tr>
@@ -591,43 +158,12 @@
 <tr><th scope="row"><span class="fl">Renews</span><span class="fn">Until you cancel.</span></th><td class="pc c0">&#8212;</td><td class="pc c1">Monthly</td><td class="pc c2">Monthly</td><td class="pc c3 is-pro">Monthly</td><td class="pc c4">Monthly</td></tr>
 <tr><th scope="row"><span class="fl">14-day refund</span><span class="fn">On your first payment for a plan.</span></th><td class="pc c0">&#8212;</td><td class="pc c1"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c2"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c3 is-pro"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c4"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr>
 <tr><th scope="row"><span class="fl">Cancel any time</span><span class="fn">Access runs to the end of the paid month.</span></th><td class="pc c0">Nothing to cancel</td><td class="pc c1"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c2"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c3 is-pro"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td><td class="pc c4"><span class="y" aria-hidden="true">&#10003;</span><span class="sr">Included</span></td></tr><!--/plans:plans-cmp--></tbody>
-        <tfoot>
-          <tr>
-            <td></td>
-            <td class="c0"><a class="btn" data-cta="free" href="/signup">START FREE</a></td>
-            <td class="c1"><a class="btn" data-cta="solo" href="/signup?plan=solo">START SOLO</a></td>
-            <td class="c2"><a class="btn" data-cta="kickstart" href="/signup?plan=kickstart">START KICKSTART</a></td>
-            <td class="c3"><a class="btn btn--prim" data-cta="pro" href="/signup?plan=pro">START PRO</a></td>
-            <td class="c4"><a class="btn" data-cta="elite" href="/signup?plan=elite">START ELITE</a></td>
-          </tr>
-        </tfoot>
       </table>
-      <a class="btn btn--prim mob" id="cmp-mcta" data-cta="pro" href="/signup?plan=pro">START PRO</a>
-      <!--plans:plans-pass-cmp--><p class="cmp-pass"><span class="cmp-pass__h">HUNT PASS &#183; &#8364;3.99 ONCE</span> <span>Everything in the Solo column for 30 days, paid once, VAT included. No renewal, nothing to cancel. Full refund within 14 days of the payment.</span></p><!--/plans:plans-pass-cmp-->
-    </div>
-  </section>
-
-  <section class="band band--alt" aria-labelledby="billing-title" data-section="billing">
-    <div class="wrap sec">
-      <h2 class="display h2" id="billing-title">How billing works.</h2>
-      <div class="tiles">
-        <div class="tile"><h3>VAT INCLUDED</h3><p>The price you see is the price you pay each month. Checkout runs through Whop, which handles the payment and the VAT.</p></div>
-        <div class="tile"><h3>MONTHLY, UNTIL YOU CANCEL</h3><p>Paid plans renew every month. No annual lock-in, no set-up fee.</p></div>
-        <div class="tile"><h3><!--plans:plans-refund-h-->14-DAY REFUND<!--/plans:plans-refund-h--></h3><p>Not happy? Email <a href="mailto:heysnypd@gmail.com">heysnypd@gmail.com</a><!--plans:plans-refund-p--> within 14 days of your first payment for a plan and we refund it in full.<!--/plans:plans-refund-p--></p></div>
-        <div class="tile"><h3>CANCEL ANY TIME</h3><p>In your <a href="https://whop.com/@me/settings/orders/">Whop account</a>, or Account &rarr; Manage subscription in SNYPD. Your plan runs to the end of the month you paid for.</p></div>
-        <div class="tile"><h3>USE YOUR SNYPD EMAIL</h3><p>Checkout is filled in with your account email. Keep it, so your plan links to your account straight away.</p></div>
-        <div class="tile"><h3>YOUR VINTED ACCOUNT</h3><p>Never needed. SNYPD reads public listings only. You buy on Vinted yourself.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="faq-title" data-section="faq">
-    <div class="wrap sec faq">
-      <div class="faq__intro">
-        <h2 class="display h2" id="faq-title">Plan questions.</h2>
-        <span style="font-size:12.5px;line-height:1.6;" class="muted">Something else? <a href="mailto:heysnypd@gmail.com">heysnypd@gmail.com</a>, the <a href="https://discord.gg/gjKD4auXhK">Discord</a> or the <a href="/faq">full FAQ</a>.</span>
-      </div>
-      <div class="faq__list" id="faq-list"><!--plans:plans-faq--><details><summary>Is Free actually free?</summary><p>Yes. No card and no time limit. One search: for the first 3 days after you save it, it runs 24/7 with alerts like a paid plan; after that it is checked while your dashboard is open.</p></details>
+  <a class="btn mob" id="cmp-mcta" data-cta="solo" href="/signup?plan=solo">Start Solo</a>
+  <!--plans:plans-pass-cmp--><p class="cmp-pass"><span class="cmp-pass__h">HUNT PASS &#183; &#8364;3.99 ONCE</span> <span>Everything in the Solo column for 30 days, paid once, VAT included. No renewal, nothing to cancel. Full refund within 14 days of the payment.</span></p><!--/plans:plans-pass-cmp--></details>
+</section>
+<section class="faq short wrap" id="questions" aria-labelledby="faq-title" data-section="faq"><h2 id="faq-title">Before you pick</h2>
+  <div class="qs" id="faq-list"><!--plans:plans-faq--><details><summary>Is Free actually free?</summary><p>Yes. No card and no time limit. One search: for the first 3 days after you save it, it runs 24/7 with alerts like a paid plan; after that it is checked while your dashboard is open.</p></details>
 <details><summary>Do paid plans find listings faster?</summary><p>No. Every plan checks about every 30 seconds to a minute. Paid plans add searches and keep checking with your dashboard closed.</p></details>
 <details><summary>Is there a free trial?</summary><p>Yes. Free runs your first search 24/7 with alerts for 3 days (72 h), counted from when you save it, with no card. If it finds nothing in that time, we add 2 more days once. After that, Free keeps that one search for as long as you like, checked while your dashboard is open.</p></details>
 <details><summary>Does the price include VAT?</summary><p>Yes. &#8364;5.99, &#8364;14.99, &#8364;24.99 and &#8364;34.99 a month are the full prices, VAT included. Buying for a company? Tick &quot;buying on behalf of a company&quot; at checkout.</p></details>
@@ -641,41 +177,19 @@
 <details><summary>Can I change plan later?</summary><p>Upgrade here any time. To move between paid plans, manage your subscription in Whop, or email <a href="mailto:heysnypd@gmail.com">heysnypd@gmail.com</a> and we will help you switch.</p></details>
 <details><summary>What is a founding member?</summary><p>The first 100 SNYPD accounts, free accounts included. All of those places are taken. If the Pro price ever goes up, founding members can keep Pro at &#8364;24.99 a month for as long as their account exists.</p></details>
 <details><summary>Do you need my Vinted login?</summary><p>Never. SNYPD reads public listings only. It never logs in, buys or messages anyone.</p></details><!--/plans:plans-faq--></div>
-    </div>
-  </section>
-
-  <section class="band band--alt" aria-labelledby="end-title" data-section="end">
-    <div class="wrap end">
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <h2 class="display" id="end-title" style="font-size:clamp(32px,5vw,50px);max-width:18ch;">Start on one search.</h2>
-        <span style="font-size:12px;line-height:1.6;max-width:52ch;" class="muted">Free has no time limit. Upgrade here when it pays for itself.</span>
-      </div>
-      <div class="btns">
-        <a class="btn btn--prim" href="/signup" data-end-cta>START FREE</a>
-        <a class="btn" href="https://discord.gg/gjKD4auXhK">JOIN THE DISCORD</a>
-      </div>
-    </div>
-  </section>
+  <button type="button" class="btn q all" id="faq-all">Show all questions</button>
+  <details class="full bill"><summary>How billing works<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><dl>
+    <div><dt>VAT included</dt><dd>The price you see is the price you pay each month. Checkout runs through Whop, which handles the payment and the VAT.</dd></div>
+    <div><dt>Monthly, until you cancel</dt><dd>Paid plans renew every month. No annual lock-in, no set-up fee.</dd></div>
+    <div><dt>Your money back</dt><dd>Not happy? Email <a href="mailto:heysnypd@gmail.com">heysnypd@gmail.com</a><!--plans:plans-refund-p--> within 14 days of your first payment for a plan and we refund it in full.<!--/plans:plans-refund-p--></dd></div>
+    <div><dt>Cancel any time</dt><dd>In your <a href="https://whop.com/@me/settings/orders/">Whop account</a>, or Account &rarr; Manage subscription in SNYPD. Your plan runs to the end of the month you paid for.</dd></div>
+    <div><dt>Use your SNYPD email</dt><dd>Checkout is filled in with your account email. Keep it, so your plan links to your account straight away.</dd></div>
+    <div><dt>Your Vinted account</dt><dd>Never needed. SNYPD reads public listings only. You buy on Vinted yourself.</dd></div></dl></details>
+  <p class="ask">Something else? <a href="mailto:heysnypd@gmail.com">heysnypd@gmail.com</a>, the <a href="https://discord.gg/gjKD4auXhK">Discord</a> or the <a href="/faq">full FAQ</a>.</p>
+</section>
+<section class="end wrap" aria-labelledby="end-title" data-section="end"><h2 id="end-title">Try it with one search</h2><p>3 free days, day and night. No card.</p><div class="b"><a class="btn" href="/signup" data-end-cta>Start free</a><a class="txt" href="https://discord.gg/gjKD4auXhK">Join the Discord</a></div></section>
 </main>
-
-<footer class="band">
-  <div class="wrap foot">
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <span class="label" style="letter-spacing:.1em;">SNYPD &middot; NOT AFFILIATED WITH VINTED</span>
-      <span style="font-size:12px;" class="muted">Reads public listings only.</span>
-    </div>
-    <nav aria-label="Footer">
-      <a href="/faq">FAQ</a>
-      <a href="/support">Support</a>
-      <a href="https://discord.gg/gjKD4auXhK">Discord</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="mailto:heysnypd@gmail.com">Contact</a>
-      <a href="/cookies">Cookies</a>
-      <a href="/cookies" data-cookie-settings>Cookie settings</a>
-    </nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><a href="/faq">Questions</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a><p>Not affiliated with Vinted. SNYPD reads public listings only.</p><div class="i18n-row"><span data-i18n-switch></span></div></div></footer>
 
 <!-- Embedded Whop checkout overlays are built by the script below from
      WHOP_PLANS, one per paid plan. The checkout inside is Whop Elements
@@ -684,14 +198,10 @@
      opens a checkout, so nothing from Whop runs on a plain visit. -->
 <div id="checkouts"></div>
 
-<div class="sbar-space mob"></div>
-<div class="sbar mob" id="sbar" hidden>
-  <span class="sbar__txt" id="sbar-txt"><b>PRO</b> &middot; &euro;24.99 / mo incl. VAT</span>
-  <a class="btn btn--prim" id="sbar-cta" data-cta="pro" data-section="sticky" href="/signup?plan=pro">START PRO</a>
-</div>
-
+<script src="/assets/comet.js"></script>
+<script src="/assets/plans-lines.js"></script>
 <script>
-/* SNYPD /plans. Page layout from the Claude Design file "SNYPD Plans.dc.html";
+/* SNYPD /plans. Comet style since 27 Dec 2026 (looks: assets/plans.css);
    facts corrected against the running product (see the comparison rows). */
 (function () {
   'use strict';
@@ -708,10 +218,11 @@
   Object.keys(WHOP_PLANS).forEach(function (k) { if (/^plan_PENDING/.test(WHOP_PLANS[k] || '')) WHOP_PLANS[k] = null; });
   var PLANS = ['free', 'solo', 'kickstart', 'pro', 'elite'];
   var ALL = PLANS.concat(['pass']);
-  var NAMES = { free: 'FREE', solo: 'SOLO', kickstart: 'KICKSTART', pro: 'PRO', elite: 'ELITE', pass: 'HUNT PASS' };
+  var NAMES = { free: 'Free', solo: 'Solo', kickstart: 'Kickstart', pro: 'Pro', elite: 'Elite', pass: 'Hunt Pass' };
   /*plans:plans-js*/var PRICE = { free: '€0', solo: '€5.99', kickstart: '€14.99', pro: '€24.99', elite: '€34.99', pass: '€3.99' };
   var SEARCHES = { free: 1, solo: 1, kickstart: 2, pro: 5, elite: 10, pass: 1 };
   var PASS_DAYS = 30;/*/plans:plans-js*/
+  if (window.drawPlans) drawPlans(SEARCHES);  // assets/plans-lines.js: one line of light per search
   var MANAGE = 'https://whop.com/@me/settings/orders/';
   var ACTIVE = ['active', 'trialing', 'past_due', 'unpaid'];
   var DISCORD = 'https://discord.gg/gjKD4auXhK';
@@ -760,22 +271,6 @@
     else if (name === 'plans_checkout_return' && (p.status === 'failed' || p.status === 'canceled')) coTrack({ k: p.status });
   }
 
-  // ----- Nav: mobile menu, sticky offset ----------------------------------
-  var menuBtn = $('menu-btn'), menu = $('mobile-menu');
-  menuBtn.addEventListener('click', function () {
-    var open = menu.hidden;
-    menu.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.textContent = open ? 'CLOSE' : 'MENU';
-  });
-  function setNavH() {
-    var h = $('nav').getBoundingClientRect().height;
-    if (!menu.hidden) h -= menu.getBoundingClientRect().height;
-    document.documentElement.style.setProperty('--nav-h', Math.round(h) + 'px');
-  }
-  window.addEventListener('resize', setNavH);
-  setNavH();
-
   // ----- Signed-in state ----------------------------------------------------
   var auth = { signedIn: false, plan: null, planError: false, manageUrl: MANAGE };
   // Whop partner code (a=<Whop username>, from a partner's link): this address
@@ -806,27 +301,27 @@
 
   function ctaFor(k) {
     // A failed read is unknown, never evidence of Free access.
-    if (auth.planError) return { label: 'RELOAD TO CHECK PLAN', href: location.pathname + location.search, act: 'retry' };
-    if (auth.signedIn && !auth.plan) return { label: 'CHECKING YOUR PLAN', href: null, act: 'none' };
+    if (auth.planError) return { label: 'Reload to check your plan', href: location.pathname + location.search, act: 'retry' };
+    if (auth.signedIn && !auth.plan) return { label: 'Checking your plan', href: null, act: 'none' };
     if (!auth.signedIn) {
-      if (k === 'pass') return { label: 'GET HUNT PASS', href: '/signup?plan=pass', act: 'signup' };
-      return { label: k === 'free' ? 'START FREE' : 'START ' + NAMES[k], href: k === 'free' ? '/signup' : '/signup?plan=' + k, act: 'signup' };
+      if (k === 'pass') return { label: 'Get the Hunt Pass', href: '/signup?plan=pass', act: 'signup' };
+      return { label: k === 'free' ? 'Start free' : 'Start ' + NAMES[k], href: k === 'free' ? '/signup' : '/signup?plan=' + k, act: 'signup' };
     }
     var p = auth.plan || 'free';
     // Hunt Pass: one payment, nothing renews, so nothing to manage or cancel.
-    if (k === p && (k === 'free' || k === 'pass')) return { label: 'OPEN DASHBOARD', href: '/dashboard', act: 'dashboard' };
-    if (k === p) return { label: 'MANAGE SUBSCRIPTION', href: auth.manageUrl, act: 'manage' };
-    if (k === 'free') return p === 'pass' ? { label: 'OPEN DASHBOARD', href: '/dashboard', act: 'dashboard' } : { label: 'CANCEL IN WHOP', href: auth.manageUrl, act: 'manage' };
+    if (k === p && (k === 'free' || k === 'pass')) return { label: 'Open dashboard', href: '/dashboard', act: 'dashboard' };
+    if (k === p) return { label: 'Manage subscription', href: auth.manageUrl, act: 'manage' };
+    if (k === 'free') return p === 'pass' ? { label: 'Open dashboard', href: '/dashboard', act: 'dashboard' } : { label: 'Cancel in Whop', href: auth.manageUrl, act: 'manage' };
     if (k === 'pass') {
-      if (p !== 'free') return { label: 'INCLUDED IN YOUR PLAN', href: null, act: 'none' };
-      if (!WHOP_PLANS.pass) return { label: 'CHECKOUT BACK SOON', href: null, act: 'none' };
-      return { label: 'GET HUNT PASS', href: 'https://whop.com/checkout/' + WHOP_PLANS.pass, act: 'checkout' };
+      if (p !== 'free') return { label: 'Included in your plan', href: null, act: 'none' };
+      if (!WHOP_PLANS.pass) return { label: 'Checkout back soon', href: null, act: 'none' };
+      return { label: 'Get the Hunt Pass', href: 'https://whop.com/checkout/' + WHOP_PLANS.pass, act: 'checkout' };
     }
     if (p === 'free' || p === 'pass') {
-      if (!WHOP_PLANS[k]) return { label: 'CHECKOUT BACK SOON', href: null, act: 'none' };
-      return { label: 'UPGRADE TO ' + NAMES[k], href: 'https://whop.com/checkout/' + WHOP_PLANS[k], act: 'checkout' };
+      if (!WHOP_PLANS[k]) return { label: 'Checkout back soon', href: null, act: 'none' };
+      return { label: 'Upgrade to ' + NAMES[k], href: 'https://whop.com/checkout/' + WHOP_PLANS[k], act: 'checkout' };
     }
-    return { label: 'CHANGE PLAN IN WHOP', href: auth.manageUrl, act: 'manage' };
+    return { label: 'Change plan in Whop', href: auth.manageUrl, act: 'manage' };
   }
 
   // These CTAs are repainted after consent.js decorates the original links.
@@ -861,92 +356,24 @@
     document.querySelectorAll('[data-cta]').forEach(function (a) { paintCta(a, a.getAttribute('data-cta')); });
     ALL.forEach(function (k) {
       var tag = document.querySelector('[data-cur="' + k + '"]');
-      if (tag) tag.textContent = auth.signedIn && auth.plan === k ? 'CURRENT' : '';
+      if (tag) tag.textContent = auth.signedIn && auth.plan === k ? 'Your plan' : '';
     });
     if (auth.signedIn) {
       $('youplan').hidden = false;
-      $('youplan-name').textContent = NAMES[auth.plan] || (auth.planError ? 'PLAN UNAVAILABLE' : 'CHECKING YOUR PLAN');
+      $('youplan-name').textContent = NAMES[auth.plan] || (auth.planError ? 'not available right now' : 'one moment');
       var paid = auth.plan && auth.plan !== 'free' && auth.plan !== 'pass';
       $('youplan-manage').hidden = !paid;
       $('youplan-manage').href = auth.manageUrl;
-      document.querySelectorAll('[data-auth-link]').forEach(function (a) { a.textContent = 'ACCOUNT'; a.href = '/account'; });
-      var nc = document.querySelector('[data-nav-cta]'); nc.textContent = 'DASHBOARD'; nc.href = '/dashboard';
-      var ec = document.querySelector('[data-end-cta]'); ec.textContent = 'OPEN DASHBOARD'; ec.href = '/dashboard';
+      document.querySelectorAll('[data-auth-link]').forEach(function (a) { a.textContent = 'Account'; a.href = '/account'; });
+      var nc = document.querySelector('[data-nav-cta]'); nc.textContent = 'Dashboard'; nc.href = '/dashboard';
+      var ec = document.querySelector('[data-end-cta]'); ec.textContent = 'Open dashboard'; ec.href = '/dashboard';
     }
     if (ref) {
       document.querySelectorAll('a[href^="/signup"]').forEach(function (a) {
         var u = new URL(a.getAttribute('href'), location.origin); u.searchParams.set('r', ref); a.setAttribute('href', u.pathname + u.search);
       });
     }
-    paintFit();
   }
-
-  // ----- Plan chooser -------------------------------------------------------
-  // Nothing is preselected (23 Oct 2026): the visitor says what they hunt for
-  // first. One item -> Hunt Pass, one search ongoing -> Solo, reselling ->
-  // Kickstart and up by number of searches, Pro+ only if they want price checks.
-  // Until a goal is picked the sticky bar shows Free, the step everyone takes first.
-  var q = { goal: null, n: 0, price: false };
-  var focusPlan = 'free';
-  function paintBar() {
-    var k = focusPlan;
-    $('sbar-txt').innerHTML = '<b>' + NAMES[k] + '</b> · ' + (k === 'free' ? '€0, no card' : k === 'pass' ? PRICE[k] + ' once incl. VAT' : PRICE[k] + ' / mo incl. VAT');
-    var a = $('sbar-cta');
-    a.setAttribute('data-cta', k);
-    a.classList.toggle('btn--prim', true);
-    paintCta(a, k);
-  }
-  function paintFit() {
-    $('fit-empty').hidden = !!q.goal;
-    $('fit-body').hidden = !q.goal;
-    if (!q.goal) { paintBar(); return; }
-    var k;
-    if (q.goal === 'one') k = 'pass';
-    else if (q.goal === 'watch') k = 'solo';
-    // Reselling: smallest plan with enough searches (2 until they pick a count);
-    // Market Report starts at Pro.
-    else k = PLANS[Math.max(q.n >= 6 ? 4 : q.n >= 3 ? 3 : 2, q.price ? 3 : 0)];
-    var reasons = [SEARCHES[k] + ' active search' + (SEARCHES[k] > 1 ? 'es' : ''), 'Keeps hunting with the tab closed'];
-    if (k === 'pass') reasons.push('Ends after ' + PASS_DAYS + ' days: no renewal, nothing to cancel');
-    if (k === 'solo') reasons.push('Renews monthly, cancel any time');
-    if (k === 'pro' || k === 'elite') reasons.push('Market Report price checks');
-    // The other single-search option, so nobody overpays or under-buys.
-    $('fit-alt').hidden = !(k === 'solo' && WHOP_PLANS.pass);
-    var alt = $('fit-alt-solo');
-    alt.textContent = 'Still hunting after ' + PASS_DAYS + ' days? Solo: ' + PRICE.solo + ' / mo →';
-    alt.hidden = k !== 'pass';
-    focusPlan = k;
-    $('fit-name').textContent = NAMES[k];
-    $('fit-price').textContent = k === 'pass' ? PRICE[k] + ' once' : PRICE[k] + ' / mo';
-    $('fit-reasons').innerHTML = reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
-    var fit = $('fit-cta');
-    fit.setAttribute('data-cta', k);
-    paintCta(fit, k);
-    if (ref && fit.getAttribute('href') && fit.getAttribute('href').indexOf('/signup') === 0) {
-      var u = new URL(fit.getAttribute('href'), location.origin); u.searchParams.set('r', ref); fit.setAttribute('href', u.pathname + u.search);
-    }
-    paintBar();
-  }
-  $('q-goal').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    q.goal = b.getAttribute('data-goal');
-    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    $('q-resell').hidden = q.goal !== 'resell';
-    paintFit();
-    track('plan_fit_goal', { goal: q.goal, plan: focusPlan });
-  });
-  $('q-n').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    q.n = +b.getAttribute('data-n');
-    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    paintFit();
-  });
-  $('q-price').addEventListener('click', function () {
-    q.price = !q.price;
-    this.setAttribute('aria-pressed', q.price ? 'true' : 'false');
-    this.querySelector('.yn').textContent = q.price ? 'YES' : 'NO';
-    paintFit();
-  });
 
   // ----- Mobile comparison tabs --------------------------------------------
   $('cmp-tabs').addEventListener('click', function (e) {
@@ -955,8 +382,6 @@
     $('cmp').setAttribute('data-show', i);
     this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var m = $('cmp-mcta'); m.setAttribute('data-cta', PLANS[+i]); paintCta(m, PLANS[+i]);
-    focusPlan = PLANS[+i]; paintBar();
-    if (m.classList.contains('btn--prim') !== (PLANS[+i] === 'pro')) m.classList.toggle('btn--prim', PLANS[+i] === 'pro');
   });
 
   // ----- Embedded Whop checkout ---------------------------------------------
@@ -1002,7 +427,7 @@
       var line = document.createElement('span');
       line.className = 'price__sub';
       line.setAttribute('data-offer-line', '');
-      line.style.color = '#00E5A0';
+      line.style.color = 'var(--green)';
       line.textContent = '50% off your first month with ' + OFFER_CODE + ', then ' + PRICE[k] + ' / mo. Offer ends 5 January.';
       box.appendChild(line);
     });
@@ -1022,7 +447,7 @@
     var once = k === 'pass';
     o.innerHTML =
       '<div class="whop-embed-box">' +
-        '<div class="whop-embed-head"><span>' + NAMES[k] + ' · ' + PRICE[k] + (once ? ' ONCE INCL. VAT' : ' / MO INCL. VAT') + '</span>' +
+        '<div class="whop-embed-head"><span>' + NAMES[k] + ' · ' + PRICE[k] + (once ? ' once, VAT included' : ' a month, VAT included') + '</span>' +
         '<button type="button" class="whop-embed-close" data-whop-embed-close aria-label="Close checkout">×</button></div>' +
         '<p class="whop-embed-note">' + (once
           ? 'One payment. 1 search watched 24/7 for ' + PASS_DAYS + ' days, then it ends: no renewal, nothing to cancel. Full refund within 14 days of the payment: email heysnypd@gmail.com.'
@@ -1106,11 +531,11 @@
     var link = overlay.querySelector('[data-hosted-fallback]');
     if (!link && href) {
       link = document.createElement('a');
-      link.className = 'btn btn--prim';
+      link.className = 'btn';
       link.setAttribute('data-hosted-fallback', '');
       overlay.querySelector('.whop-embed-box').appendChild(link);
     }
-    if (link) { link.hidden = false; link.href = href; link.textContent = checkoutText('CONTINUE TO WHOP'); }
+    if (link) { link.hidden = false; link.href = href; link.textContent = checkoutText('Continue to Whop'); }
   }
   function openCheckout(k, fallbackHref) {
     if (!auth.signedIn || !auth.plan || !storedEmail) return false;
@@ -1138,13 +563,14 @@
     $('keep-plan-text').textContent = checkoutText('You picked') + ' ' + NAMES[k] + ': ' + PRICE[k] + ' '
       + checkoutText(k === 'pass' ? 'once, no subscription.' : 'a month, cancel any time.') + ' ' + checkoutText('Nothing was charged.');
     var a = $('keep-plan-open');
-    a.textContent = checkoutText('Continue to payment') + ' \u2192';
+    a.textContent = checkoutText('Continue to payment');
     a.setAttribute('data-keep', k);
     a.href = withAff('https://whop.com/checkout/' + WHOP_PLANS[k]);
     box.hidden = false;
     document.querySelectorAll('[data-plan-card]').forEach(function (c) { c.removeAttribute('data-kept'); });
     var card = $('card-' + k);
     if (card) card.setAttribute('data-kept', '');
+    if (window.openPlan) openPlan(k);
     if (!fresh) return;
     try { sessionStorage.setItem(KEEP_KEY, JSON.stringify({ k: k, t: Date.now() })); } catch (e) {}
     track('plans_keep_shown', { plan: k });
@@ -1273,22 +699,6 @@
   paintAll();
   loadPlan().catch(function () { auth.plan = null; auth.planError = true; }).then(function () { paintAll(); openRequested(); keepRestore(); });
 
-  // ----- Phone sticky bar -----------------------------------------------------
-  // Shown once the plan cards have scrolled away, hidden again at the final
-  // call to action and footer, which carry their own buttons.
-  var pastCards = false, atEnd = false;
-  function paintSbar() { $('sbar').hidden = !(pastCards && !atEnd); }
-  if (typeof IntersectionObserver === 'function') {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { pastCards = !e.isIntersecting && e.boundingClientRect.top < 0; });
-      paintSbar();
-    }).observe($('plans'));
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { atEnd = e.isIntersecting; });
-      paintSbar();
-    }).observe(document.querySelector('[data-section="end"]'));
-  }
-
   // ----- Checkout record: start ---------------------------------------------------
   SNYPD.sbReady.then(function (sb) {
     var R = window.SnypdCheckoutRecord;
@@ -1306,20 +716,6 @@
       window.addEventListener('pagehide', function () { coRec.flush(); });
     });
   }).catch(function () {});
-
-  // ----- Listings figure ------------------------------------------------------
-  // Same cached figure as the homepage (public_stats, refreshed every 15 min by
-  // pg_cron, migration 033). On any failure the line stays hidden.
-  SNYPD.sbReady.then(function (sb) {
-    if (!sb) return;
-    sb.from('public_stats').select('value').eq('key', 'listings_matched').maybeSingle()
-      .then(function (res) {
-        var v = res && res.data && res.data.value;
-        if (typeof v !== 'number' || v <= 0) return;
-        $('proof-n').textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        $('proof').hidden = false;
-      }, function () {});
-  });
 
 })();
 </script>

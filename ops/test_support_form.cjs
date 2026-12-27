@@ -13,7 +13,7 @@ const ok = (c, name) => { assert(c, name); checks++; };
   const server = http.createServer((req, res) => {
     const f = path.join(root, req.url.split('?')[0] === '/support' ? 'support.html' : req.url.split('?')[0]);
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' });
+    res.writeHead(200, { 'Content-Type': f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.css') ? 'text/css' : 'application/octet-stream' });
     res.end(fs.readFileSync(f));
   }).listen(0);
   const base = 'http://127.0.0.1:' + server.address().port;
@@ -157,7 +157,7 @@ const ok = (c, name) => { assert(c, name); checks++; };
   ok(/<html[^>]*lang="fr"/.test(fr) && fr.includes('id="sf"') && fr.includes(API), 'French page has the form');
   ok(keys(fr) === keys(html) && keys(fr).split(',').length === 7, 'French topics use the same keys');
   ok(/<form[^>]*id="sf"[\s\S]*discord\.gg\/gjKD4auXhK[\s\S]*<\/form>/.test(fr), 'French form carries the Discord link');
-  ok(fr.includes('ENVOYER LE MESSAGE') && fr.includes('Message envoy') && fr.includes('mailto:' + MAIL), 'French texts and address');
+  ok(fr.includes('Envoyer le message') && fr.includes('Message envoy') && fr.includes('mailto:' + MAIL), 'French texts and address');
   ok(fr.includes('hreflang="en" href="https://www.snypd.store/support"') && html.includes('hreflang="fr" href="https://www.snypd.store/fr/support"'), 'pages link to each other');
   ok(!fr.includes('@@') && !html.includes('@@'), 'no unfilled placeholders');
 

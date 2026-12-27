@@ -17,93 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNYPD - Vinted monitor and new listing alerts for resellers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#121115">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/dm-mono.css">
-<link rel="preload" href="/assets/home/CabinetGrotesk-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<style>
-@font-face { font-family: 'Cabinet Grotesk'; src: url('/assets/home/CabinetGrotesk-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
-html, body { margin: 0; background: #0A0A0B; }
-body { font-family: 'DM Mono', ui-monospace, monospace; color: #E8EAEB; -webkit-font-smoothing: antialiased; }
-a { color: #00E5A0; text-decoration: none; }
-a:hover { color: #57FFC8; }
-a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offset: 2px; }
-::selection { background: #A200FF; color: #FFFFFF; }
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lg-cursor { animation: none !important; } }
-.lg-wrap { max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
-/* nav: same bar as the homepage */
-.lg-nav { position: sticky; top: 0; z-index: 30; background: rgba(10,10,11,.92); border-bottom: 1px solid #1D1D20; }
-.lg-nav-in { display: flex; align-items: center; gap: 10px 18px; padding-top: 8px; padding-bottom: 8px; }
-.lg-brand { display: flex; align-items: center; gap: 9px; color: #FFFFFF; min-height: 44px; }
-.lg-brand:hover { color: #FFFFFF; }
-.lg-brand img { width: 22px; height: 22px; object-fit: contain; display: block; }
-.lg-brand span { font-size: 15.5px; font-weight: 700; letter-spacing: .02em; }
-.lg-cursor { animation: blink 1.2s step-end infinite; }
-.lg-links { display: flex; gap: 4px; flex: 1; }
-.lg-navlink { font-size: 12px; letter-spacing: .1em; color: #8B9094; padding: 14px 10px; }
-.lg-navlink:hover { color: #FFFFFF; }
-.lg-cta { font-size: 12px; letter-spacing: .1em; color: #FFFFFF; background: #A200FF; padding: 14px 16px; }
-.lg-cta:hover { color: #FFFFFF; filter: brightness(1.18); }
-@media (max-width: 699.98px) { .lg-links { display: none; } .lg-nav-in { justify-content: space-between; } .lg-login { margin-left: auto; } }
-/* header */
-.lg-head { border-bottom: 1px solid #1D1D20; }
-.lg-head-in { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
-.lg-eyebrow { font-size: 11px; letter-spacing: .16em; color: #8B9094; }
-.lg-h1 { margin: 0; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(38px, 6.4vw, 64px); line-height: .95; letter-spacing: -.045em; color: #FFFFFF; }
-.lg-meta { font-size: 12px; color: #8B9094; }
-.lg-lead { margin: 6px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.7; color: #B8BCBF; }
-/* body */
-.lg-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-top: 40px; padding-bottom: 72px; align-items: start; }
-@media (max-width: 899.98px) { .lg-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; } }
-.lg-toc { position: sticky; top: 84px; border: 1px solid #1D1D20; background: #0C0C0D; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 899.98px) { .lg-toc { position: static; } }
-.lg-toc span { font-size: 11px; letter-spacing: .14em; color: #8B9094; margin-bottom: 8px; }
-.lg-toc a { font-size: 12px; line-height: 1.5; color: #B8BCBF; padding: 5px 0; }
-.lg-toc a:hover { color: #00E5A0; }
-.lg-doc { max-width: 760px; min-width: 0; }
-.lg-doc section { border-top: 1px solid #1D1D20; padding: 30px 0 6px; scroll-margin-top: 80px; }
-.lg-doc section:first-child { border-top: 0; padding-top: 0; }
-.lg-doc h2 { margin: 0 0 14px; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.05; letter-spacing: -.03em; color: #FFFFFF; }
-.lg-doc h3 { margin: 22px 0 8px; font-size: 12.5px; font-weight: 400; letter-spacing: .1em; color: #FFFFFF; }
-.lg-doc p, .lg-doc li { font-size: 13px; line-height: 1.75; color: #B8BCBF; }
-.lg-doc p { margin: 0 0 14px; }
-.lg-doc ul { margin: 0 0 14px; padding-left: 18px; }
-.lg-doc li { margin: 0 0 6px; }
-.lg-doc strong { font-weight: 400; color: #FFFFFF; }
-.lg-doc code { font-family: inherit; font-size: 12px; color: #FFFFFF; background: #141416; border: 1px solid #26262A; padding: 1px 5px; overflow-wrap: anywhere; }
-/* cookie / data rows */
-.lg-rows { border: 1px solid #1D1D20; margin: 0 0 18px; }
-.lg-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, .9fr); gap: 6px 18px; padding: 14px 16px; border-top: 1px solid #1D1D20; background: #0C0C0D; }
-.lg-row:first-child { border-top: 0; }
-.lg-row.lg-rh { background: #121214; }
-.lg-row.lg-rh span { font-size: 11px; letter-spacing: .12em; color: #8B9094; }
-.lg-row span { font-size: 12px; line-height: 1.6; color: #B8BCBF; min-width: 0; }
-.lg-row span:first-child { color: #FFFFFF; }
-@media (max-width: 699.98px) { .lg-row { grid-template-columns: minmax(0, 1fr); } .lg-row.lg-rh { display: none; } .lg-row span[data-l]:before { content: attr(data-l) ' '; color: #8B9094; font-size: 11px; letter-spacing: .1em; } }
-/* boxes and buttons */
-.lg-box { border: 1px solid #1D1D20; background: #0C0C0D; padding: 18px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 12px; }
-.lg-box.lg-mint { border-color: rgba(0,229,160,.38); background: rgba(0,229,160,.06); }
-.lg-box.lg-amber { border-color: rgba(255,176,32,.45); background: rgba(255,176,32,.06); }
-.lg-box p { margin: 0; }
-.lg-btn { align-self: flex-start; font-family: inherit; font-size: 12px; letter-spacing: .09em; color: #FFFFFF; background: #141416; border: 1px solid #3A3A40; padding: 13px 18px; min-height: 46px; cursor: pointer; border-radius: 0; }
-.lg-btn:hover { background: #1C1C1F; border-color: #55555C; }
-.lg-state { font-size: 12px; color: #8B9094; }
-.lg-state b { font-weight: 400; color: #FFFFFF; }
-.lg-form { white-space: pre-wrap; font-size: 12px; line-height: 1.7; color: #E8EAEB; background: #121214; border: 1px solid #26262A; padding: 16px; margin: 0 0 18px; }
-/* footer: same as the homepage */
-.lg-foot { border-top: 1px solid #1D1D20; }
-.lg-foot-in { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.lg-foot-a { display: flex; flex-direction: column; gap: 6px; }
-.lg-foot small { font-size: 11px; letter-spacing: .1em; color: #8B9094; }
-.lg-foot-t { font-size: 12px; color: #8B9094; }
-.lg-foot-l { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
-.lg-foot-l a, .lg-foot-l button { font-size: 12px; }
-.lg-foot-l button { font-family: inherit; color: #00E5A0; background: none; border: 0; padding: 0; cursor: pointer; }
-.lg-foot-l button:hover { color: #57FFC8; }
-</style>
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/comet.css">
+<link rel="stylesheet" href="/assets/read.css">
+<link rel="stylesheet" href="/assets/comet-consent.css">
 <!-- Cookie consent: Google Analytics, the Whop pixel and the Meta Pixel load only after the visitor agrees -->
 <script src="/assets/consent.js" data-ga="G-VBC0SXPR6F" data-whop="biz_FO7MS9yTf8rm6n"></script>
 <script>
@@ -114,29 +35,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
 </script>
 </head>
 <body>
-<header class="lg-nav">
-  <div class="lg-wrap lg-nav-in">
-    <a class="lg-brand" href="/"><img src="/assets/home/logo.png" alt="SNYPD"><span>SNYPD<span class="lg-cursor">_</span></span></a>
-    <nav class="lg-links" aria-label="Main">
-      <a class="lg-navlink" href="/#how">HOW IT WORKS</a>
-      <a class="lg-navlink" href="https://discord.gg/gjKD4auXhK">DISCORD</a>
-      <a class="lg-navlink" href="/#pricing">PRICING</a>
-    </nav>
-    <a class="lg-navlink lg-login" href="/login">LOG IN</a>
-    <a class="lg-cta" href="/signup">START FREE</a>
-  </div>
-</header>
-<main>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top wrap"><div class="bar"><a class="logo" href="/">SNYPD_</a><nav aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="https://discord.gg/gjKD4auXhK">Discord</a>
+      <a href="/#pricing">Pricing</a>
+    </nav><a class="login" href="/login">Log in</a><a class="btn w" href="/signup">Start free</a></div></header>
+<main id="main">
   <div class="lg-head">
     <div class="lg-wrap lg-head-in">
-      <span class="lg-eyebrow">LEGAL</span>
       <h1 class="lg-h1">Terms of service</h1>
       <span class="lg-meta">Last updated 20 November 2026</span>
       <p class="lg-lead">The agreement between you and SNYPD when you create an account or buy a plan.</p>
     </div>
   </div>
   <div class="lg-wrap lg-grid">
-    <nav class="lg-toc" aria-label="On this page"><span>ON THIS PAGE</span><a href="#about">About these terms</a><a href="#service">What SNYPD does</a><a href="#account">Your account</a><a href="#plans">Plans and billing</a><a href="#founding">Founding members</a><a href="#refund">Refunds and withdrawal</a><a href="#use">Fair use</a><a href="#market">Market prices</a><a href="#liability">Liability</a><a href="#end">Ending the agreement</a><a href="#law">Law and disputes</a><a href="#changes">Changes</a></nav>
+    <details class="toc" id="toc"><summary>On this page<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><nav aria-label="On this page"><a href="#about">About these terms</a><a href="#service">What SNYPD does</a><a href="#account">Your account</a><a href="#plans">Plans and billing</a><a href="#founding">Founding members</a><a href="#refund">Refunds and withdrawal</a><a href="#use">Fair use</a><a href="#market">Market prices</a><a href="#liability">Liability</a><a href="#end">Ending the agreement</a><a href="#law">Law and disputes</a><a href="#changes">Changes</a></nav></details>
     <article class="lg-doc">
 
 <section id="about">
@@ -167,12 +81,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
   <h2>Plans and billing</h2>
   <div class="lg-rows">
     <div class="lg-row lg-rh"><span>Plan</span><span>What you get</span><span>Price</span></div>
-    <div class="lg-row"><span>Free</span><span data-l="WHAT:">1 search, checked 24/7 during the free trial below, then only while your dashboard is open</span><span data-l="PRICE:">&euro;0</span></div>
-    <div class="lg-row"><span>Solo</span><span data-l="WHAT:">1 search, checked 24/7, even with your dashboard closed</span><span data-l="PRICE:">&euro;5.99 / month</span></div>
-    <div class="lg-row"><span>Hunt Pass</span><span data-l="WHAT:">1 search, checked 24/7, even with your dashboard closed, for 30 days from the purchase</span><span data-l="PRICE:">&euro;3.99 once</span></div>
-    <div class="lg-row"><span>Kickstart</span><span data-l="WHAT:">2 searches, checked 24/7, even with your dashboard closed</span><span data-l="PRICE:">&euro;14.99 / month</span></div>
-    <div class="lg-row"><span>Pro</span><span data-l="WHAT:">5 searches, checked 24/7, Market Report price checks, paid Discord access</span><span data-l="PRICE:">&euro;24.99 / month</span></div>
-    <div class="lg-row"><span>Elite</span><span data-l="WHAT:">Everything in Pro, with 10 searches</span><span data-l="PRICE:">&euro;34.99 / month</span></div>
+    <div class="lg-row"><span>Free</span><span data-l="What:">1 search, checked 24/7 during the free trial below, then only while your dashboard is open</span><span data-l="Price:">&euro;0</span></div>
+    <div class="lg-row"><span>Solo</span><span data-l="What:">1 search, checked 24/7, even with your dashboard closed</span><span data-l="Price:">&euro;5.99 / month</span></div>
+    <div class="lg-row"><span>Hunt Pass</span><span data-l="What:">1 search, checked 24/7, even with your dashboard closed, for 30 days from the purchase</span><span data-l="Price:">&euro;3.99 once</span></div>
+    <div class="lg-row"><span>Kickstart</span><span data-l="What:">2 searches, checked 24/7, even with your dashboard closed</span><span data-l="Price:">&euro;14.99 / month</span></div>
+    <div class="lg-row"><span>Pro</span><span data-l="What:">5 searches, checked 24/7, Market Report price checks, paid Discord access</span><span data-l="Price:">&euro;24.99 / month</span></div>
+    <div class="lg-row"><span>Elite</span><span data-l="What:">Everything in Pro, with 10 searches</span><span data-l="Price:">&euro;34.99 / month</span></div>
   </div>
   <p><strong>Discord alerts.</strong> Paid plans, the Hunt Pass and the free trial can also send your alerts to a private thread in the SNYPD Discord server, which you connect from your dashboard. This needs a Discord account, and Discord&rsquo;s own terms apply to it. After the free trial the thread stays but no new alerts are sent until you choose a plan.</p>
   <p><strong>Free trial.</strong> When you save your first search, the free plan checks it 24/7 with alerts, like a paid plan, for 3 days (72 hours). If SNYPD finds no listing matching that search in that time, we extend this period once by 2 days. After that, the free plan keeps your search and checks it only while your dashboard is open. No card is needed and nothing renews. Free trials that started before 20 October 2026 keep their original length of 7 days.</p>
@@ -231,15 +145,8 @@ Date: ...</div>
     </article>
   </div>
 </main>
-<footer class="lg-foot">
-  <div class="lg-wrap lg-foot-in">
-    <div class="lg-foot-a">
-      <small>SNYPD &middot; NOT AFFILIATED WITH VINTED</small>
-      <span class="lg-foot-t">Reads public listings only.</span>
-      <span class="lg-foot-l"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a></span>
-    </div>
-    <nav class="lg-foot-l" aria-label="Legal" style="align-items:flex-start;"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a></nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a><p>SNYPD · not affiliated with Vinted. Reads public listings only.</p></div></footer>
+<script src="/assets/comet.js"></script>
+<script src="/assets/read.js"></script>
 </body>
 </html>

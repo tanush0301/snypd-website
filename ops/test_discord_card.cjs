@@ -80,7 +80,7 @@ const SRC = '/assets/discord-card.js';
   s = await st(page);
   ok(!s.bar && s.card, 'card appears once the cookie bar is answered');
   eq(s.title, 'Free Vinted deals, sorted by brand.', 'English title');
-  eq([s.btn, s.href, s.rel], ['JOIN THE DISCORD', 'https://discord.gg/FkrGdMD6M4', 'noopener'], 'button, tracked invite, noopener');
+  eq([s.btn, s.href, s.rel], ['Join the Discord', 'https://discord.gg/FkrGdMD6M4', 'noopener'], 'button, tracked invite, noopener');
   ok(/^s\d+$/.test(s.stored), 'marked as seen');
   ok(s.inside && s.sw <= s.vw, 'card inside the screen at 1440, no sideways scroll');
 
@@ -128,7 +128,7 @@ const SRC = '/assets/discord-card.js';
   await wait(LONG);
   s = await st(page);
   ok(s.card, 'French guide at 390: card shown');
-  eq([s.title, s.btn], ['Bonnes affaires Vinted, gratuites, par marque.', 'REJOINDRE LE DISCORD'], 'French wording');
+  eq([s.title, s.btn], ['Bonnes affaires Vinted, gratuites, par marque.', 'Rejoindre le Discord'], 'French wording');
   ok(s.inside && s.sw <= s.vw, 'card inside the screen at 390, no sideways scroll');
   await page.$eval('#snypd-dc-join', a => { a.addEventListener('click', e => e.preventDefault()); a.click(); });
   ok(/^j\d+$/.test((await st(page)).stored), 'Join is remembered');

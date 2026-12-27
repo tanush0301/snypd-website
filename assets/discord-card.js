@@ -34,10 +34,10 @@
   var T = fr
     ? { h: 'Bonnes affaires Vinted, gratuites, par marque.',
         p: 'Des trouvailles de marque sous le prix habituel de la recherche, sur le Discord SNYPD. Gratuit, sans compte SNYPD.',
-        b: 'REJOINDRE LE DISCORD', x: 'Fermer', l: 'Discord SNYPD' }
+        b: 'Rejoindre le Discord', x: 'Fermer', l: 'Discord SNYPD' }
     : { h: 'Free Vinted deals, sorted by brand.',
         p: 'Branded finds priced below what the same search usually shows, in the SNYPD Discord. Free, no SNYPD account needed.',
-        b: 'JOIN THE DISCORD', x: 'Close', l: 'SNYPD Discord' };
+        b: 'Join the Discord', x: 'Close', l: 'SNYPD Discord' };
 
   var CSS =
     '.sdc{position:fixed;right:16px;bottom:16px;z-index:2147482000;width:320px;max-width:calc(100vw - 24px);box-sizing:border-box;' +

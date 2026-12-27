@@ -385,6 +385,13 @@ TEMPLATES = {
     'plans-elite-searches': '@@searches:elite@@ active Vinted searches, not @@searches:pro@@',
     'plans-elite-per-search': per_search,
     'plans-pro-mr-day': 'Up to @@mr_day@@ price checks a day',
+    # rows of /plans since 27 Dec 2026
+    'plans-n-free': '@@searches:free@@ search',
+    'plans-n-solo': '@@searches:solo@@ search',
+    'plans-n-kickstart': '@@searches:kickstart@@ searches',
+    'plans-n-pro': '@@searches:pro@@ searches',
+    'plans-n-elite': '@@searches:elite@@ searches',
+    'plans-n-pass': '@@searches:pass@@ search',
     'plans-under': 'Paid plans renew every month until you cancel. Cancel any time. Full refund within @@refund_days@@ days of your first payment. The Hunt Pass is paid once and does not renew.',
     'plans-pass-for': 'One item to find? Pay once and hunt it for @@pass_days@@ days.',
     'plans-pass-plus': 'Same as Solo, for @@pass_days@@ days:',

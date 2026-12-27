@@ -19,6 +19,7 @@
 #   inside the backend container). Never type a price by hand.
 import csv, datetime, html, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import comet_frame  # noqa: E402  (the Comet look, put over every page except the price pages)
 import plans  # noqa: E402  (plan facts: ops/seo/data/plans.json)
 import compare_data as cd  # noqa: E402  (competitor facts in six languages, COMPARE_CHECKED)
 from compare_data import COMPARE_CHECKED, COMPARE_CHECKED_SHORT, COMPETITORS, HELP435, HELP433, YES  # noqa: E402
@@ -2441,7 +2442,7 @@ _PAGE_DM_RE = re.compile(r'("@type":"WebPage"[^<]*?"dateModified":")(\d{4}-\d{2}
 
 
 def _main_text(t):
-    m = re.search(r'<main>.*</main>', t, re.S)
+    m = re.search(r'<main[^>]*>.*</main>', t, re.S)
     return _TIME_RE.sub('', m.group(0)) if m else t
 
 
@@ -2473,6 +2474,7 @@ def write(rel, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not rel.endswith('.csv'):
         text = plans.fill(text, plans.page_lang(text))
+        text = comet_frame.dress(rel, text, SLUGS)  # Comet look; price pages keep the old one. Before the date check, which compares with the page on disk
         text = stamp_modified(path, text)
     data = text.encode('utf-8')
     if not os.path.isfile(path) or open(path, 'rb').read() != data:

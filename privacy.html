@@ -17,93 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNYPD - Vinted monitor and new listing alerts for resellers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#121115">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/dm-mono.css">
-<link rel="preload" href="/assets/home/CabinetGrotesk-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<style>
-@font-face { font-family: 'Cabinet Grotesk'; src: url('/assets/home/CabinetGrotesk-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
-html, body { margin: 0; background: #0A0A0B; }
-body { font-family: 'DM Mono', ui-monospace, monospace; color: #E8EAEB; -webkit-font-smoothing: antialiased; }
-a { color: #00E5A0; text-decoration: none; }
-a:hover { color: #57FFC8; }
-a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offset: 2px; }
-::selection { background: #A200FF; color: #FFFFFF; }
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lg-cursor { animation: none !important; } }
-.lg-wrap { max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
-/* nav: same bar as the homepage */
-.lg-nav { position: sticky; top: 0; z-index: 30; background: rgba(10,10,11,.92); border-bottom: 1px solid #1D1D20; }
-.lg-nav-in { display: flex; align-items: center; gap: 10px 18px; padding-top: 8px; padding-bottom: 8px; }
-.lg-brand { display: flex; align-items: center; gap: 9px; color: #FFFFFF; min-height: 44px; }
-.lg-brand:hover { color: #FFFFFF; }
-.lg-brand img { width: 22px; height: 22px; object-fit: contain; display: block; }
-.lg-brand span { font-size: 15.5px; font-weight: 700; letter-spacing: .02em; }
-.lg-cursor { animation: blink 1.2s step-end infinite; }
-.lg-links { display: flex; gap: 4px; flex: 1; }
-.lg-navlink { font-size: 12px; letter-spacing: .1em; color: #8B9094; padding: 14px 10px; }
-.lg-navlink:hover { color: #FFFFFF; }
-.lg-cta { font-size: 12px; letter-spacing: .1em; color: #FFFFFF; background: #A200FF; padding: 14px 16px; }
-.lg-cta:hover { color: #FFFFFF; filter: brightness(1.18); }
-@media (max-width: 699.98px) { .lg-links { display: none; } .lg-nav-in { justify-content: space-between; } .lg-login { margin-left: auto; } }
-/* header */
-.lg-head { border-bottom: 1px solid #1D1D20; }
-.lg-head-in { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
-.lg-eyebrow { font-size: 11px; letter-spacing: .16em; color: #8B9094; }
-.lg-h1 { margin: 0; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(38px, 6.4vw, 64px); line-height: .95; letter-spacing: -.045em; color: #FFFFFF; }
-.lg-meta { font-size: 12px; color: #8B9094; }
-.lg-lead { margin: 6px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.7; color: #B8BCBF; }
-/* body */
-.lg-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-top: 40px; padding-bottom: 72px; align-items: start; }
-@media (max-width: 899.98px) { .lg-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; } }
-.lg-toc { position: sticky; top: 84px; border: 1px solid #1D1D20; background: #0C0C0D; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 899.98px) { .lg-toc { position: static; } }
-.lg-toc span { font-size: 11px; letter-spacing: .14em; color: #8B9094; margin-bottom: 8px; }
-.lg-toc a { font-size: 12px; line-height: 1.5; color: #B8BCBF; padding: 5px 0; }
-.lg-toc a:hover { color: #00E5A0; }
-.lg-doc { max-width: 760px; min-width: 0; }
-.lg-doc section { border-top: 1px solid #1D1D20; padding: 30px 0 6px; scroll-margin-top: 80px; }
-.lg-doc section:first-child { border-top: 0; padding-top: 0; }
-.lg-doc h2 { margin: 0 0 14px; font-family: 'Cabinet Grotesk', 'DM Mono', sans-serif; font-weight: 900; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.05; letter-spacing: -.03em; color: #FFFFFF; }
-.lg-doc h3 { margin: 22px 0 8px; font-size: 12.5px; font-weight: 400; letter-spacing: .1em; color: #FFFFFF; }
-.lg-doc p, .lg-doc li { font-size: 13px; line-height: 1.75; color: #B8BCBF; }
-.lg-doc p { margin: 0 0 14px; }
-.lg-doc ul { margin: 0 0 14px; padding-left: 18px; }
-.lg-doc li { margin: 0 0 6px; }
-.lg-doc strong { font-weight: 400; color: #FFFFFF; }
-.lg-doc code { font-family: inherit; font-size: 12px; color: #FFFFFF; background: #141416; border: 1px solid #26262A; padding: 1px 5px; overflow-wrap: anywhere; }
-/* cookie / data rows */
-.lg-rows { border: 1px solid #1D1D20; margin: 0 0 18px; }
-.lg-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, .9fr); gap: 6px 18px; padding: 14px 16px; border-top: 1px solid #1D1D20; background: #0C0C0D; }
-.lg-row:first-child { border-top: 0; }
-.lg-row.lg-rh { background: #121214; }
-.lg-row.lg-rh span { font-size: 11px; letter-spacing: .12em; color: #8B9094; }
-.lg-row span { font-size: 12px; line-height: 1.6; color: #B8BCBF; min-width: 0; }
-.lg-row span:first-child { color: #FFFFFF; }
-@media (max-width: 699.98px) { .lg-row { grid-template-columns: minmax(0, 1fr); } .lg-row.lg-rh { display: none; } .lg-row span[data-l]:before { content: attr(data-l) ' '; color: #8B9094; font-size: 11px; letter-spacing: .1em; } }
-/* boxes and buttons */
-.lg-box { border: 1px solid #1D1D20; background: #0C0C0D; padding: 18px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 12px; }
-.lg-box.lg-mint { border-color: rgba(0,229,160,.38); background: rgba(0,229,160,.06); }
-.lg-box.lg-amber { border-color: rgba(255,176,32,.45); background: rgba(255,176,32,.06); }
-.lg-box p { margin: 0; }
-.lg-btn { align-self: flex-start; font-family: inherit; font-size: 12px; letter-spacing: .09em; color: #FFFFFF; background: #141416; border: 1px solid #3A3A40; padding: 13px 18px; min-height: 46px; cursor: pointer; border-radius: 0; }
-.lg-btn:hover { background: #1C1C1F; border-color: #55555C; }
-.lg-state { font-size: 12px; color: #8B9094; }
-.lg-state b { font-weight: 400; color: #FFFFFF; }
-.lg-form { white-space: pre-wrap; font-size: 12px; line-height: 1.7; color: #E8EAEB; background: #121214; border: 1px solid #26262A; padding: 16px; margin: 0 0 18px; }
-/* footer: same as the homepage */
-.lg-foot { border-top: 1px solid #1D1D20; }
-.lg-foot-in { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.lg-foot-a { display: flex; flex-direction: column; gap: 6px; }
-.lg-foot small { font-size: 11px; letter-spacing: .1em; color: #8B9094; }
-.lg-foot-t { font-size: 12px; color: #8B9094; }
-.lg-foot-l { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
-.lg-foot-l a, .lg-foot-l button { font-size: 12px; }
-.lg-foot-l button { font-family: inherit; color: #00E5A0; background: none; border: 0; padding: 0; cursor: pointer; }
-.lg-foot-l button:hover { color: #57FFC8; }
-</style>
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/comet.css">
+<link rel="stylesheet" href="/assets/read.css">
+<link rel="stylesheet" href="/assets/comet-consent.css">
 <!-- Cookie consent: Google Analytics, the Whop pixel and the Meta Pixel load only after the visitor agrees -->
 <script src="/assets/consent.js" data-ga="G-VBC0SXPR6F" data-whop="biz_FO7MS9yTf8rm6n"></script>
 <script>
@@ -114,29 +35,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
 </script>
 </head>
 <body>
-<header class="lg-nav">
-  <div class="lg-wrap lg-nav-in">
-    <a class="lg-brand" href="/"><img src="/assets/home/logo.png" alt="SNYPD"><span>SNYPD<span class="lg-cursor">_</span></span></a>
-    <nav class="lg-links" aria-label="Main">
-      <a class="lg-navlink" href="/#how">HOW IT WORKS</a>
-      <a class="lg-navlink" href="https://discord.gg/gjKD4auXhK">DISCORD</a>
-      <a class="lg-navlink" href="/#pricing">PRICING</a>
-    </nav>
-    <a class="lg-navlink lg-login" href="/login">LOG IN</a>
-    <a class="lg-cta" href="/signup">START FREE</a>
-  </div>
-</header>
-<main>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top wrap"><div class="bar"><a class="logo" href="/">SNYPD_</a><nav aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="https://discord.gg/gjKD4auXhK">Discord</a>
+      <a href="/#pricing">Pricing</a>
+    </nav><a class="login" href="/login">Log in</a><a class="btn w" href="/signup">Start free</a></div></header>
+<main id="main">
   <div class="lg-head">
     <div class="lg-wrap lg-head-in">
-      <span class="lg-eyebrow">LEGAL</span>
       <h1 class="lg-h1">Privacy policy</h1>
       <span class="lg-meta">Last updated 25 December 2026</span>
       <p class="lg-lead">What personal data SNYPD collects, why, who helps process it, how long it is kept and what you can ask for.</p>
     </div>
   </div>
   <div class="lg-wrap lg-grid">
-    <nav class="lg-toc" aria-label="On this page"><span>ON THIS PAGE</span><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#why">Why, and the legal basis</a><a href="#vinted">Data from Vinted</a><a href="#share">Who helps us</a><a href="#transfers">Outside the EU</a><a href="#keep">How long we keep it</a><a href="#rights">Your rights</a><a href="#security">Security</a><a href="#age">Age</a><a href="#changes">Changes</a></nav>
+    <details class="toc" id="toc"><summary>On this page<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><nav aria-label="On this page"><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#why">Why, and the legal basis</a><a href="#vinted">Data from Vinted</a><a href="#share">Who helps us</a><a href="#transfers">Outside the EU</a><a href="#keep">How long we keep it</a><a href="#rights">Your rights</a><a href="#security">Security</a><a href="#age">Age</a><a href="#changes">Changes</a></nav></details>
     <article class="lg-doc">
 
 <section id="who">
@@ -152,7 +66,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
 </section>
 <section id="collect">
   <h2>What we collect</h2>
-  <h3>ACCOUNT</h3>
+  <h3>Account</h3>
   <ul>
     <li>Your email address and a password, which our database provider stores only in hashed form. We never see it.</li>
     <li>If you sign in with Google: the name, email address and profile picture link Google shares with us.</li>
@@ -161,7 +75,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
     <li>Your founding-member number, if you are one of the first 100 accounts.</li>
     <li>If you arrived through a link with campaign tags in the address (for example one of our ads): those tags, which name the source, campaign and ad, not you. They come from the link only; nothing is stored on your device for this.</li>
   </ul>
-  <h3>WHAT YOU DO IN SNYPD</h3>
+  <h3>What you do in SNYPD</h3>
   <ul>
     <li>The Vinted search links you save, their names and whether they are paused.</li>
     <li>In your first week: which set-up steps you reached (for example whether your first search has a price limit and whether alerts were turned on) and the type of device you used (for example iPhone or computer). It is saved with your account and holds no listing and no search words.</li>
@@ -172,14 +86,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
     <li>Your alert settings, such as quiet hours.</li>
     <li>While your dashboard is open it tells our server every 30 seconds that you are online, so monitoring runs for you.</li>
   </ul>
-  <h3>ALERTS</h3>
+  <h3>Alerts</h3>
   <p>If you turn on alerts, the push address your browser creates, its encryption keys and your browser's user-agent string.</p>
   <p>If you connect your Discord account for alerts: your Discord account number and username, the private thread we made for you, whether alerts are on, and when and how many we sent you that day. We also give you a role in our Discord server that matches your plan. Other members can see that role, so they can see that you have a paid plan.</p>
   <p>If you vote on the daily find in our Discord server, we keep your Discord account number and your vote until 3 days after the last vote on that find. Other members only see the totals.</p>
-  <h3>BROWSER EXTENSION</h3>
+  <h3>Browser extension</h3>
   <p>Our Chrome extension "SNYPD: watch this Vinted search" reads the address of the tab you are on, and only when you click its button. From that address it takes the search words, the Vinted site, the price range and the filters you set there (such as brand, size and condition), and shows them to you. If you then click "Watch this search", it opens our sign-up page with those in the link, plus a tag that names the extension as the source. Our site keeps them in your browser for at most one day, to fill in your first search, and removes them once that form has opened. If you sign up, the search words and that source tag are saved with your account; the filters are saved only as part of the search you save. The extension does not read the content of pages, keeps no list of the pages you visit, stores nothing and sends nothing on its own.</p>
   <p>We use this information only to set up the search you asked for. We do not sell it, do not pass it to anyone except the providers listed under "Who helps us", do not use it for advertising and do not use it to judge creditworthiness. Our use of information received from the extension follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
-  <h3>DISCORD APP</h3>
+  <h3>Discord app</h3>
   <p>The Snypd app opens inside Discord. The first time, Discord asks whether the app may see your basic profile. If you say yes, we keep your Discord account number and your display name, and nothing else from that profile. The app does not ask Discord for your email address, messages or friends.</p>
   <p>While you use the app, we store:</p>
   <ul>
@@ -191,18 +105,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
   <p>Other people see your answers only as a percentage, and only once at least 10 people have answered. If you finish in the top three of the price game, other players see your display name and your guess. The monthly points list shows the names of members who have points.</p>
   <p>If your Discord account is connected to a SNYPD account, the app also checks which plan you have, so it can show you the right finds. The app sets no cookies. It remembers on your device that you have seen the swipe hint.</p>
   <p>The app and its photos load through Discord's servers. When you open it, our access logs also note Discord's numbers for the server and channel you opened it in.</p>
-  <h3>PAYMENTS</h3>
+  <h3>Payments</h3>
   <p>Payments are handled by <strong>Whop</strong>. We never see your card details. Whop tells us your membership and plan, its status, the renewal date and the email address used at checkout, so we can give your account the right plan.</p>
-  <h3>TECHNICAL</h3>
+  <h3>Technical</h3>
   <ul>
     <li>Our server's access logs: IP address, time, the address requested and browser details.</li>
     <li>Our database provider's sign-in records, which include the IP address of each sign-in.</li>
     <li>When someone opens a partner link: the partner code and the page they came from. No identifier of the visitor is stored with it.</li>
     <li>Page views, counted by Vercel Web Analytics without cookies and without storing anything on your device: the page, the site you came from, campaign tags, country, browser, operating system and device type. Vercel tells visits apart with a code calculated from the request and discards it after 24 hours; we only see totals.</li>
   </ul>
-  <h3>ONLY WITH YOUR CONSENT</h3>
+  <h3>Only with your consent</h3>
   <p>Google Analytics, the Whop pixel and the Meta Pixel. See the <a href="/cookies">cookie policy</a> for exactly what they store.</p>
-  <h3>WHEN YOU CONTACT US</h3>
+  <h3>When you contact us</h3>
   <p>What you write to us by email or in our Discord server, and your contact details.</p>
 </section>
 <section id="why">
@@ -285,15 +199,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #00E5A0; outline-offs
     </article>
   </div>
 </main>
-<footer class="lg-foot">
-  <div class="lg-wrap lg-foot-in">
-    <div class="lg-foot-a">
-      <small>SNYPD &middot; NOT AFFILIATED WITH VINTED</small>
-      <span class="lg-foot-t">Reads public listings only.</span>
-      <span class="lg-foot-l"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a></span>
-    </div>
-    <nav class="lg-foot-l" aria-label="Legal" style="align-items:flex-start;"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a></nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="https://discord.gg/gjKD4auXhK">Discord</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:heysnypd@gmail.com">Contact</a><a href="/cookies">Cookies</a><a href="/cookies" data-cookie-settings>Cookie settings</a><p>SNYPD · not affiliated with Vinted. Reads public listings only.</p></div></footer>
+<script src="/assets/comet.js"></script>
+<script src="/assets/read.js"></script>
 </body>
 </html>

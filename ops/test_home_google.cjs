@@ -132,7 +132,7 @@ const INSTA = IPHONE + ' Instagram 300.0.0.0';
     const { page, ctx, oauth } = await open('/signup?with=google', { ua: INSTA, vp: { width: 390, height: 844, isMobile: true, hasTouch: true } });
     await page.waitForSelector('#au-form button[type=submit]', { timeout: 8000 }); await wait(1500);
     eq(oauth.length, 0, 'inside Instagram the marker does not start Google');
-    ok(/Google sign-in does not work here/.test(await page.$eval('#au-form', f => f.textContent)), 'inside Instagram the form explains that Google does not work there');
+    ok(/Google sign-in does not work/.test(await page.$eval('#au-form', f => f.textContent)), 'inside Instagram the form explains that Google does not work there');
     await ctx.close();
   }
 
