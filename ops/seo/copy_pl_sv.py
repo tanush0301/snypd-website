@@ -248,7 +248,7 @@ def _bot_copy(lang):
             ('Czy SNYPD kupuje za mnie?', 'Nie. SNYPD znajduje nowe ogłoszenia i cię powiadamia. Otwierasz ogłoszenie na Vinted i sam kupujesz albo składasz ofertę, przez zwykłą płatność Vinted.'),
             ('Czy muszę podać SNYPD hasło do Vinted?', 'Nie. SNYPD nigdy nie prosi o dane logowania do Vinted i nigdy nie loguje się na twoje konto. Do konta SNYPD potrzebujesz tylko adresu e-mail.'),
             ('Czy Vinted sam nie powiadamia o nowych ogłoszeniach?', 'Według centrum pomocy Vinted zapisane wyszukiwanie pokazuje liczbę z plusem („+N”) przy następnym otwarciu paska wyszukiwania, a licznik zeruje się, gdy obejrzysz wyniki. Vinted wysyła powiadomienia m.in. wtedy, gdy obserwowany użytkownik doda nowe ogłoszenie. SNYPD sprawdza twoje wyszukiwanie mniej więcej co 30 sekund do minuty i wysyła push przy nowych pasujących ogłoszeniach. Szczegóły: <a href="%s">powiadomienia Vinted o nowych ogłoszeniach</a>.' % notify),
-            ('Jak często SNYPD sprawdza moje wyszukiwanie?', 'Mniej więcej co 30 sekund do minuty. ' + S + ' Spokojne wyszukiwania zwalniają, maksymalnie do 5 minut. Tempo jest takie samo we wszystkich planach.'),
+            ('Jak często SNYPD sprawdza moje wyszukiwanie?', 'Mniej więcej co 30 sekund do minuty. ' + S + ' Tempo jest takie samo we wszystkich planach.'),
             ('Czy działa na iPhonie?', 'Tak, gdy SNYPD jest na ekranie początkowym: otwórz snypd.store w Safari, stuknij Udostępnij, potem „Do ekranu początkowego”, i włącz powiadomienia w zainstalowanej aplikacji. Apple pozwala na powiadomienia web tylko w aplikacjach z ekranu początkowego. Na Androidzie, Windowsie i Macu powiadomienia działają prosto z przeglądarki.'),
             ('Czy jest darmowy plan?', 'Tak. Free obejmuje jedno wyszukiwanie, bez limitu czasu i bez karty. ' + T + ' Potem sprawdza, gdy masz otwarty panel SNYPD; plany płatne od @@price:solo@@ miesięcznie sprawdzają 24/7, także przy zamkniętym panelu.'),
             ('Czy działa z vinted.pl?', 'Tak. SNYPD działa ze wszystkimi serwisami Vinted w Europie i USA, łącznie 26, w tym vinted.pl, vinted.cz, vinted.lt, vinted.de i vinted.fr. Wklej link do wyszukiwania z serwisu, na którym kupujesz; ceny pojawiają się w walucie tego serwisu, na vinted.pl w złotych.'),
@@ -287,7 +287,7 @@ def _bot_copy(lang):
 </section>
 <section id="szybkosc">
   <h2>Jak szybko to działa?</h2>
-  <p>SNYPD sprawdza każde aktywne wyszukiwanie mniej więcej co 30 sekund do minuty. {S} {L} Wyszukiwania, które często znajdują nowe przedmioty, utrzymują to tempo; te, które ucichną, są sprawdzane rzadziej, maksymalnie co około 5 minut, i przyspieszają, gdy tylko coś znajdą. Tempo jest takie samo we wszystkich planach: płacąc, dostajesz więcej wyszukiwań i pilnowanie 24/7, a nie szybsze sprawdzanie.</p>
+  <p>SNYPD sprawdza każde aktywne wyszukiwanie mniej więcej co 30 sekund do minuty. {S} {L} Tempo jest takie samo we wszystkich planach: płacąc, dostajesz więcej wyszukiwań i pilnowanie 24/7, a nie szybsze sprawdzanie.</p>
   <p>Niektóre narzędzia reklamują powiadomienia w milisekundach. SNYPD tego nie obiecuje. Obiecuje coś innego: płatne wyszukiwanie działa dalej, gdy laptop jest zamknięty, a telefon w kieszeni, czyli wtedy, gdy przepada najwięcej okazji.</p>
 </section>
 <section id="cena">
@@ -318,7 +318,7 @@ def _bot_copy(lang):
         ('Köper SNYPD åt mig?', 'Nej. SNYPD hittar nya annonser och säger till. Du öppnar annonsen på Vinted och köper eller lägger ett bud själv, via Vinteds vanliga betalning.'),
         ('Måste jag ge SNYPD mitt Vinted-lösenord?', 'Nej. SNYPD frågar aldrig efter dina inloggningsuppgifter till Vinted och loggar aldrig in på ditt konto. För ditt SNYPD-konto behöver du bara en e-postadress.'),
         ('Har inte Vinted redan bevakning av nya annonser?', 'Enligt Vinteds hjälpcenter visar en sparad sökning ett nummer med ett plustecken (”+N”) nästa gång du öppnar sökfältet, och räknaren nollställs när du tittar. Vinted skickar notiser bland annat när en medlem du följer laddar upp nya artiklar. SNYPD kontrollerar din sökning ungefär var 30:e sekund till en gång i minuten och skickar en push för nya matchande annonser. Mer om det: <a href="%s">Vinted bevakning av nya annonser</a>.' % notify),
-        ('Hur ofta kontrollerar SNYPD min sökning?', 'Ungefär var 30:e sekund till en gång i minuten. ' + S + ' Lugna sökningar saktar ner, som mest till 5 minuter. Takten är densamma i alla abonnemang.'),
+        ('Hur ofta kontrollerar SNYPD min sökning?', 'Ungefär var 30:e sekund till en gång i minuten. ' + S + ' Takten är densamma i alla abonnemang.'),
         ('Fungerar det på iPhone?', 'Ja, när SNYPD ligger på hemskärmen: öppna snypd.store i Safari, tryck på Dela och sedan ”Lägg till på hemskärmen”, och slå på notiser i den installerade appen. Apple tillåter webbnotiser bara för appar på hemskärmen. På Android, Windows och Mac fungerar notiserna direkt i webbläsaren.'),
         ('Finns det en gratisplan?', 'Ja. Free ger en sökning, utan tidsgräns och utan kort. ' + T + ' Därefter kontrollerar den medan din SNYPD-panel är öppen; betalda abonnemang från @@price:solo@@ i månaden kontrollerar dygnet runt även när den är stängd.'),
         ('Fungerar det med vinted.se?', 'Ja. SNYPD fungerar med alla Vinted-sajter i Europa och USA, 26 totalt, bland annat vinted.se, vinted.dk, vinted.fi, vinted.de och vinted.fr. Klistra in en söklänk från sajten du handlar på; priserna visas i den sajtens valuta, på vinted.se i kronor.'),
@@ -357,7 +357,7 @@ def _bot_copy(lang):
 </section>
 <section id="hastighet">
   <h2>Hur snabbt går det?</h2>
-  <p>SNYPD kontrollerar varje aktiv sökning ungefär var 30:e sekund till en gång i minuten. {S} {L} Sökningar som ofta hittar nya artiklar behåller den takten; de som blir lugna kontrolleras mer sällan, som mest ungefär var 5:e minut, och snabbar upp igen så fort de hittar något. Takten är densamma i alla abonnemang: betalar du får du fler sökningar och bevakning dygnet runt, inte snabbare kontroller.</p>
+  <p>SNYPD kontrollerar varje aktiv sökning ungefär var 30:e sekund till en gång i minuten. {S} {L} Takten är densamma i alla abonnemang: betalar du får du fler sökningar och bevakning dygnet runt, inte snabbare kontroller.</p>
   <p>Vissa verktyg lovar notiser på millisekunder. Det lovar inte SNYPD. Det SNYPD lovar: en betald sökning fortsätter när datorn är stängd och mobilen ligger i fickan, alltså just när flest fynd går förlorade.</p>
 </section>
 <section id="pris">

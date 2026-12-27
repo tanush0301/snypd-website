@@ -8,6 +8,7 @@ Every text piece, labelled attribute, internal link and script string is replace
 A text piece with letters that has no translation and is not in KEEP stops the build: English can not leak.
 Run it after gen_regions.py and after prepublish's listings counter, because it copies what index.html holds."""
 import importlib
+import json
 import os
 import re
 import sys
@@ -22,17 +23,19 @@ NNB = '&#8239;'
 
 TOKEN_RE = re.compile(r'(?is)<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>|[^<]+')
 ENTITY_RE = re.compile(r'&[a-zA-Z0-9#]+;')
-MONEY_RE = re.compile(r'&euro;(\d+(?:,\d{3})*)(?:\.(\d+))?')
+MONEY_RE = re.compile(r'&euro;(\d+(?:,\d{3})*)(?:\.(\d+))?(&ndash;\d+)?')
 EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec']
 ASOF_RE = re.compile('As of ([0-9]{1,2}) (' + '|'.join(EN_MONTHS) + ') ([0-9]{4})')
 ALT_BEGIN, ALT_END = '<!--home-alternates-->', '<!--/home-alternates-->'
+# every text the page's scripts show (27 Dec 2026): one JSON block in index.html, one TX dict per language
+TX_RE = re.compile(r'/\*tx\*/(\{.*?\})/\*/tx\*/', re.S)
 
 
 def money_for(L):
     sep = getattr(L, 'THOUSANDS', NNB)
     def f(m):
         whole = m.group(1).replace(',', sep)
-        amount = whole + (',' + m.group(2) if m.group(2) else '')
+        amount = whole + (',' + m.group(2) if m.group(2) else '') + (m.group(3) or '')
         if getattr(L, 'EURO_FIRST', False):
             return '&euro;' + NB + amount
         return amount + NB + '&euro;'
@@ -132,7 +135,22 @@ def build(src, L):
             core = core.replace(',', sep)
         return lead + core + trail
 
+    def texts(m):
+        en, tr = json.loads(m.group(1)), L.TX
+        for k, v in en.items():
+            if k not in tr:
+                missing.append('TX: ' + k)
+            elif isinstance(v, str):
+                if sorted(re.findall(r'\{\w+\}', v)) != sorted(re.findall(r'\{\w+\}', tr[k])):
+                    missing.append('TX, other {fields} than the English text: ' + k)
+            elif len(v) != len(tr[k]) or any(isinstance(x, list) and len(x) != len(y) for x, y in zip(v, tr[k])):
+                missing.append('TX, list of another length: ' + k)
+        missing.extend('TX, not in index.html: ' + k for k in tr if k not in en)
+        return '/*tx*/' + json.dumps(tr, ensure_ascii=False) + '/*/tx*/'
+
     def script(t):
+        if TX_RE.search(t):
+            return TX_RE.sub(texts, t)
         if 'application/ld+json' in t[:80]:
             for a, b in L.LD.items():
                 if a not in t:

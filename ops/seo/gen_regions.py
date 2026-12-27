@@ -234,7 +234,7 @@ HOME_FOOT_EN = [('bot', 'Vinted bot'), ('botuk', 'Vinted bot UK'), ('botus', 'Vi
 
 def home_foot_links():
     import gen_content as gc
-    a = '<a href="%s"%s style="font-size:12px;">%s</a>'
+    a = '<a href="%s"%s>%s</a>'
     out = [a % (gc.href(k, 'en'), '', t) for k, t in HOME_FOOT_EN]
     for lang in gc.live_langs('bot'):
         if lang == 'en':
@@ -372,7 +372,7 @@ TEMPLATES = {
     'home-market': home_market,
     'home-faq-free-q': 'Does it run with my laptop closed?',
     'home-faq-free-a': 'Paid plans, always. Free: 24/7 for the first @@trial_days@@ days after you save your first search, then only while your dashboard is open.',
-    'home-faq-speed-a': 'About every @@median_s@@ s (measured median), up to 5 min on quiet searches. Same on every plan. One batched push.',
+    'home-faq-speed-a': 'About every @@median_s@@ seconds to a minute. Same on every plan. One batched push.',
     'home-walk-intro': "'After your @@trial_days@@-day trial, Free stops when you close the tab. Paid doesn\\'t.'",
     'home-walk-stopped': "'After the @@trial_days@@-day trial, Free only watches while the dashboard is open.'",
     'home-walk-foot': "'Free: one search, 24/7 for @@trial_days@@ days, then dashboard open. Price checks: Pro and Elite.'",

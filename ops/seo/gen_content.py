@@ -570,7 +570,7 @@ def page_bot_de():
     faq = [
         ('Kauft SNYPD Artikel für mich?', 'Nein. SNYPD findet neue Anzeigen und benachrichtigt dich. Du öffnest die Anzeige auf Vinted und kaufst oder machst selbst ein Angebot, über den normalen Vinted-Checkout.'),
         ('Muss ich SNYPD mein Vinted-Passwort geben?', 'Nein. SNYPD fragt nie nach deinen Vinted-Zugangsdaten und meldet sich nie in deinem Konto an. Für dein SNYPD-Konto brauchst du nur eine E-Mail-Adresse.'),
-        ('Wie oft prüft SNYPD meine Suche?', 'Etwa alle 30 Sekunden bis eine Minute. ' + SPEED_MEASURED['de'] + ' Ruhige Suchen werden langsamer geprüft, höchstens alle 5 Minuten. Das Tempo ist in jedem Tarif gleich.'),
+        ('Wie oft prüft SNYPD meine Suche?', 'Etwa alle 30 Sekunden bis eine Minute. ' + SPEED_MEASURED['de'] + ' Das Tempo ist in jedem Tarif gleich.'),
         ('Funktioniert es auf dem iPhone?', 'Ja, sobald SNYPD auf deinem Home-Bildschirm ist: Öffne snypd.store in Safari, tippe auf Teilen und dann auf &bdquo;Zum Home-Bildschirm&ldquo;, und schalte die Benachrichtigungen in der installierten App ein. Apple erlaubt Web-Push nur für Apps auf dem Home-Bildschirm. Auf Android, Windows und Mac funktionieren die Benachrichtigungen direkt im Browser.'),
         ('Gibt es einen kostenlosen Tarif?', 'Ja. Free enthält eine Suche, ohne Zeitlimit und ohne Karte. ' + TRIAL['de'] + ' Danach prüft Free, solange dein SNYPD-Dashboard geöffnet ist; bezahlte Tarife ab @@price:solo@@ im Monat prüfen rund um die Uhr, auch wenn es geschlossen ist.'),
         ('Mit welchen Vinted-Ländern funktioniert es?', 'Mit jeder Vinted-Seite in Europa und den USA, 26 insgesamt: vinted.de, vinted.at, vinted.fr, vinted.nl, vinted.be, vinted.it, vinted.es, vinted.pl, vinted.co.uk, vinted.com und die übrigen. Füge einen Suchlink der Seite ein, auf der du einkaufst; die Preise erscheinen in deren Währung.'),
@@ -609,7 +609,7 @@ def page_bot_de():
 </section>
 <section id="tempo">
   <h2>Wie schnell ist es?</h2>
-  <p>SNYPD prüft jede aktive Suche etwa alle 30 Sekunden bis eine Minute. {SPEED_MEASURED['de']} {VINTED_LAG['de']} Suchen, die oft neue Artikel finden, bleiben bei diesem Tempo; Suchen, die ruhig werden, werden langsamer geprüft, bis zu etwa 5 Minuten zwischen zwei Prüfungen, und werden wieder schneller, sobald sie etwas finden. Das Tempo ist in jedem Tarif gleich: Bezahlen bringt mehr Suchen und Überwachung rund um die Uhr, keine schnelleren Prüfungen.</p>
+  <p>SNYPD prüft jede aktive Suche etwa alle 30 Sekunden bis eine Minute. {SPEED_MEASURED['de']} {VINTED_LAG['de']} Das Tempo ist in jedem Tarif gleich: Bezahlen bringt mehr Suchen und Überwachung rund um die Uhr, keine schnelleren Prüfungen.</p>
   <p>Manche Tools werben mit Benachrichtigungen in Millisekunden. SNYPD macht diese Aussage nicht. Was SNYPD verspricht: Eine bezahlte Suche läuft weiter, wenn dein Laptop zu ist und dein Handy in der Tasche steckt, also genau dann, wenn man die meisten Funde verpasst.</p>
 </section>
 <section id="kosten">
@@ -642,7 +642,7 @@ def page_bot_nl():
     faq = [
         ('Koopt SNYPD artikelen voor mij?', 'Nee. SNYPD vindt nieuwe advertenties en waarschuwt je. Je opent de advertentie op Vinted en koopt of doet zelf een bod, via de normale betaling van Vinted.'),
         ('Moet ik SNYPD mijn Vinted-wachtwoord geven?', 'Nee. SNYPD vraagt nooit om je Vinted-inloggegevens en logt nooit in op je account. Je hebt alleen een e-mailadres nodig voor je SNYPD-account.'),
-        ('Hoe vaak controleert SNYPD mijn zoekopdracht?', 'Ongeveer elke 30 seconden tot een minuut. ' + SPEED_MEASURED['nl'] + ' Rustige zoekopdrachten vertragen tot hooguit 5 minuten. De snelheid is op elk abonnement hetzelfde.'),
+        ('Hoe vaak controleert SNYPD mijn zoekopdracht?', 'Ongeveer elke 30 seconden tot een minuut. ' + SPEED_MEASURED['nl'] + ' De snelheid is op elk abonnement hetzelfde.'),
         ('Werkt het op een iPhone?', 'Ja, zodra SNYPD op je beginscherm staat: open snypd.store in Safari, tik op Deel en daarna op &ldquo;Zet op beginscherm&rdquo;, en zet de meldingen aan in de geïnstalleerde app. Apple staat webmeldingen alleen toe voor apps op het beginscherm. Op Android, Windows en Mac werken meldingen direct vanuit de browser.'),
         ('Is er een gratis abonnement?', 'Ja. Free bevat één zoekopdracht, zonder tijdslimiet en zonder kaart. ' + TRIAL['nl'] + ' Daarna controleert Free zolang je SNYPD-dashboard open staat; betaalde abonnementen vanaf @@price:solo@@ per maand controleren 24/7, ook als het dicht is.'),
         ('Met welke Vinted-landen werkt het?', 'Met elke Vinted-site in Europa en de VS, 26 in totaal: vinted.nl, vinted.be, vinted.fr, vinted.de, vinted.it, vinted.es, vinted.pl, vinted.co.uk, vinted.com en de rest. Plak een zoeklink van de site waar je koopt; prijzen verschijnen in de munteenheid van die site.'),
@@ -681,7 +681,7 @@ def page_bot_nl():
 </section>
 <section id="snelheid">
   <h2>Hoe snel is het?</h2>
-  <p>SNYPD controleert elke actieve zoekopdracht ongeveer elke 30 seconden tot een minuut. {SPEED_MEASURED['nl']} {VINTED_LAG['nl']} Zoekopdrachten die vaak nieuwe artikelen vinden, houden dat tempo; zoekopdrachten die rustig worden, worden trager gecontroleerd, tot ongeveer 5 minuten tussen twee controles, en versnellen weer zodra ze iets vinden. Het tempo is op elk abonnement hetzelfde: betalen geeft meer zoekopdrachten en 24/7 bewaking, geen snellere controles.</p>
+  <p>SNYPD controleert elke actieve zoekopdracht ongeveer elke 30 seconden tot een minuut. {SPEED_MEASURED['nl']} {VINTED_LAG['nl']} Het tempo is op elk abonnement hetzelfde: betalen geeft meer zoekopdrachten en 24/7 bewaking, geen snellere controles.</p>
   <p>Sommige tools adverteren met meldingen in milliseconden. SNYPD doet die belofte niet. Wat SNYPD wel belooft: een betaalde zoekopdracht blijft lopen als je laptop dicht is en je telefoon in je zak zit, precies wanneer je de meeste vondsten mist.</p>
 </section>
 <section id="kosten">
@@ -714,7 +714,7 @@ def page_bot_it():
     faq = [
         ('SNYPD compra articoli al posto mio?', 'No. SNYPD trova i nuovi annunci e ti avvisa. Apri l’annuncio su Vinted e compri o fai un’offerta tu, con il normale pagamento di Vinted.'),
         ('Devo dare a SNYPD la mia password di Vinted?', 'No. SNYPD non chiede mai i tuoi dati di accesso a Vinted e non accede mai al tuo account. Per l’account SNYPD ti serve solo un indirizzo email.'),
-        ('Ogni quanto SNYPD controlla la mia ricerca?', 'Circa ogni 30 secondi fino a un minuto. ' + SPEED_MEASURED['it'] + ' Le ricerche tranquille rallentano, fino a un massimo di 5 minuti. La velocità è la stessa su ogni piano.'),
+        ('Ogni quanto SNYPD controlla la mia ricerca?', 'Circa ogni 30 secondi fino a un minuto. ' + SPEED_MEASURED['it'] + ' La velocità è la stessa su ogni piano.'),
         ('Funziona su iPhone?', 'Sì, dopo aver aggiunto SNYPD alla schermata Home: apri snypd.store in Safari, tocca Condividi, poi &laquo;Aggiungi alla schermata Home&raquo;, e attiva le notifiche nell’app installata. Apple consente le notifiche web solo alle app sulla schermata Home. Su Android, Windows e Mac le notifiche funzionano direttamente dal browser.'),
         ('C’è un piano gratuito?', 'Sì. Free include una ricerca, senza limiti di tempo e senza carta. ' + TRIAL['it'] + ' Dopo, controlla finché la tua dashboard SNYPD è aperta; i piani a pagamento da @@price:solo@@ al mese controllano 24 ore su 24 anche quando è chiusa.'),
         ('Con quali paesi Vinted funziona?', 'Con ogni sito Vinted in Europa e negli Stati Uniti, 26 in tutto: vinted.it, vinted.fr, vinted.es, vinted.de, vinted.be, vinted.nl, vinted.pl, vinted.co.uk, vinted.com e gli altri. Incolla un link di ricerca del sito su cui compri; i prezzi appaiono nella valuta di quel sito.'),
@@ -753,7 +753,7 @@ def page_bot_it():
 </section>
 <section id="velocita">
   <h2>Quanto è veloce?</h2>
-  <p>SNYPD controlla ogni ricerca attiva circa ogni 30 secondi fino a un minuto. {SPEED_MEASURED['it']} {VINTED_LAG['it']} Le ricerche che trovano spesso articoli nuovi mantengono questo ritmo; quelle che diventano tranquille vengono controllate più lentamente, fino a circa 5 minuti tra un controllo e l’altro, e riaccelerano appena trovano qualcosa. La velocità è la stessa su ogni piano: pagando ottieni più ricerche e il controllo 24 ore su 24, non controlli più rapidi.</p>
+  <p>SNYPD controlla ogni ricerca attiva circa ogni 30 secondi fino a un minuto. {SPEED_MEASURED['it']} {VINTED_LAG['it']} La velocità è la stessa su ogni piano: pagando ottieni più ricerche e il controllo 24 ore su 24, non controlli più rapidi.</p>
   <p>Alcuni strumenti promettono notifiche in millisecondi. SNYPD non fa questa promessa. Quello che SNYPD promette: una ricerca a pagamento continua a funzionare quando il portatile è chiuso e il telefono è in tasca, proprio quando si perdono più occasioni.</p>
 </section>
 <section id="costi">
@@ -786,7 +786,7 @@ def page_bot_es():
     faq = [
         ('¿SNYPD compra artículos por mí?', 'No. SNYPD encuentra anuncios nuevos y te avisa. Abres el anuncio en Vinted y compras o haces una oferta tú, con el pago normal de Vinted.'),
         ('¿Tengo que darle a SNYPD mi contraseña de Vinted?', 'No. SNYPD nunca pide tus datos de acceso a Vinted y nunca inicia sesión en tu cuenta. Para tu cuenta de SNYPD solo necesitas un correo electrónico.'),
-        ('¿Cada cuánto comprueba SNYPD mi búsqueda?', 'Más o menos cada 30 segundos a un minuto. ' + SPEED_MEASURED['es'] + ' Las búsquedas tranquilas se ralentizan, hasta 5 minutos como máximo. La velocidad es la misma en todos los planes.'),
+        ('¿Cada cuánto comprueba SNYPD mi búsqueda?', 'Más o menos cada 30 segundos a un minuto. ' + SPEED_MEASURED['es'] + ' La velocidad es la misma en todos los planes.'),
         ('¿Funciona en iPhone?', 'Sí, una vez que SNYPD está en tu pantalla de inicio: abre snypd.store en Safari, toca Compartir y luego &laquo;Añadir a pantalla de inicio&raquo;, y activa las notificaciones en la app instalada. Apple solo permite notificaciones web en apps de la pantalla de inicio. En Android, Windows y Mac las notificaciones funcionan directamente desde el navegador.'),
         ('¿Hay un plan gratuito?', 'Sí. Free incluye una búsqueda, sin límite de tiempo y sin tarjeta. ' + TRIAL['es'] + ' Después, comprueba mientras tu panel de SNYPD esté abierto; los planes de pago desde @@price:solo@@ al mes comprueban 24/7 aunque esté cerrado.'),
         ('¿Con qué países de Vinted funciona?', 'Con todos los sitios de Vinted en Europa y Estados Unidos, 26 en total: vinted.es, vinted.pt, vinted.fr, vinted.it, vinted.de, vinted.be, vinted.nl, vinted.co.uk, vinted.com y los demás. Pega un enlace de búsqueda del sitio en el que compras; los precios aparecen en la moneda de ese sitio.'),
@@ -825,7 +825,7 @@ def page_bot_es():
 </section>
 <section id="velocidad">
   <h2>¿Cómo de rápido es?</h2>
-  <p>SNYPD comprueba cada búsqueda activa más o menos cada 30 segundos a un minuto. {SPEED_MEASURED['es']} {VINTED_LAG['es']} Las búsquedas que encuentran artículos nuevos a menudo mantienen ese ritmo; las que se quedan tranquilas se comprueban más despacio, hasta unos 5 minutos entre dos comprobaciones, y vuelven a acelerar en cuanto encuentran algo. La velocidad es la misma en todos los planes: pagar te da más búsquedas y vigilancia 24/7, no comprobaciones más rápidas.</p>
+  <p>SNYPD comprueba cada búsqueda activa más o menos cada 30 segundos a un minuto. {SPEED_MEASURED['es']} {VINTED_LAG['es']} La velocidad es la misma en todos los planes: pagar te da más búsquedas y vigilancia 24/7, no comprobaciones más rápidas.</p>
   <p>Algunas herramientas anuncian notificaciones en milisegundos. SNYPD no hace esa promesa. Lo que SNYPD sí promete: una búsqueda de pago sigue funcionando con el portátil cerrado y el móvil en el bolsillo, justo cuando más chollos se pierden.</p>
 </section>
 <section id="precio">
@@ -870,7 +870,7 @@ def page_bot(lang):
         faq = [
             ('Does SNYPD buy items for me?', 'No. SNYPD finds new listings and alerts you. You open the listing on Vinted and buy or make an offer yourself, through Vinted’s normal checkout.'),
             ('Do I need to give SNYPD my Vinted password?', 'No. SNYPD never asks for your Vinted login and never signs in to your account. You only need an email address for your SNYPD account.'),
-            ('How often does SNYPD check my search?', 'About every 30 seconds to a minute. ' + SPEED_MEASURED['en'] + ' Searches that go quiet slow down to at most 5 minutes. Speed is the same on every plan.'),
+            ('How often does SNYPD check my search?', 'About every 30 seconds to a minute. ' + SPEED_MEASURED['en'] + ' Speed is the same on every plan.'),
             ('Does it work on iPhone?', 'Yes, once SNYPD is added to your Home Screen: open snypd.store in Safari, tap Share, then Add to Home Screen, and turn on alerts in the installed app. Apple only allows web push for Home Screen apps. On Android, Windows and Mac, alerts work straight from the browser.'),
             ('Is there a free plan?', 'Yes. Free includes one search with no time limit and no card. ' + TRIAL['en'] + ' After that it checks while your SNYPD dashboard is open; paid plans from @@price:solo@@ a month keep checking 24/7 with it closed.'),
             ('Which Vinted countries does it work with?', 'Every Vinted site in Europe and the United States, 26 in all: vinted.fr, vinted.be, vinted.de, vinted.nl, vinted.it, vinted.es, vinted.pl, vinted.co.uk (United Kingdom), vinted.com (United States) and the rest. Paste a search link from the site you shop on; prices show in that site’s currency. UK or US: <a href="%s">Vinted alerts in the UK and US</a>, <a href="/vinted-bot-uk">Vinted bot UK</a> and <a href="/vinted-bot-usa">Vinted bot USA</a>.' % SLUGS['ukus']['en']),
@@ -910,7 +910,7 @@ def page_bot(lang):
 <section id="speed">
   <h2>How fast is it?</h2>
   <p><strong>You get the alert within a few seconds of SNYPD finding a match.</strong></p>
-  <p>SNYPD checks each active search about every 30 seconds to a minute. {SPEED_MEASURED['en']} {VINTED_LAG['en']} Searches that keep producing new items stay at that pace; searches that go quiet slow down, up to about 5 minutes between checks, and speed back up as soon as they find something. The speed is the same on every plan: paying buys more searches and 24/7 watching, not faster checks.</p>
+  <p>SNYPD checks each active search about every 30 seconds to a minute. {SPEED_MEASURED['en']} {VINTED_LAG['en']} The speed is the same on every plan: paying buys more searches and 24/7 watching, not faster checks.</p>
   <p>Some tools advertise alerts in milliseconds. SNYPD does not make that claim. What it does promise is that a paid search keeps running when your laptop is closed and your phone is in your pocket, which is when most finds are missed.</p>
 </section>
 <section id="pricing">
@@ -944,7 +944,7 @@ def page_bot(lang):
     faq = [
         ('Est-ce que SNYPD achète à ma place ?', 'Non. SNYPD trouve les nouvelles annonces et t’alerte. Tu ouvres l’annonce sur Vinted et tu achètes ou fais une offre toi-même, avec le paiement normal de Vinted.'),
         ('Dois-je donner mon mot de passe Vinted ?', 'Non. SNYPD ne demande jamais tes identifiants Vinted et ne se connecte jamais à ton compte. Il te faut seulement une adresse e-mail pour ton compte SNYPD.'),
-        ('À quelle fréquence SNYPD vérifie ma recherche ?', 'Environ toutes les 30 secondes à une minute. ' + SPEED_MEASURED['fr'] + ' Les recherches calmes ralentissent, jusqu’à 5 minutes au plus. La vitesse est la même pour tous les plans.'),
+        ('À quelle fréquence SNYPD vérifie ma recherche ?', 'Environ toutes les 30 secondes à une minute. ' + SPEED_MEASURED['fr'] + ' La vitesse est la même pour tous les plans.'),
         ('Est-ce que ça marche sur iPhone ?', 'Oui, une fois SNYPD ajouté à l’écran d’accueil : ouvre snypd.store dans Safari, appuie sur Partager puis Sur l’écran d’accueil, et active les alertes dans l’app installée. Apple n’autorise les notifications web que pour les apps de l’écran d’accueil. Sur Android, Windows et Mac, les alertes marchent directement depuis le navigateur.'),
         ('Y a-t-il un plan gratuit ?', 'Oui. Le plan Free comprend une recherche, sans limite de durée et sans carte. ' + TRIAL['fr'] + ' Ensuite, il vérifie tant que ton tableau de bord SNYPD est ouvert ; les plans payants, à partir de @@price:solo@@ par mois, vérifient 24h/24 même fermé.'),
         ('Avec quels pays Vinted ça fonctionne ?', 'Tous les sites Vinted d’Europe et des États-Unis, 26 au total : vinted.fr, vinted.be, vinted.de, vinted.nl, vinted.it, vinted.es, vinted.pl, vinted.co.uk et vinted.com, entre autres. Colle un lien de recherche du site où tu achètes ; les prix s’affichent dans la devise de ce site.'),
@@ -994,7 +994,7 @@ def page_bot(lang):
 </section>
 <section id="vitesse">
   <h2>C’est rapide ?</h2>
-  <p>SNYPD vérifie chaque recherche active environ toutes les 30 secondes à une minute. {SPEED_MEASURED['fr']} {VINTED_LAG['fr']} Les recherches qui trouvent souvent de nouveaux articles gardent ce rythme ; celles qui deviennent calmes ralentissent, jusqu’à environ 5 minutes entre deux vérifications, et réaccélèrent dès qu’elles trouvent quelque chose. La vitesse est la même pour tous les plans : payer donne plus de recherches et une surveillance 24h/24, pas des vérifications plus rapides.</p>
+  <p>SNYPD vérifie chaque recherche active environ toutes les 30 secondes à une minute. {SPEED_MEASURED['fr']} {VINTED_LAG['fr']} La vitesse est la même pour tous les plans : payer donne plus de recherches et une surveillance 24h/24, pas des vérifications plus rapides.</p>
   <p>Certains outils annoncent des alertes en millisecondes. SNYPD ne fait pas cette promesse. Ce qu’il promet, c’est qu’une recherche payante continue de tourner quand ton ordinateur est fermé et ton téléphone dans ta poche, c’est-à-dire au moment où l’on rate le plus d’affaires.</p>
 </section>
 <section id="prix">
@@ -1431,7 +1431,7 @@ def page_compare(lang):
 <section id="speed">
   <h2>What about speed?</h2>
   <p>Telvin advertises alerts in 750 ms on its paid plans, Resell Reserve detection in under 0.15 s, Resell Vault &ldquo;0.14ms&rdquo;, V-Tools detection &ldquo;in a few milliseconds&rdquo;, Bot Vinted &ldquo;2,2 secondes&rdquo;, InstantAlert &ldquo;within 60 seconds&rdquo;, DealFindr a check every 5 to 60 minutes depending on the plan, and Crazed &ldquo;temps r&eacute;el&rdquo; (real time). Those are each vendor&rsquo;s own figures, measured in their own way, so they can&rsquo;t be compared with each other, or with SNYPD.</p>
-  <p>SNYPD checks each search about every 30 seconds to a minute, slowing to at most 5 minutes on searches that go quiet, and the same on every plan. {SPEED_MEASURED['en']} {VINTED_LAG['en']} What it adds is reach: paid searches keep running 24/7 with your laptop closed, and the alert finds you on your phone wherever you are.</p>
+  <p>SNYPD checks each search about every 30 seconds to a minute, the same on every plan. {SPEED_MEASURED['en']} {VINTED_LAG['en']} What it adds is reach: paid searches keep running 24/7 with your laptop closed, and the alert finds you on your phone wherever you are.</p>
 </section>
 <section id="fit">
   <h2>Is SNYPD right for you?</h2>
@@ -1483,7 +1483,7 @@ def page_compare(lang):
 <section id="vitesse">
   <h2>Et la vitesse ?</h2>
   <p>Telvin annonce des alertes en 750 ms sur ses plans payants, Resell Reserve une détection en moins de 0,15 s, Resell Vault « 0.14ms », V-Tools une détection « in a few milliseconds », Bot Vinted « 2,2 secondes », InstantAlert « within 60 seconds », DealFindr une vérification toutes les 5 à 60 minutes selon le plan, et Crazed du « temps réel ». Ce sont les chiffres de chaque éditeur, mesurés à sa façon, donc impossibles à comparer entre eux ou avec SNYPD.</p>
-  <p>SNYPD vérifie chaque recherche environ toutes les 30 secondes à une minute, jusqu’à 5 minutes au plus sur les recherches calmes, et pareil pour tous les plans. {SPEED_MEASURED['fr']} {VINTED_LAG['fr']} Ce qu’il apporte, c’est la portée : les recherches payantes tournent 24h/24 ordinateur fermé, et l’alerte te trouve sur ton téléphone où que tu sois.</p>
+  <p>SNYPD vérifie chaque recherche environ toutes les 30 secondes à une minute, pareil pour tous les plans. {SPEED_MEASURED['fr']} {VINTED_LAG['fr']} Ce qu’il apporte, c’est la portée : les recherches payantes tournent 24h/24 ordinateur fermé, et l’alerte te trouve sur ton téléphone où que tu sois.</p>
 </section>
 <section id="pour-qui">
   <h2>SNYPD est-il fait pour toi ?</h2>
@@ -1558,7 +1558,7 @@ def page_monitor(lang):
     <li>It loads the newest results of that search: the same public results anyone can open on Vinted.</li>
     <li>It compares them with what it saw last time. A listing it has not seen before is new.</li>
     <li>It sends you the new listing: a push notification, a Telegram or Discord message, or a line in an app, depending on the tool.</li>
-    <li>It repeats. How often depends on the tool; SNYPD checks about every 30 seconds to a minute, less often (up to 5 minutes) on searches that go quiet.</li>
+    <li>It repeats. How often depends on the tool; SNYPD checks about every 30 seconds to a minute.</li>
   </ol>
   {figure('feed', 'en')}
 </section>
@@ -1643,7 +1643,7 @@ def page_monitor(lang):
     <li>Il charge les résultats les plus récents de cette recherche : les mêmes résultats publics que n’importe qui peut ouvrir sur Vinted.</li>
     <li>Il les compare à ce qu’il a vu la dernière fois. Une annonce qu’il n’a jamais vue est nouvelle.</li>
     <li>Il t’envoie la nouvelle annonce : une notification push, un message Telegram ou Discord, ou une ligne dans une app, selon l’outil.</li>
-    <li>Il recommence. La fréquence dépend de l’outil ; SNYPD vérifie environ toutes les 30 secondes à une minute, moins souvent (jusqu’à 5 minutes) sur les recherches calmes.</li>
+    <li>Il recommence. La fréquence dépend de l’outil ; SNYPD vérifie environ toutes les 30 secondes à une minute.</li>
   </ol>
   {figure('feed', 'fr')}
 </section>

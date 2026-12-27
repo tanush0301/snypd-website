@@ -55,42 +55,23 @@ const INSTA = IPHONE + ' Instagram 300.0.0.0';
     return { page, ctx, oauth };
   }
 
-  // ---- homepage, desktop -----------------------------------------------------------------------------------
-  {
-    const { page, ctx } = await open('/');
-    await wait(900);
-    const b = await page.$eval('#qs-google', a => ({ tag: a.tagName, href: a.getAttribute('href'), text: a.textContent.replace(/\s+/g, ' ').trim(), svg: !!a.querySelector('svg'), h: Math.round(a.getBoundingClientRect().height), shown: getComputedStyle(a).display !== 'none' }));
-    eq([b.tag, b.href, b.text, b.svg, b.shown], ['A', '/signup?with=google', 'CONTINUE WITH GOOGLE', true, true], 'the button is a real link to sign-up with the Google marker');
-    ok(b.h >= 44, 'the button is at least 44 px tall (' + b.h + ')');
-    const edges = await page.evaluate(() => { const r = i => document.getElementById(i).getBoundingClientRect(); return [Math.round(r('qs-google').left), Math.round(r('qs-google').right), Math.round(r('qs').left), Math.round(r('qs').right)]; });
-    ok(edges[0] === edges[2] && edges[1] === edges[3], 'the button is exactly as wide as the search box (' + edges + ')');
-    await page.type('#qs-words', 'nike tech fleece');
-    await page.type('#qs-max', '40');
-    eq(await page.$eval('#qs-google', a => a.getAttribute('href')), '/signup?with=google&hunt=nike+tech+fleece&max=40', 'the typed words and price ride on the Google link');
-    eq(await page.$eval('#qs-go', a => a.getAttribute('href')), '/signup?hunt=nike+tech+fleece&max=40', 'the main button is unchanged');
-    const order = await page.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(); return [Math.round(r('qs-go').bottom), Math.round(r('qs-google').top), Math.round(r('qs-google').bottom), Math.round(r('hero-trial').top), innerHeight, document.documentElement.scrollWidth <= innerWidth + 1]; });
-    ok(order[1] >= order[0] && order[3] >= order[2], 'desktop: main button, then Google, then the trial line');
-    ok(order[2] <= order[4] && order[5], 'desktop: the Google button is in the first screen, no sideways scroll');
-    await ctx.close();
-  }
-  // ---- homepage, phones ------------------------------------------------------------------------------------
-  for (const [w, h] of [[390, 664], [390, 844], [320, 568]]) {
-    const { page, ctx } = await open('/', { ua: IPHONE, vp: { width: w, height: h, isMobile: true, hasTouch: true } });
+  // ---- homepage: the Google link under the search box (new homepage, Dec 2026) -------------------------------
+  for (const [w, h] of [[1440, 900], [390, 664], [390, 844], [320, 568]]) {
+    const phone = w < 900, { page, ctx } = await open('/', phone ? { ua: IPHONE, vp: { width: w, height: h, isMobile: true, hasTouch: true } } : {});
     await page.waitForSelector('.snc-bar', { timeout: 8000 }); await wait(500);
-    const m = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { go: Math.round(r('#qs-go').bottom), gTop: Math.round(r('#qs-google').top), gBot: Math.round(r('#qs-google').bottom), gH: Math.round(r('#qs-google').height), vid: Math.round(r('#vid-el').top), bar: Math.round(r('.snc-bar').top), over: document.documentElement.scrollWidth > innerWidth + 1, inCard: !!document.querySelector('.hp-hero-card #watch') }; });
-    const name = 'phone ' + w + 'x' + h + ': ';
-    ok(m.go <= m.bar, name + 'the main button stays above the cookie bar (' + m.go + ' of ' + m.bar + ')');
-    ok(m.gTop >= m.go && m.gH >= 44, name + 'the Google button sits under the main button and is 44 px or taller (' + m.gH + ')');
-    ok(m.inCard && m.vid >= m.gBot, name + 'the video sits under the Google button');
-    ok(!m.over, name + 'no sideways scroll');
+    const m = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), a = document.querySelector('#g'); return { href: a.getAttribute('href'), text: a.textContent.trim(), shown: getComputedStyle(a).display !== 'none', h: r('#g').height, top: r('#g').top, bottom: r('#g').bottom, go: r('#qs .btn').bottom, bar: r('.snc-bar').top, side: document.documentElement.scrollWidth > innerWidth + 1 }; });
+    const name = (phone ? 'phone ' : 'computer ') + w + 'x' + h + ': ';
+    eq([m.href, m.text, m.shown], ['/signup?with=google', 'Continue with Google', true], name + 'a real link to sign-up with the Google marker');
+    ok(m.go <= m.bar, name + 'the main button stays above the cookie bar (' + Math.round(m.go) + ' of ' + Math.round(m.bar) + ')');
+    ok(m.top >= m.go && m.h >= 32, name + 'the Google link sits under the main button and can be tapped (' + Math.round(m.h) + ' px)');
+    ok(!m.side, name + 'no sideways scroll');
     await ctx.close();
   }
-  // ---- homepage inside an in-app browser: no Google button -----------------------------------------------
+  // ---- homepage inside an in-app browser: no Google link --------------------------------------------------
   {
     const { page, ctx } = await open('/', { ua: INSTA, vp: { width: 390, height: 844, isMobile: true, hasTouch: true } });
     await wait(900);
-    ok(await page.$eval('#qs-google', a => a.hidden && getComputedStyle(a).display === 'none'), 'inside Instagram the Google button is hidden');
-    ok(await page.$eval('.hp-hero-card #watch #vid-el', v => !!v), 'inside Instagram the video still sits in the first card');
+    ok(await page.$eval('#g', a => a.hidden && getComputedStyle(a).display === 'none'), 'inside Instagram the Google link is hidden');
     await ctx.close();
   }
 
@@ -99,9 +80,9 @@ const INSTA = IPHONE + ' Instagram 300.0.0.0';
   // without their entry page and campaign tag.
   for (const typed of [true, false]) {
     const { page, ctx, oauth } = await open('/?utm_source=chatgpt.com');
-    await page.waitForSelector('#qs-google', { timeout: 8000 }); await wait(800);
-    if (typed) await page.type('#qs-words', 'nike dunk');
-    await page.click('#qs-google');
+    await page.waitForSelector('#g', { timeout: 8000 }); await wait(800);
+    if (typed) await page.type('#w', 'nike dunk');
+    await page.click('#g');
     for (let i = 0; i < 60 && !oauth.length; i++) await wait(150);
     const label = typed ? 'with a typed search' : 'without a typed search';
     eq(oauth.length, 1, 'homepage Google button ' + label + ': one trip to Google');

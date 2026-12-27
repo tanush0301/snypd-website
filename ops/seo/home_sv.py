@@ -31,305 +31,410 @@ LINKS = {
 }
 LINK_SWAP = {'/sv/vinted-bot': '/vinted-bot'}
 
-ATTRS = {
-    'e.g. jordan 1 travis scott': 't.ex. jordan 1 travis scott',
-    'Max price': 'Maxpris',
-    'Maximum price (optional)': 'Maxpris (valfritt)',
-    'A SNYPD feed card: Polo Ralph Lauren cable knit jumper, 12 euros, cheaper than 82% of this hunt\'s finds this week':
-        'Ett kort ur SNYPD-flödet: kabelstickad tröja från Polo Ralph Lauren, 12 euro, billigare än 82% av den här sökningens fynd den här veckan',
-    'Play the 14 second video': 'Spela upp videon på 14 sekunder',
-    'Palace hoodie: typical asking price per day from 15 Oct 2026 to 24 Nov 2026, with the normal range and the number of listings':
-        'Palace hoodie: typiskt begärt pris per dag från 15 okt. 2026 till 24 nov. 2026, med det normala intervallet och antalet annonser',
-    'Legal': 'Juridiskt',
-    'Menu': 'Meny',
-    'SNYPD': 'SNYPD',
-}
+# placeholder, aria-label, alt and title texts
+ATTRS = {'Main': 'Huvudmeny',
+ 'Pause motion': 'Pausa rörelsen',
+ 'Menu': 'Meny',
+ 'Item or Vinted link': 'Sak eller Vinted-länk',
+ 'Max price': 'Maxpris',
+ 'Reviews': 'Omdömen',
+ 'SNYPD in numbers': 'SNYPD i siffror',
+ 'Black polo shirt with the word Munich on the chest': 'Svart pikétröja med ordet Munich på bröstet',
+ 'Would you buy it?': 'Skulle du köpa den?',
+ 'Nike Dunk Low': 'Nike Dunk Low',
+ 'Guides': 'Guider'}
 
-JS = [
-    ("btn.textContent = 'PAUSE MOTION';", "btn.textContent = 'PAUSA ANIMATION';"),
-    ("paused ? 'PLAY MOTION' : 'PAUSE MOTION'", "paused ? 'STARTA ANIMATION' : 'PAUSA ANIMATION'"),
-    ("'&#8635; REPLAY'", "'&#8635; SPELA IGEN'"),
-    ("'e.g. nike dunk'", "'t.ex. nike dunk'"),
-    ("return '€' + p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',') + (p[1] ? '.' + p[1] : '');",
-     "return p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0') + (p[1] ? ',' + p[1] : '') + '\\u00a0€';"),
-    ("['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']",
-     "['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']"),
-    ("return Number(a[2]) + ' ' + MON[Number(a[1]) - 1] + ' to ' + Number(b[2])",
-     "return Number(a[2]) + ' ' + MON[Number(a[1]) - 1] + ' - ' + Number(b[2])"),
-    ("String(it.n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',') + ' listings · vinted.be'",
-     "String(it.n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0') + ' annonser · vinted.be'"),
-    ("it.name.en", "(it.name.sv || it.name.en)"),
-    ("a.name.en < b.name.en", "(a.name.sv || a.name.en) < (b.name.sv || b.name.en)"),
-    ("byId[id].name.en", "(byId[id].name.sv || byId[id].name.en)"),
-    ("it.url.en", "(it.url.sv || it.url.en)"),
-    ("{ sneakers: 'Sneakers', clothing: 'Clothing', accessories: 'Bags, watches, jewellery' }",
-     "{ sneakers: 'Sneakers', clothing: 'Kläder', accessories: 'Väskor, klockor, smycken' }"),
-    ("'This demo covers ' + items.length + ' items of the free price guide.'",
-     "'Den här demon omfattar de ' + items.length + ' artiklarna i den kostnadsfria prisguiden.'"),
-    ("open ? 'CLOSE' : 'MENU'", "open ? 'STÄNG' : 'MENY'"),
-    ("['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec']",
-     "['jan.', 'feb.', 'mars', 'apr.', 'maj', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.']"),
-    ("function groupThousands(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }",
-     "function groupThousands(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'); }"),
-    ("'As of ' + when.getUTCDate()", "'Uppdaterad ' + when.getUTCDate()"),
-]
+# every text the page's scripts show; same names and {fields} as window.TX in index.html
+TX = {'loc': 'sv-SE',
+ 'dec': ',',
+ 'eur': '{n}\xa0€',
+ 'usual': '{p} vanligt',
+ 'deal': 'Första månaden {p} med FAST50, t.o.m. 5 jan.',
+ 'one': '1 sökning',
+ 'many': '{n} sökningar',
+ 'passlen': '{p} en gång, 30 dagar',
+ 'newfind': 'nytt fynd',
+ 'good': 'Bra öga.',
+ 'fair': 'Rimligt.',
+ 'vote': 'Det är <em>{a} under</em> de vanliga {b}.',
+ 'items': [['Kabelstickad tröja', 'Mycket bra'],
+           ['Tröja med knappar', 'Bra'],
+           ['Träningsjacka', 'Mycket bra'],
+           ['Dunjacka', 'Bra'],
+           ['Läderväska', 'Ny med etikett'],
+           ['Pikétröja Munich', 'Mycket bra']],
+ 'under': '{p} under',
+ 'underfull': '{p} under vanligt pris',
+ 'now': 'nu',
+ 'justnow': 'nyss',
+ 'ago': '{n} min sedan',
+ 'example': 'exempel',
+ 'sample': 'exempel',
+ 'hit': '1 nytt fynd',
+ 'none': 'inget nytt',
+ 'max': 'max {n}',
+ 'any': 'alla priser',
+ 'lim': 'under|below',
+ 'paste': 'Registrera dig först och klistra sedan in din Vinted-länk. Då behålls alla filter.',
+ 'bad': 'Skriv priset som en siffra, till exempel 25.',
+ 'low': 'Lägsta gränsen är 1.',
+ 'whole': 'Gränser är hela belopp just nu, så vi använder {p}.',
+ 'read': 'Läst från din länk: {q} på {s}.',
+ 'readf': 'Läst från din länk: {q} på {s}, med dina filter.',
+ 'ask': 'Är {n} ditt maxpris? Skriv det i prisrutan.',
+ 'abroad': 'Max {p}, på {s}.',
+ 'said': 'Maxpris {p}, läst från det du skrev.',
+ 'usually': 'Säljare begär oftast {p} för {i}.',
+ 'quart': 'Minst 1 av 4 annonser låg på {p} eller mindre.',
+ 'quartu': 'Minst 1 av 4 annonser låg under {p}.',
+ 'use': 'Använd {p} som max',
+ 'short': 'Sak eller länk',
+ 'first': 'Skriv först vad du letar efter.',
+ 'seen': '{n} annonser på vinted.be, {w}',
+ 'win': '{a} - {b}',
+ 'alert': 'Avisera under {p}',
+ 'from': 'Från {n} begärda priser på vinted.be, {w}. Avgifter ingår inte.',
+ 'slider': '{m} %, betala som mest {p}, oftast {u}',
+ 'more': 'Fler artiklar',
+ 'play': 'Starta rörelsen',
+ 'pause': 'Pausa rörelsen',
+ 'tags': ['Nike Dunk Low',
+          'Levi’s 501',
+          'Carhartt Detroit-jacka',
+          'Longchamp Le Pliage',
+          'Seiko 5',
+          'Patagonia-fleece',
+          'Adidas Samba',
+          'Pandora-armband',
+          'Dickies 874',
+          'Jordan 1 Mid']}
 
-KEEP = {
-    'SNYPD', 'DISCORD', 'Discord', 'SOLO', 'KICKSTART', 'PRO', 'ELITE', 'FAQ', 'Cookies', 'Sneakers', 'START',
-    'polo ralph lauren knit', 'Nike Dunk Low', 'The North Face 1996 Nuptse', 'Stussy T-shirt', 'New Balance 990',
-    'Palace hoodie', 'Vinted Bot (DE)', 'Bot Vinted (FR)', 'Vinted bot (NL)', 'Bot Vinted (IT)', 'Bot de Vinted (ES)',
-    'Bot Vinted (PL)', 'Carhartt Detroit jacket', 'HUNT PASS', 'Jordan 1 Low Travis Scott &mdash;',
-}
+# exact script text -> other script text (none needed since 27 Dec 2026: the texts live in TX)
+JS = []
 
-T = {
-    'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': TITLE,
-    'HOW IT WORKS': 'SÅ FUNKAR DET',
-    'PRICING': 'PRISER',
-    'PRICE GUIDE': 'PRICE GUIDE (EN)',
-    'COMPARE': 'COMPARE (EN)',
-    'LOG IN': 'LOGGA IN',
-    'START FREE': 'TESTA GRATIS',
-    'MENU': 'MENY',
-    'YOU&rsquo;RE NOT SLOW. YOU&rsquo;RE OUTNUMBERED.': 'DU ÄR INTE LÅNGSAM. DE ÄR FLER.',
-    'New Vinted listings,': 'Nya Vinted-annonser,',
-    'sent to you.': 'skickade till dig.',
-    'New: your search starts in seconds, on every paid plan and during your free trial.':
-        'Nyhet: din sökning startar inom några sekunder, med alla betalplaner och under din gratis provperiod.',
-    '50% off your first month with FAST50, until 5 January':
-        '50&nbsp;% rabatt på första månaden med FAST50, till och med 5 januari',
-    'SNYPD checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
-        'SNYPD kontrollerar dina Vinted-sökningar ungefär var 30:e sekund till en gång i minuten. Livliga sökningar får ett prisbetyg.',
-    'Checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
-        'Kontrollerar dina Vinted-sökningar ungefär var 30:e sekund till en gång i minuten. Livliga sökningar får ett prisbetyg.',
-    'SNYPD &middot; now': 'SNYPD &middot; nu',
-    'SAMPLE': 'EXEMPEL',
-    'New find': 'Nytt fynd',
-    "Cheaper than 76% of this week's finds": 'Billigare än 76% av veckans fynd',
-    'WHAT ARE YOU HUNTING?': 'VAD LETAR DU EFTER?',
-    'WATCH IT FOR ME': 'BEVAKA DET ÅT MIG',
-    'WATCH IT': 'BEVAKA',
-    'CONTINUE WITH GOOGLE': 'FORTSÄTT MED GOOGLE',
-    'accounts &middot;': 'konton &middot;',
-    'purchases logged by users': 'köp noterade av användare',
-    '(27 Nov 2026)': '(27 nov. 2026)',
-    'Free for 3 days: your first search runs 24/7 with alerts. No card.':
-        'Gratis i 3 dagar: din första sökning körs dygnet runt med aviseringar. Inget kort.',
-    'Then from &euro;3.99. No Vinted password needed.': 'Därefter från 3,99' + NB + '&euro;. Inget Vinted-lösenord behövs.',
-    '14 SECONDS &middot; NO SOUND': '14 SEKUNDER &middot; UTAN LJUD',
-    '&#9654; PLAY': '&#9654; SPELA',
-    'A new find lands in your feed': 'Ett nytt fynd hamnar i ditt flöde',
-    'Rated against this week&rsquo;s finds': 'Betygsatt mot veckans fynd',
-    'You buy on Vinted yourself': 'Du köper själv på Vinted',
-    'Built by a Belgian sneaker reseller:': 'Byggt av en belgisk sneaker-reseller:',
-    '150+ sales, 3.8k Instagram followers. Made in the open with resellers on':
-        'över 150 försäljningar, 3,8k följare på Instagram. Utvecklat öppet tillsammans med resellers på',
-    'accounts': 'konton',
-    'purchases logged by users with &ldquo;I bought it&rdquo;': 'köp noterade av användare med &ldquo;I bought it&rdquo;',
-    'between checks (measured median)': 'mellan kontrollerna (uppmätt median)',
-    "listings matched to users' searches": 'annonser som matchade användarnas sökningar',
-    'Vinted logins: public listings only': 'Vinted-inloggningar: bara offentliga annonser',
-    '&ldquo;The whole sniper is working great&rdquo;': '&ldquo;Hela snipern fungerar jättebra&rdquo;',
-    'Pro customer &middot; on Discord, 8 Nov 2026': 'Pro-kund &middot; på Discord, 8 nov. 2026 &middot; översatt från engelska',
-    '&ldquo;Your website is genuinely impressive for a tool that&rsquo;s only been around for a month.&rdquo;':
-        '&ldquo;Er webbplats är verkligen imponerande för ett verktyg som bara har funnits i en månad.&rdquo;',
-    'Reseller, used the free trial &middot; on Discord, 14 Nov 2026': 'Reseller, använde gratisperioden &middot; på Discord, 14 nov. 2026 &middot; översatt från engelska',
-    '&ldquo;Getting into an item&rsquo;s listing takes just one click, which makes the whole experience really smooth and efficient.&rdquo;':
-        '&ldquo;Det krävs bara ett klick för att komma till en artikels annons, vilket gör allt riktigt smidigt och effektivt.&rdquo;',
-    'Alerts where you want them': 'Aviseringar där du vill ha dem',
-    'Push on your phone or computer, or in your own private Discord thread. Discord alerts come with every paid plan, the Hunt Pass and a running trial.':
-        'Push i mobilen eller på datorn, eller i din egen privata Discord-tråd. Discord-aviseringar ingår i alla betalda planer, Hunt Pass och en pågående provperiod.',
-    'Every Vinted site in Europe and the US': 'Alla Vinted-sajter i Europa och USA',
-    '26 sites, from vinted.fr and vinted.co.uk to vinted.com. Paste a search link from yours.':
-        '26 sajter, från vinted.se och vinted.fr till vinted.com. Klistra in en söklänk från din.',
-    'Phone and computer': 'Mobil och dator',
-    'A web app for iPhone, Android, Windows and Mac. Nothing to download from a store.':
-        'En webbapp för iPhone, Android, Windows och Mac. Inget att ladda ner från en butik.',
-    'Three steps. Then your phone does the watching.': 'Tre steg. Sedan håller mobilen koll åt dig.',
-    'Set it up once. This is what each step looks like.': 'Ställ in det en gång. Så här ser varje steg ut.',
-    'Max &euro;25': 'Max 25' + NB + '&euro;',
-    'Say what you want': 'Säg vad du letar efter',
-    'A few words and a max price, or a Vinted search link.': 'Några ord och ett maxpris, eller en söklänk från Vinted.',
-    'checked &middot; nothing new': 'kontrollerat &middot; inget nytt',
-    'checked &middot; 1 new find': 'kontrollerat &middot; 1 nytt fynd',
-    'SNYPD checks Vinted': 'SNYPD kontrollerar Vinted',
-    'About every 30 seconds to a minute, around the clock.': 'Ungefär var 30:e sekund till en gång i minuten, dygnet runt.',
-    'Polo Ralph Lauren cable knit &mdash;': 'Kabelstickad tröja Polo Ralph Lauren &mdash;',
-    'Cheaper than 82% of this week&rsquo;s finds': 'Billigare än 82% av veckans fynd',
-    'Open on Vinted &rarr;': 'Öppna på Vinted &rarr;',
-    'You get the alert': 'Du får aviseringen',
-    'You buy on Vinted. SNYPD never buys or messages for you.': 'Du köper på Vinted. SNYPD köper aldrig och skickar aldrig meddelanden åt dig.',
-    'START FREE &middot; NO CARD': 'TESTA GRATIS &middot; INGET KORT',
-    'Pick how long you need it.': 'Välj hur länge du behöver det.',
-    'ONE ITEM &middot; NO SUBSCRIPTION': 'EN ARTIKEL &middot; INGET ABONNEMANG',
-    'once': 'engångsbelopp',
-    '1 search &middot; 24/7 for 30 days &middot; paid once, no subscription': '1 sökning &middot; dygnet runt i 30 dagar &middot; en betalning, inget abonnemang',
-    'GET HUNT PASS': 'SKAFFA HUNT PASS',
-    'ONE SEARCH, ALWAYS ON': 'EN SÖKNING, ALLTID PÅ',
-    '/ mo': '/ mån',
-    '1 search &middot; runs 24/7, even with your dashboard closed': '1 sökning &middot; körs dygnet runt, även när panelen är stängd',
-    'START SOLO': 'VÄLJ SOLO',
-    'TWO SEARCHES': 'TVÅ SÖKNINGAR',
-    '2 searches &middot; runs 24/7, even with your dashboard closed': '2 sökningar &middot; körs dygnet runt, även när panelen är stängd',
-    'START KICKSTART': 'VÄLJ KICKSTART',
-    'FOR RESELLERS &middot; MOST COMPLETE': 'FÖR RESELLERS &middot; MEST KOMPLETT',
-    '/ mo &middot; VAT incl.': '/ mån &middot; inkl. moms',
-    '5 active Vinted searches': '5 aktiva Vinted-sökningar',
-    ', running 24/7': ', som körs dygnet runt',
-    'Price rating and &ldquo;only the cheap ones&rdquo; alerts': 'Prisbetyg och aviseringar &ldquo;bara de billiga&rdquo;',
-    "Check a price, What's moving, weekly report": 'Kolla ett pris, Vad som rör sig, veckorapport',
-    'START PRO': 'VÄLJ PRO',
-    'HEAVY RESELLING': 'MYCKET RESELLING',
-    'Everything in Pro + 10 searches': 'Allt i Pro + 10 sökningar',
-    'START ELITE': 'VÄLJ ELITE',
-    'Not sure yet?': 'Inte säker än?',
-    '1 search &middot; 24/7 for 3 days, then while your dashboard is open &middot; free Discord':
-        '1 sökning &middot; dygnet runt i 3 dagar, sedan medan panelen är öppen &middot; gratis Discord',
-    '. No card.': '. Inget kort.',
-    'Compare all plans &rarr;': 'Jämför alla planer &rarr;',
-    'VAT included. Card &middot; Apple Pay &middot; Google Pay.': 'Inkl. moms. Kort &middot; Apple Pay &middot; Google Pay.',
-    'TRY IT &middot; NO SIGN-UP': 'TESTA &middot; UTAN KONTO',
-    'What is it worth on Vinted? Check a price.': 'Vad är det värt på Vinted? Kolla ett pris.',
-    'Pick an item, set your margin, see the most you should pay.': 'Välj en artikel, ange din marginal och se vad du som mest bör betala.',
-    'ITEM': 'ARTIKEL',
-    '2,528 listings &middot; vinted.be &middot; 23 November to 7 December 2026': '2&nbsp;528 annonser &middot; vinted.be &middot; 23 november - 7 december 2026',
-    'QUICK SALE': 'SNABB FÖRSÄLJNING',
-    'a quarter of listings ask less': 'en fjärdedel av annonserna begär mindre',
-    'TYPICAL': 'TYPISKT',
-    'half ask less, half ask more': 'hälften begär mindre, hälften mer',
-    'PATIENT': 'MED TÅLAMOD',
-    'a quarter of listings ask more': 'en fjärdedel av annonserna begär mer',
-    'Your margin': 'Din marginal',
-    'Pay at most': 'Betala som mest',
-    'ALERT ME UNDER': 'AVISERA UNDER',
-    'PRICES BY CONDITION': 'PRISER PER SKICK (EN)',
-    'All 35 items in the free Vinted price guide &rarr;': 'Alla 35 artiklar i den kostnadsfria Vinted-prisguiden (EN) &rarr;',
-    'Vinted Market Report, November 2026: 629,839 listings &rarr;': 'Vinted Market Report, november 2026: 629&nbsp;839 annonser (EN) &rarr;',
-    'This demo covers the items of the free price guide.': 'Den här demon omfattar artiklarna i den kostnadsfria prisguiden.',
-    'During the free trial you get 10 of these.': 'Under gratisperioden får du 10 sådana.',
-    'FOR RESELLERS': 'FÖR RESELLERS',
-    'Know the price before you buy.': 'Känn till priset innan du köper.',
-    'A price rating on your finds.': 'Ett prisbetyg på dina fynd.',
-    'Each new find is compared with what your search found this week, in the same condition.':
-        'Varje nytt fynd jämförs med vad din sökning hittade den här veckan, i samma skick.',
-    'PAID PLANS &middot; TRIAL': 'BETALDA PLANER &middot; PROVPERIOD',
-    'Check a price.': 'Kolla ett pris.',
-    'Type any item: quick-sale, typical and patient price by condition.':
-        'Skriv en artikel: pris för snabb försäljning, typiskt pris och pris med tålamod, per skick.',
-    'PRO &middot; ELITE &middot; 10 IN THE TRIAL': 'PRO &middot; ELITE &middot; 10 I PROVPERIODEN',
-    "What's moving.": 'Vad som rör sig.',
-    'About 200 popular items, followed every day: where sellers now ask more, or less.':
-        'Omkring 200 populära artiklar som följs varje dag: var säljare nu begär mer, eller mindre.',
-    'PRO &middot; ELITE &middot; TRIAL': 'PRO &middot; ELITE &middot; PROVPERIOD',
-    'What&rsquo;s moving': 'Vad som rör sig',
-    'EU asking prices (EUR) &middot; board of 24 Nov 2026': 'Begärda priser EU (EUR) &middot; översikt från 24 nov. 2026',
-    'ASKING PRICES RISING': 'BEGÄRDA PRISER STIGER',
-    'Jackets &amp; coats': 'Jackor och kappor',
-    'Tops &amp; knitwear': 'Toppar och stickat',
-    'ASKING PRICES FALLING': 'BEGÄRDA PRISER SJUNKER',
-    'Columbia jacket': 'Columbia-jacka',
-    'Ralph Lauren jumper': 'Ralph Lauren-tröja',
-    '70 items were on the board that day; 6 more were hidden because their mix of listings changed too much to call a direction.':
-        '70 artiklar fanns i översikten den dagen; 6 till var dolda eftersom deras blandning av annonser ändrades för mycket för att ange en riktning.',
-    '15 Oct 2026 to 24 Nov 2026 &middot;': '15 okt. 2026 - 24 nov. 2026 &middot;',
-    '15 Oct 2026': '15 okt. 2026',
-    '24 Nov 2026': '24 nov. 2026',
-    'Line: typical asking price. Band: normal range (the middle half of asking prices). Bars: listings seen.':
-        'Linje: typiskt begärt pris. Band: normalt intervall (den mittersta hälften av de begärda priserna). Staplar: sedda annonser.',
-    'Typical now': 'Typiskt nu',
-    'Normal range': 'Normalt intervall',
-    'Listings (7 days)': 'Annonser (7 dagar)',
-    'Sellers': 'Säljare',
-    'Sellers now ask 11% less than 8 to 21 days ago. Cheaper to source than it was; harder to sell at the old price.':
-        'Säljare begär nu 11% mindre än för 8 till 21 dagar sedan. Billigare att köpa in än tidigare; svårare att sälja till det gamla priset.',
-    'SHOW THE 5-WEEK CHART': 'VISA DIAGRAMMET FÖR 5 VECKOR',
-    'TRY IT FREE &middot; NO CARD': 'TESTA GRATIS &middot; INGET KORT',
-    'FOR RESELLERS &middot; STOCK': 'FÖR RESELLERS &middot; LAGER',
-    'Know what you hold and what you made.': 'Vet vad du har i lager och vad du tjänade.',
-    'A stock list inside your SNYPD dashboard: what you bought, what it cost, what it sold for.':
-        'En lagerlista i din SNYPD-panel: vad du köpte, vad det kostade, vad det såldes för.',
-    'STOCK &middot; NOVEMBER': 'LAGER &middot; NOVEMBER',
-    'BOUGHT': 'KÖPT',
-    'SOLD': 'SÅLT',
-    'COSTS': 'KOSTNADER',
-    'PROFIT': 'VINST',
-    'Polo Ralph Lauren cable knit': 'Kabelstickad tröja Polo Ralph Lauren',
-    'in stock': 'i lager',
-    '2 sold &middot; 1 in stock': '2 sålda &middot; 1 i lager',
-    'Profit this month': 'Vinst den här månaden',
-    'Every item, one list': 'Varje artikel, en lista',
-    'Add an item with its buy price, or import a CSV or Excel file. A find you claim in your feed lands in the list by itself.':
-        'Lägg till en artikel med inköpspriset, eller importera en CSV- eller Excel-fil. Ett fynd som du markerar som köpt i flödet hamnar i listan av sig självt.',
-    'Profit per item and per month': 'Vinst per artikel och per månad',
-    'Mark an item sold and see the profit after the fees and costs you entered, added up per month.':
-        'Markera en artikel som såld och se vinsten efter de avgifter och kostnader du angav, summerad per månad.',
-    'Your numbers are the ones you type in. SNYPD does not read your Vinted account.':
-        'Dina siffror är de du själv skriver in. SNYPD läser inte ditt Vinted-konto.',
-    'FREE &middot; DISCORD': 'GRATIS &middot; DISCORD',
-    'Free Vinted deals, by brand.': 'Gratis Vinted-fynd, per märke.',
-    'Branded finds priced below what the same search usually shows, posted in the SNYPD Discord about 30 minutes after SNYPD users get them.': 'Märkesfynd som är billigare än vad samma sökning brukar visa, upplagda i SNYPD:s Discord ungefär 30 minuter efter att SNYPD-användare har fått dem.',
-    '#RALPH-LAUREN': '#RALPH-LAUREN',
-    'Very good': 'Mycket bra',
-    'Good': 'Bra',
-    "Cheaper than 81% of this week's finds": 'Billigare än 81% av veckans fynd',
-    "Cheaper than 77% of this week's finds": 'Billigare än 77% av veckans fynd',
-    'JOIN THE DISCORD': 'GÅ MED I DISCORD',
-    'Free to join. No SNYPD account needed. Asking prices only.': 'Gratis. Inget SNYPD-konto behövs. Endast begärda priser.',
-    'QUESTIONS': 'FRÅGOR',
-    'Before you start.': 'Innan du börjar.',
-    'Does SNYPD touch my Vinted account?': 'Rör SNYPD mitt Vinted-konto?',
-    'No. It reads public listings only. It never logs in, buys or messages.':
-        'Nej. Det läser bara offentliga annonser. Det loggar aldrig in, köper aldrig och skickar inga meddelanden.',
-    'Why does an alert have no price rating?': 'Varför saknar en avisering prisbetyg?',
-    'The rating needs 30 finds in the same condition in one week. A busy search gets there in a day or two. A narrow one, like one exact item in one size, often has fewer. The alert still arrives, just without the rating.':
-        'Betyget kräver 30 fynd i samma skick under en vecka. En livlig sökning når dit på en dag eller två. En smal sökning, som en exakt artikel i en storlek, har ofta färre. Aviseringen kommer ändå, bara utan betyg.',
-    'Are these the prices items sold for?': 'Är det här priserna som artiklarna såldes för?',
-    'No. They are asking prices of listings SNYPD saw. Vinted does not publish what items sell for, so SNYPD does not show sale prices or guess them.':
-        'Nej. Det är begärda priser i annonser som SNYPD såg. Vinted publicerar inte vad artiklar säljs för, så SNYPD visar inga försäljningspriser och gissar dem inte.',
-    'Does it run with my laptop closed?': 'Körs det när min laptop är stängd?',
-    'Paid plans, always. Free: 24/7 for the first 3 days after you save your first search, then only while your dashboard is open.':
-        'Betalda planer: alltid. Free: dygnet runt de första 3 dagarna efter att du sparat din första sökning, sedan bara medan panelen är öppen.',
-    'What happens when the free days end?': 'Vad händer när gratisdagarna tar slut?',
-    'Nothing is charged: SNYPD has no card of yours. Your search then runs only while your dashboard is open, until you pick a plan.':
-        'Inget dras: SNYPD har inget kort från dig. Din sökning körs då bara medan panelen är öppen, tills du väljer en plan.',
-    'How do I cancel?': 'Hur säger jag upp?',
-    'Plans are billed monthly through Whop. Cancel any time; access runs to the end of the paid month. The Hunt Pass is one payment and ends by itself.':
-        'Planerna debiteras varje månad via Whop. Säg upp när du vill; åtkomsten gäller till slutet av den betalda månaden. Hunt Pass är en betalning och upphör av sig självt.',
-    'Can I get my money back?': 'Kan jag få pengarna tillbaka?',
-    'Yes. A full refund on the first payment of a plan, within 14 days.': 'Ja. Full återbetalning av den första betalningen för en plan, inom 14 dagar.',
-    'How do I get extra free days?': 'Hur får jag extra gratisdagar?',
-    'Invite a friend with the link on your Account page. Once their first search finds a listing, within 7 days of signing up, you get 3 extra days of 24/7 checking and they get 2.':
-        'Bjud in en vän med länken på din Account-sida. När vännens första sökning hittar en annons, inom 7 dagar efter registreringen, får du 3 extra dagar med kontroll dygnet runt och vännen 2.',
-    'Alerts on iPhone?': 'Aviseringar på iPhone?',
-    'Add SNYPD to your Home Screen from Safari first. Apple requires that for web alerts.':
-        'Lägg först till SNYPD på hemskärmen från Safari. Apple kräver det för webbaviseringar.',
-    'Something else? Read the': 'Något annat? Läs vår',
-    'full FAQ': 'fullständiga FAQ (EN)',
-    'or ask on': 'eller fråga på',
-    'Let it watch for you.': 'Låt det bevaka åt dig.',
-    'Free account, no card.': 'Gratis konto, inget kort.',
-    'SNYPD · NOT AFFILIATED WITH VINTED': 'SNYPD · INTE KOPPLAT TILL VINTED',
-    'Reads public listings only.': 'Läser bara offentliga annonser.',
-    'Support': 'Hjälp',
-    'Contact': 'Kontakt',
-    'Vinted bot': 'Vinted-bot',
-    'Vinted monitor': 'Vinted monitor (EN)',
-    'Vinted bot UK': 'Vinted bot UK (EN)',
-    'Vinted bot USA': 'Vinted bot USA (EN)',
-    'Vinted Discord alerts': 'Vinted Discord alerts (EN)',
-    'Vinted notifications': 'Vinted-bevakning',
-    'Vinted notifications not working': 'Vinted notifications not working (EN)',
-    'Vinted saved searches': 'Sparade sökningar på Vinted',
-    'Vinted price drop alerts': 'Vinted price drop alerts (EN)',
-    'Vinted bots compared': 'Vinted bots compared (EN)',
-    'Vinted price guide': 'Vinted price guide (EN)',
-    'Vinted price checker': 'Vinted price checker (EN)',
-    'Can you see sold items on Vinted?': 'Sold items on Vinted (EN)',
-    'Vinted market report': 'Vinted market report (EN)',
-    'Vinted deals': 'Vinted deals (EN)',
-    'Vinted fees': 'Vinted fees (EN)',
-    'Vinted bot (SV)': 'Vinted bot (EN)',
-    'Privacy': 'Integritet (EN)',
-    'Terms': 'Villkor (EN)',
-    'Cookie settings': 'Cookie-inställningar',
-    'Free plan, no card.': 'Gratisplan, inget kort.',
-}
+# text pieces that stay as they are (names, sites, product words)
+KEEP = {'Bot Vinted (FR)',
+ 'Bot Vinted (IT)',
+ 'Bot Vinted (PL)',
+ 'Bot de Vinted (ES)',
+ 'Discord',
+ 'Elite',
+ 'FAQ',
+ 'Feed',
+ 'Kickstart',
+ 'Market Insights',
+ 'Pro',
+ 'SNYPD_',
+ 'Solo',
+ 'Stock',
+ 'The North Face Nuptse 1996',
+ 'Trustpilot',
+ 'Vinted Bot (DE)',
+ 'Vinted bot (NL)',
+ 'polo ralph lauren'}
+
+T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Vinted-bot och bevakning: aviseringar om nya annonser',
+ 'Skip to content': 'Till innehållet',
+ 'How it works': 'Så funkar det',
+ 'Pricing': 'Priser',
+ 'For resellers': 'För resellers',
+ 'Price guide': 'Prisguide (EN)',
+ 'Questions': 'Frågor',
+ 'Log in': 'Logga in',
+ 'Start free': 'Testa gratis',
+ 'Pause motion': 'Pausa rörelsen',
+ 'Sample data': 'Exempeldata',
+ 'Your search': 'Din sökning',
+ 'max &euro;60': 'max 60&nbsp;&euro;',
+ 'Your finds land here.': 'Här landar dina fynd.',
+ 'Each one with its photo, its price and a link to the listing on Vinted.': 'Varje fynd med bild, pris och länk till annonsen på Vinted.',
+ 'usually asked': 'brukar begäras',
+ 'Half ask': 'Hälften begär',
+ 'Price rating': 'Prisbetyg',
+ 'Starts once your search has 30 finds in the same condition in a week.': 'Startar när din sökning har 30 fynd i samma skick på en vecka.',
+ 'Asking price': 'Begärt pris',
+ '5 weeks': '5 veckor',
+ 'Typical now': 'Typiskt nu',
+ 'Range': 'Spann',
+ 'Checking starts when you do.': 'Bevakningen startar när du gör det.',
+ 'SNYPD watches Vinted for you': 'SNYPD bevakar Vinted åt dig',
+ 'Type what you want. You get an alert when a new listing matches.': 'Skriv vad du söker. Du får en avisering när en ny annons matchar.',
+ 'What are you hunting?': 'Vad letar du efter?',
+ 'Max price, optional': 'Maxpris, valfritt',
+ 'Watch it for me': 'Bevaka det åt mig',
+ 'Free for 3 days, no card, no Vinted password.': 'Gratis i 3 dagar, inget kort, inget Vinted-lösenord.',
+ 'Continue with Google': 'Fortsätt med Google',
+ '98% of push alerts sent within 5 seconds of a find': '98 % av push-aviseringarna skickas inom 5 sekunder efter ett fynd',
+ 'Checked all day and all night': 'Kollas dag och natt',
+ 'About every 30 seconds to a minute, also while you sleep.': 'Ungefär var 30:e sekund till en gång i minuten, även när du sover.',
+ 'Know if the price is good': 'Se om priset är bra',
+ 'Green shows how far a find is under this week&rsquo;s usual price.': 'Grönt visar hur långt under veckans vanliga pris ett fynd ligger.',
+ 'Alerts go out within seconds': 'Aviseringar skickas inom sekunder',
+ 'On your phone, computer or Discord. One tap opens the listing, and you buy on Vinted yourself.': 'I mobilen, datorn eller Discord. Ett tryck öppnar annonsen, och du '
+                                                                                                   'köper själv på Vinted.',
+ '&ldquo;Saves time that would otherwise need to be spent refreshing vinted&rdquo;': '”Sparar tiden man annars lägger på att uppdatera Vinted”',
+ '&ldquo;I bought the pro subscription and it paid itself off pretty much immediately&rdquo;': '”Jag köpte Pro-abonnemanget och det betalade sig nästan direkt”',
+ 'insetpinches, Pro customer, on Whop, December 2026': 'insetpinches, Pro-plan, på Whop, december 2026, översatt från engelska',
+ 'Found with SNYPD, bought on Vinted': 'Hittat med SNYPD, köpt på Vinted',
+ 'By 26 December, 106 people had marked a find as bought.': 'Den 26 december hade 106 personer markerat ett fynd som köpt.',
+ 'Three of their finds:': 'Tre av dem:',
+ 'Supreme colour-block hoodie': 'Supreme-hoodie i flera färger',
+ '19 December': '19 december',
+ 'PlayStation 4 Slim with 4 games': 'PlayStation 4 Slim med 4 spel',
+ '16 December': '16 december',
+ '14 December': '14 december',
+ '&ldquo;I get ads [listings] in seconds everytime from Vinted.&rdquo;': '”Jag får annonserna från Vinted på några sekunder varje gång.”',
+ 'snkrs, Kickstart customer, on Whop': 'snkrs, Kickstart-plan, på Whop, översatt från engelska',
+ '&ldquo;Vinted monitoring is working better then expected!! Also the Market research tool is of big help.&rdquo;': '”Bevakningen av Vinted funkar bättre än väntat!! '
+                                                                                                                    'Verktyget för marknadsanalys är också till stor '
+                                                                                                                    'hjälp.”',
+ 'amad, on Whop': 'amad, på Whop, översatt från engelska',
+ 'See us on Trustpilot': 'Se oss på Trustpilot',
+ 'Read them in full on Whop': 'Läs dem i sin helhet på Whop (EN)',
+ 'How many things are you hunting?': 'Hur många saker letar du efter?',
+ 'Each one gets its own search, day and night.': 'Var och en får sin egen sökning, dag och natt.',
+ 'Searches': 'Sökningar',
+ 'Start with 1 free search': 'Börja med 1 gratis sökning',
+ '3 days free. No card, no payment upfront.': 'Gratis i 3 dagar. Inget kort, ingen betalning i förskott.',
+ 'Just one item?': 'Bara en sak?',
+ 'Hunt Pass': 'Hunt Pass',
+ 'once, 30 days': 'en gång, 30 dagar',
+ 'For one item you want. One search, day and night. Ends by itself.': 'För en sak du vill ha. En sökning, dag och natt. Tar slut av sig själv.',
+ 'Get the pass': 'Skaffa passet',
+ 'a month': 'i månaden',
+ 'One search, day and night.': 'En sökning, dag och natt.',
+ 'Choose Solo': 'Välj Solo',
+ 'Two searches, plus the paid Discord channels.': 'Två sökningar, plus betalkanalerna på Discord.',
+ 'Choose Kickstart': 'Välj Kickstart',
+ 'For resellers: five searches, price checks and the Market board.': 'För resellers: fem sökningar, priskoll och marknadstavlan.',
+ 'Choose Pro': 'Välj Pro',
+ 'Ten searches, with everything in Pro.': 'Tio sökningar, med allt i Pro.',
+ 'Choose Elite': 'Välj Elite',
+ 'FAST50 takes half off the first month of Solo, Kickstart, Pro or Elite until 5 January.': 'FAST50 halverar första månaden av Solo, Kickstart, Pro eller Elite, till '
+                                                                                            'och med 5 januari.',
+ 'Compare all plans': 'Jämför alla planer',
+ 'Know your top price before you buy': 'Känn till ditt maxpris innan du köper',
+ 'For resellers, built by a sneaker reseller in Belgium. Pick an item and a margin, and see the most you should pay.': 'För resellers, byggt av en sneaker-reseller i '
+                                                                                                                       'Belgien. Välj en artikel och en marginal, och se '
+                                                                                                                       'vad du som mest bör betala.',
+ 'Pay at most': 'Betala som mest',
+ 'Margin you want': 'Marginal du vill ha',
+ 'Alert me under &euro;21': 'Avisera under 21&nbsp;&euro;',
+ 'From 2,528 asking prices on vinted.be, 23 Nov to 7 Dec 2026. Fees not included.': 'Från 2 528 begärda priser på vinted.be, 23 nov. - 7 dec. 2026. Avgifter ingår inte.',
+ 'Market board': 'Marknadstavla',
+ 'About 200 popular items, followed every day.': 'Omkring 200 populära artiklar, följs varje dag.',
+ 'What you bought, sold and made, from the costs you enter.': 'Vad du köpt, sålt och tjänat, utifrån kostnaderna du anger.',
+ 'Price checks come with Pro and Elite, plus 10 in the free trial.': 'Priskoll ingår i Pro och Elite, plus 10 under gratisperioden.',
+ 'listings matched to users&rsquo; searches': 'annonser som matchade användarnas sökningar',
+ 'accounts': 'konton',
+ '25 December 2026': '25 december 2026',
+ 'Vinted sites': 'Vinted-sajter',
+ 'across Europe and the US': 'i Europa och USA',
+ 'See real finds in our Discord': 'Se riktiga fynd i vår Discord',
+ 'The best find every hour. Once a day everyone votes: worth it, or too much?': 'Bästa fyndet varje timme. En gång om dagen röstar alla: värt det eller för dyrt?',
+ 'Join the Discord': 'Gå med i Discord',
+ 'Free, no SNYPD account needed. Finds go up about 30 minutes after our users get them.': 'Gratis, inget SNYPD-konto behövs, på engelska. Fynden läggs upp cirka 30 '
+                                                                                          'minuter efter att våra användare fått dem.',
+ 'Example find': 'Exempel',
+ 'Munich polo shirt, very good': 'Pikétröja Munich, mycket bra',
+ 'Worth it': 'Värt det',
+ 'Too much': 'För dyrt',
+ 'Your call. The usual asking price shows after you vote.': 'Du avgör. Det vanliga priset visas när du har röstat.',
+ 'Before you start': 'Innan du börjar',
+ 'How fast is it?': 'Hur snabbt går det?',
+ 'Each search is checked about every 30 seconds to a minute. When something new matches, the alert goes out within seconds. Of 23,695 phone and computer alerts between 19 and 26 December 2026, 98% left within 5 seconds of the find. Vinted itself can take a few minutes to show a new listing in its search.': 'Varje '
+                                                                                                                                                                                                                                                                                                                    'sökning '
+                                                                                                                                                                                                                                                                                                                    'kollas '
+                                                                                                                                                                                                                                                                                                                    'ungefär '
+                                                                                                                                                                                                                                                                                                                    'var '
+                                                                                                                                                                                                                                                                                                                    '30:e '
+                                                                                                                                                                                                                                                                                                                    'sekund '
+                                                                                                                                                                                                                                                                                                                    'till '
+                                                                                                                                                                                                                                                                                                                    'en '
+                                                                                                                                                                                                                                                                                                                    'gång '
+                                                                                                                                                                                                                                                                                                                    'i '
+                                                                                                                                                                                                                                                                                                                    'minuten. '
+                                                                                                                                                                                                                                                                                                                    'När '
+                                                                                                                                                                                                                                                                                                                    'något '
+                                                                                                                                                                                                                                                                                                                    'nytt '
+                                                                                                                                                                                                                                                                                                                    'matchar '
+                                                                                                                                                                                                                                                                                                                    'skickas '
+                                                                                                                                                                                                                                                                                                                    'aviseringen '
+                                                                                                                                                                                                                                                                                                                    'inom '
+                                                                                                                                                                                                                                                                                                                    'sekunder. '
+                                                                                                                                                                                                                                                                                                                    'Av '
+                                                                                                                                                                                                                                                                                                                    '23 '
+                                                                                                                                                                                                                                                                                                                    '695 '
+                                                                                                                                                                                                                                                                                                                    'aviseringar '
+                                                                                                                                                                                                                                                                                                                    'till '
+                                                                                                                                                                                                                                                                                                                    'mobil '
+                                                                                                                                                                                                                                                                                                                    'och '
+                                                                                                                                                                                                                                                                                                                    'dator '
+                                                                                                                                                                                                                                                                                                                    'mellan '
+                                                                                                                                                                                                                                                                                                                    '19 '
+                                                                                                                                                                                                                                                                                                                    'och '
+                                                                                                                                                                                                                                                                                                                    '26 '
+                                                                                                                                                                                                                                                                                                                    'december '
+                                                                                                                                                                                                                                                                                                                    '2026 '
+                                                                                                                                                                                                                                                                                                                    'skickades '
+                                                                                                                                                                                                                                                                                                                    '98 '
+                                                                                                                                                                                                                                                                                                                    '% '
+                                                                                                                                                                                                                                                                                                                    'inom '
+                                                                                                                                                                                                                                                                                                                    '5 '
+                                                                                                                                                                                                                                                                                                                    'sekunder '
+                                                                                                                                                                                                                                                                                                                    'efter '
+                                                                                                                                                                                                                                                                                                                    'fyndet. '
+                                                                                                                                                                                                                                                                                                                    'Vinted '
+                                                                                                                                                                                                                                                                                                                    'självt '
+                                                                                                                                                                                                                                                                                                                    'kan '
+                                                                                                                                                                                                                                                                                                                    'behöva '
+                                                                                                                                                                                                                                                                                                                    'några '
+                                                                                                                                                                                                                                                                                                                    'minuter '
+                                                                                                                                                                                                                                                                                                                    'för '
+                                                                                                                                                                                                                                                                                                                    'att '
+                                                                                                                                                                                                                                                                                                                    'visa '
+                                                                                                                                                                                                                                                                                                                    'en '
+                                                                                                                                                                                                                                                                                                                    'ny '
+                                                                                                                                                                                                                                                                                                                    'annons '
+                                                                                                                                                                                                                                                                                                                    'i '
+                                                                                                                                                                                                                                                                                                                    'sökningen.',
+ 'Does SNYPD touch my Vinted account?': 'Rör SNYPD mitt Vinted-konto?',
+ 'No. It reads public listings only and never asks for your Vinted password. It never logs in, buys or sends messages.': 'Nej. Det läser bara offentliga annonser och '
+                                                                                                                         'frågar aldrig efter ditt Vinted-lösenord. Det '
+                                                                                                                         'loggar aldrig in, köper inget och skickar inga '
+                                                                                                                         'meddelanden.',
+ 'What happens after the 3 free days?': 'Vad händer efter de 3 gratisdagarna?',
+ 'Nothing is charged, because SNYPD has no card of yours. Your search then runs only while your dashboard is open, until you pick a plan.': 'Inget dras, eftersom SNYPD '
+                                                                                                                                            'inte har något kort från '
+                                                                                                                                            'dig. Din sökning körs då '
+                                                                                                                                            'bara medan panelen är '
+                                                                                                                                            'öppen, tills du väljer en '
+                                                                                                                                            'plan.',
+ 'How do alerts work on iPhone?': 'Hur funkar aviseringar på iPhone?',
+ 'Add SNYPD to your Home Screen from Safari first. Apple requires that for web alerts. Discord alerts work without it.': 'Lägg först till SNYPD på hemskärmen från '
+                                                                                                                         'Safari. Apple kräver det för webbaviseringar. '
+                                                                                                                         'Discord-aviseringar funkar utan det.',
+ 'Can I get my alerts in Discord?': 'Kan jag få aviseringar i Discord?',
+ 'Yes, with every paid plan, the Hunt Pass and during your free days. They land in a private thread of your own in our server. Busy searches are sent in batches there, so phone alerts are quicker. Kickstart, Pro and Elite also open the paid channels.': 'Ja, '
+                                                                                                                                                                                                                                                             'med '
+                                                                                                                                                                                                                                                             'varje '
+                                                                                                                                                                                                                                                             'betald '
+                                                                                                                                                                                                                                                             'plan, '
+                                                                                                                                                                                                                                                             'Hunt '
+                                                                                                                                                                                                                                                             'Pass '
+                                                                                                                                                                                                                                                             'och '
+                                                                                                                                                                                                                                                             'under '
+                                                                                                                                                                                                                                                             'dina '
+                                                                                                                                                                                                                                                             'gratisdagar. '
+                                                                                                                                                                                                                                                             'De '
+                                                                                                                                                                                                                                                             'hamnar '
+                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                             'en '
+                                                                                                                                                                                                                                                             'privat '
+                                                                                                                                                                                                                                                             'tråd '
+                                                                                                                                                                                                                                                             'som '
+                                                                                                                                                                                                                                                             'bara '
+                                                                                                                                                                                                                                                             'är '
+                                                                                                                                                                                                                                                             'din '
+                                                                                                                                                                                                                                                             'på '
+                                                                                                                                                                                                                                                             'vår '
+                                                                                                                                                                                                                                                             'server. '
+                                                                                                                                                                                                                                                             'Sökningar '
+                                                                                                                                                                                                                                                             'med '
+                                                                                                                                                                                                                                                             'mycket '
+                                                                                                                                                                                                                                                             'trafik '
+                                                                                                                                                                                                                                                             'skickas '
+                                                                                                                                                                                                                                                             'där '
+                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                             'omgångar, '
+                                                                                                                                                                                                                                                             'så '
+                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                             'mobilen '
+                                                                                                                                                                                                                                                             'går '
+                                                                                                                                                                                                                                                             'det '
+                                                                                                                                                                                                                                                             'snabbare. '
+                                                                                                                                                                                                                                                             'Kickstart, '
+                                                                                                                                                                                                                                                             'Pro '
+                                                                                                                                                                                                                                                             'och '
+                                                                                                                                                                                                                                                             'Elite '
+                                                                                                                                                                                                                                                             'öppnar '
+                                                                                                                                                                                                                                                             'också '
+                                                                                                                                                                                                                                                             'betalkanalerna.',
+ 'Can I filter by size or brand?': 'Kan jag filtrera på storlek eller märke?',
+ 'Yes. Search on Vinted with your filters, copy the link and paste it in the box on this page. SNYPD keeps the size, brand, condition and price.': 'Ja. Sök på Vinted '
+                                                                                                                                                   'med dina filter, '
+                                                                                                                                                   'kopiera länken och '
+                                                                                                                                                   'klistra in den i '
+                                                                                                                                                   'rutan på den här '
+                                                                                                                                                   'sidan. SNYPD '
+                                                                                                                                                   'behåller storlek, '
+                                                                                                                                                   'märke, skick och '
+                                                                                                                                                   'pris.',
+ 'Are these the prices items sold for?': 'Är det här priserna som artiklarna såldes för?',
+ 'No. They are the asking prices of listings SNYPD saw. Vinted does not publish what items sell for.': 'Nej. Det är begärda priser i annonser som SNYPD såg. Vinted '
+                                                                                                       'publicerar inte vad artiklar säljs för.',
+ 'Can I get my money back?': 'Kan jag få pengarna tillbaka?',
+ 'Yes. A full refund on the first payment of a plan, within 14 days.': 'Ja. Full återbetalning av första betalningen för en plan, inom 14 dagar.',
+ 'How do I get extra free days?': 'Hur får jag fler gratisdagar?',
+ 'Invite a friend with the link on your Account page. Once their first search finds a listing, within 7 days of signing up, you get 3 extra days and they get 2.': 'Bjud '
+                                                                                                                                                                   'in '
+                                                                                                                                                                   'en '
+                                                                                                                                                                   'vän '
+                                                                                                                                                                   'med '
+                                                                                                                                                                   'länken '
+                                                                                                                                                                   'på '
+                                                                                                                                                                   'din '
+                                                                                                                                                                   'kontosida. '
+                                                                                                                                                                   'När '
+                                                                                                                                                                   'vännens '
+                                                                                                                                                                   'första '
+                                                                                                                                                                   'sökning '
+                                                                                                                                                                   'hittar '
+                                                                                                                                                                   'en '
+                                                                                                                                                                   'annons, '
+                                                                                                                                                                   'inom '
+                                                                                                                                                                   '7 '
+                                                                                                                                                                   'dagar '
+                                                                                                                                                                   'efter '
+                                                                                                                                                                   'registreringen, '
+                                                                                                                                                                   'får '
+                                                                                                                                                                   'du 3 '
+                                                                                                                                                                   'extra '
+                                                                                                                                                                   'dagar '
+                                                                                                                                                                   'och '
+                                                                                                                                                                   'vännen '
+                                                                                                                                                                   '2.',
+ 'How do I cancel?': 'Hur säger jag upp?',
+ 'Any time, through Whop, which handles the payments. You keep access until the end of the paid month. The Hunt Pass ends by itself.': 'När du vill, via Whop, som '
+                                                                                                                                       'sköter betalningarna. Du har '
+                                                                                                                                       'kvar åtkomsten till slutet av '
+                                                                                                                                       'den betalda månaden. Hunt Pass '
+                                                                                                                                       'tar slut av sig självt.',
+ 'Your first search is free for 3 days. No card.': 'Din första sökning är gratis i 3 dagar. Inget kort.',
+ 'Not ready yet?': 'Inte redo än?',
+ 'SNYPD, a Vinted alert bot made in Belgium. Not affiliated with Vinted.': 'SNYPD, en Vinted-bot för aviseringar, gjord i Belgien. Inte ansluten till Vinted.',
+ 'Compare': 'Compare (EN)',
+ 'Cookie settings': 'Cookie-inställningar',
+ 'More about Vinted alerts and prices': 'Mer om Vinted-aviseringar och priser',
+ 'Vinted bot': 'Vinted-bot',
+ 'Vinted bot UK': 'Vinted bot UK (EN)',
+ 'Vinted bot USA': 'Vinted bot USA (EN)',
+ 'Vinted Discord alerts': 'Vinted Discord alerts (EN)',
+ 'Vinted monitor': 'Vinted monitor (EN)',
+ 'Vinted notifications': 'Vinted-bevakning',
+ 'Vinted notifications not working': 'Vinted notifications not working (EN)',
+ 'Vinted saved searches': 'Sparade sökningar på Vinted',
+ 'Vinted price drop alerts': 'Vinted price drop alerts (EN)',
+ 'Vinted bots compared': 'Vinted bots compared (EN)',
+ 'Vinted price guide': 'Vinted price guide (EN)',
+ 'Vinted price checker': 'Vinted price checker (EN)',
+ 'Can you see sold items on Vinted?': 'Sold items on Vinted (EN)',
+ 'Vinted market report': 'Vinted market report (EN)',
+ 'Vinted deals': 'Vinted deals (EN)',
+ 'Vinted fees': 'Vinted fees (EN)',
+ 'Vinted bot (SV)': 'Vinted bot (EN)',
+ 'Support': 'Hjälp',
+ 'Privacy': 'Integritet (EN)',
+ 'Terms': 'Villkor (EN)',
+ 'Contact': 'Kontakt'}
+

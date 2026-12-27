@@ -45,7 +45,7 @@ FAQ = [
     ]),
     ('alerts', 'Speed and alerts', [
         ('How often does SNYPD check my search?',
-         'About every @@median_s@@ seconds (the measured median), slowing to at most 5 minutes on searches that go quiet. Same on every plan. '
+         'About every @@median_s@@ seconds to a minute, the same on every plan. '
          + gc.VINTED_LAG['en']),
         ('Will I get the same listing twice?',
          'No: one alert per listing, and several finds close together arrive as one notification. If a seller deletes an item and lists it again, '
@@ -380,7 +380,7 @@ FAQ_FR = [
     ]),
     ('alerts', 'Vitesse et alertes', [
         ('À quelle fréquence SNYPD vérifie-t-il ma recherche ?',
-         'Environ toutes les @@median_s@@ secondes (médiane mesurée), et au plus toutes les 5 minutes sur les recherches calmes. Pareil sur tous les plans. '
+         'Environ toutes les @@median_s@@ secondes à une minute, pareil sur tous les plans. '
          + gc.VINTED_LAG['fr']),
         ('Vais-je recevoir deux fois la même annonce ?',
          'Non : une alerte par annonce, et plusieurs trouvailles rapprochées arrivent dans une seule notification. Si un vendeur supprime un article et le remet en ligne, '

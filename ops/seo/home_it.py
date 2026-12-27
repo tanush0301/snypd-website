@@ -36,304 +36,416 @@ LINKS = {
 }
 LINK_SWAP = {'/it/bot-vinted': '/vinted-bot'}
 
-ATTRS = {
-    'e.g. jordan 1 travis scott': 'es. jordan 1 travis scott',
-    'Max price': 'Prezzo max',
-    'Maximum price (optional)': 'Prezzo massimo (facoltativo)',
-    'A SNYPD feed card: Polo Ralph Lauren cable knit jumper, 12 euros, cheaper than 82% of this hunt\'s finds this week':
-        'Una scheda del feed SNYPD: maglione a trecce Polo Ralph Lauren, 12 euro, meno caro dell\'82% degli annunci trovati da questa ricerca questa settimana',
-    'Play the 14 second video': 'Riproduci il video di 14 secondi',
-    'Palace hoodie: typical asking price per day from 15 Oct 2026 to 24 Nov 2026, with the normal range and the number of listings':
-        'Palace hoodie: prezzo richiesto tipico per giorno dal 15 ott 2026 al 24 nov 2026, con la fascia normale e il numero di annunci',
-    'Legal': 'Note legali',
-    'Menu': 'Menu',
-    'SNYPD': 'SNYPD',
-}
+# placeholder, aria-label, alt and title texts
+ATTRS = {'Main': 'Menu principale',
+ 'Pause motion': 'Ferma l’animazione',
+ 'Menu': 'Menu',
+ 'Item or Vinted link': 'Articolo o link Vinted',
+ 'Max price': 'Prezzo max',
+ 'Reviews': 'Recensioni',
+ 'SNYPD in numbers': 'SNYPD in numeri',
+ 'Black polo shirt with the word Munich on the chest': 'Polo nera con la scritta Munich sul petto',
+ 'Would you buy it?': 'Lo compreresti?',
+ 'Nike Dunk Low': 'Nike Dunk Low',
+ 'Guides': 'Guide'}
 
-JS = [
-    ("btn.textContent = 'PAUSE MOTION';", "btn.textContent = 'FERMA ANIMAZIONE';"),
-    ("paused ? 'PLAY MOTION' : 'PAUSE MOTION'", "paused ? 'AVVIA ANIMAZIONE' : 'FERMA ANIMAZIONE'"),
-    ("'&#8635; REPLAY'", "'&#8635; RIVEDI'"),
-    ("'e.g. nike dunk'", "'es. nike dunk'"),
-    ("return '€' + p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',') + (p[1] ? '.' + p[1] : '');",
-     "return p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + (p[1] ? ',' + p[1] : '') + '\\u00a0€';"),
-    ("['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']",
-     "['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']"),
-    ("return Number(a[2]) + ' ' + MON[Number(a[1]) - 1] + ' to ' + Number(b[2])",
-     "return Number(a[2]) + ' ' + MON[Number(a[1]) - 1] + ' - ' + Number(b[2])"),
-    ("String(it.n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',') + ' listings · vinted.be'",
-     "String(it.n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + ' annunci · vinted.be'"),
-    ("it.name.en", "(it.name.it || it.name.en)"),
-    ("a.name.en < b.name.en", "(a.name.it || a.name.en) < (b.name.it || b.name.en)"),
-    ("byId[id].name.en", "(byId[id].name.it || byId[id].name.en)"),
-    ("it.url.en", "(it.url.it || it.url.en)"),
-    ("{ sneakers: 'Sneakers', clothing: 'Clothing', accessories: 'Bags, watches, jewellery' }",
-     "{ sneakers: 'Sneakers', clothing: 'Abbigliamento', accessories: 'Borse, orologi, gioielli' }"),
-    ("'This demo covers ' + items.length + ' items of the free price guide.'",
-     "'Questa demo copre i ' + items.length + ' articoli della guida prezzi gratuita.'"),
-    ("open ? 'CLOSE' : 'MENU'", "open ? 'CHIUDI' : 'MENU'"),
-    ("['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec']",
-     "['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']"),
-    ("function groupThousands(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }",
-     "function groupThousands(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.'); }"),
-    ("'As of ' + when.getUTCDate()", "'Al ' + when.getUTCDate()"),
-]
+# every text the page's scripts show; same names and {fields} as window.TX in index.html
+TX = {'loc': 'it-IT',
+ 'dec': ',',
+ 'eur': '{n}\xa0€',
+ 'usual': '{p} di solito',
+ 'deal': 'Primo mese {p} con FAST50, fino al 5 gen',
+ 'one': '1 ricerca',
+ 'many': '{n} ricerche',
+ 'passlen': '{p} una tantum, 30 giorni',
+ 'newfind': 'nuovo',
+ 'good': 'Buon occhio.',
+ 'fair': 'Ci sta.',
+ 'vote': 'Sono <em>{a} in meno</em> dei soliti {b}.',
+ 'items': [['Maglione a trecce', 'Ottimo'],
+           ['Maglia con bottoni', 'Buono'],
+           ['Giacca con zip', 'Ottimo'],
+           ['Piumino', 'Buono'],
+           ['Borsa in pelle', 'Nuovo con etichetta'],
+           ['Polo Munich', 'Ottimo']],
+ 'under': '{p} in meno',
+ 'underfull': '{p} sotto il prezzo solito',
+ 'now': 'ora',
+ 'justnow': 'proprio ora',
+ 'ago': '{n} min fa',
+ 'example': 'esempio',
+ 'sample': 'esempio',
+ 'hit': '1 novità',
+ 'none': 'niente di nuovo',
+ 'max': 'max {n}',
+ 'any': 'ogni prezzo',
+ 'lim': 'sotto|meno di|under|below',
+ 'paste': 'Prima registrati, poi incolla il tuo link Vinted. Così restano tutti i filtri.',
+ 'bad': 'Scrivi il prezzo come numero, per esempio 25.',
+ 'low': 'Il limite minimo è 1.',
+ 'whole': 'Per ora i limiti sono importi interi, quindi usiamo {p}.',
+ 'read': 'Letto dal tuo link: {q} su {s}.',
+ 'readf': 'Letto dal tuo link: {q} su {s}, con i tuoi filtri.',
+ 'ask': '{n} è il tuo prezzo massimo? Scrivilo nella casella del prezzo.',
+ 'abroad': 'Max {p}, su {s}.',
+ 'said': 'Prezzo massimo {p}, letto da quello che hai scritto.',
+ 'usually': 'Di solito i venditori chiedono {p} per {i}.',
+ 'quart': 'Almeno 1 annuncio su 4 era a {p} o meno.',
+ 'quartu': 'Almeno 1 annuncio su 4 era sotto {p}.',
+ 'use': 'Usa {p} come massimo',
+ 'short': 'Articolo o link',
+ 'first': 'Scrivi prima cosa cerchi.',
+ 'seen': '{n} annunci su vinted.be, {w}',
+ 'win': '{a} - {b}',
+ 'alert': 'Avvisami sotto {p}',
+ 'from': 'Da {n} prezzi richiesti su vinted.be, {w}. Commissioni escluse.',
+ 'slider': '{m}%, paga al massimo {p}, di solito {u}',
+ 'more': 'Altri articoli',
+ 'play': 'Riavvia l’animazione',
+ 'pause': 'Ferma l’animazione',
+ 'tags': ['Nike Dunk Low',
+          'Levi’s 501',
+          'Giacca Carhartt Detroit',
+          'Longchamp Le Pliage',
+          'Seiko 5',
+          'Pile Patagonia',
+          'Adidas Samba',
+          'Bracciale Pandora',
+          'Dickies 874',
+          'Jordan 1 Mid']}
 
-KEEP = {
-    'SNYPD', 'DISCORD', 'Discord', 'MENU', 'SOLO', 'KICKSTART', 'PRO', 'ELITE', 'FAQ', 'Cookies', 'Sneakers',
-    'polo ralph lauren knit', 'Nike Dunk Low', 'The North Face 1996 Nuptse', 'Stussy T-shirt', 'New Balance 990',
-    'Palace hoodie', 'Vinted Bot (DE)', 'Bot Vinted (FR)', 'Vinted bot (NL)', 'Bot de Vinted (ES)', 'Bot Vinted (PL)',
-    'Vinted bot (SV)', 'Carhartt Detroit jacket', 'HUNT PASS', 'Jordan 1 Low Travis Scott &mdash;', 'Privacy',
-}
+# exact script text -> other script text (none needed since 27 Dec 2026: the texts live in TX)
+JS = []
 
-T = {
-    'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': TITLE,
-    'HOW IT WORKS': 'COME FUNZIONA',
-    'PRICING': 'PREZZI',
-    'PRICE GUIDE': 'GUIDA PREZZI',
-    'COMPARE': 'CONFRONTO',
-    'LOG IN': 'ACCEDI',
-    'START FREE': 'PROVA GRATIS',
-    'START': 'PROVA',
-    'YOU&rsquo;RE NOT SLOW. YOU&rsquo;RE OUTNUMBERED.': 'NON SEI LENTO. SONO IN TANTI.',
-    'New Vinted listings,': 'I nuovi annunci Vinted,',
-    'sent to you.': 'inviati a te.',
-    'New: your search starts in seconds, on every paid plan and during your free trial.':
-        'Novit&agrave;: la tua ricerca parte in pochi secondi, con ogni piano a pagamento e durante la prova gratuita.',
-    '50% off your first month with FAST50, until 5 January':
-        '50% di sconto sul primo mese con FAST50, fino al 5 gennaio',
-    'SNYPD checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
-        'SNYPD controlla le tue ricerche Vinted circa ogni 30 secondi - un minuto. Le ricerche molto attive ricevono una valutazione del prezzo.',
-    'Checks your Vinted searches about every 30 seconds to a minute. Busy searches get a price rating.':
-        'Controlla le tue ricerche Vinted circa ogni 30 secondi - un minuto. Le ricerche molto attive ricevono una valutazione del prezzo.',
-    'SNYPD &middot; now': 'SNYPD &middot; ora',
-    'SAMPLE': 'ESEMPIO',
-    'New find': 'Nuovo annuncio trovato',
-    "Cheaper than 76% of this week's finds": 'Meno caro del 76% degli annunci trovati questa settimana',
-    'WHAT ARE YOU HUNTING?': 'COSA CERCHI?',
-    'WATCH IT FOR ME': 'TIENILO D&rsquo;OCCHIO PER ME',
-    'WATCH IT': 'SEGUI',
-    'CONTINUE WITH GOOGLE': 'CONTINUA CON GOOGLE',
-    'accounts &middot;': 'account &middot;',
-    'purchases logged by users': 'acquisti registrati dagli utenti',
-    '(27 Nov 2026)': '(27 nov 2026)',
-    'Free for 3 days: your first search runs 24/7 with alerts. No card.':
-        'Gratis per 3 giorni: la tua prima ricerca gira 24/7 con avvisi. Senza carta.',
-    'Then from &euro;3.99. No Vinted password needed.': 'Poi da 3,99' + NB + '&euro;. Nessuna password Vinted richiesta.',
-    '14 SECONDS &middot; NO SOUND': '14 SECONDI &middot; SENZA AUDIO',
-    '&#9654; PLAY': '&#9654; RIPRODUCI',
-    'A new find lands in your feed': 'Un nuovo annuncio arriva nel tuo feed',
-    'Rated against this week&rsquo;s finds': 'Valutato rispetto agli annunci trovati questa settimana',
-    'You buy on Vinted yourself': 'Compri tu stesso su Vinted',
-    'Built by a Belgian sneaker reseller:': 'Creato da un reseller belga di sneaker:',
-    '150+ sales, 3.8k Instagram followers. Made in the open with resellers on':
-        'oltre 150 vendite, 3,8k follower su Instagram. Sviluppato apertamente con i reseller su',
-    'accounts': 'account',
-    'purchases logged by users with &ldquo;I bought it&rdquo;': 'acquisti registrati dagli utenti con &ldquo;I bought it&rdquo;',
-    'between checks (measured median)': 'tra due controlli (mediana misurata)',
-    "listings matched to users' searches": 'annunci corrispondenti alle ricerche degli utenti',
-    'Vinted logins: public listings only': 'login Vinted: solo annunci pubblici',
-    '&ldquo;The whole sniper is working great&rdquo;': '&ldquo;Tutto lo sniper funziona alla grande&rdquo;',
-    'Pro customer &middot; on Discord, 8 Nov 2026': 'Cliente Pro &middot; su Discord, 8 nov 2026 &middot; tradotto dall&rsquo;inglese',
-    '&ldquo;Your website is genuinely impressive for a tool that&rsquo;s only been around for a month.&rdquo;':
-        '&ldquo;Il vostro sito &egrave; davvero notevole per uno strumento che esiste da appena un mese.&rdquo;',
-    'Reseller, used the free trial &middot; on Discord, 14 Nov 2026': 'Reseller, ha usato la prova gratuita &middot; su Discord, 14 nov 2026 &middot; tradotto dall&rsquo;inglese',
-    '&ldquo;Getting into an item&rsquo;s listing takes just one click, which makes the whole experience really smooth and efficient.&rdquo;':
-        '&ldquo;Per aprire l&rsquo;annuncio di un articolo basta un clic, e questo rende tutto davvero fluido ed efficiente.&rdquo;',
-    'Alerts where you want them': 'Avvisi dove li vuoi tu',
-    'Push on your phone or computer, or in your own private Discord thread. Discord alerts come with every paid plan, the Hunt Pass and a running trial.':
-        'Notifiche push su telefono o computer, oppure nel tuo thread privato su Discord. Gli avvisi Discord sono inclusi in ogni piano a pagamento, nell&rsquo;Hunt Pass e nella prova in corso.',
-    'Every Vinted site in Europe and the US': 'Tutti i siti Vinted in Europa e negli USA',
-    '26 sites, from vinted.fr and vinted.co.uk to vinted.com. Paste a search link from yours.':
-        '26 siti, da vinted.it e vinted.fr a vinted.com. Incolla un link di ricerca dal tuo.',
-    'Phone and computer': 'Telefono e computer',
-    'A web app for iPhone, Android, Windows and Mac. Nothing to download from a store.':
-        'Una web app per iPhone, Android, Windows e Mac. Niente da scaricare da uno store.',
-    'Three steps. Then your phone does the watching.': 'Tre passi. Poi ci pensa il tuo telefono.',
-    'Set it up once. This is what each step looks like.': 'Lo imposti una volta. Ecco come appare ogni passo.',
-    'Max &euro;25': 'Max 25' + NB + '&euro;',
-    'Say what you want': 'D&igrave; cosa cerchi',
-    'A few words and a max price, or a Vinted search link.': 'Qualche parola e un prezzo massimo, oppure un link di ricerca Vinted.',
-    'checked &middot; nothing new': 'controllato &middot; niente di nuovo',
-    'checked &middot; 1 new find': 'controllato &middot; 1 nuovo annuncio',
-    'SNYPD checks Vinted': 'SNYPD controlla Vinted',
-    'About every 30 seconds to a minute, around the clock.': 'Circa ogni 30 secondi - un minuto, giorno e notte.',
-    'Polo Ralph Lauren cable knit &mdash;': 'Maglione a trecce Polo Ralph Lauren &mdash;',
-    'Cheaper than 82% of this week&rsquo;s finds': 'Meno caro dell&rsquo;82% degli annunci trovati questa settimana',
-    'Open on Vinted &rarr;': 'Apri su Vinted &rarr;',
-    'You get the alert': 'Ricevi l&rsquo;avviso',
-    'You buy on Vinted. SNYPD never buys or messages for you.': 'Compri tu su Vinted. SNYPD non compra e non scrive mai al posto tuo.',
-    'START FREE &middot; NO CARD': 'PROVA GRATIS &middot; SENZA CARTA',
-    'Pick how long you need it.': 'Scegli per quanto tempo ti serve.',
-    'ONE ITEM &middot; NO SUBSCRIPTION': 'UN ARTICOLO &middot; SENZA ABBONAMENTO',
-    'once': 'una tantum',
-    '1 search &middot; 24/7 for 30 days &middot; paid once, no subscription': '1 ricerca &middot; 24/7 per 30 giorni &middot; un solo pagamento, senza abbonamento',
-    'GET HUNT PASS': 'PRENDI L&rsquo;HUNT PASS',
-    'ONE SEARCH, ALWAYS ON': 'UNA RICERCA, SEMPRE ATTIVA',
-    '/ mo': '/ mese',
-    '1 search &middot; runs 24/7, even with your dashboard closed': '1 ricerca &middot; gira 24/7, anche con la dashboard chiusa',
-    'START SOLO': 'SCEGLI SOLO',
-    'TWO SEARCHES': 'DUE RICERCHE',
-    '2 searches &middot; runs 24/7, even with your dashboard closed': '2 ricerche &middot; girano 24/7, anche con la dashboard chiusa',
-    'START KICKSTART': 'SCEGLI KICKSTART',
-    'FOR RESELLERS &middot; MOST COMPLETE': 'PER RESELLER &middot; IL PI&Ugrave; COMPLETO',
-    '/ mo &middot; VAT incl.': '/ mese &middot; IVA incl.',
-    '5 active Vinted searches': '5 ricerche Vinted attive',
-    ', running 24/7': ', attive 24/7',
-    'Price rating and &ldquo;only the cheap ones&rdquo; alerts': 'Valutazione del prezzo e avvisi &ldquo;solo i meno cari&rdquo;',
-    "Check a price, What's moving, weekly report": 'Controlla un prezzo, Cosa si muove, report settimanale',
-    'START PRO': 'SCEGLI PRO',
-    'HEAVY RESELLING': 'RESELLING INTENSO',
-    'Everything in Pro + 10 searches': 'Tutto di Pro + 10 ricerche',
-    'START ELITE': 'SCEGLI ELITE',
-    'Not sure yet?': 'Non sei ancora sicuro?',
-    '1 search &middot; 24/7 for 3 days, then while your dashboard is open &middot; free Discord':
-        '1 ricerca &middot; 24/7 per 3 giorni, poi finch&eacute; la dashboard &egrave; aperta &middot; Discord gratuito',
-    '. No card.': '. Senza carta.',
-    'Compare all plans &rarr;': 'Confronta tutti i piani &rarr;',
-    'VAT included. Card &middot; Apple Pay &middot; Google Pay.': 'IVA inclusa. Carta &middot; Apple Pay &middot; Google Pay.',
-    'TRY IT &middot; NO SIGN-UP': 'PROVALO &middot; SENZA ACCOUNT',
-    'What is it worth on Vinted? Check a price.': 'Quanto vale su Vinted? Controlla un prezzo.',
-    'Pick an item, set your margin, see the most you should pay.': 'Scegli un articolo, imposta il tuo margine e vedi quanto pagare al massimo.',
-    'ITEM': 'ARTICOLO',
-    '2,528 listings &middot; vinted.be &middot; 23 November to 7 December 2026': '2.528 annunci &middot; vinted.be &middot; 23 novembre - 7 dicembre 2026',
-    'QUICK SALE': 'VENDITA RAPIDA',
-    'a quarter of listings ask less': 'un quarto degli annunci chiede meno',
-    'TYPICAL': 'TIPICO',
-    'half ask less, half ask more': 'met&agrave; chiede meno, met&agrave; chiede di pi&ugrave;',
-    'PATIENT': 'CON PAZIENZA',
-    'a quarter of listings ask more': 'un quarto degli annunci chiede di pi&ugrave;',
-    'Your margin': 'Il tuo margine',
-    'Pay at most': 'Paga al massimo',
-    'ALERT ME UNDER': 'AVVISAMI SOTTO',
-    'PRICES BY CONDITION': 'PREZZI PER CONDIZIONE',
-    'All 35 items in the free Vinted price guide &rarr;': 'Le 4 guide prezzi Vinted in italiano &rarr;',
-    'Vinted Market Report, November 2026: 629,839 listings &rarr;': 'Vinted Market Report, novembre 2026: 629.839 annunci (EN) &rarr;',
-    'This demo covers the items of the free price guide.': 'Questa demo copre gli articoli della guida prezzi gratuita.',
-    'During the free trial you get 10 of these.': 'Durante la prova gratuita ne hai 10.',
-    'FOR RESELLERS': 'PER RESELLER',
-    'Know the price before you buy.': 'Conosci il prezzo prima di comprare.',
-    'A price rating on your finds.': 'Una valutazione del prezzo sui tuoi annunci.',
-    'Each new find is compared with what your search found this week, in the same condition.':
-        'Ogni nuovo annuncio &egrave; confrontato con quelli trovati dalla tua ricerca questa settimana, nella stessa condizione.',
-    'PAID PLANS &middot; TRIAL': 'PIANI A PAGAMENTO &middot; PROVA',
-    'Check a price.': 'Controlla un prezzo.',
-    'Type any item: quick-sale, typical and patient price by condition.':
-        'Scrivi un articolo: prezzo per vendita rapida, tipico e con pazienza, per condizione.',
-    'PRO &middot; ELITE &middot; 10 IN THE TRIAL': 'PRO &middot; ELITE &middot; 10 NELLA PROVA',
-    "What's moving.": 'Cosa si muove.',
-    'About 200 popular items, followed every day: where sellers now ask more, or less.':
-        'Circa 200 articoli popolari, seguiti ogni giorno: dove i venditori ora chiedono di pi&ugrave;, o di meno.',
-    'PRO &middot; ELITE &middot; TRIAL': 'PRO &middot; ELITE &middot; PROVA',
-    'What&rsquo;s moving': 'Cosa si muove',
-    'EU asking prices (EUR) &middot; board of 24 Nov 2026': 'Prezzi richiesti UE (EUR) &middot; quadro del 24 nov 2026',
-    'ASKING PRICES RISING': 'PREZZI RICHIESTI IN SALITA',
-    'Jackets &amp; coats': 'Giacche e cappotti',
-    'Tops &amp; knitwear': 'Top e maglieria',
-    'ASKING PRICES FALLING': 'PREZZI RICHIESTI IN CALO',
-    'Columbia jacket': 'Giacca Columbia',
-    'Ralph Lauren jumper': 'Maglione Ralph Lauren',
-    '70 items were on the board that day; 6 more were hidden because their mix of listings changed too much to call a direction.':
-        'Quel giorno c&rsquo;erano 70 articoli nel quadro; altri 6 erano nascosti perch&eacute; il loro mix di annunci era cambiato troppo per indicare una direzione.',
-    '15 Oct 2026 to 24 Nov 2026 &middot;': '15 ott 2026 - 24 nov 2026 &middot;',
-    '15 Oct 2026': '15 ott 2026',
-    '24 Nov 2026': '24 nov 2026',
-    'Line: typical asking price. Band: normal range (the middle half of asking prices). Bars: listings seen.':
-        'Linea: prezzo richiesto tipico. Fascia: intervallo normale (la met&agrave; centrale dei prezzi richiesti). Barre: annunci visti.',
-    'Typical now': 'Tipico ora',
-    'Normal range': 'Fascia normale',
-    'Listings (7 days)': 'Annunci (7 giorni)',
-    'Sellers': 'Venditori',
-    'Sellers now ask 11% less than 8 to 21 days ago. Cheaper to source than it was; harder to sell at the old price.':
-        'I venditori ora chiedono l&rsquo;11% in meno rispetto a 8-21 giorni fa. Meno caro da comprare di prima; pi&ugrave; difficile da vendere al vecchio prezzo.',
-    'SHOW THE 5-WEEK CHART': 'MOSTRA IL GRAFICO DI 5 SETTIMANE',
-    'TRY IT FREE &middot; NO CARD': 'PROVA GRATIS &middot; SENZA CARTA',
-    'FOR RESELLERS &middot; STOCK': 'PER RESELLER &middot; MAGAZZINO',
-    'Know what you hold and what you made.': 'Sai cosa hai in magazzino e quanto hai guadagnato.',
-    'A stock list inside your SNYPD dashboard: what you bought, what it cost, what it sold for.':
-        'Una lista di magazzino nella tua dashboard SNYPD: cosa hai comprato, quanto &egrave; costato, a quanto &egrave; stato venduto.',
-    'STOCK &middot; NOVEMBER': 'MAGAZZINO &middot; NOVEMBRE',
-    'BOUGHT': 'COMPRATI',
-    'SOLD': 'VENDUTI',
-    'COSTS': 'COSTI',
-    'PROFIT': 'PROFITTO',
-    'Polo Ralph Lauren cable knit': 'Maglione a trecce Polo Ralph Lauren',
-    'in stock': 'in magazzino',
-    '2 sold &middot; 1 in stock': '2 venduti &middot; 1 in magazzino',
-    'Profit this month': 'Profitto di questo mese',
-    'Every item, one list': 'Ogni articolo, una sola lista',
-    'Add an item with its buy price, or import a CSV or Excel file. A find you claim in your feed lands in the list by itself.':
-        'Aggiungi un articolo con il prezzo d&rsquo;acquisto, oppure importa un file CSV o Excel. Un annuncio che segni come comprato nel feed entra nella lista da solo.',
-    'Profit per item and per month': 'Profitto per articolo e per mese',
-    'Mark an item sold and see the profit after the fees and costs you entered, added up per month.':
-        'Segna un articolo come venduto e vedi il profitto al netto delle commissioni e dei costi che hai inserito, sommato per mese.',
-    'Your numbers are the ones you type in. SNYPD does not read your Vinted account.':
-        'I numeri sono quelli che inserisci tu. SNYPD non legge il tuo account Vinted.',
-    'FREE &middot; DISCORD': 'GRATIS &middot; DISCORD',
-    'Free Vinted deals, by brand.': 'Offerte Vinted gratis, per marca.',
-    'Branded finds priced below what the same search usually shows, posted in the SNYPD Discord about 30 minutes after SNYPD users get them.': 'Annunci di marca a un prezzo pi&ugrave; basso di quello che la stessa ricerca mostra di solito, pubblicati sul Discord di SNYPD circa 30 minuti dopo che gli utenti SNYPD li hanno ricevuti.',
-    '#RALPH-LAUREN': '#RALPH-LAUREN',
-    'Very good': 'Ottime condizioni',
-    'Good': 'Buone condizioni',
-    "Cheaper than 81% of this week's finds": 'Meno caro dell&rsquo;81% degli annunci trovati questa settimana',
-    "Cheaper than 77% of this week's finds": 'Meno caro del 77% degli annunci trovati questa settimana',
-    'JOIN THE DISCORD': 'ENTRA NEL DISCORD',
-    'Free to join. No SNYPD account needed. Asking prices only.': 'Gratis. Non serve un account SNYPD. Solo prezzi richiesti.',
-    'QUESTIONS': 'DOMANDE',
-    'Before you start.': 'Prima di iniziare.',
-    'Does SNYPD touch my Vinted account?': 'SNYPD tocca il mio account Vinted?',
-    'No. It reads public listings only. It never logs in, buys or messages.':
-        'No. Legge solo annunci pubblici. Non accede, non compra e non invia messaggi, mai.',
-    'Why does an alert have no price rating?': 'Perch&eacute; un avviso non ha la valutazione del prezzo?',
-    'The rating needs 30 finds in the same condition in one week. A busy search gets there in a day or two. A narrow one, like one exact item in one size, often has fewer. The alert still arrives, just without the rating.':
-        'La valutazione richiede 30 annunci trovati nella stessa condizione in una settimana. Una ricerca molto attiva ci arriva in un giorno o due. Una ricerca stretta, come un articolo preciso in una sola taglia, spesso ne ha meno. L&rsquo;avviso arriva comunque, solo senza valutazione.',
-    'Are these the prices items sold for?': 'Sono i prezzi a cui gli articoli sono stati venduti?',
-    'No. They are asking prices of listings SNYPD saw. Vinted does not publish what items sell for, so SNYPD does not show sale prices or guess them.':
-        'No. Sono i prezzi richiesti negli annunci che SNYPD ha visto. Vinted non pubblica i prezzi di vendita, quindi SNYPD non li mostra e non li stima.',
-    'Does it run with my laptop closed?': 'Funziona con il portatile chiuso?',
-    'Paid plans, always. Free: 24/7 for the first 3 days after you save your first search, then only while your dashboard is open.':
-        'Piani a pagamento: sempre. Free: 24/7 nei primi 3 giorni dopo aver salvato la prima ricerca, poi solo finch&eacute; la dashboard &egrave; aperta.',
-    'What happens when the free days end?': 'Cosa succede quando finiscono i giorni gratuiti?',
-    'Nothing is charged: SNYPD has no card of yours. Your search then runs only while your dashboard is open, until you pick a plan.':
-        'Non viene addebitato nulla: SNYPD non ha una tua carta. La tua ricerca gira poi solo finch&eacute; la dashboard &egrave; aperta, finch&eacute; non scegli un piano.',
-    'How do I cancel?': 'Come disdico?',
-    'Plans are billed monthly through Whop. Cancel any time; access runs to the end of the paid month. The Hunt Pass is one payment and ends by itself.':
-        'I piani sono fatturati ogni mese tramite Whop. Puoi disdire quando vuoi; l&rsquo;accesso resta fino alla fine del mese pagato. L&rsquo;Hunt Pass &egrave; un solo pagamento e termina da solo.',
-    'Can I get my money back?': 'Posso riavere i miei soldi?',
-    'Yes. A full refund on the first payment of a plan, within 14 days.': 'S&igrave;. Rimborso completo del primo pagamento di un piano, entro 14 giorni.',
-    'How do I get extra free days?': 'Come ottengo giorni gratuiti in pi&ugrave;?',
-    'Invite a friend with the link on your Account page. Once their first search finds a listing, within 7 days of signing up, you get 3 extra days of 24/7 checking and they get 2.':
-        'Invita un amico con il link nella tua pagina Account. Quando la sua prima ricerca trova un annuncio, entro 7 giorni dall&rsquo;iscrizione, tu ricevi 3 giorni in pi&ugrave; di controllo 24/7 e lui 2.',
-    'Alerts on iPhone?': 'Avvisi su iPhone?',
-    'Add SNYPD to your Home Screen from Safari first. Apple requires that for web alerts.':
-        'Aggiungi prima SNYPD alla schermata Home da Safari. Apple lo richiede per gli avvisi web.',
-    'Something else? Read the': 'Altro? Leggi le',
-    'full FAQ': 'FAQ complete (EN)',
-    'or ask on': 'o chiedi su',
-    'Let it watch for you.': 'Lascia che controlli per te.',
-    'Free account, no card.': 'Account gratuito, senza carta.',
-    'SNYPD · NOT AFFILIATED WITH VINTED': 'SNYPD · NON AFFILIATO A VINTED',
-    'Reads public listings only.': 'Legge solo annunci pubblici.',
-    'Support': 'Assistenza',
-    'Contact': 'Contatti',
-    'Vinted bot': 'Bot Vinted',
-    'Vinted monitor': 'Vinted monitor (EN)',
-    'Vinted bot UK': 'Vinted bot UK (EN)',
-    'Vinted bot USA': 'Vinted bot USA (EN)',
-    'Vinted Discord alerts': 'Vinted Discord alerts (EN)',
-    'Vinted notifications': 'Notifiche Vinted',
-    'Vinted notifications not working': 'Notifiche Vinted non funzionano',
-    'Vinted saved searches': 'Ricerche salvate su Vinted',
-    'Vinted price drop alerts': 'Vinted price drop alerts (EN)',
-    'Vinted bots compared': 'Bot Vinted a confronto',
-    'Vinted price guide': 'Guida prezzi Vinted',
-    'Vinted price checker': 'Stima prezzo Vinted',
-    'Can you see sold items on Vinted?': 'Vedere gli articoli venduti su Vinted',
-    'Vinted market report': 'Vinted market report (EN)',
-    'Vinted deals': 'Vinted deals (EN)',
-    'Vinted fees': 'Vinted fees (EN)',
-    'Bot Vinted (IT)': 'Vinted bot (EN)',
-    'Terms': 'Termini (EN)',
-    'Cookie settings': 'Impostazioni cookie',
-    'Free plan, no card.': 'Piano gratuito, senza carta.',
-}
+# text pieces that stay as they are (names, sites, product words)
+KEEP = {'Bot Vinted (FR)',
+ 'Bot Vinted (PL)',
+ 'Bot de Vinted (ES)',
+ 'Discord',
+ 'Elite',
+ 'FAQ',
+ 'Feed',
+ 'Kickstart',
+ 'Market Insights',
+ 'Privacy',
+ 'Pro',
+ 'SNYPD_',
+ 'Solo',
+ 'Stock',
+ 'The North Face Nuptse 1996',
+ 'Trustpilot',
+ 'Vinted Bot (DE)',
+ 'Vinted bot (NL)',
+ 'Vinted bot (SV)',
+ 'polo ralph lauren'}
+
+T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Bot e monitor Vinted: avvisi per i nuovi annunci',
+ 'Skip to content': 'Vai al contenuto',
+ 'How it works': 'Come funziona',
+ 'Pricing': 'Prezzi',
+ 'For resellers': 'Per reseller',
+ 'Price guide': 'Guida prezzi',
+ 'Questions': 'Domande',
+ 'Log in': 'Accedi',
+ 'Start free': 'Prova gratis',
+ 'Pause motion': 'Ferma l’animazione',
+ 'Sample data': 'Dati di esempio',
+ 'Your search': 'La tua ricerca',
+ 'max &euro;60': 'max 60&nbsp;&euro;',
+ 'Your finds land here.': 'I tuoi articoli arrivano qui.',
+ 'Each one with its photo, its price and a link to the listing on Vinted.': 'Ognuno con foto, prezzo e link all’annuncio su Vinted.',
+ 'usually asked': 'prezzo richiesto di solito',
+ 'Half ask': 'La metà chiede',
+ 'Price rating': 'Valutazione del prezzo',
+ 'Starts once your search has 30 finds in the same condition in a week.': 'Parte quando la tua ricerca ha 30 articoli nelle stesse condizioni in una settimana.',
+ 'Asking price': 'Prezzo richiesto',
+ '5 weeks': '5 settimane',
+ 'Typical now': 'Tipico ora',
+ 'Range': 'Fascia',
+ 'Checking starts when you do.': 'I controlli partono quando parti tu.',
+ 'SNYPD watches Vinted for you': 'SNYPD controlla Vinted per te',
+ 'Type what you want. You get an alert when a new listing matches.': 'Scrivi cosa cerchi. Ti avvisiamo a ogni nuovo annuncio.',
+ 'What are you hunting?': 'Cosa cerchi?',
+ 'Max price, optional': 'Prezzo massimo, facoltativo',
+ 'Watch it for me': 'Tienilo d’occhio per me',
+ 'Free for 3 days, no card, no Vinted password.': '3 giorni gratis, senza carta, senza password Vinted.',
+ 'Continue with Google': 'Continua con Google',
+ '98% of push alerts sent within 5 seconds of a find': '98% degli avvisi push inviati entro 5 secondi da un ritrovamento',
+ 'Checked all day and all night': 'Controllato giorno e notte',
+ 'About every 30 seconds to a minute, also while you sleep.': 'Circa ogni 30 secondi - un minuto, anche mentre dormi.',
+ 'Know if the price is good': 'Scopri se il prezzo è buono',
+ 'Green shows how far a find is under this week&rsquo;s usual price.': 'Il verde mostra di quanto un articolo è sotto il prezzo abituale della settimana.',
+ 'Alerts go out within seconds': 'Gli avvisi partono in pochi secondi',
+ 'On your phone, computer or Discord. One tap opens the listing, and you buy on Vinted yourself.': 'Su telefono, computer o Discord. Un tocco apre l’annuncio, e compri '
+                                                                                                   'tu su Vinted.',
+ '&ldquo;Saves time that would otherwise need to be spent refreshing vinted&rdquo;': '«Fa risparmiare il tempo che altrimenti passeresti ad aggiornare Vinted»',
+ '&ldquo;I bought the pro subscription and it paid itself off pretty much immediately&rdquo;': '«Ho preso l’abbonamento Pro e si è ripagato praticamente subito»',
+ 'insetpinches, Pro customer, on Whop, December 2026': 'insetpinches, piano Pro, su Whop, dicembre 2026, tradotto dall’inglese',
+ 'Found with SNYPD, bought on Vinted': 'Trovato con SNYPD, comprato su Vinted',
+ 'By 26 December, 106 people had marked a find as bought.': 'Al 26 dicembre, 106 persone avevano segnato un articolo come comprato.',
+ 'Three of their finds:': 'Tre esempi:',
+ 'Supreme colour-block hoodie': 'Felpa Supreme color block',
+ '19 December': '19 dicembre',
+ 'PlayStation 4 Slim with 4 games': 'PlayStation 4 Slim con 4 giochi',
+ '16 December': '16 dicembre',
+ '14 December': '14 dicembre',
+ '&ldquo;I get ads [listings] in seconds everytime from Vinted.&rdquo;': '«Ricevo ogni volta gli annunci di Vinted in pochi secondi.»',
+ 'snkrs, Kickstart customer, on Whop': 'snkrs, piano Kickstart, su Whop, tradotto dall’inglese',
+ '&ldquo;Vinted monitoring is working better then expected!! Also the Market research tool is of big help.&rdquo;': '«Il monitoraggio di Vinted funziona meglio del '
+                                                                                                                    'previsto!! Anche lo strumento di ricerca di mercato '
+                                                                                                                    'aiuta molto.»',
+ 'amad, on Whop': 'amad, su Whop, tradotto dall’inglese',
+ 'See us on Trustpilot': 'Vedici su Trustpilot',
+ 'Read them in full on Whop': 'Leggile per intero su Whop (EN)',
+ 'How many things are you hunting?': 'Quante cose cerchi?',
+ 'Each one gets its own search, day and night.': 'Ognuna ha la sua ricerca, giorno e notte.',
+ 'Searches': 'Ricerche',
+ 'Start with 1 free search': 'Inizia con 1 ricerca gratis',
+ '3 days free. No card, no payment upfront.': '3 giorni gratis. Senza carta, nessun pagamento anticipato.',
+ 'Just one item?': 'Un solo articolo?',
+ 'Hunt Pass': 'Hunt Pass',
+ 'once, 30 days': 'una tantum, 30 giorni',
+ 'For one item you want. One search, day and night. Ends by itself.': 'Per un articolo che vuoi. Una ricerca, giorno e notte. Finisce da solo.',
+ 'Get the pass': 'Prendi il pass',
+ 'a month': 'al mese',
+ 'One search, day and night.': 'Una ricerca, giorno e notte.',
+ 'Choose Solo': 'Scegli Solo',
+ 'Two searches, plus the paid Discord channels.': 'Due ricerche, più i canali Discord a pagamento.',
+ 'Choose Kickstart': 'Scegli Kickstart',
+ 'For resellers: five searches, price checks and the Market board.': 'Per reseller: cinque ricerche, controllo prezzi e quadro del mercato.',
+ 'Choose Pro': 'Scegli Pro',
+ 'Ten searches, with everything in Pro.': 'Dieci ricerche, con tutto quello che c’è in Pro.',
+ 'Choose Elite': 'Scegli Elite',
+ 'FAST50 takes half off the first month of Solo, Kickstart, Pro or Elite until 5 January.': 'FAST50 dimezza il primo mese di Solo, Kickstart, Pro o Elite, fino al 5 '
+                                                                                            'gennaio.',
+ 'Compare all plans': 'Confronta tutti i piani',
+ 'Know your top price before you buy': 'Conosci il tuo prezzo massimo prima di comprare',
+ 'For resellers, built by a sneaker reseller in Belgium. Pick an item and a margin, and see the most you should pay.': 'Per reseller, creato da un reseller di sneaker '
+                                                                                                                       'in Belgio. Scegli un articolo e un margine, e '
+                                                                                                                       'vedi quanto pagare al massimo.',
+ 'Pay at most': 'Paga al massimo',
+ 'Margin you want': 'Margine che vuoi',
+ 'Alert me under &euro;21': 'Avvisami sotto 21&nbsp;&euro;',
+ 'From 2,528 asking prices on vinted.be, 23 Nov to 7 Dec 2026. Fees not included.': 'Da 2.528 prezzi richiesti su vinted.be, 23 nov - 7 dic 2026. Commissioni escluse.',
+ 'Market board': 'Quadro del mercato',
+ 'About 200 popular items, followed every day.': 'Circa 200 articoli popolari, seguiti ogni giorno.',
+ 'What you bought, sold and made, from the costs you enter.': 'Quello che hai comprato, venduto e guadagnato, dai costi che inserisci.',
+ 'Price checks come with Pro and Elite, plus 10 in the free trial.': 'Il controllo prezzi è in Pro ed Elite, più 10 nella prova gratuita.',
+ 'listings matched to users&rsquo; searches': 'annunci corrispondenti alle ricerche degli utenti',
+ 'accounts': 'account',
+ '25 December 2026': '25 dicembre 2026',
+ 'Vinted sites': 'siti Vinted',
+ 'across Europe and the US': 'in Europa e negli USA',
+ 'See real finds in our Discord': 'Guarda articoli veri nel nostro Discord',
+ 'The best find every hour. Once a day everyone votes: worth it, or too much?': 'Il miglior articolo ogni ora. Una volta al giorno votano tutti: vale la pena o è '
+                                                                                'troppo?',
+ 'Join the Discord': 'Entra nel Discord',
+ 'Free, no SNYPD account needed. Finds go up about 30 minutes after our users get them.': 'Gratis, senza account SNYPD, in inglese. Gli articoli escono circa 30 minuti '
+                                                                                          'dopo i nostri utenti.',
+ 'Example find': 'Esempio',
+ 'Munich polo shirt, very good': 'Polo Munich, ottime condizioni',
+ 'Worth it': 'Vale la pena',
+ 'Too much': 'Troppo',
+ 'Your call. The usual asking price shows after you vote.': 'Decidi tu. Il prezzo abituale appare dopo il voto.',
+ 'Before you start': 'Prima di iniziare',
+ 'How fast is it?': 'Quanto è veloce?',
+ 'Each search is checked about every 30 seconds to a minute. When something new matches, the alert goes out within seconds. Of 23,695 phone and computer alerts between 19 and 26 December 2026, 98% left within 5 seconds of the find. Vinted itself can take a few minutes to show a new listing in its search.': 'Ogni '
+                                                                                                                                                                                                                                                                                                                    'ricerca '
+                                                                                                                                                                                                                                                                                                                    'viene '
+                                                                                                                                                                                                                                                                                                                    'controllata '
+                                                                                                                                                                                                                                                                                                                    'circa '
+                                                                                                                                                                                                                                                                                                                    'ogni '
+                                                                                                                                                                                                                                                                                                                    '30 '
+                                                                                                                                                                                                                                                                                                                    'secondi '
+                                                                                                                                                                                                                                                                                                                    '- '
+                                                                                                                                                                                                                                                                                                                    'un '
+                                                                                                                                                                                                                                                                                                                    'minuto. '
+                                                                                                                                                                                                                                                                                                                    'Quando '
+                                                                                                                                                                                                                                                                                                                    'esce '
+                                                                                                                                                                                                                                                                                                                    'qualcosa '
+                                                                                                                                                                                                                                                                                                                    'di '
+                                                                                                                                                                                                                                                                                                                    'nuovo, '
+                                                                                                                                                                                                                                                                                                                    'l’avviso '
+                                                                                                                                                                                                                                                                                                                    'parte '
+                                                                                                                                                                                                                                                                                                                    'in '
+                                                                                                                                                                                                                                                                                                                    'pochi '
+                                                                                                                                                                                                                                                                                                                    'secondi. '
+                                                                                                                                                                                                                                                                                                                    'Su '
+                                                                                                                                                                                                                                                                                                                    '23.695 '
+                                                                                                                                                                                                                                                                                                                    'avvisi '
+                                                                                                                                                                                                                                                                                                                    'su '
+                                                                                                                                                                                                                                                                                                                    'telefono '
+                                                                                                                                                                                                                                                                                                                    'e '
+                                                                                                                                                                                                                                                                                                                    'computer '
+                                                                                                                                                                                                                                                                                                                    'tra '
+                                                                                                                                                                                                                                                                                                                    'il '
+                                                                                                                                                                                                                                                                                                                    '19 '
+                                                                                                                                                                                                                                                                                                                    'e '
+                                                                                                                                                                                                                                                                                                                    'il '
+                                                                                                                                                                                                                                                                                                                    '26 '
+                                                                                                                                                                                                                                                                                                                    'dicembre '
+                                                                                                                                                                                                                                                                                                                    '2026, '
+                                                                                                                                                                                                                                                                                                                    'il '
+                                                                                                                                                                                                                                                                                                                    '98% '
+                                                                                                                                                                                                                                                                                                                    'è '
+                                                                                                                                                                                                                                                                                                                    'partito '
+                                                                                                                                                                                                                                                                                                                    'entro '
+                                                                                                                                                                                                                                                                                                                    '5 '
+                                                                                                                                                                                                                                                                                                                    'secondi '
+                                                                                                                                                                                                                                                                                                                    'dal '
+                                                                                                                                                                                                                                                                                                                    'ritrovamento. '
+                                                                                                                                                                                                                                                                                                                    'Vinted '
+                                                                                                                                                                                                                                                                                                                    'stesso '
+                                                                                                                                                                                                                                                                                                                    'può '
+                                                                                                                                                                                                                                                                                                                    'metterci '
+                                                                                                                                                                                                                                                                                                                    'qualche '
+                                                                                                                                                                                                                                                                                                                    'minuto '
+                                                                                                                                                                                                                                                                                                                    'a '
+                                                                                                                                                                                                                                                                                                                    'mostrare '
+                                                                                                                                                                                                                                                                                                                    'un '
+                                                                                                                                                                                                                                                                                                                    'nuovo '
+                                                                                                                                                                                                                                                                                                                    'annuncio '
+                                                                                                                                                                                                                                                                                                                    'nella '
+                                                                                                                                                                                                                                                                                                                    'ricerca.',
+ 'Does SNYPD touch my Vinted account?': 'SNYPD tocca il mio account Vinted?',
+ 'No. It reads public listings only and never asks for your Vinted password. It never logs in, buys or sends messages.': 'No. Legge solo annunci pubblici e non chiede '
+                                                                                                                         'mai la tua password Vinted. Non accede, non '
+                                                                                                                         'compra e non invia messaggi.',
+ 'What happens after the 3 free days?': 'Cosa succede dopo i 3 giorni gratis?',
+ 'Nothing is charged, because SNYPD has no card of yours. Your search then runs only while your dashboard is open, until you pick a plan.': 'Non viene addebitato nulla, '
+                                                                                                                                            'perché SNYPD non ha una tua '
+                                                                                                                                            'carta. La ricerca gira poi '
+                                                                                                                                            'solo finché la dashboard è '
+                                                                                                                                            'aperta, finché non scegli '
+                                                                                                                                            'un piano.',
+ 'How do alerts work on iPhone?': 'Come funzionano gli avvisi su iPhone?',
+ 'Add SNYPD to your Home Screen from Safari first. Apple requires that for web alerts. Discord alerts work without it.': 'Aggiungi prima SNYPD alla schermata Home da '
+                                                                                                                         'Safari. Apple lo richiede per gli avvisi web. '
+                                                                                                                         'Gli avvisi su Discord funzionano anche senza.',
+ 'Can I get my alerts in Discord?': 'Posso ricevere gli avvisi su Discord?',
+ 'Yes, with every paid plan, the Hunt Pass and during your free days. They land in a private thread of your own in our server. Busy searches are sent in batches there, so phone alerts are quicker. Kickstart, Pro and Elite also open the paid channels.': 'Sì, '
+                                                                                                                                                                                                                                                             'con '
+                                                                                                                                                                                                                                                             'ogni '
+                                                                                                                                                                                                                                                             'piano '
+                                                                                                                                                                                                                                                             'a '
+                                                                                                                                                                                                                                                             'pagamento, '
+                                                                                                                                                                                                                                                             'l’Hunt '
+                                                                                                                                                                                                                                                             'Pass '
+                                                                                                                                                                                                                                                             'e '
+                                                                                                                                                                                                                                                             'durante '
+                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                             'giorni '
+                                                                                                                                                                                                                                                             'gratis. '
+                                                                                                                                                                                                                                                             'Arrivano '
+                                                                                                                                                                                                                                                             'in '
+                                                                                                                                                                                                                                                             'un '
+                                                                                                                                                                                                                                                             'thread '
+                                                                                                                                                                                                                                                             'privato '
+                                                                                                                                                                                                                                                             'tutto '
+                                                                                                                                                                                                                                                             'tuo '
+                                                                                                                                                                                                                                                             'sul '
+                                                                                                                                                                                                                                                             'nostro '
+                                                                                                                                                                                                                                                             'server. '
+                                                                                                                                                                                                                                                             'Le '
+                                                                                                                                                                                                                                                             'ricerche '
+                                                                                                                                                                                                                                                             'molto '
+                                                                                                                                                                                                                                                             'attive '
+                                                                                                                                                                                                                                                             'lì '
+                                                                                                                                                                                                                                                             'arrivano '
+                                                                                                                                                                                                                                                             'a '
+                                                                                                                                                                                                                                                             'gruppi, '
+                                                                                                                                                                                                                                                             'quindi '
+                                                                                                                                                                                                                                                             'sul '
+                                                                                                                                                                                                                                                             'telefono '
+                                                                                                                                                                                                                                                             'è '
+                                                                                                                                                                                                                                                             'più '
+                                                                                                                                                                                                                                                             'rapido. '
+                                                                                                                                                                                                                                                             'Kickstart, '
+                                                                                                                                                                                                                                                             'Pro '
+                                                                                                                                                                                                                                                             'ed '
+                                                                                                                                                                                                                                                             'Elite '
+                                                                                                                                                                                                                                                             'aprono '
+                                                                                                                                                                                                                                                             'anche '
+                                                                                                                                                                                                                                                             'i '
+                                                                                                                                                                                                                                                             'canali '
+                                                                                                                                                                                                                                                             'a '
+                                                                                                                                                                                                                                                             'pagamento.',
+ 'Can I filter by size or brand?': 'Posso filtrare per taglia o marca?',
+ 'Yes. Search on Vinted with your filters, copy the link and paste it in the box on this page. SNYPD keeps the size, brand, condition and price.': 'Sì. Cerca su Vinted '
+                                                                                                                                                   'con i tuoi filtri, '
+                                                                                                                                                   'copia il link e '
+                                                                                                                                                   'incollalo nella '
+                                                                                                                                                   'casella di questa '
+                                                                                                                                                   'pagina. SNYPD '
+                                                                                                                                                   'mantiene taglia, '
+                                                                                                                                                   'marca, condizioni e '
+                                                                                                                                                   'prezzo.',
+ 'Are these the prices items sold for?': 'Sono i prezzi a cui gli articoli sono stati venduti?',
+ 'No. They are the asking prices of listings SNYPD saw. Vinted does not publish what items sell for.': 'No. Sono i prezzi richiesti negli annunci che SNYPD ha visto. '
+                                                                                                       'Vinted non pubblica i prezzi di vendita.',
+ 'Can I get my money back?': 'Posso riavere i miei soldi?',
+ 'Yes. A full refund on the first payment of a plan, within 14 days.': 'Sì. Rimborso completo del primo pagamento di un piano, entro 14 giorni.',
+ 'How do I get extra free days?': 'Come ottengo giorni gratis in più?',
+ 'Invite a friend with the link on your Account page. Once their first search finds a listing, within 7 days of signing up, you get 3 extra days and they get 2.': 'Invita '
+                                                                                                                                                                   'un '
+                                                                                                                                                                   'amico '
+                                                                                                                                                                   'con '
+                                                                                                                                                                   'il '
+                                                                                                                                                                   'link '
+                                                                                                                                                                   'nella '
+                                                                                                                                                                   'pagina '
+                                                                                                                                                                   'Account. '
+                                                                                                                                                                   'Quando '
+                                                                                                                                                                   'la '
+                                                                                                                                                                   'sua '
+                                                                                                                                                                   'prima '
+                                                                                                                                                                   'ricerca '
+                                                                                                                                                                   'trova '
+                                                                                                                                                                   'un '
+                                                                                                                                                                   'annuncio, '
+                                                                                                                                                                   'entro '
+                                                                                                                                                                   '7 '
+                                                                                                                                                                   'giorni '
+                                                                                                                                                                   'dall’iscrizione, '
+                                                                                                                                                                   'tu '
+                                                                                                                                                                   'ricevi '
+                                                                                                                                                                   '3 '
+                                                                                                                                                                   'giorni '
+                                                                                                                                                                   'in '
+                                                                                                                                                                   'più '
+                                                                                                                                                                   'e '
+                                                                                                                                                                   'lui '
+                                                                                                                                                                   '2.',
+ 'How do I cancel?': 'Come disdico?',
+ 'Any time, through Whop, which handles the payments. You keep access until the end of the paid month. The Hunt Pass ends by itself.': 'Quando vuoi, tramite Whop, che '
+                                                                                                                                       'gestisce i pagamenti. Mantieni '
+                                                                                                                                       'l’accesso fino alla fine del '
+                                                                                                                                       'mese pagato. L’Hunt Pass finisce '
+                                                                                                                                       'da solo.',
+ 'Your first search is free for 3 days. No card.': 'La tua prima ricerca è gratis per 3 giorni. Senza carta.',
+ 'Not ready yet?': 'Preferisci aspettare?',
+ 'SNYPD, a Vinted alert bot made in Belgium. Not affiliated with Vinted.': 'SNYPD, un bot di avvisi per Vinted fatto in Belgio. Non affiliato a Vinted.',
+ 'Compare': 'Confronto',
+ 'Cookie settings': 'Impostazioni cookie',
+ 'More about Vinted alerts and prices': 'Altro su avvisi e prezzi Vinted',
+ 'Vinted bot': 'Bot Vinted',
+ 'Vinted bot UK': 'Vinted bot UK (EN)',
+ 'Vinted bot USA': 'Vinted bot USA (EN)',
+ 'Vinted Discord alerts': 'Vinted Discord alerts (EN)',
+ 'Vinted monitor': 'Vinted monitor (EN)',
+ 'Vinted notifications': 'Notifiche Vinted',
+ 'Vinted notifications not working': 'Notifiche Vinted non funzionano',
+ 'Vinted saved searches': 'Ricerche salvate su Vinted',
+ 'Vinted price drop alerts': 'Vinted price drop alerts (EN)',
+ 'Vinted bots compared': 'Bot Vinted a confronto',
+ 'Vinted price guide': 'Guida prezzi Vinted',
+ 'Vinted price checker': 'Stima prezzo Vinted',
+ 'Can you see sold items on Vinted?': 'Vedere gli articoli venduti su Vinted',
+ 'Vinted market report': 'Vinted market report (EN)',
+ 'Vinted deals': 'Vinted deals (EN)',
+ 'Vinted fees': 'Vinted fees (EN)',
+ 'Bot Vinted (IT)': 'Vinted bot (EN)',
+ 'Support': 'Assistenza',
+ 'Terms': 'Termini (EN)',
+ 'Contact': 'Contatti'}
+
