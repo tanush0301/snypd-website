@@ -69,7 +69,7 @@
 
   function show(it) {
     res.textContent = '';
-    add(res, 'h3', null, name(it).toUpperCase());
+    add(res, 'h3', null, name(it));
     if (it.unavailable) {
       add(res, 'p', 'pc-msg', t('unavailable'));
       add(res, 'p', 'ct-note', t('where'));
@@ -88,7 +88,7 @@
     li = add(ul, 'li');
     add(li, 'strong', null, t('listings') + ' ');
     li.appendChild(document.createTextNode(num(it.n)));
-    add(ul, 'li', null, t('where'));
+    add(ul, 'li', null, (T.held && T.held[it.id]) || t('where'));
     add(res, 'p', 'ct-note', t('note'));
     var acts = add(res, 'div', 'ct-actions');
     var a = add(acts, 'a', 'ct-btn', t('alert', { p: money(it.p25) }));

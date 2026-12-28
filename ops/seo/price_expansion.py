@@ -12,9 +12,9 @@ NAME_ES = {
 
 def install(p):
     p.PC_TXT['es'] = dict(
-        label='BUSCA UN ARTÍCULO', ph='p. ej., Samba, Nuptse o Longchamp', typical='Precio anunciado mediano',
-        middle='Mitad central de los anuncios:', listings='Anuncios:', page='PRECIOS POR ESTADO',
-        page_en='GUÍA COMPLETA EN INGLÉS', alert='AVÍSAME POR DEBAJO DE {p}',
+        label='Busca un artículo', ph='p. ej., Samba, Nuptse o Longchamp', typical='Precio anunciado mediano',
+        middle='Mitad central de los anuncios:', listings='Anuncios:', page='Precios por estado',
+        page_en='Guía completa en inglés', alert='Avísame por debajo de {p}',
         note='Precios anunciados en vinted.be, no precios de ventas. Los precios en vinted.es pueden ser distintos.',
         none='No hay resultados para «{q}». Prueba una marca o un modelo: Nike, Ralph Lauren o Carhartt.',
         many='{n} artículos coinciden. Elige uno:',

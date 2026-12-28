@@ -91,10 +91,10 @@ PLANS_HEAD = {'pl': ['PLAN', 'MIESIĘCZNIE, Z VAT', 'AKTYWNE WYSZUKIWANIA', 'SPR
               'sv': ['ABONNEMANG', 'PER MÅNAD, INKL. MOMS', 'AKTIVA SÖKNINGAR', 'BEVAKAR MED PANELEN STÄNGD', 'MARKET REPORT']}
 
 SHOT_FEED = {
-    'pl': ('Panel SNYPD z nowymi ogłoszeniami z Vinted: cena, cena z Ochroną Kupujących, stan i czas znalezienia',
-           'Feed SNYPD podczas prawdziwej sesji 2 października 2026: nowe ogłoszenia z jednego wyszukiwania, każde z ceną, ceną z Ochroną Kupujących Vinted, stanem i momentem znalezienia. Zdjęcia są rozmyte, bo należą do sprzedających. Interfejs po angielsku.'),
-    'sv': ('SNYPD-panelen med nya annonser från Vinted: pris, pris med Köparskydd, skick och när annonsen hittades',
-           'SNYPD-flödet under en riktig session den 2 oktober 2026: nya annonser från en sökning, var och en med pris, pris inklusive Vinteds Köparskydd, skick och när den hittades. Bilderna är suddade eftersom de tillhör säljarna. Gränssnittet är på engelska.'),
+    'pl': ('Strona SNYPD z przykładowymi ogłoszeniami: zdjęcie, cena i różnica wobec zwykłej ceny',
+           'Strona Finds w SNYPD: każde nowe ogłoszenie ze zdjęciem, ceną i stanem oraz, gdy SNYPD może to ocenić, różnicą wobec zwykłej ceny. Dane przykładowe, nie prawdziwe ogłoszenia. Interfejs po angielsku.'),
+    'sv': ('SNYPD-sida med exempelannonser: foto, pris och skillnaden mot det vanliga priset',
+           'Sidan Finds i SNYPD: varje ny annons med foto, pris och skick och, när SNYPD kan bedöma det, skillnaden mot det vanliga priset. Exempeldata, inga riktiga annonser. Gränssnitt på engelska.'),
 }
 
 # ------------------------------------------------------------------ alert hub data (page_notify_x)

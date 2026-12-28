@@ -91,8 +91,14 @@ function files() {
       for (let i = 0; i < 4; i++) { await p.evaluate(i => document.querySelectorAll('#pl-seg input')[i].click(), i); await wait(120); const s = await p.evaluate(() => [document.querySelector('#pl-fig').innerText, document.querySelectorAll('#pl-seg label')[[...document.querySelectorAll('#pl-seg input')].findIndex(x => x.checked)].innerText]); ok(s[0].includes('€' + price[want[i][0]]) && s[1].includes('€' + price[want[i][0]]), want[i][0] + ' shows its price in both places: ' + s.join(' / ')); }
       const links = await p.$$eval('a[href*="/signup"],a[href^="/plans"]', l => l.map(a => a.getAttribute('href'))); ok(links.some(x => /plan=pass/.test(x)) && links.some(x => /^\/plans/.test(x)), 'the Hunt Pass and all plans are linked');
       eq(await p.$eval('#offer', e => /FAST50/.test(e.textContent)), true, 'the offer shows while it runs'); await p.done();
+      /* 28 Dec 2026: both pages start on Solo, and the code and the chosen plan go along to the plans page */
+      const q = await open(''), all = () => q.$eval('#pricing .note a', x => x.getAttribute('href'));
+      eq(await q.$eval('#pl-seg input:checked', i => i.value), 'solo', 'the plans start on Solo, like the plans page');
+      eq(await all(), '/plans?promo=FAST50#card-solo', 'Compare all plans carries the code');
+      await q.evaluate(() => document.querySelector('#pl-seg input[value=elite]').click()); eq(await all(), '/plans?promo=FAST50#card-elite', 'and opens the chosen plan'); await q.done();
       const later = await open('', { init: t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }, arg: FAST50_END + 60000 });
-      ok(!/FAST50/.test(await later.evaluate(() => document.body.innerText)), 'after 5 January 22:59 UTC nothing on the page mentions FAST50'); eq(later.errors, [], 'plans: no page errors'); await later.done();
+      ok(!/FAST50/.test(await later.evaluate(() => document.body.innerText)), 'after 5 January 22:59 UTC nothing on the page mentions FAST50'); eq(await later.$eval('#pricing .note a', x => x.getAttribute('href')), '/plans#card-solo', 'and no link carries the code');
+      await later.evaluate(() => document.querySelector('#pl-seg input[value=elite]').click()); await wait(120); eq(await later.evaluate(() => [document.querySelector('#pl-fig').children[0].textContent, document.querySelector('#pricing .note a').getAttribute('href')]), ['Elite', '/plans#card-elite'], 'another plan can still be picked after the offer'); eq(later.errors, [], 'plans: no page errors'); await later.done();
     },
     async calculator() {
       const p = await open(''); await reject(p); await p.waitForSelector('#chips select');

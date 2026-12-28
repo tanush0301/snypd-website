@@ -156,7 +156,6 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Gone, may have sold":"Partie, peut-\u00eatre vendue",
 "Good, it stays here":"Parfait, il reste ici",
 "How to allow":"Comment autoriser",
-"Hunt Pass":"Pass 30 jours",
 "I bought it":"Je l\u2019ai achet\u00e9",
 "I did not buy it":"Je ne l\u2019ai pas achet\u00e9",
 "I do not know the price":"Je ne connais pas le prix",
@@ -404,7 +403,6 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Vinted wants every word in one item. Two or three words work best, like a brand and an item.":"Vinted veut tous les mots dans la m\u00eame annonce. Deux ou trois mots marchent le mieux, comme une marque et un article.",
 "Waiting":"En attente",
 "Watch it for me":"Surveille \u00e7a pour moi",
-"Watching":"Veille active",
 "Watching again":"La veille reprend",
 "We are still waiting for your payment":"On attend encore ton paiement",
 "We can answer what an item costs, whether it goes up, or what to look for.":"On peut dire ce que co\u00fbte un article, s\u2019il monte, ou quoi chercher.",
@@ -759,6 +757,14 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 [
 " We now check only while this page is open\\. From (.+?) a month we check day and night\\.$",
 " On v\u00e9rifie maintenant seulement quand cette page est ouverte. D\u00e8s $1 par mois, on v\u00e9rifie jour et nuit."
+],
+[
+"^You picked Hunt Pass\\.$",
+"Tu as choisi le Pass 30 jours."
+],
+[
+"^You picked (Solo|Kickstart|Pro|Elite)\\.$",
+"Tu as choisi $1."
 ],
 [
 "^(\\d+) free days left$",

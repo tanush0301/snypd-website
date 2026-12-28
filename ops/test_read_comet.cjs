@@ -15,7 +15,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* every page file of the site */
 const files = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) { if (!['.git', 'node_modules', 'ops', 'assets', '.claude'].includes(e.name)) walk(path.join(d, e.name)); } else if (e.name.endsWith('.html')) files.push(path.join(d, e.name)); } })(root);
-const NAMES = /^(SNYPD_?|VINTI|VTD BOT|FAQ|EUR|GBP|CSV|USD|IONOS|CC BY 4\.0|HTTPS?|VAT|TVA|BTW|IVA|SMS|API|URL|PLN|SEK|CZK|DKK|HUF|RON|USA)$/;
+const NAMES = /^(SNYPD_?|VINTI|VTD BOT|FAQ|EUR|GBP|CSV|USD|IONOS|CC BY 4\.0|HTTPS?|VAT|TVA|BTW|IVA|SMS|API|JSON|URL|PLN|SEK|CZK|DKK|HUF|RON|USA)$/;
 const LOOK = ['/vinted-bot', '/vinted-bot-comparison', '/vinted-fees', '/vinted-profit-calculator', '/vinted-search-builder', '/faq', '/support', '/cookies', '/terms', '/start', '/404', '/vinted-deals', '/vinted-market-report', '/de/vinted-bot', '/fr/comparatif-bot-vinted', '/pl/bot-vinted'];
 
 async function suite(browser, base, only) {

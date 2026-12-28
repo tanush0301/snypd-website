@@ -79,8 +79,10 @@ def cmp_groups():
     sea = [T(str(P[k]['searches'])) for k in plans.ORDER]
     price = [T(plans.price(k, 'en', entities=False)) for k in plans.ORDER]
     d = plans.TRIAL_DAYS
-    mr = [Y if P[k]['market_report'] else N for k in plans.ORDER]
-    mr_day = [T(str(plans.MR['per_day'])) if P[k]['market_report'] else N for k in plans.ORDER]
+    # a running free trial gets plans.MR['trial_checks'] price checks in total (28 Dec 2026: the homepage said so, this table did not)
+    tc = plans.MR['trial_checks']
+    mr = [Y if P[k]['market_report'] else W('%d in the first %d days' % (tc, d)) if k == 'free' else N for k in plans.ORDER]
+    mr_day = [T(str(plans.MR['per_day'])) if P[k]['market_report'] else W('%d in total' % tc) if k == 'free' else N for k in plans.ORDER]
     discord = [Y if P[k]['paid_discord'] else N for k in plans.ORDER]
     card = [T('Yes' if P[k]['card'] else 'No') for k in plans.ORDER]
     paid = [float(P[k]['price']) > 0 for k in plans.ORDER]

@@ -105,6 +105,21 @@ add('a new account', 'plan=free&hunts=0&joined=fresh&firstsite=co.uk' + FEED, { 
   is(n + ': is new', (await p.view()).state, 'new'); say(n + ': sees the first search', await until(p, () => !document.getElementById('first').hidden)); await p.page.select('#site1', 'vinted.co.uk'); await type(p, '#q1', 'nike dunk low'); await type(p, '#m1', '50'); await press(p, '#first form .btn'); const made = await until(p, () => window.__qaDB.user_searches.length === 1 && window.__qaDB.user_searches[0].vinted_url); const u = made ? new URL(made) : null; is(n + ': the search is stored with country and price', u && [u.hostname, u.searchParams.get('search_text'), u.searchParams.get('price_to')], ['www.vinted.co.uk', 'nike dunk low', '50']); say(n + ': the first check is shown', await until(p, () => !document.getElementById('steps').hidden || window.SnypdDash.view().searches.length === 1));
 });
 add('free days over', 'plan=free&trial=old&pr=1' + FEED, { width: 390 }, async (p, n) => { is(n + ': state', (await p.view()).state, 'free'); say(n + ': said on Finds', await until(p, () => /free days are over/.test(document.getElementById('notice-top').textContent)), await p.text('#notice-top')); say(n + ': no paid figures', !/under usual|over usual/.test(await p.text('#feed')), (await p.text('#feed')).slice(0, 200)); await go(p, 'prices'); say(n + ': no question box', await p.page.evaluate(() => document.getElementById('p-q').hidden)); });
+const pickedPro = () => { localStorage.setItem('snypd_checkout_after_hunt', JSON.stringify({ plan: 'pro', ts: Date.now() })); };
+add('picked Pro, alerts off', 'plan=free&trial=1&pr=1&devs=0' + FEED, { width: 390, before: pickedPro }, async (p, n) => {
+  say(n + ': alerts are asked first', await until(p, () => /Alerts are off/.test(document.querySelector('#notice-top .note').textContent)), await p.text('#notice-top'));
+  is(n + ': the picked plan is one line under it', await p.text('.note-also'), 'You picked Pro. Start Pro'); is(n + ': and goes to its checkout', await p.page.$eval('.note-also a', a => a.getAttribute('href')), '/plans?checkout=pro&via=intent');
+  is(n + ': the half-price code is kept for the plans page', await p.page.evaluate(() => (JSON.parse(localStorage.getItem('snypd_promo') || 'null') || {}).c || null), Date.now() < 1799189940000 ? 'FAST50' : null);
+});
+add('picked Pro, last free day', 'plan=free&trial=ending&pr=1&devs=0' + FEED, { width: 390, before: pickedPro }, async (p, n) => {
+  say(n + ': the plan comes first', await until(p, () => /You picked Pro\. Start it now/.test(document.getElementById('notice-top').textContent)), await p.text('#notice-top')); is(n + ': once', await p.page.$$eval('[data-want]', a => a.length), 1);
+});
+add('last free day', 'plan=free&trial=ending&pr=1&devs=0' + FEED, { width: 390 }, async (p, n) => {
+  say(n + ': said before the alerts', await until(p, () => /Last free day/.test(document.getElementById('notice-top').textContent)), await p.text('#notice-top')); await press(p, '#notice-top [data-hush]');
+  say(n + ': after closing it the alerts are asked', await until(p, () => /Alerts are off/.test(document.getElementById('notice-top').textContent)), await p.text('#notice-top'));
+});
+add('a paying account gets no code', 'plan=elite&pr=1' + FEED, { width: 390 }, async (p, n) => { await nap(1500); is(n, await p.page.evaluate(() => localStorage.getItem('snypd_promo')), null); });
+add('a code from an email stays', 'plan=free&trial=old&pr=1' + FEED, { width: 390, before: () => { localStorage.setItem('snypd_promo', JSON.stringify({ c: 'STAY50', t: Date.now() - 3600000 })); } }, async (p, n) => { await nap(1500); is(n, await p.page.evaluate(() => JSON.parse(localStorage.getItem('snypd_promo')).c), 'STAY50'); });
 add('free days running', 'plan=free&trial=1&pr=1' + FEED, { width: 390 }, async (p, n) => { is(n + ': state', (await p.view()).state, 'trial'); await go(p, 'profile'); has(n + ': the plan says free days', await p.text('#m-p'), 'free days'); });
 add('paid just now', 'plan=elite&activated=elite' + FEED, { width: 390 }, async (p, n) => { say(n, await sheet(p, 'Elite is on')); say(n + ': the address is clean', !/activated/.test(await p.page.evaluate(() => location.search))); });
 add('prices', 'plan=elite' + FEED, { width: 390, hash: '#prices' }, async (p, n) => {

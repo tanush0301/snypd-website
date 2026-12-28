@@ -1203,54 +1203,46 @@ COMPARE_CSS = r"""
 .fc-out div.fc-total dd { color: #00E5A0; }
 """
 
-# Real screenshots of the live SNYPD dashboard, taken 2 October 2026 in a signed-in session.
-# Listing photos belong to Vinted sellers and are blurred; nothing else is edited. Files: assets/seo/.
-# Phones get their own capture (one card / the panel at phone width), because the desktop
-# capture scaled to ~350px makes its text about 7px tall.
+# Pictures of the new dashboard (28 Dec 2026). Finds and Searches show SAMPLE data with our own photos (assets/home/items), so
+# the caption must say so. Prices shows the real figures of the public price guide (7 Dec 2026). Phones get their own picture,
+# because the wide one scaled to about 350px makes its text too small. Made from design-dashboard/v11.
 SHOTS = {
-    'feed':   ('/assets/seo/snypd-feed.webp', 1400, 662, ('/assets/seo/snypd-feed-phone.webp', 396, 650), ''),
-    'market': ('/assets/seo/snypd-market-report.webp', 781, 665, ('/assets/seo/snypd-market-report-phone.webp', 358, 653), ' fig-narrow'),
-    'hunts':  ('/assets/seo/snypd-hunts.webp', 635, 674, ('/assets/seo/snypd-hunts-phone.webp', 350, 537), ' fig-narrow'),
-    # Guides (7 Dec 2026): wide screens get the real capture, phones one find with SAMPLE data (made with ops/qa_mock.js,
-    # photo from assets/home/feed/). The caption must say so.
-    'feedsample': ('/assets/seo/snypd-feed.webp', 1400, 662, ('/assets/seo/snypd-feed-phone-sample.webp', 640, 1046), ''),
+    'feed':   ('/assets/seo/snypd-finds.webp', 1400, 780, ('/assets/seo/snypd-finds-phone.webp', 640, 1067), ''),
+    'market': ('/assets/seo/snypd-prices.webp', 1000, 760, ('/assets/seo/snypd-prices-phone.webp', 640, 1067), ' fig-narrow'),
+    'hunts':  ('/assets/seo/snypd-searches.webp', 1000, 760, ('/assets/seo/snypd-searches-phone.webp', 640, 1067), ' fig-narrow'),
 }
 SHOT_TEXT = {
     'en': {
-        'feed': ('SNYPD dashboard feed showing new Vinted listings with price, price including Buyer Protection, condition and the time found',
-                 'SNYPD&rsquo;s feed during a real session on 2 October 2026: new listings from one search, each with its price, the price including Vinted&rsquo;s Buyer Protection, its condition and when it was found. Photos are blurred because they belong to the sellers.'),
-        'market': ('SNYPD Market Report for jordan 1 mid: typical asking price 45 euros from 975 listings, broken down by condition',
-                   'A real Market Report for &ldquo;jordan 1 mid&rdquo; on 2 October 2026: a typical asking price of &euro;45 from 975 listings by 880 sellers, then the price for each condition.'),
-        'feedsample': ('SNYPD feed showing a new Vinted listing with price, price including Buyer Protection, condition, the time found and a price check',
-                       'SNYPD&rsquo;s feed. On a wide screen: a real session on 2 October 2026, with photos blurred because they belong to the sellers. On a phone: one find with sample data, not a real listing.'),
-        'hunts': ('List of SNYPD hunts, each a Vinted search on vinted.be, some live and some paused',
-                  'Hunts in SNYPD: each one is a Vinted search link with its own filters, either live or paused. Screenshot from 2 October 2026.'),
+        'feed': ('SNYPD Finds page with sample finds, each with a photo, its price and how far it is under the usual price',
+                 'The Finds page in SNYPD: each new listing with its photo, price and condition and, where SNYPD can rate it, how far it is under the usual price. Sample data, not real listings.'),
+        'market': ('SNYPD Prices page for Nike Dunk Low: usually 35 euros from 2,528 listings, with the price for each condition',
+                 'The Prices page in SNYPD with real figures: a Nike Dunk Low usually asks &euro;35, from 2,528 vinted.be listings by 2,281 sellers in the 14 days to 7 December 2026. Asking prices, not sale prices.'),
+        'hunts': ('SNYPD Searches page with sample searches, each with a switch, its alert setting and its finds of the last 30 minutes',
+                 'The Searches page in SNYPD: each row is one Vinted search, with its alert setting and its finds of the last 30 minutes. Sample data.'),
     },
     'fr': {
-        'feed': ('Flux du tableau de bord SNYPD avec de nouvelles annonces Vinted : prix, prix avec protection acheteurs, état et moment de la détection',
-                 'Le flux SNYPD pendant une vraie session, le 2 octobre 2026 : de nouvelles annonces d’une même recherche, avec leur prix, le prix protection acheteurs de Vinted incluse, leur état et le moment où elles ont été trouvées. Photos floutées, car elles appartiennent aux vendeurs. Interface en anglais.'),
-        'market': ('Market Report SNYPD pour jordan 1 mid : prix demandé typique de 45 euros sur 975 annonces, détaillé par état',
-                   'Un vrai Market Report pour « jordan 1 mid », le 2 octobre 2026 : un prix demandé typique de 45 &euro; sur 975 annonces de 880 vendeurs, puis le prix pour chaque état. Interface en anglais.'),
-        'feedsample': ('Flux SNYPD avec une nouvelle annonce Vinted : prix, prix avec protection acheteurs, état, moment de la détection et vérification du prix',
-                       'Le flux SNYPD. Sur grand écran : une vraie session du 2 octobre 2026, photos floutées car elles appartiennent aux vendeurs. Sur téléphone : une annonce avec des données d’exemple, pas une vraie annonce. Interface en anglais.'),
-        'hunts': ('Liste des recherches SNYPD, chacune une recherche Vinted sur vinted.be, certaines actives et d’autres en pause',
-                  'Les recherches dans SNYPD : chacune est un lien de recherche Vinted avec ses propres filtres, active ou en pause. Capture du 2 octobre 2026, interface en anglais.'),
+        'feed': ('Page des trouvailles SNYPD avec des annonces d’exemple\xa0: photo, prix et écart avec le prix habituel',
+                 'La page des trouvailles dans SNYPD\xa0: chaque nouvelle annonce avec sa photo, son prix, son état et, quand SNYPD peut l’évaluer, l’écart avec le prix habituel. Données d’exemple, pas de vraies annonces. Interface en anglais.'),
+        'market': ('Page des prix SNYPD pour Nike Dunk Low\xa0: 35 euros d’habitude sur 2\xa0528 annonces, avec le prix pour chaque état',
+                 'La page des prix dans SNYPD, avec de vrais chiffres\xa0: pour une Nike Dunk Low, on demande d’habitude 35\xa0&euro;, sur 2\xa0528 annonces vinted.be de 2\xa0281 vendeurs pendant les 14 jours jusqu’au 7 décembre 2026. Prix demandés, pas prix de vente. Interface en anglais.'),
+        'hunts': ('Page des recherches SNYPD avec des recherches d’exemple\xa0: interrupteur, réglage d’alerte et trouvailles des 30 dernières minutes',
+                 'La page des recherches dans SNYPD\xa0: chaque ligne est une recherche Vinted, avec son réglage d’alerte et ses trouvailles des 30 dernières minutes. Données d’exemple. Interface en anglais.'),
     },
     'de': {
-        'feed': ('SNYPD-Dashboard mit neuen Vinted-Anzeigen: Preis, Preis mit Käuferschutz, Zustand und Fundzeit',
-                 'Der SNYPD-Feed in einer echten Sitzung am 2. Oktober 2026: neue Anzeigen aus einer Suche, jeweils mit Preis, Preis inklusive Vinted-Käuferschutz, Zustand und Fundzeit. Die Fotos sind unscharf, weil sie den Verkäufern gehören. Oberfläche auf Englisch.'),
+        'feed': ('SNYPD-Seite mit Beispielfunden: Foto, Preis und Abstand zum üblichen Preis',
+                 'Die Seite &bdquo;Finds&ldquo; in SNYPD: jede neue Anzeige mit Foto, Preis und Zustand und, wenn SNYPD ihn einschätzen kann, dem Abstand zum üblichen Preis. Beispieldaten, keine echten Anzeigen. Oberfläche auf Englisch.'),
     },
     'nl': {
-        'feed': ('SNYPD-dashboard met nieuwe Vinted-advertenties: prijs, prijs met kopersbescherming, staat en tijdstip van vinden',
-                 'De SNYPD-feed tijdens een echte sessie op 2 oktober 2026: nieuwe advertenties uit één zoekopdracht, elk met prijs, prijs inclusief de kopersbescherming van Vinted, staat en tijdstip van vinden. De foto&rsquo;s zijn vervaagd omdat ze van de verkopers zijn. Interface in het Engels.'),
+        'feed': ('SNYPD-pagina met voorbeeldvondsten: foto, prijs en verschil met de gebruikelijke prijs',
+                 'De pagina Finds in SNYPD: elke nieuwe advertentie met foto, prijs en staat en, als SNYPD die kan inschatten, het verschil met de gebruikelijke prijs. Voorbeeldgegevens, geen echte advertenties. Interface in het Engels.'),
     },
     'it': {
-        'feed': ('Dashboard SNYPD con nuovi annunci Vinted: prezzo, prezzo con Protezione acquisti, condizioni e ora del ritrovamento',
-                 'Il feed di SNYPD in una sessione reale del 2 ottobre 2026: nuovi annunci di una ricerca, ognuno con prezzo, prezzo comprensivo della Protezione acquisti di Vinted, condizioni e ora in cui è stato trovato. Le foto sono sfocate perché appartengono ai venditori. Interfaccia in inglese.'),
+        'feed': ('Pagina di SNYPD con annunci di esempio: foto, prezzo e differenza rispetto al prezzo abituale',
+                 'La pagina Finds di SNYPD: ogni nuovo annuncio con foto, prezzo e condizioni e, quando SNYPD può valutarlo, la differenza rispetto al prezzo abituale. Dati di esempio, non annunci reali. Interfaccia in inglese.'),
     },
     'es': {
-        'feed': ('Panel de SNYPD con anuncios nuevos de Vinted: precio, precio con Protección al comprador, estado y hora en que se encontró',
-                 'El feed de SNYPD en una sesión real el 2 de octubre de 2026: anuncios nuevos de una búsqueda, cada uno con su precio, el precio con la Protección al comprador de Vinted incluida, su estado y cuándo se encontró. Las fotos están difuminadas porque pertenecen a los vendedores. Interfaz en inglés.'),
+        'feed': ('Página de SNYPD con anuncios de ejemplo: foto, precio y diferencia con el precio habitual',
+                 'La página Finds de SNYPD: cada anuncio nuevo con su foto, precio y estado y, cuando SNYPD puede valorarlo, la diferencia con el precio habitual. Datos de ejemplo, no anuncios reales. Interfaz en inglés.'),
     },
 }
 
@@ -2446,10 +2438,11 @@ def _main_text(t):
     return _TIME_RE.sub('', m.group(0)) if m else t
 
 
-def stamp_modified(path, text):
+def stamp_modified(path, text, keep=False):
     """The 'Updated' line and the WebPage dateModified follow the page's real content: when
-    <main> is byte-identical to the file on disk the later of the two dates is kept, otherwise it
-    becomes today. Nav, footer and <head> changes never move it (no fake freshness)."""
+    <main> has the same words as the file on disk the later of the two dates is kept, otherwise it
+    becomes today. Nav, footer, <head> and design changes never move it (no fake freshness).
+    keep=True: the date belongs to the data on the page (price guide, price checker) and never becomes today."""
     m = _TIME_RE.search(text)
     if not m:
         return text
@@ -2458,7 +2451,7 @@ def stamp_modified(path, text):
         with open(path, encoding='utf-8') as previous:
             old = previous.read()
     om = _TIME_RE.search(old) if old else None
-    if om and _main_text(old) == _main_text(text):
+    if om and (keep or comet_frame.words(_main_text(old)) == comet_frame.words(_main_text(text))):
         iso = max(om.group(2), m.group(2))
     else:
         iso = max(datetime.date.today().isoformat(), m.group(2))
@@ -2475,7 +2468,8 @@ def write(rel, text):
     if not rel.endswith('.csv'):
         text = plans.fill(text, plans.page_lang(text))
         text = comet_frame.dress(rel, text, SLUGS)  # Comet look; price pages keep the old one. Before the date check, which compares with the page on disk
-        text = stamp_modified(path, text)
+        page_path = '/' + rel.replace('\\', '/')[:-len('.html')]
+        text = stamp_modified(path, text, keep=any(page_path in SLUGS.get(k, {}).values() for k in ('guide', 'checker')))
     data = text.encode('utf-8')
     if not os.path.isfile(path) or open(path, 'rb').read() != data:
         open(path, 'wb').write(data)
@@ -2519,7 +2513,7 @@ def page_guide(key, lang):
     toc = list(c['toc'])
     if 'faq' not in [i for i, _ in toc]:
         toc.append(('faq', GUIDE_FAQ_H[lang]))
-    shot = GUIDE_SHOT.get(key, 'feedsample')
+    shot = GUIDE_SHOT.get(key, 'feed')
     if shot not in SHOT_TEXT.get(lang, {}):
         shot = 'feed'  # this capture has no caption in this language
     fig = figure(shot, lang) if shot in SHOT_TEXT.get(lang, {}) else ''

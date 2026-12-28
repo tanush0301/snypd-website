@@ -875,6 +875,8 @@ FR.update({
     'Runs with your dashboard closed': 'Tourne tableau de bord fermé',
     'Tab open only': 'Onglet ouvert seulement',
     'First 3 days only': '3 premiers jours seulement',
+    '10 in the first 3 days': '10 pendant les 3 premiers jours',
+    '10 in total': '10 au total',
     '24/7 for 3 days, then dashboard open': '24h/24 pendant 3 jours, puis tableau de bord ouvert',
     'Free: 24/7 for the first 3 days after you save your first search, then only while your dashboard is open.':
         'Free' + NB + ': 24h/24 pendant les 3 premiers jours après ta première recherche enregistrée, puis seulement tant que ton tableau de bord est ouvert.',
@@ -1904,7 +1906,7 @@ FR.setdefault('Send a new link', 'Envoyer un nouveau lien')
 FR.setdefault('You opened this inside another app, where Google sign-in does not work. Use your email here, or open this page in your browser.', 'Tu as ouvert cette page dans une autre appli, où la connexion Google ne marche pas. Utilise ton e-mail ici, ou ouvre cette page dans ton navigateur.')
 FR.setdefault('SNYPD never asks for your Vinted password.', 'SNYPD ne demande jamais ton mot de passe Vinted.')
 FR.setdefault('Account', 'Compte')
-FR.setdefault('Watching', 'En veille')
+FR.setdefault('Watching', 'Veille active')
 FR.setdefault('Not running yet', 'Pas encore lancée')
 FR.setdefault('One step left', 'Encore une étape')
 FR.setdefault('Your first search', 'Ta première recherche')

@@ -715,20 +715,20 @@ def page_hub_de(sections, toc, total, win):
 # ---------------------------------------------------------------- price checker (work order 18, step 5)
 # Words for assets/price-checker.js. {p}, {q}, {n} are filled in by the script; money is formatted there.
 PC_TXT = {
-    'en': dict(label='TYPE AN ITEM', ph='e.g. Samba, Nuptse, Longchamp', typical='Typical asking price', middle='Middle half of listings:',
-               listings='Listings:', page='PRICES BY CONDITION', alert='ALERT ME UNDER {p}', note='Asking prices, not sale prices.',
+    'en': dict(label='Type an item', ph='e.g. Samba, Nuptse, Longchamp', typical='Typical asking price', middle='Middle half of listings:',
+               listings='Listings:', page='Prices by condition', alert='Alert me under {p}', note='Asking prices, not sale prices.',
                none='No item matches “{q}”. The checker covers {n} items: try a brand such as Nike, Ralph Lauren or Carhartt.',
                many='{n} items match. Pick one:'),
-    'fr': dict(label='TAPE UN ARTICLE', ph='ex. Samba, Nuptse, Longchamp', typical='Prix demandé typique', middle='Moitié centrale des annonces\u00a0:',
-               listings='Annonces\u00a0:', page='PRIX SELON L’ÉTAT', alert='M’ALERTER SOUS {p}', note='Prix demandés, pas prix de vente.',
+    'fr': dict(label='Tape un article', ph='ex. Samba, Nuptse, Longchamp', typical='Prix demandé typique', middle='Moitié centrale des annonces\u00a0:',
+               listings='Annonces\u00a0:', page='Prix selon l’état', alert='M’alerter sous {p}', note='Prix demandés, pas prix de vente.',
                none='Aucun article pour «\u00a0{q}\u00a0». L’outil couvre {n} articles\u00a0: essaie une marque comme Nike, Ralph Lauren ou Carhartt.',
                many='{n} articles correspondent. Choisis-en un\u00a0:'),
-    'nl': dict(label='TYP EEN ARTIKEL', ph='bv. Samba, Nuptse, Longchamp', typical='Typische vraagprijs', middle='Middelste helft van de advertenties:',
-               listings='Advertenties:', page='PRIJZEN PER STAAT', alert='MELD ME ONDER {p}', note='Vraagprijzen, geen verkoopprijzen.',
+    'nl': dict(label='Typ een artikel', ph='bv. Samba, Nuptse, Longchamp', typical='Typische vraagprijs', middle='Middelste helft van de advertenties:',
+               listings='Advertenties:', page='Prijzen per staat', alert='Meld me onder {p}', note='Vraagprijzen, geen verkoopprijzen.',
                none='Geen artikel gevonden voor “{q}”. De zoekfunctie kent {n} artikelen: probeer een merk zoals Nike, Ralph Lauren of Carhartt.',
                many='{n} artikelen gevonden. Kies er een:'),
-    'de': dict(label='GIB EINEN ARTIKEL EIN', ph='z.\u00a0B. Samba, Nuptse, Longchamp', typical='Typischer verlangter Preis', middle='Mittlere Hälfte der Angebote:',
-               listings='Angebote:', page='PREISE NACH ZUSTAND', alert='BENACHRICHTIGE MICH UNTER {p}', note='Verlangte Preise, keine Verkaufspreise.',
+    'de': dict(label='Gib einen Artikel ein', ph='z.\u00a0B. Samba, Nuptse, Longchamp', typical='Typischer verlangter Preis', middle='Mittlere Hälfte der Angebote:',
+               listings='Angebote:', page='Preise nach Zustand', alert='Benachrichtige mich unter {p}', note='Verlangte Preise, keine Verkaufspreise.',
                none='Kein Artikel passt zu „{q}“. Die Suche kennt {n} Artikel: Probier eine Marke wie Nike, Ralph Lauren oder Carhartt.',
                many='{n} Artikel passen. Wähl einen aus:'),
 }
@@ -747,8 +747,10 @@ def checker_box(lang, review_budget=False):
     """Search box over INDEX. Hidden until the script has loaded the index, so without JavaScript the page's
     own text and tables answer instead."""
     s = dict(PC_TXT[lang], where='vinted.be, ' + window(lang))
+    # items held on an earlier result carry that result's dates (28 Dec 2026: the box showed this month's)
+    s['held'] = {it['slug']: 'vinted.be, ' + held_tag(it, lang).strip(' ()') for it in PUB if held_tag(it, lang)}
     if review_budget:
-        s['alert'] = 'SUCHBUDGET PRÜFEN (ENGLISCH)' if lang == 'de' else 'REVISAR PRESUPUESTO (INGLÉS)'
+        s['alert'] = 'Suchbudget prüfen (Englisch)' if lang == 'de' else 'Revisar presupuesto (inglés)'
     data = json.dumps(s, ensure_ascii=False).replace('<', '\\u003c')
     box = ('<div class="pc" data-pc data-lang="%s" data-index="/%s" hidden><label for="pc-q">%s</label>'
             '<input id="pc-q" type="search" autocomplete="off" spellcheck="false" placeholder="%s">'
@@ -1068,7 +1070,7 @@ def page_hub(lang):
     related = reseller_content.related(lang) if lang in ('en', 'fr') else ''
     if lang == 'de':
         related = '<section id="preischeck"><h2>Ein Modell suchen</h2><p><a href="/de/vinted-preis-checker">Öffne den kostenlosen Preischeck</a> und vergleiche Angebotspreise und Datengrenzen.</p></section>'
-    return _page_hub_estimates(lang).replace('</article>', related + '</article>', 1).replace('</main>', note_links(sys.modules[__name__], lang) + '</main>')
+    return _page_hub_estimates(lang).replace('</article>', related + note_links(sys.modules[__name__], lang) + '</article>', 1)
 
 
 def page_checker(lang):
@@ -1076,7 +1078,7 @@ def page_checker(lang):
         return price_expansion.page_checker(sys.modules[__name__], lang)
     if lang == 'it':
         return price_italian.page_checker(sys.modules[__name__])
-    return _page_checker_estimates(lang).replace('</main>', note_links(sys.modules[__name__], lang) + '</main>')
+    return _page_checker_estimates(lang).replace('</article>', note_links(sys.modules[__name__], lang) + '</article>', 1)
 
 
 import price_italian

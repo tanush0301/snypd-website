@@ -2,8 +2,8 @@
 
 Takes a finished page and swaps only its frame: styles, menu, contents list, footer, and headings typed in CAPITALS become
 normal letters. The text itself is never touched: apply() compares every word before and after and refuses the page when one
-differs. The generators call it from write(), so new pages get the look too. Price pages (SLUGS 'pg:*', 'guide', 'checker')
-keep the old look on purpose: founder 27 Dec 2026, "dont do price".
+differs. The generators call it from write(), so new pages get the look too. The price guide overview
+and the price checker follow since 28 Dec 2026; the pages per item (SLUGS 'pg:*') keep the old look for now.
 
   python ops/seo/comet_frame.py --check     dry run over all pages
   python ops/seo/comet_frame.py             restyle the pages that still have the old frame
@@ -27,7 +27,7 @@ NAMES = ['Vinted', 'SNYPD', 'Discord', 'Telegram', 'WhatsApp', 'iPhone', 'iPad',
          'VINTI', 'VTD BOT', 'V-Tools', 'IONOS', 'Supabase', 'Vercel', 'CC BY 4.0', 'Telvin Bot', 'Vinotify', 'InstantAlert', 'Crazed', 'Souk', 'TVA', 'BTW', 'IVA', 'MwSt.', 'January', 'February', 'March', 'April', 'June', 'July', 'August',
          'September', 'October', 'November', 'December', 'Nike', 'Adidas']
 # German nouns need capitals, so these are written by hand
-DE = {'SUPPORT': 'Support', 'AUF DIESER SEITE': 'Auf dieser Seite', 'SCHREIB UNS HIER': 'Schreib uns hier', 'E-MAIL SENDEN': 'E-Mail senden', 'DISCORD BEITRETEN': 'Discord beitreten',
+DE = {'JSON': 'JSON', 'MEDIAN DER ANGEBOTSPREISE': 'Median der Angebotspreise', 'MODELL': 'Modell', 'NOCH NICHT BERÜCKSICHTIGT': 'Noch nicht berücksichtigt', 'SUPPORT': 'Support', 'AUF DIESER SEITE': 'Auf dieser Seite', 'SCHREIB UNS HIER': 'Schreib uns hier', 'E-MAIL SENDEN': 'E-Mail senden', 'DISCORD BEITRETEN': 'Discord beitreten',
       'DEINE E-MAIL (DIE DEINES SNYPD-KONTOS)': 'Deine E-Mail (die deines SNYPD-Kontos)', 'WORUM GEHT ES?': 'Worum geht es?', 'DEINE NACHRICHT': 'Deine Nachricht', 'NACHRICHT SENDEN': 'Nachricht senden',
       'KOSTENLOS STARTEN': 'Kostenlos starten', 'TARIFE ANSEHEN': 'Tarife ansehen', 'WAS DU BEKOMMST': 'Was du bekommst', 'WIE ES DICH ERREICHT': 'Wie es dich erreicht', 'KOSTEN': 'Kosten', 'QUELLE': 'Quelle',
       'AUF IPHONE ODER IPAD': 'Auf iPhone oder iPad', 'AUF ANDROID': 'Auf Android', 'AM COMPUTER': 'Am Computer', 'TOOL': 'Tool', 'WAS ES MACHT': 'Was es macht', 'PREISDATEN': 'Preisdaten', 'BRAUCHT DEIN VINTED-KONTO': 'Braucht dein Vinted-Konto',
@@ -169,6 +169,7 @@ def apply(s, key=None):
     main = re.sub(r'(?s)(<script\b.*?</script>|<style\b.*?</style>)|>([^<>]+)<', lambda m: m.group(1) or '>%s<' % calm(m.group(2), lang), s[a:z])
     main = main.replace('<span class="ct-badge">US</span>', '<span class="ct-badge">Us</span>')  # "us", not the country
     main = re.sub(r'data-l="([^"]*)"',lambda m: 'data-l="%s"' % calm(m.group(1), lang), main)
+    main = main.replace('<div class="ct-scroll">', '<div class="ct-scroll" tabindex="0">')  # keyboard users can scroll it
     main = fold_questions(main, before)
     # the last "start with one search" box gets a field for that search: same words on the buttons
     boxes = [] if not key else list(re.finditer(r'<div class="ct-actions"><a class="ct-btn" href="/signup">([^<]*)</a><a class="ct-btn ct-ghost" href="/plans">([^<]*)</a></div></div>', main))
@@ -225,7 +226,7 @@ def keys():
 
 
 def is_price(key):
-    return bool(key) and (key.startswith('pg:') or key in ('guide', 'checker'))
+    return bool(key) and key.startswith('pg:')
 
 
 def dress(rel, text, slugs):

@@ -27,9 +27,9 @@ def install(p):
     for slug in LIVE:
         p.SLUGS['pg:' + slug]['it'] = p.HUB['it'] + '/' + slug
     p.PC_TXT['it'] = dict(
-        label='CERCA UN ARTICOLO', ph='es. Samba, Nuptse, Longchamp', typical='Prezzo richiesto tipico',
-        middle='Metà centrale degli annunci:', listings='Annunci:', page='GUIDA PER CONDIZIONE',
-        page_en='GUIDA COMPLETA IN INGLESE', alert='AVVISAMI SOTTO {p}',
+        label='Cerca un articolo', ph='es. Samba, Nuptse, Longchamp', typical='Prezzo richiesto tipico',
+        middle='Metà centrale degli annunci:', listings='Annunci:', page='Guida per condizione',
+        page_en='Guida completa in inglese', alert='Avvisami sotto {p}',
         note='Prezzi richiesti, non prezzi di vendita. Campione vinted.be: i prezzi su vinted.it possono differire.',
         none='Nessun risultato per “{q}”. Prova una marca o un modello, per esempio Nike, Ralph Lauren o Carhartt.',
         many='{n} articoli trovati. Scegline uno:',
