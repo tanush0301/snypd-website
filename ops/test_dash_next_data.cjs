@@ -26,6 +26,12 @@ const row = x => Object.assign({ listing_id: 77, title: 'Knit', brand_title: 'Ra
 const find = (w, x) => w.D.findOf(row(x), new Map(), null);
 
 (async () => {
+  /* ---------- no connection for a moment ---------- */
+  for (const [name, error, want] of [['a lost connection is asked again, not sent down the slow road', { message: 'TypeError: Load failed', code: '' }, [2, 0]], ['a refusal by the server takes the slow road', { message: 'canceling statement due to statement timeout', code: '57014' }, [1, 1]]]) {
+    let asked = 0; const v = world({ db: q => q.t === 'dashboard_feed' ? (asked++ ? { data: { rows: [], hunts: [], count: 0, first_seen: [] }, error: null } : { data: null, error }) : none }); v.D.searches = []; await v.D.feed();
+    is(name, [asked, v.log.filter(q => q.t === 'current_ads').length], want);
+  }
+
   /* ---------- I bought it ---------- */
   const shop = x => q => q.t === 'user_claims' && q.op === 'insert' ? (x && x.insert) || { data: { id: 'c1' }, error: null } : q.t === 'user_claims' && q.op === 'select' ? (x && x.had) || none : q.t === 'xp_events' && q.op === 'select' ? (did(q, 'gte') ? (x && x.today) || none : (x && x.ever) || none) : q.t === 'xp_events' ? (x && x.xp) || none : none;
   let w = world({ db: shop() }), r = await w.D.bought.add(find(w)); await tick();

@@ -62,7 +62,7 @@
     /* called with every first answer; true = this person does not belong here and is on the way back */
     check: function (dash) { if (dash && dash.side === 'new') { put('localStorage', SIDE, 'new'); return false; } put('localStorage', SIDE, null); return to('/dashboard'); },
     /* "Back to the old dashboard": the choice is kept by the server; when that fails it holds for this tab */
-    leave: function (sb) { var go = function () { put('localStorage', SIDE, null); return to('/dashboard', 'old'); }; return Promise.resolve(sb.rpc('dash_choose', { p_side: 'old' })).then(go, go); }
+    leave: function (sb) { put('localStorage', 'snypd_dash_try', String(Date.now())); var go = function () { put('localStorage', SIDE, null); return to('/dashboard', 'old'); }; return Promise.resolve(sb.rpc('dash_choose', { p_side: 'old' })).then(go, go); }
   };
   if (old) { to('/dashboard', 'old'); return; }
   window.addEventListener('error', function (e) {

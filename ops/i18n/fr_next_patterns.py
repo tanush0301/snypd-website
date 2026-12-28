@@ -74,6 +74,8 @@ PATTERNS = [
     (r'^([\d,]+\+?) new listings came in since then, while your search was paused\.', '$1 nouvelles annonces sont arrivées depuis, pendant que ta recherche était en pause.'),
     (r'^Your search found ([\d,]+) in those days\.', 'Ta recherche a trouvé $1 annonces pendant ces jours.'),
     (r' We now check only while this page is open\. From (.+?) a month we check day and night\.$', ' On vérifie maintenant seulement quand cette page est ouverte. Dès $1 par mois, on vérifie jour et nuit.'),
+    (r'^You picked Hunt Pass\.$', 'Tu as choisi le Pass 30 jours.'),
+    (r'^You picked ' + _PLAN + r'\.$', 'Tu as choisi $1.'),
     (r'^(\d+) free days left$', 'Encore $1 jours gratuits'),
     (r'^Your search found ([\d,]+) so far\.', 'Ta recherche a trouvé $1 annonces jusqu’ici.'),
     (r'^We added 2 days because nothing came in at first\.', 'On a ajouté 2 jours parce que rien n’était arrivé au début.'),

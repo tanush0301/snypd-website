@@ -130,8 +130,11 @@
       .eq('user_id', D.uid).eq('item_box->snypd_filter_contract->>version', '1').gte('uploaded_at_ts', new Date(Date.now() - WINDOW).toISOString()).order('uploaded_at_ts', { ascending: false, nullsFirst: false }).limit(limit);
     if (r.error) throw r.error; const rows = r.data || []; return { rows, count: rows.length, first: [], last: 0, newest: rows.reduce((a, x) => Math.max(a, when(x.fetched_at) || 0), 0) };
   }
+  const lost = e => !(e && e.code) && /Load failed|Failed to fetch|NetworkError/i.test(String((e && e.message) || e));
   async function pull() {
-    let d = null; if (Date.now() >= rpcOff) { try { d = await viaRpc(); } catch (e) { rpcOff = Date.now() + 600000; console.error('SNYPD: dashboard_feed RPC failed, using the REST path for 10 min', e); } }
+    let d = null;
+    /* no connection for a moment (a phone that wakes up): ask once more instead of taking the slow road for 10 minutes */
+    for (let i = 0; i < 2 && !d && Date.now() >= rpcOff; i++) { try { d = await viaRpc(); } catch (e) { if (lost(e)) { if (!i) await sleep(1500); } else { rpcOff = Date.now() + 600000; console.error('SNYPD: dashboard_feed RPC failed, using the REST path for 10 min', e); } } }
     try { if (!d) d = await viaRest(); } catch (e) { console.error('SNYPD next: finds could not be read', e); D.down = 'us'; tell('state'); return null; }
     const by = new Map(D.searches.filter(s => s.on && s.sig).map(s => [s.sig, s.id])), first = new Map(d.first.map(x => [String(x.listing_id), amount(x.first_seen_price)])), cut = Date.now() - WINDOW;
     const finds = d.rows.map(r => D.findOf(r, by, first)).filter(f => f.s && f.at >= cut && !D.claimed.has(f.id) && !(f.seller && D.hidden.has(f.seller))).sort((a, b) => b.at - a.at || Number(b.id) - Number(a.id));
