@@ -25,10 +25,19 @@
   const LOW = $('notice-low'); let older = [];
 
   /* messages someone closed stay closed for a while, on this device */
-  const HUSH = 'snypd_next_hush', HOLD = { push: 3, free: 2, trial: 1, flood: 7, bpay: 7, end: 3, want: 2, miss: 365 };
-  /* on how many days this device used the new page: the question "What is missing here?" comes from the second day on */
+  const HUSH = 'snypd_next_hush', HOLD = { push: 3, free: 2, trial: 1, flood: 7, bpay: 7, end: 3, want: 2, tell: 365 };
+  /* on how many days this device used the new page: the questions about it come from the second day on, or on the way back from another page */
   const TRIED = (() => { let x = {}; try { x = JSON.parse(D.keep('snypd_next_days') || '{}') || {}; } catch (e) { /* start again */ } const d = new Date().toISOString().slice(0, 10); if (x.d !== d) { x = { d, n: (Number(x.n) || 0) + 1 }; D.keep('snypd_next_days', JSON.stringify(x)); } return x.n; })();
-  const canMiss = () => !!(D.boot && D.boot.dash && D.boot.dash.choose && Array.isArray(D.boot.feedback_done) && !D.boot.feedback_done.includes('ND')), askMiss = () => TRIED >= 2 && canMiss();
+  /* four short questions about this page, kept by the server (feedback_responses N1 to N4); NB = why someone goes back. The first one stands on Finds, the others follow a tap */
+  const PARTS = [['finds', 'Finds'], ['searches', 'Searches'], ['prices', 'Prices'], ['bought', 'Bought']], ROUND = ['N1', 'N2', 'N3', 'N4'], ASK = {
+    N1: ['How do you like the new dashboard?', [['love', 'I love it'], ['good', 'It is good'], ['okay', 'It is okay'], ['no', 'Not for me']]],
+    N2: ['Which part helps you most?', PARTS.concat([['none', 'None of them yet']])],
+    N3: ['What should we change first?', PARTS.concat([['alerts', 'Alerts'], ['speed', 'How fast it is'], ['nothing', 'Nothing, it is fine']]), 'What exactly? (optional)'],
+    N4: ['What should we add?', [['app', 'An app for my phone'], ['price_drop', 'An alert when a price drops'], ['telegram', 'Alerts on Telegram'], ['other', 'Something else'], ['nothing', 'Nothing is missing']], 'Your own idea (optional)'],
+    NB: ['Why are you going back?', [['missing', 'Something is missing'], ['broken', 'Something did not work'], ['used', 'I am used to the old one'], ['slow', 'It feels slower']], 'Tell us more (optional)']
+  };
+  let roamed = false, half = null; const mayTell = () => !!(D.boot && D.boot.dash && D.boot.dash.choose && Array.isArray(D.boot.feedback_done)), unasked = () => mayTell() ? ROUND.filter(q => !D.boot.feedback_done.includes(q)) : [], askRound = () => unasked()[0] === 'N1' && (TRIED >= 2 || roamed), canMiss = () => mayTell() && !D.boot.feedback_done.includes('ND');
+  const picks = q => '<div class="tellq" role="group" aria-label="' + ASK[q][0] + '">' + ASK[q][1].map(a => '<button type="button" data-ans="' + q + ':' + a[0] + '" aria-pressed="false">' + a[1] + '</button>').join('') + '</div>';
   const dismissed = (() => { try { return JSON.parse(D.keep(HUSH) || '{}') || {}; } catch (e) { return {}; } })(), hushed = k => Date.now() - (Number(dismissed[k]) || 0) < (HOLD[k] || 3) * 864e5, hush = k => { dismissed[k] = Date.now(); D.keep(HUSH, JSON.stringify(dismissed)); };
 
   /* ---------- finds: a grid that can take a flood ---------- */
@@ -144,21 +153,22 @@
     if (E) L.push({ k: 'end', top: 1, i: 'me', b: 'Your ' + D.PLAN[E.plan].n + ' ends on ' + dateText(E.at), t: 'After that we check 1 search, only while this page is open.', a: 'Keep my plan', x: 'data-me="keepplan"' });
     if (last && (W || TR)) L.push(Object.assign(W || TR, { k: 'last', top: 1 }));
     /* once, before the alerts: people without alerts would never be asked otherwise. Answered or closed = gone for good */
-    if (askMiss()) L.push({ k: 'miss', i: 'me', b: 'What is missing here?', t: 'You know the new dashboard a little now. Tell us in a few words.', a: 'Answer', x: 'data-me="miss"' });
+    const Q1 = askRound() ? { k: 'tell', i: 'me', b: ASK.N1[0], o: picks('N1') } : null; if (Q1 && TRIED >= 2) L.push(Q1);
     if (away && searches.length && always() && ['off', 'error', 'ios-install', 'in-app', 'denied'].includes(P)) L.push({ k: 'push', top: 1, i: 'bell', b: P === 'denied' ? 'Alerts are blocked on this ' + phone : 'Alerts are off on this ' + phone, t: 'Turn them on and finds reach you with SNYPD closed.', a: P === 'denied' ? 'How to allow' : 'Turn on alerts', x: P === 'denied' ? 'data-me="allow"' : 'data-alerts' });
     if (W && !last) L.push(W);
     if (state === 'free') L.push({ k: 'free', top: 1, i: 'search', b: 'Your free days are over', t: (T && T.paused > 0 ? num0(T.paused) + (T.capped ? '+' : '') + ' new listings came in since then, while your search was paused. ' : T && T.found > 1 ? 'Your search found ' + num0(T.found) + ' in those days. ' : '') + 'We now check only while this page is open. From \u20ac5.99 a month we check day and night.', a: 'See plans', href: PLANS });
     const c = always() && advise(); if (c) L.push(c);
     if (TR && !last) L.push(TR);
     if (hot && PRICES) L.push({ k: 'flood', i: 'sort', b: '<bdi' + SK + '>' + esc(hot.name) + '</bdi> brings a lot of finds', t: 'You can see and get alerts for the cheapest quarter only.', a: 'Only the cheap ones', x: 'data-calmflood="' + esc(hot.id) + '"' });
-    const n = loaded && L.find(x => x.fixed || !hushed(x.k)), html = !n ? '' : '<div class="note" role="status">' + icon(n.i) + '<div><b>' + n.b + '</b><p>' + n.t + '</p></div>' + (n.fixed ? '' : '<button class="sq" type="button" data-hush="' + n.k + '" aria-label="Not now">' + icon('x') + '</button>' + (n.href ? '<a class="btn" href="' + n.href + '"' + (n.want ? ' data-want' : '') + '>' + n.a + '</a>' : '<button class="btn" type="button" ' + n.x + '>' + n.a + '</button>')) + '</div>', put = (e, x) => { if (e.dataset.h !== x) { e.dataset.h = x; e.innerHTML = x; } }; const also = n && n.k === 'push' && W && !hushed('want') ? '<p class="note-also"><span>You picked ' + wantN + '.</span> <a href="' + toWant + '" data-want>Start ' + wantN + '</a></p>' : ''; put($('notice-top'), n && n.top ? html + also : ''); put(LOW, n && !n.top ? html : ''); NOW.shown = n || null;
+    if (Q1 && TRIED < 2) L.push(Q1); /* on the first day alerts and plans come before it */
+    const n = loaded && L.find(x => x.fixed || !hushed(x.k)), html = !n ? '' : '<div class="note" role="status">' + icon(n.i) + '<div><b>' + n.b + '</b>' + (n.t ? '<p>' + n.t + '</p>' : '') + '</div>' + (n.fixed ? '' : '<button class="sq" type="button" data-hush="' + n.k + '" aria-label="Not now">' + icon('x') + '</button>' + (n.o ? n.o : n.href ? '<a class="btn" href="' + n.href + '"' + (n.want ? ' data-want' : '') + '>' + n.a + '</a>' : '<button class="btn" type="button" ' + n.x + '>' + n.a + '</button>')) + '</div>', put = (e, x) => { if (e.dataset.h !== x) { e.dataset.h = x; e.innerHTML = x; } }; const also = n && n.k === 'push' && W && !hushed('want') ? '<p class="note-also"><span>You picked ' + wantN + '.</span> <a href="' + toWant + '" data-want>Start ' + wantN + '</a></p>' : ''; put($('notice-top'), n && n.top ? html + also : ''); put(LOW, n && !n.top ? html : ''); NOW.shown = n || null;
   }
   /* what the free days brought and advice per search: asked once per visit, after the finds are on screen */
   /* FAST50 (ends 5 Jan 2027 22:59 UTC, fixed): the plans page reads it from here. A code from an email stays. */
   function offer() { if (PAID || Date.now() >= 1799189940000) return; let c = null; try { c = JSON.parse(D.keep('snypd_promo') || 'null'); } catch (e) { /* unreadable: write it again */ } if (!c || !c.c || Date.now() - (Number(c.t) || 0) > 2 * 864e5) D.keep('snypd_promo', JSON.stringify({ c: 'FAST50', t: Date.now() })); }
   async function later() {
     const p = D.boot.profile || {}; offer(); if (PAID) D.ending().then(e => { ME.ending = e; notice(); paintFeed(); paintSet(); }); else if (p.free_trial_started_at) D.trial().then(t => { NOW.trial = t; notice(); paintFeed(); });
-    if (always() && searches.length) D.coach().then(l => { NOW.coach = l; notice(); paintFeed(); }); if (window.SnypdFeedback) try { window.SnypdFeedback.mount({ sb: D.sb, boot: D.boot, plan: PAID ? plan.key : 'free', profile: p }); } catch (e) { console.error('SNYPD feedback', e); }
+    if (always() && searches.length) D.coach().then(l => { NOW.coach = l; notice(); paintFeed(); }); /* one kind of question at a time: the old pop-up only opens here from a link in an email */ if (window.SnypdFeedback && (!mayTell() || /[?&]fb=/.test(location.search))) try { window.SnypdFeedback.mount({ sb: D.sb, boot: D.boot, plan: PAID ? plan.key : 'free', profile: p }); } catch (e) { console.error('SNYPD feedback', e); }
   }
   async function activating() {
     if (PAID) return live(); const t0 = Date.now(); NOW.act = 1; notice(); paintFeed(); let ok = false;
@@ -744,7 +754,7 @@
     const line = (a, p, c) => '<div><div><b>' + a + '</b>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + c + '</div>', onoff = (n, l, no) => '<button class="sw" role="switch" data-sw="' + n + '" aria-checked="' + set[n] + '" aria-label="' + l + '"' + (no ? ' disabled' : '') + '></button>', tongue = l => '<button type="button" data-lang="' + l + '" aria-pressed="' + (FR() === (l === 'fr')) + '"' + SK + '>' + l.toUpperCase() + '</button>', n = D.hidden.size;
     renew($('m-y'), line('Email', '', '<bdi' + SK + '>' + esc(D.email) + '</bdi>') + line('Language', '', '<div class="seg mini" role="group" aria-label="Language">' + tongue('en') + tongue('fr') + '</div>') + (D.joined ? line('Member since', '', '<span' + SK + '>' + new Date(D.joined).toLocaleDateString(LANG(), { month: 'long', year: 'numeric' }) + '</span>') : '') + (plan.founding ? line('Founding member', '', '<span>' + (plan.founding === true ? 'Yes' : 'Number ' + plan.founding + ' of 100') + '</span>') : '')
       + line('News by email', 'Product updates, Vinted tips and occasional offers', onoff('mail', 'News by email')) + line('Hidden sellers', n ? n + ' hidden. Their listings stay out of your finds and alerts.' : 'None. Hide one from the menu on a find.', n ? '<button type="button" class="btn q sm" data-me="hidden">Show</button>' : '') + line('Count my searches in statistics', 'Anonymous totals of 5 people or more. Never your words.', onoff('stats', 'Count my searches in statistics', !known2)) + (D.boot && D.boot.stock_tab_hidden && D.boot.stock_mode && D.boot.stock_mode !== 'off' ? line('Full stock list', 'You switched it off.', '<button type="button" class="btn q sm" data-me="stock">Show it</button>') : ''));
-    renew($('m-l'), '<a href="' + (FR() ? '/fr/support' : '/support') + '">Support</a><a href="/privacy">Privacy</a><button class="txt" type="button" data-me="bye">Sign out</button>' + (D.boot && D.boot.dash && D.boot.dash.choose && window.SNYPD_DASH ? (canMiss() ? '<button class="txt" type="button" data-me="miss">Tell us what is missing</button>' : '') + '<button class="txt" type="button" data-me="old">Back to the old dashboard</button>' : ''));
+    renew($('m-l'), '<a href="' + (FR() ? '/fr/support' : '/support') + '">Support</a><a href="/privacy">Privacy</a><button class="txt" type="button" data-me="bye">Sign out</button>' + (D.boot && D.boot.dash && D.boot.dash.choose && window.SNYPD_DASH ? (unasked().length ? '<button class="txt" type="button" data-me="tell">Tell us what you think</button>' : canMiss() ? '<button class="txt" type="button" data-me="miss">Tell us what is missing</button>' : '') + '<button class="txt" type="button" data-me="old">Back to the old dashboard</button>' : ''));
     if (!ME.wires) ME.wires = window.wiring($('wc'), { data: meWires }); ME.wires.wake();
   }
   /* a find comes in while you look: a light runs to every place that gets it */
@@ -770,20 +780,42 @@
     if (a === 'off') { b.disabled = true; try { await D.discord.leave(); } catch (x) { b.disabled = false; return toast('Discord is still connected. Try again.'); } return toast('Discord disconnected'); }
     if (a === 'keepplan') { b.disabled = true; try { await D.keepPlan(); } catch (x) { b.disabled = false; return toast('That did not work. Write to help@snypd.store and we do it for you.'); } ME.ending = null; paintSet(); notice(); return toast('Your plan stays on. Nothing else changed.'); }
     if (a === 'stock') { b.disabled = true; try { await shelved(); await window.SnypdStock.createApi(D.sb).saveSettings({ tab_hidden: false }); } catch (x) { console.error('SNYPD next: could not show the stock list', x); b.disabled = false; return toast(REFUSED); } D.boot.stock_tab_hidden = false; location.hash = '#stock'; return; }
-    if (a === 'old' || a === 'miss') return missing(a === 'old');
+    if (a === 'old' || a === 'miss') return missing(a === 'old'); if (a === 'tell') return round();
     if (a === 'bye') { b.disabled = true; try { await D.signOut(); } catch (x) { b.disabled = false; toast('You are still signed in. Try again.'); } return; }
     if (a === 'pay') return sheet('Payment and cancelling', '<p>You pay through Whop. There you change your card or cancel. Before you go:</p><div class="why"><p><b>Too many alerts?</b>One summary every 15 minutes, or only the cheap ones. <a href="#searches">Open my searches</a></p>' + (plan.key === 'solo' ? '' : '<p><b>Need fewer searches?</b>Solo is \u20ac5.99 a month for 1' + (plan.key === 'kickstart' ? '' : ', Kickstart \u20ac14.99 for 2') + '. <a href="' + PLANS + '">Compare plans</a></p>') + '<p><b>Something not working?</b>Write to <a href="mailto:help@snypd.store">help@snypd.store</a> and we look at it.</p></div><a class="btn q" href="' + (/^https:\/\/([a-z0-9-]+\.)?whop\.com\//.test(plan.manage) ? esc(plan.manage) : 'https://whop.com/') + '" target="_blank" rel="noopener">Continue to Whop</a>');
   });
-  /* one question, kept by the server (feedback_responses): ND = what is missing, NB = why someone goes back. Nobody has to answer to go back */
+  /* an answer is kept by the server; six seconds without one counts as a failure. a = the tapped answer, t = own words */
+  async function tell(q, a, t, skip) {
+    const r = await Promise.race([D.sb.rpc('feedback_submit', { p_question: q, p_answer: a || null, p_detail: t || null, p_skipped: !!skip, p_source: 'dashboard' }), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 6 s')), 6000))]);
+    if (r.error) throw r.error; if (Array.isArray(D.boot.feedback_done) && !D.boot.feedback_done.includes(q)) D.boot.feedback_done.push(q);
+  }
+  const lost = x => console.error('SNYPD next: could not save the answer', x);
+  function round() {
+    const q = unasked()[0]; half = null; if (!q) return sheet('Thank you', '<p>We read every answer. Something comes up later? Tell us from your profile.</p><button class="btn" type="button" data-close>Done</button>');
+    sheet(ASK[q][0], '<p class="fine"' + SK + '>' + (ROUND.indexOf(q) + 1) + ' / ' + ROUND.length + '</p>' + picks(q));
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-ans],[data-next]'); if (!b || b.disabled) return; const box = b.closest('.tellq') || $('sh-b').querySelector('.tellq'), kids = [...box.children], more = $('ask-more');
+    if (b.dataset.ans) {
+      kids.forEach(k => k.setAttribute('aria-pressed', k === b)); const [q, a] = b.dataset.ans.split(':'); if (q === 'NB') return; half = { q, a };
+      if (ASK[q][2] && a !== 'nothing') { if (!more) { box.insertAdjacentHTML('afterend', '<div class="more" id="ask-more"><label>' + ASK[q][2] + '<textarea rows="2" maxlength="500"></textarea></label><button class="btn" type="button" data-next>' + (unasked().length > 1 ? 'Next' : 'Send') + '</button></div>'); $('ask-more').scrollIntoView({ block: 'nearest', behavior: CALM ? 'auto' : 'smooth' }); } return; }
+    }
+    if (!half) return; const h = half, t = more && h.a !== 'nothing' ? more.querySelector('textarea').value.trim() : '', off = v => { kids.forEach(k => { k.disabled = v; }); const n = more && more.querySelector('.btn'); if (n) n.disabled = v; };
+    half = null; off(true);
+    try { await tell(h.q, h.a, t); } catch (x) { lost(x); off(false); half = more ? h : null; if (!more) kids.forEach(k => k.setAttribute('aria-pressed', false)); return toast('It was not sent. Try again.'); }
+    notice(); paintFeed(); paintSet(); if (h.q === 'N1' || DLG.open && !DLG.classList.contains('bye')) round();
+  });
+  /* someone picks an answer and closes: the tap counts, with the words that are there */
+  DLG.addEventListener('close', () => { if (!half) return; const h = half, m = $('ask-more'), t = m ? m.querySelector('textarea').value.trim() : ''; half = null; tell(h.q, h.a, t).then(paintSet).catch(lost); });
+  /* ND = what is missing, from Profile once the four are answered; NB = why someone goes back. Nobody has to answer to go back */
   function missing(go) {
-    sheet(go ? 'Before you go back' : 'What is missing here?', '<form id="missf" novalidate><label>' + (go ? 'What did you miss?' : 'What do you miss, or what works badly?') + '<textarea name="t" rows="3" maxlength="500"></textarea></label><button class="btn">' + (go ? 'Send and go back' : 'Send') + '</button></form>' + (go ? '<button class="txt" type="button" data-gone style="width:100%;margin-top:4px">Just go back</button>' : ''));
+    sheet(go ? 'Before you go back' : 'What is missing here?', '<form id="missf" novalidate>' + (go ? '<p>' + ASK.NB[0] + '</p>' + picks('NB') : '') + '<label>' + (go ? ASK.NB[2] : 'What do you miss, or what works badly?') + '<textarea name="t" rows="3" maxlength="500"></textarea></label><button class="btn">' + (go ? 'Send and go back' : 'Send') + '</button></form>' + (go ? '<button class="txt" type="button" data-gone style="width:100%;margin-top:4px">Just go back</button>' : ''));
     const f = $('missf'), b = f.querySelector('.btn'), leave = () => window.SNYPD_DASH.leave(D.sb);
     if (go) $('sh-b').querySelector('[data-gone]').addEventListener('click', e => { e.currentTarget.disabled = true; leave(); });
     f.addEventListener('submit', async e => {
-      e.preventDefault(); const t = f.t.value.trim(); if (!t) return go ? leave() : f.t.focus(); b.disabled = true;
-      try { const r = await Promise.race([D.sb.rpc('feedback_submit', { p_question: go ? 'NB' : 'ND', p_answer: null, p_detail: t, p_skipped: false, p_source: 'dashboard' }), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 6 s')), 6000))]); if (r.error) throw r.error; }
-      catch (x) { console.error('SNYPD next: the answer was not saved', x); b.disabled = false; return toast(go ? 'It was not sent. Try again, or just go back.' : 'It was not sent. Try again.'); }
-      if (go) return leave(); D.boot.feedback_done.push('ND'); shut(); notice(); paintSet(); toast('Thank you. It is saved.');
+      e.preventDefault(); const t = f.t.value.trim(), c = f.querySelector('.tellq [aria-pressed=true]'), a = c ? c.dataset.ans.split(':')[1] : ''; if (!t && !a) return go ? leave() : f.t.focus(); b.disabled = true;
+      try { await tell(go ? 'NB' : 'ND', a, t); } catch (x) { lost(x); b.disabled = false; return toast(go ? 'It was not sent. Try again, or just go back.' : 'It was not sent. Try again.'); }
+      if (go) return leave(); shut(); notice(); paintSet(); toast('Thank you. It is saved.');
     });
   }
   function meHidden() { sheet('Hidden sellers', '<p>Their listings stay out of your finds and alerts.</p><div class="hs">' + [...D.hidden].map(([id, l]) => '<div><b' + SK + '>' + esc(l || 'Seller ' + id) + '</b><button type="button" class="btn q sm" data-show="' + esc(id) + '">Show again</button></div>').join('') + '</div>'); }
@@ -810,7 +842,7 @@
     if (d.price) return pick(f(d.price)); if (d.got) { const x = f(d.got); return x && got(x); } if (d.more) return more(f(d.more));
     if (d.f != null) { filter = d.f === '0' ? 0 : d.f; special = null; paintWatch(); paintFeed(); const n = chipOf(d.f); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center' }); } return; }
     if ('add' in d) { location.hash = '#searches'; setTimeout(toAdd, 60); return; } if ('all' in d) { cheap = false; D.keep('snypd_pr_cheap', '0'); return paintFeed(); }
-    if (d.hush) { if (d.hush === 'coach' && NOW.shown && NOW.shown.c) heed(NOW.shown.c); else hush(d.hush); notice(); return paintFeed(); } if ('want' in d) { D.keep(WANT, null); return; } if (d.editid) { const s = S(d.editid); return s && edit(s); }
+    if (d.hush) { if (d.hush === 'coach' && NOW.shown && NOW.shown.c) heed(NOW.shown.c); else hush(d.hush); if (d.hush === 'tell') tell('N1', null, null, true).then(paintSet).catch(lost); notice(); return paintFeed(); } if ('want' in d) { D.keep(WANT, null); return; } if (d.editid) { const s = S(d.editid); return s && edit(s); }
     if (d.coach) { const s = S(d.coach), c = NOW.shown && NOW.shown.c; if (!s || !c) return; const was = s.link; b.disabled = true; D.change(s.id, { link: relink(s.link, { min: s.min && s.min < c.suggest.max ? s.min : 0, max: c.suggest.max }) }).then(() => { heed(c); notice(); paintFeed(); toast('Your search now stops at ' + sum(c.suggest.max, c.currency), () => D.change(s.id, { link: was }).catch(() => toast(REFUSED))); }, () => { b.disabled = false; toast(REFUSED); }); return; } if ('alerts' in d) return turnOn(); if ('share' in d) { navigator.share({ title: 'SNYPD', url: location.origin + '/dashboard' }).catch(() => {}); return; }
     if (d.only) { filter = d.only; refresh(); return shut(); }
     if (d.hide) { const x = f(d.hide); if (!x || !x.seller) return; shut(); hid.add(x.seller); refresh(); const back = () => { hid.delete(x.seller); refresh(); }; D.hide(x.seller, x.login).then(() => toast('Seller hidden', () => D.unhide(x.seller).then(back, () => toast(REFUSED))), () => { back(); toast('The seller was not hidden. Try again.'); }); return; }
@@ -825,7 +857,7 @@
   function go() {
     let v = location.hash.slice(1); const was = view; if (v === 'numbers') { tabB = 'nums'; v = 'bought'; played = false; } else if (v === 'bought' && tabB === 'nums') tabB = 'with';
     view = ['finds', 'searches', 'prices', 'bought', 'stock', 'profile'].includes(v) ? v : 'finds'; all('.view').forEach(e => { e.hidden = e.id !== 'v-' + view; }); all('#tabs a,.me').forEach(a => { if (a.hash === '#' + (view === 'stock' ? 'bought' : view)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (view === 'finds') { $('tab-new').hidden = true; $('tab-new').textContent = ''; } if (was !== view) scrollTo(0, 0); if (view !== 'finds') $('pill').hidden = true; else if (stage) paintStage(); peekOff(); if (view === 'searches') paintSearches(); if (view === 'bought') openB(); if (view === 'stock') openStock(); if (view === 'prices') priceOpen(); if (view === 'searches') loadBook(); if (view === 'profile') openMe(); shut();
+    if (view === 'finds') { $('tab-new').hidden = true; $('tab-new').textContent = ''; } if (was !== view) scrollTo(0, 0); if (view !== 'finds') $('pill').hidden = true; else if (stage) paintStage(); peekOff(); if (view === 'searches') paintSearches(); if (view === 'bought') openB(); if (view === 'stock') openStock(); if (view === 'prices') priceOpen(); if (view === 'searches') loadBook(); if (view === 'profile') openMe(); if (booted && !roamed && view === 'finds' && was !== view) { roamed = true; notice(); paintFeed(); } shut();
   }
   /* the bar floats: it shows once something passes under it (phone), and its edge bends what is behind it (Chrome type browsers, computer) */
   const top = $('top'), onScroll = () => top.classList.toggle('on', scrollY > 8); addEventListener('scroll', onScroll, { passive: true }); onScroll();
