@@ -3,6 +3,8 @@
 
 <html lang="en" data-i18n-app>
 <head>
+<script src="/assets/dash-switch.js"></script>
+<script src="/assets/screen-report.js"></script>
 <script src="/assets/i18n.js"></script>
 <script src="/assets/search-contract.js"></script>
 <script src="/assets/hunt-words.js"></script>
@@ -3279,6 +3281,8 @@ const HEARTBEAT_URL = (() => {
   } catch (e) {
     console.error('SNYPD: dashboard_boot RPC failed, using the separate reads', e);
   }
+  // New dashboard (assets/dash-switch.js): people the server gives the new page go there, with everything in the address.
+  try { if (boot && window.SNYPD_DASH && await window.SNYPD_DASH.answer(boot.data.dash, sb)) await new Promise(function () {}); } catch (e) { console.error('SNYPD: dashboard switch', e); }
   function fromBoot(reader) {
     if (!boot || bootUsed.has(reader) || Date.now() - boot.at > 60000) return null;
     bootUsed.add(reader);
@@ -7077,6 +7081,13 @@ const HEARTBEAT_URL = (() => {
       ? Math.round(Number(amount) * 100)
       : null;
 
+    // Usual price at the moment of buying (27 Dec 2026, website outreach/83): the find carries what its search usually
+    // costs (item_box.snypd_price.m, cents). Kept as the difference: above 0 = bought under the usual price, below 0 =
+    // over it, null = not known. Finds do not stay in the database, so this cannot be added later.
+    const usual = row.item_box && row.item_box.snypd_price;
+    const underCents = (boughtCents > 0 && usual && Number.isInteger(usual.m) && usual.m > 0 && Number.isInteger(usual.n) && usual.n >= 30)
+      ? usual.m - boughtCents : null;
+
     try {
       const { data: inserted, error } = await sb.from('user_claims').insert({
         user_id: uid,
@@ -7087,6 +7098,7 @@ const HEARTBEAT_URL = (() => {
         image_url: getImageUrl(row) || null,
         vinted_url: vintedListingUrl(row),
         bought_price_cents: boughtCents,
+        under_market_cents: underCents,
         status: 'holding'
       }).select('id').single();
 
@@ -8886,6 +8898,7 @@ const HEARTBEAT_URL = (() => {
       }
 
       renderRows(rows, rows.length ? null : feed.lastMatchTs);
+      if (window.SNYPD_SCREEN) window.SNYPD_SCREEN.drawn(); // assets/screen-report.js: how long until the finds were on the screen
       paintFeedMore();
       // lastSuccessfulSync is this branch's - the offline banner's "Last
       // sync HH:MM - N min ago" line reads it, so it must keep being set.

@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(dashboard|account|admin|affiliate|filters|reset-password)",
+      "source": "/(dashboard|dashboard-next|account|admin|affiliate|filters|reset-password)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {

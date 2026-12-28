@@ -34,6 +34,7 @@ HUB = {'en': '/vinted-price-guide', 'fr': '/fr/guide-prix-vinted', 'nl': '/nl/vi
 # Dutch is built but held (gc.HOLD) until Tanush says "NL ok": written to ops/seo/preview/, kept out of
 # the sitemap, hreflang, footers and price-index.json. Review text: outreach/19b-nl-review-step5.md.
 NL_HELD = False  # Tanush: "publish now", 18 Oct 2026
+APP_PRICES = 'assets/data/prices.json'  # the Prices page of the dashboard: the same public items, with their price by condition
 INDEX = 'assets/data/price-index.json'  # public by design (Tanush OK 10 Oct): only what the pages show
 FEES_CHECKED = dict(gc.FEES_CHECKED, nl=gc.date_txt('2026-10-02', 'nl'), de=gc.date_txt('2026-10-02', 'de'))
 
@@ -982,6 +983,27 @@ def price_index():
             'license': DATASET_LICENSE, 'attribution': SITE + HUB['en'], 'items': items, 'unavailable': unavailable}
 
 
+def app_prices():
+    """assets/data/prices.json: the same items as price_index() plus their price by condition, for the Prices page of the
+    dashboard. Public figures only (they are on the item pages). A condition: [name, listings, p50, p25, p75, sure],
+    sure 1 = a price, 2 = few listings (rough), 0 = too few or contradicting."""
+    out = []
+    for it in sorted(PUB, key=lambda x: x['name'].lower()):
+        v = V[it['slug']]
+        hd = _held_dates(it)
+        conds = []
+        for c in v.get('by_condition') or []:
+            r = c.get('range_cents') or {}
+            whole = c.get('typical_cents') is not None and r.get('low') is not None and r.get('high') is not None
+            sure = 1 if whole and c.get('verdict') == 'ok' else 2 if whole and c.get('provisional') else 0
+            conds.append([c['condition_label'], c.get('sample_size') or 0, c.get('typical_cents') if sure else None,
+                          r.get('low') if sure else None, r.get('high') if sure else None, sure])
+        out.append({'id': it['slug'], 'name': {'en': iname(it, 'en'), 'fr': iname(it, 'fr')}, 'q': it['query'], 'to': (hd[0] if hd else GEN).isoformat(), 't': v['typical_cents'],
+                    'lo': v['range_cents']['low'], 'hi': v['range_cents']['high'], 'n': v['sample_size'],
+                    's': v.get('distinct_sellers') or 0, 'c': conds})
+    return {'about': 'Asking prices on vinted.be by condition, in euro cents. Written by ops/seo/gen_price_guide.py.', 'days': WIN_DAYS, 'items': out}
+
+
 def write_json(rel, obj):
     data = (json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
     path = os.path.join(ROOT, rel)
@@ -1078,5 +1100,6 @@ if __name__ == '__main__':
     for lang in SLUGS['sold']:
         write(out_path('sold', lang), page_sold(lang))
     write_json(INDEX, price_index())
+    write_json(APP_PRICES, app_prices())
     if NL_HELD:
         nl_review_file()

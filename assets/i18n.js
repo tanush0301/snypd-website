@@ -2211,6 +2211,12 @@
 ]
 ]
 };
+  /* The new dashboard brings its own texts (assets/next/fr.js, loaded before this file). A text that is here already wins. */
+  var MORE = window.SNYPD_I18N_MORE;
+  if (MORE) Object.keys(MORE).forEach(function (l) {
+    Object.keys(MORE[l].texts).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(DICT[l], k)) DICT[l][k] = MORE[l].texts[k]; });
+    PATTERNS[l] = PATTERNS[l].concat(MORE[l].patterns);
+  });
   var SUPPORTED = ['en'].concat(Object.keys(DICT));
   var html = document.documentElement;
   var isApp = html.hasAttribute('data-i18n-app');
@@ -2252,9 +2258,14 @@
       return whole.replace(/,/g, '\u00a0') + (dec ? ',' + (dec.length === 1 ? dec + '0' : dec) : '') + '\u00a0' + sym;
     });
   }
+  /* "2,528 listings" -> "2 528 annonces": a comma before exactly three digits, in a text that was translated */
+  var THOUSAND = /(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?!\d|,\d)/g;
+  function grouped(s) { return lang === 'fr' ? s.replace(THOUSAND, function (all, a, n) { return a + n.replace(/,/g, '\u00a0'); }) : s; }
   var VALUES = {};
   if (D) for (var vk in D) if (Object.prototype.hasOwnProperty.call(D, vk)) VALUES[D[vk]] = 1;
 
+  /* sentences seen before are not taken through all patterns again: a list of finds repeats the same ones */
+  var MEMO = {}, memos = 0;
   function tr(text) {
     if (!D || text == null) return null;
     var k = String(text).replace(/\s+/g, ' ').trim();
@@ -2263,15 +2274,20 @@
     if (out == null) {
       /* Patterns run in order and each sees the previous one's result, so a line can
          be translated part by part ("Nike \u2022 Promoted \u2022 Seen 5m ago"). */
+      if (Object.prototype.hasOwnProperty.call(MEMO, k)) out = MEMO[k];
+      else {
       var s = k;
       for (var i = 0; i < P.length; i++) s = s.replace(P[i][0], P[i][1]);
       if (s !== k) out = s;
+      if (++memos > 1500) { MEMO = {}; memos = 1; }
+      MEMO[k] = out;
+      }
     }
     if (out == null) {
       var mo = money(k);
       if (mo !== k) out = mo;
     } else {
-      out = money(out);
+      out = grouped(money(out));
     }
     if (out == null) { if (collect && /[A-Za-z]{2}/.test(k)) missing[k] = (missing[k] || 0) + 1; return null; }
     var lead = /^\s*/.exec(text)[0], trail = /\s*$/.exec(text)[0];
