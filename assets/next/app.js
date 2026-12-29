@@ -41,7 +41,7 @@
   const dismissed = (() => { try { return JSON.parse(D.keep(HUSH) || '{}') || {}; } catch (e) { return {}; } })(), hushed = k => Date.now() - (Number(dismissed[k]) || 0) < (HOLD[k] || 3) * 864e5, hush = k => { dismissed[k] = Date.now(); D.keep(HUSH, JSON.stringify(dismissed)); };
 
   /* ---------- finds: a grid that can take a flood ---------- */
-  let look = D.keep('snypd_next_look') === 'list' ? 'list' : 'photos', stage = null, info = { count: 0, more: false, last: 0 }, loaded = false;
+  let look = D.keep('snypd_next_look') === 'list' ? 'list' : 'photos', stage = null, info = { count: 0, more: false, last: 0 }, loaded = false, overdue = false;
   const gap = f => f.usual === null || f.price === null ? null : cent(f.usual - f.price);
   function under(f) {
     if (f.gone) return '<span class="under no">Gone, may have sold</span>'; if (!PRICES) return '<a class="under no" href="' + PLANS + '">See usual price</a>';
@@ -121,7 +121,7 @@
   /* what is true right now, in one line: a problem first, then whether we are checking, then when we last did */
   function clock() {
     const s = Math.max(0, Math.round((Date.now() - lastCheck) / 1000)), on = searches.filter(x => x.on).length, w = $('w-sub'), many = on === 1 ? '1 search' : on + ' searches', wait = D.waiting.filter(m => searches.some(x => x.on && x.site === m)); let t;
-    if (!loaded) t = D.down === 'us' ? 'We cannot reach our server right now. We keep trying.' : ''; else if (!searches.length) t = 'Type it once. We check Vinted for it day and night.'; else if ($('first').dataset.busy && searches[0]) t = $('first').dataset.busy === 'slow' ? 'Still checking. Vinted is a bit slow right now.' : 'This takes a few seconds.';
+    if (!loaded) t = D.down === 'us' ? 'We cannot reach our server right now. We keep trying.' : overdue ? 'This is taking longer than usual.' : ''; else if (!searches.length) t = 'Type it once. We check Vinted for it day and night.'; else if ($('first').dataset.busy && searches[0]) t = $('first').dataset.busy === 'slow' ? 'Still checking. Vinted is a bit slow right now.' : 'This takes a few seconds.';
     else if (D.paused) t = always() ? 'This page is on hold. Your alerts keep coming. Tap Paused at the top to go on.' : 'On hold. Tap Paused at the top to go on.'; else if (!on) t = 'All your searches are paused.'; else if (D.down === 'us') t = 'We cannot reach our server right now. We keep trying.'; else if (D.down === 'vinted') t = 'Vinted is not answering right now. We keep trying, your searches stay on.';
     else if (wait.length) t = wait.join(', ') + (wait.length === 1 ? ' is' : ' are') + ' not letting us in right now. We keep trying.'; else if (!running) t = always() ? many + ', checked day and night' : 'Resting. Tap anywhere to go on.'; else t = many + (!lastCheck ? ' running' : ', checked ' + (s < 2 ? 'just now' : s < 60 ? s + ' s ago' : Math.floor(s / 60) + ' min ago')); if (w.textContent !== t) w.textContent = t;
   }
@@ -915,8 +915,11 @@
     if (q.has('activated')) activating(); if (dc && DCSAY[dc]) { toast(DCSAY[dc]); if (dc === 'ok') D.discord.load(); } if ((open === 'stock' || open === 'stock-settings') && hasStock()) { window.SNYPD.pendingStockSettings = open === 'stock-settings'; location.hash = '#stock'; } ['alert', 'mode', 'activated', 'discord', 'open', 'src', 'flood'].forEach(n => q.delete(n)); const s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); if (!id && !night) return;
     const l = night ? await D.nightFinds() : await D.alertFinds(id); if (!l) return; special = { k: night ? 'night' : 'alert', l: l.map(f => Object.assign({ s: '', price: null, cur: 'EUR', usual: null, p: null, n: 0, was: 0, gone: false, seller: '', login: '', boosted: false, old: true }, f)) }; paintFeed();
   }
+  const again = () => { if ($('w-again')) return; const b = document.createElement('button'); b.id = 'w-again'; b.type = 'button'; b.className = 'btn q sm'; b.textContent = 'Try again'; b.addEventListener('click', () => location.reload()); $('w-sub').after(b); };
+  /* finds that stay away: after 10 seconds the page says so and offers the way out. It also stops the return to the old page, which would meet the same connection */
+  if (window.SNYPD_NET) window.SNYPD_NET.slow(() => !loaded, () => { if ($('w-again')) return; overdue = true; if (window.SNYPD_DASH) window.SNYPD_DASH.up(); clock(); again(); }, () => { overdue = false; const b = $('w-again'); if (b) b.remove(); });
   function broken(e) {
-    console.error('SNYPD next: the dashboard could not open', e); if (window.SNYPD_DASH) window.SNYPD_DASH.up(); $('w-n').hidden = true; $('w-word').textContent = 'We could not open your dashboard'; $('w-sub').textContent = 'Check your connection and try again.'; if ($('w-again')) return; const b = document.createElement('button'); b.id = 'w-again'; b.type = 'button'; b.className = 'btn q sm'; b.textContent = 'Try again'; b.addEventListener('click', () => location.reload()); $('w-sub').after(b);
+    console.error('SNYPD next: the dashboard could not open', e); if (window.SNYPD_DASH) window.SNYPD_DASH.up(); $('w-n').hidden = true; $('w-word').textContent = 'We could not open your dashboard'; $('w-sub').textContent = 'Check your connection and try again.'; again(); addEventListener('online', () => location.reload(), { once: true });
   }
   async function boot() {
     try { if (!await D.open()) return; } catch (e) { return broken(e); }

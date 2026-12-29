@@ -119,7 +119,6 @@ def privacy_body(email, discord):
     <li><strong>Whop</strong>: checkout, payments and subscriptions. Its checkout, which loads only when you open one, also runs Whop's own measurement script. The Whop pixel on the rest of the site runs only with your consent.</li>
     <li><strong>Meta</strong>: the Meta Pixel, only with your consent. It tells Meta which SNYPD pages you visit and that a sign-up happened, so we can see which Facebook or Instagram ads work.</li>
     <li><strong>Google</strong>: sign in with Google, Google Analytics (only with consent) and, in Chrome, delivery of alerts. Other browsers deliver alerts through their maker's push service, such as Apple, Mozilla or Microsoft.</li>
-    <li><strong>jsDelivr</strong>: delivers the sign-in library to your browser.</li>
     <li><strong>Discord</strong>: runs our <a href="{discord}">Discord server</a>, delivers the alerts you send there and opens the Snypd app. Only if you join our server, connect your account or open the app. Discord also handles your data under its own privacy policy.</li>
     <li><strong>Gmail</strong> (Google): if you email us.</li>
   </ul>

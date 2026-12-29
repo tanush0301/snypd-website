@@ -116,8 +116,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await page.setRequestInterception(true);
     page.on('request', r => {
       const u = r.url();
+      if (/\/assets\/vendor\/supabase-js/.test(u)) return r.respond({ status: 200, contentType: 'application/javascript', body: FAKE_SUPABASE });
       if (u.startsWith(base) || u.startsWith('data:')) return r.continue();
-      if (/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js/.test(u)) return r.respond({ status: 200, contentType: 'application/javascript', body: FAKE_SUPABASE });
       if (/cdn\.whop\.com\/elements/.test(u)) return r.respond({ status: 200, contentType: 'application/javascript', body: FAKE_WHOP });
       page.__outside.push(u);
       return r.abort();

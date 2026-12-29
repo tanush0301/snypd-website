@@ -7,7 +7,7 @@ import os
 import socketserver
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-CDN = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
+CDN = '<script src="/assets/vendor/supabase-js-2.45.4.js"></script>'
 PORT = 8902
 
 

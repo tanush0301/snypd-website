@@ -22,7 +22,7 @@
  * HOW TO USE
  * 1. Copy dashboard.html next to this file (or vice versa) and swap its
  *    Supabase CDN <script> tag for this one:
- *      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ *      <script src="/assets/vendor/supabase-js-2.45.4.js"></script>
  *    becomes
  *      <script src="qa_mock.js"></script>
  *    It must load in the exact same spot - BEFORE the inline <script> that

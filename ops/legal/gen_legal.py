@@ -8,7 +8,7 @@ REPO, MODE = sys.argv[1], sys.argv[2]
 LIVE = MODE == 'live'
 UPDATED = '9 October 2026'
 # A page whose text changed later carries its own date (privacy: hunter statistics, 7 Nov 2026).
-UPDATED_BY_SLUG = {'privacy': '25 December 2026', 'cookies': '19 December 2026', 'terms': '20 November 2026'}  # terms: check speed wording (20 Nov, measured median 30 s); PayPal + Discord alerts (14 Nov)
+UPDATED_BY_SLUG = {'privacy': '29 December 2026', 'cookies': '29 December 2026', 'terms': '20 November 2026'}  # terms: check speed wording (20 Nov, measured median 30 s); PayPal + Discord alerts (14 Nov)
 EMAIL = 'heysnypd@gmail.com'   # = the live pages since 1 Nov 2026 (c537565 edited the HTML by hand)
 DISCORD = 'https://discord.gg/gjKD4auXhK'
 
@@ -251,7 +251,7 @@ cookies_body = f"""
 </section>
 <section id="other">
   <h2>Other services your browser contacts</h2>
-  <p>It stores nothing on your device, but your browser fetches a file from it, so it sees your IP address: <strong>jsDelivr</strong> (the library that handles sign-in). SNYPD's fonts are served from snypd.store itself. <strong>Vercel Web Analytics</strong>, which hosts the site, counts page views without cookies or anything stored on your device, so it runs without asking. On pages where you are signed in, your browser also talks to <strong>Supabase</strong>, which runs SNYPD's database.</p>
+  <p>SNYPD's fonts and the library that handles sign-in are served from snypd.store itself. <strong>Vercel Web Analytics</strong>, which hosts the site, counts page views without cookies or anything stored on your device, so it runs without asking. On pages where you are signed in, your browser also talks to <strong>Supabase</strong>, which runs SNYPD's database.</p>
 </section>
 <section id="contact">
   <h2>Questions</h2>

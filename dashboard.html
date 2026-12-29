@@ -1955,13 +1955,15 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
     #reconcile-sheet .wiz-actions { flex-direction: column; gap: 11px; }
     #reconcile-sheet .wiz-actions .btn { width: 100%; }
   </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/time-limits.js"></script>
+<script src="/assets/vendor/supabase-js-2.45.4.js"></script>
 <script>
     if (window.supabase) {
       window.SNYPD = window.SNYPD || {};
       window.SNYPD.supabase = window.supabase.createClient(
         'https://igbuqanjocfmahlzzupc.supabase.co',
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYnVxYW5qb2NmbWFobHp6dXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzMTY4OTgsImV4cCI6MjA3MTg5Mjg5OH0.iAF7dzPqrfbd3YZmnhKOTnMcNVslR5AMo8cBxxwpaJQ'
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYnVxYW5qb2NmbWFobHp6dXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzMTY4OTgsImV4cCI6MjA3MTg5Mjg5OH0.iAF7dzPqrfbd3YZmnhKOTnMcNVslR5AMo8cBxxwpaJQ',
+        window.SNYPD_NET ? { global: { fetch: SNYPD_NET.fetch } } : undefined
       );
     }
   </script>
@@ -2549,11 +2551,22 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
 <a class="pr-bar__free" id="pr-bar-free" href="/plans" style="display:none">Price checks on every find: Solo and up</a>
 </div>
 <div class="pr-empty" id="pr-empty" style="display:none">No find in the cheapest 25% right now.</div>
+<div class="offline-banner" id="slow-start" role="status" style="display:none">
+<p class="offline-banner__text">This is taking longer than usual.</p>
+<div class="offline-banner__row"><button class="btn btn-prim" type="button" onclick="location.reload()">Try again</button></div>
+</div>
 <div class="list" id="list">
 <div class="skeleton"></div>
 <div class="skeleton"></div>
 <div class="skeleton"></div>
 </div>
+<script>
+/* Grey boxes for 10 seconds (assets/time-limits.js): say so and offer the way out. Works without the scripts below. */
+if (window.SNYPD_NET) (function () {
+  var line = document.getElementById('slow-start'), list = document.getElementById('list');
+  window.SNYPD_NET.slow(function () { return !!list.querySelector('.skeleton') && list.style.display !== 'none'; }, function () { line.style.display = 'block'; }, function () { line.style.display = 'none'; });
+})();
+</script>
 <button type="button" class="btn btn-ghost feed-more" id="feed-more" style="display:none"></button>
 <div class="tiny" id="msg" style="margin-top:10px; display:none;"></div>
 </div>
@@ -2896,7 +2909,11 @@ const HEARTBEAT_URL = (() => {
   }
 
   // auth
-  const { data: { session }, error: authErr } = await sb.auth.getSession();
+  // No answer in time is a lost connection (assets/time-limits.js, 29 Dec 2026); the line #slow-start offers the way out.
+  const NET = window.SNYPD_NET || { within: p => p, twice: f => f(), lost: () => false };
+  let signedIn;
+  try { signedIn = await NET.within(sb.auth.getSession(), 15000); } catch (e) { console.error('SNYPD: the sign-in check got no answer', e); return; }
+  const { data: { session }, error: authErr } = signedIn;
   if (authErr) {
     msg('Auth error: ' + authErr.message);
     return;
@@ -3281,7 +3298,7 @@ const HEARTBEAT_URL = (() => {
   let boot = null;
   const bootUsed = new Set();
   try {
-    const b = await sb.rpc('dashboard_boot');
+    const b = await NET.twice(() => sb.rpc('dashboard_boot'), 8000);
     if (b.error) throw b.error;
     if (b.data && Array.isArray(b.data.searches) && Array.isArray(b.data.claims)) boot = { at: Date.now(), data: b.data };
   } catch (e) {
@@ -8861,16 +8878,21 @@ const HEARTBEAT_URL = (() => {
 
       await seedClaimedIds();
 
-      let feed = null;
-      if (Date.now() >= feedRpcOffUntil) {
+      let feed = null, cut = null;
+      // A lost connection (a phone that wakes up, a request without an answer) is asked again once,
+      // not sent down the REST path for 10 minutes: same rule as pull() in assets/next/data.js.
+      for (let i = 0; i < 2 && !feed && Date.now() >= feedRpcOffUntil; i++) {
         try {
-          feed = await fetchFeedViaRpc();
+          feed = await NET.within(fetchFeedViaRpc(), 10000);
         } catch (e) {
+          cut = NET.lost(e) ? e : null;
+          if (cut) { if (!i) await new Promise(r => setTimeout(r, 1500)); continue; }
           feedRpcOffUntil = Date.now() + 10 * 60 * 1000;
           console.error('SNYPD: dashboard_feed RPC failed, using the REST path for 10 min', e);
         }
       }
-      if (!feed) feed = await fetchFeedLegacy();
+      if (!feed && cut) throw cut;
+      if (!feed) feed = await NET.within(fetchFeedLegacy(), 15000);
 
       hasActiveHunts = feed.huntCount > 0;
       feedEligibleCount = feed.eligibleCount;
@@ -8932,7 +8954,7 @@ const HEARTBEAT_URL = (() => {
           // searches are being checked and none got an answer for 15 minutes.
           if (hbLastOkMs != null) vintedStale = (Date.now() - hbLastOkMs) > limitMs;
           else if (hbNoAnswerSinceMs != null) vintedStale = (Date.now() - hbNoAnswerSinceMs) > limitMs;
-        } else {
+        } else if (hbSettled) {
           // Heartbeat without that field (older backend, or it failed): the old rule.
           const lastFetched = feed.newestFetchedAt ? Date.parse(feed.newestFetchedAt) : NaN;
           if (Number.isFinite(lastFetched)) {
@@ -8944,10 +8966,10 @@ const HEARTBEAT_URL = (() => {
     } catch (e) {
       console.error(e);
       set('err-chip', e?.message || 'Fetch error');
-      show('err-chip', true);
+      show('err-chip', !NET.lost(e)); // a lost connection is said in plain words in the banner
       // The query to our own backend threw, so this is SNYPD being
       // unreachable, not Vinted - a distinct screen per README §5.6.
-      setSyncState('backend_down');
+      setSyncState('backend_down', NET.lost(e));
     } finally {
       setLoading(false);
       msg('');
@@ -8984,7 +9006,8 @@ const HEARTBEAT_URL = (() => {
      still worth showing, dimmed. */
   const VINTED_STALE_MIN = 15;
 
-  function setSyncState(state) {
+  // noLine: the request got no answer at all, so the phone's connection is as likely as our server.
+  function setSyncState(state, noLine) {
     if (!offlineBanner) return;
     const isDown = state === 'backend_down';
     const isStale = state === 'vinted_unreachable';
@@ -9003,9 +9026,11 @@ const HEARTBEAT_URL = (() => {
     offlineBanner.style.display = 'block';
     offlineBanner.classList.toggle('is-backend-down', isDown);
     offlineTitle.innerHTML = isDown
-      ? '&#10005; SNYPD offline'
+      ? (noLine ? '&#10005; No connection' : '&#10005; SNYPD offline')
       : '&#9888; Can\'t reach Vinted right now';
-    offlineText.textContent = isDown
+    offlineText.textContent = isDown && noLine
+      ? "We can't load your finds right now. Check your connection. We keep trying."
+      : isDown
       ? "We can't reach SNYPD's own servers, so nothing is being checked right now. Your hunts and history are safe - this is on our side, not yours."
       : "Your hunts are still saved. We'll pick up automatically - nothing found in the meantime is lost, it just isn't shown yet.";
     offlineLastSync.textContent = lastSuccessfulSync
@@ -9053,6 +9078,7 @@ const HEARTBEAT_URL = (() => {
   // From the heartbeat answer (19 Nov 2026): when Vinted last answered one of this
   // account's searches, on this device's clock. See the vintedStale rule in loadAds.
   let hbKnowsChecks = false;      // the backend sent the "searches" field
+  let hbSettled = false;          // a first heartbeat came back, or failed
   let hbLastOkMs = null;          // last successful check
   let hbNoAnswerSinceMs = null;   // searches are checked but none has an answer yet, since
   // Countries where Vinted gives SNYPD no session right now (heartbeat "waiting"). The other searches keep working.
@@ -9066,6 +9092,7 @@ const HEARTBEAT_URL = (() => {
     if (names.textContent !== sites.join(', ')) names.textContent = sites.join(', ');
   }
   function noteHeartbeatAnswer(j) {
+    hbSettled = true;
     try { paintWaiting(j && j.waiting); } catch (e) {}
     hbCounts = j && typeof j.searches === 'number' && typeof j.answered === 'number' ? { searches: j.searches, answered: j.answered } : null;
     if (!j || typeof j.searches !== 'number') { hbKnowsChecks = false; return; }
@@ -9083,17 +9110,18 @@ const HEARTBEAT_URL = (() => {
   async function sendHeartbeat() {
     const refresh = typeof huntsJustChanged !== 'undefined' && huntsJustChanged; if (refresh) huntsJustChanged = false;
     try {
-      const response = await fetch(HEARTBEAT_URL, {
+      const response = await NET.within(fetch(HEARTBEAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(refresh ? { user_id: uid, refresh: true } : { user_id: uid })
-      });
+      }), 8000);
       if (!response.ok) throw new Error(`Heartbeat HTTP ${response.status}`);
       heartbeatMisses = 0;
-      try { noteHeartbeatAnswer(await response.json()); } catch (e2) { hbKnowsChecks = false; }
+      try { noteHeartbeatAnswer(await NET.within(response.json(), 8000)); } catch (e2) { hbKnowsChecks = false; hbSettled = true; }
     } catch (e) {
       console.error(e);
       heartbeatMisses++;
+      hbSettled = true;
       // One missed beat is often just a phone switching networks - only
       // surface it as an error once it's happened twice in a row, so a
       // single blip doesn't read as the product being broken.
@@ -9208,7 +9236,7 @@ const HEARTBEAT_URL = (() => {
     btnStart.disabled = true;
     btnStart.textContent = 'Running…';
 
-    await sendHeartbeat();
+    await Promise.race([sendHeartbeat(), feedWaitSleep(2500)]); // the finds do not wait for a slow check-in
     if (!running || runId !== dashboardRunId) return;
     hbTimer = setInterval(sendHeartbeat, 30000);
 
@@ -9327,6 +9355,8 @@ const HEARTBEAT_URL = (() => {
   startIdleChecker();
   if (!manualPaused && document.visibilityState === 'visible') {
     start().catch(console.error);
+  } else if (manualPaused) {
+    loadAds().catch(console.error); // on hold: no checks, but the finds that are there
   }
 
   // When closing tab: send stop reliably

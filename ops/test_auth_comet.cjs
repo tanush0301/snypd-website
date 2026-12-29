@@ -19,7 +19,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function suite(browser, base) {
   let passed = 0; const bad = [], ok = (v, n) => { if (v) passed++; else bad.push(n); };
   async function open(u, w, h, o) { o = o || {}; const ctx = await browser.createBrowserContext(), p = await ctx.newPage(); await p.setViewport({ width: w, height: h, isMobile: w < 900, hasTouch: w < 900 }); if (o.ig) await p.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 350.0');
-    await p.setRequestInterception(true); p.on('request', r => /supabase-js@/.test(r.url()) ? r.respond({ contentType: 'application/javascript', body: FAKE }) : r.url().startsWith(base) || r.url().startsWith('data:') ? r.continue() : r.abort()); p.on('pageerror', e => bad.push(u + ' error: ' + e.message)); await p.goto(base + u, { waitUntil: 'load' }); await wait(150); return p; }
+    await p.setRequestInterception(true); p.on('request', r => /supabase-js[@-]/.test(r.url()) ? r.respond({ contentType: 'application/javascript', body: FAKE }) : r.url().startsWith(base) || r.url().startsWith('data:') ? r.continue() : r.abort()); p.on('pageerror', e => bad.push(u + ' error: ' + e.message)); await p.goto(base + u, { waitUntil: 'load' }); await wait(150); return p; }
   const T = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim()).catch(() => null), has = (p, s) => p.$(s).then(e => !!e), calls = (p, n) => p.evaluate(n => CALLS.filter(c => c[0] === n).map(c => c[1]), n), shown = (p, s) => p.$eval(s, e => e.getClientRects().length > 0).catch(() => false), click = (p, s) => p.$eval(s, e => e.click());
   const jobs = [
     async () => { /* phone: two buttons, then the fields, then the code */

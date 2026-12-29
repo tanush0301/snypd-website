@@ -16,7 +16,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function suite(browser, base) {
   let passed = 0; const bad = [], ok = (v, n) => { if (v) passed++; else bad.push(n); };
   async function open(u, w, h, plan) { const ctx = await browser.createBrowserContext(), p = await ctx.newPage(); await p.setViewport({ width: w, height: h, isMobile: w < 900, hasTouch: w < 900 }); await p.setRequestInterception(true);
-    p.on('request', r => /supabase-js@/.test(r.url()) ? r.respond({ contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: FAKE(plan) }) : r.url().startsWith(base) || r.url().startsWith('data:') ? r.continue() : r.abort()); p.on('pageerror', e => bad.push(u + ' error: ' + e.message)); await p.goto(base + u, { waitUntil: 'load' }); await wait(250); return p; }
+    p.on('request', r => /supabase-js[@-]/.test(r.url()) ? r.respond({ contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: FAKE(plan) }) : r.url().startsWith(base) || r.url().startsWith('data:') ? r.continue() : r.abort()); p.on('pageerror', e => bad.push(u + ' error: ' + e.message)); await p.goto(base + u, { waitUntil: 'load' }); await wait(250); return p; }
   const T = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim()).catch(() => null), openRows = p => p.$$eval('.row.open', a => a.map(e => e.dataset.n).join()), click = (p, s) => p.$eval(s, e => e.click()), ctas = p => p.$$eval('.row [data-cta]', a => Object.fromEntries(a.map(e => [e.dataset.cta, e.textContent + '|' + (e.dataset.act || '')])));
   const jobs = [
     async () => { const p = await open('/plans?lang=en', 390, 844), n = 'visitor: '; ok(await openRows(p) === 'solo', n + 'Solo is open first');

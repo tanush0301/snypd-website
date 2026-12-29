@@ -4,7 +4,7 @@
 const fs = require('node:fs'), http = require('node:http'), path = require('node:path'), puppeteer = require('puppeteer-core');
 const root = path.join(__dirname, '..'), CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
-const LIB = /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2[^"]*"><\/script>/;
+const LIB = /<script src="\/assets\/vendor\/supabase-js-2[^"]*"><\/script>/;
 exports.start = async () => {
   const server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), send = (b, t) => { res.writeHead(200, { 'content-type': t, 'cache-control': 'no-store' }); res.end(b); };

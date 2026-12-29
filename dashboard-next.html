@@ -36,7 +36,7 @@
     <a href="#prices"><svg class="ic"><use href="#i-price"/></svg><span>Prices</span></a>
     <a href="#bought"><svg class="ic"><use href="#i-bag"/></svg><span>Bought</span></a>
   </nav>
-  <div class="right"><button id="live" class="live" type="button" aria-pressed="true"><i></i><span>Watching</span></button><a class="me" href="#profile" aria-label="Profile and alerts"><svg class="ic"><use href="#i-me"/></svg></a></div>
+  <div class="right"><button id="live" class="live" type="button" aria-pressed="true" hidden><i></i><span>Watching</span></button><a class="me" href="#profile" aria-label="Profile and alerts"><svg class="ic"><use href="#i-me"/></svg></a></div>
 </div></header>
 <button id="pill" class="pill" type="button" hidden></button>
 
@@ -44,7 +44,7 @@
 <section id="v-finds" class="view" aria-labelledby="w-title">
   <div class="watch" id="watch">
     <div id="stage" aria-hidden="true"></div>
-    <div class="w-head"><h1 id="w-title"><span id="w-n">0</span> <span id="w-word">fresh finds</span></h1><p id="w-sub"></p></div>
+    <div class="w-head"><h1 id="w-title"><span id="w-n" hidden>0</span> <span id="w-word">Opening your finds</span></h1><p id="w-sub"></p></div>
   </div>
   <div id="first" hidden>
     <ol class="steps" id="steps" role="status" hidden><li>Saved</li><li>Checking Vinted</li><li>First check done</li></ol>
@@ -141,9 +141,10 @@
 <script src="/assets/search-contract.js"></script>
 <script src="/assets/hunt-words.js"></script>
 <script src="/assets/feedback.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/time-limits.js"></script>
+<script src="/assets/vendor/supabase-js-2.45.4.js"></script>
 <script>window.SNYPD = window.SNYPD || {}; if (window.supabase) SNYPD.supabase = supabase.createClient('https://igbuqanjocfmahlzzupc.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYnVxYW5qb2NmbWFobHp6dXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzMTY4OTgsImV4cCI6MjA3MTg5Mjg5OH0.iAF7dzPqrfbd3YZmnhKOTnMcNVslR5AMo8cBxxwpaJQ');</script>
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYnVxYW5qb2NmbWFobHp6dXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzMTY4OTgsImV4cCI6MjA3MTg5Mjg5OH0.iAF7dzPqrfbd3YZmnhKOTnMcNVslR5AMo8cBxxwpaJQ', window.SNYPD_NET ? { global: { fetch: SNYPD_NET.fetch } } : undefined);</script>
 <script src="/assets/next/data.js"></script>
 <script src="/assets/next/reach.js"></script>
 <script src="/assets/next/own.js"></script>

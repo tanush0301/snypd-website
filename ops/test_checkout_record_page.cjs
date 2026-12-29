@@ -91,8 +91,8 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebK
     await page.setRequestInterception(true);
     page.on('request', r => {
       const u = r.url();
+      if (/\/assets\/vendor\/supabase-js/.test(u)) return r.respond({ status: 200, contentType: 'application/javascript', body: FAKE_SUPABASE });
       if (u.startsWith(base) || u.startsWith('data:')) return r.continue();
-      if (/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js/.test(u)) return r.respond({ status: 200, contentType: 'application/javascript', body: FAKE_SUPABASE });
       if (/cdn\.whop\.com\/elements/.test(u)) {
         page.__whopRequests++;
         if (opt.whopDown) return r.abort();

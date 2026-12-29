@@ -15,7 +15,7 @@ const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 't
 const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
 const PAGE = read('dashboard.html'), SCREEN = read('assets/screen-report.js');
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const swap = html => html.replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2[^"]*"><\/script>/, '<script src="/__stock_engine.js"></script><script src="/__qa_mock.js"></script>');
+const swap = html => html.replace(/<script src="\/assets\/vendor\/supabase-js-2[^"]*"><\/script>/, '<script src="/__stock_engine.js"></script><script src="/__qa_mock.js"></script>');
 const LONE = '<!doctype html><meta charset="utf-8"><title>x</title><script src="/assets/screen-report.js"></script><p>only the reporter</p>';
 const UID = '11111111-2222-3333-4444-555555555555';
 

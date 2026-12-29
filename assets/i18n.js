@@ -1029,6 +1029,7 @@
 "This hunt finds too much":"Cette recherche trouve trop",
 "This hunt is very broad":"Cette recherche est tr\u00e8s large",
 "This is not a Vinted search link. Run the search on Vinted and copy the address of the results page.":"Ce n\u2019est pas un lien de recherche Vinted. Lance la recherche sur Vinted et copie l\u2019adresse de la page de r\u00e9sultats.",
+"This is taking longer than usual.":"C\u2019est plus long que d\u2019habitude.",
 "This link no longer works":"Ce lien ne fonctionne plus",
 "This link sets its own minimum price, so yours is kept as-is.":"Ce lien fixe d\u00e9j\u00e0 son propre prix minimum, il est donc gard\u00e9 tel quel.",
 "This reset link has expired":"Ce lien a expir\u00e9",
@@ -1114,6 +1115,7 @@
 "Watched day and night, dashboard closed":"Surveill\u00e9e jour et nuit, tableau de bord ferm\u00e9",
 "Watching":"Veille active",
 "We added 2 days because your hunt found nothing in 3 days. Widen it: fewer filters or a higher max price.":"Nous avons ajout\u00e9 2 jours, car ta recherche n\u2019a rien trouv\u00e9 en 3 jours. \u00c9largis-la\u00a0: moins de filtres ou un prix max plus haut.",
+"We can't load your finds right now. Check your connection. We keep trying.":"Impossible de charger tes trouvailles pour l\u2019instant. V\u00e9rifie ta connexion. On continue d\u2019essayer.",
 "We can't reach SNYPD's own servers, so nothing is being checked right now. Your hunts and history are safe - this is on our side, not yours.":"On n\u2019arrive pas \u00e0 joindre les serveurs de SNYPD, donc rien n\u2019est v\u00e9rifi\u00e9 pour le moment. Tes recherches et ton historique sont en s\u00e9curit\u00e9 - le probl\u00e8me vient de chez nous, pas de toi.",
 "We check your hunt about every 30 seconds to a minute and send a push when a new listing matches.":"On v\u00e9rifie ta recherche environ toutes les 30 secondes \u00e0 une minute et on t\u2019envoie une notification push quand une nouvelle annonce correspond.",
 "We could not change it from here. Write to help@snypd.store and we will do it for you.":"Impossible de le changer d\u2019ici. \u00c9cris \u00e0 help@snypd.store et on le fait pour toi.",
@@ -1314,6 +1316,7 @@
 "\u26a0 Can't reach Vinted right now":"\u26a0 Vinted est injoignable pour le moment",
 "\u2713 Claimed":"\u2713 Achet\u00e9",
 "\u2713 SAVED":"\u2713 ENREGISTR\u00c9",
+"\u2715 No connection":"\u2715 Pas de connexion",
 "\u2715 SNYPD offline":"\u2715 SNYPD hors ligne"
 }
 };

@@ -10,6 +10,7 @@
   const PLAN = { free: { n: 'Free', max: 1, fee: 0 }, solo: { n: 'Solo', max: 1, fee: 5.99 }, kickstart: { n: 'Kickstart', max: 2, fee: 14.99 }, pro: { n: 'Pro', max: 5, fee: 24.99 }, elite: { n: 'Elite', max: 10, fee: 34.99 } };
   const HOSTS = /^(www\.)?vinted\.(be|fr|nl|de|it|es|pt|at|lu|ie|co\.uk|com|pl|cz|sk|lt|lv|ee|fi|se|dk|hu|ro|hr|si|gr)$/;
   const sb = window.SNYPD && window.SNYPD.supabase, heard = {}, low = v => String(v || '').toLowerCase().trim(), when = v => Date.parse(v || '');
+  const NET = window.SNYPD_NET || { within: p => p, twice: f => f() };   /* assets/time-limits.js: no answer is a lost connection */
   const D = { uid: '', email: '', user: null, joined: 0, boot: null, plan: null, searches: [], claimed: new Set(), hidden: new Map(), running: false, paused: false, lastCheck: 0, waiting: [], down: '', PLAN };
   D.on = (name, fn) => { (heard[name] = heard[name] || []).push(fn); };
   const tell = (name, x) => (heard[name] || []).forEach(fn => { try { fn(x); } catch (e) { console.error('SNYPD next: could not show ' + name, e); } });
@@ -46,11 +47,11 @@
     if (Number.isFinite(n) && n >= 0) D.plan.max = n;
     D.searches = data.searches.map(D.searchOf); data.claims.forEach(c => { if (c.listing_id != null) D.claimed.add(String(c.listing_id)); });
   }
-  D.refresh = async () => { const b = await sb.rpc('dashboard_boot'); if (b.error) throw b.error; take(b.data); tell('account'); };
+  D.refresh = async () => { const b = await NET.twice(() => sb.rpc('dashboard_boot'), 8000); if (b.error) throw b.error; take(b.data); tell('account'); };
   /* false = not signed in, the page is on its way to the log-in screen */
   D.open = async () => {
     if (!sb) throw new Error('the sign-in library did not load');
-    const { data, error } = await sb.auth.getSession(); if (error) throw error; const u = data && data.session && data.session.user;
+    const { data, error } = await NET.within(sb.auth.getSession(), 15000); if (error) throw error; const u = data && data.session && data.session.user;
     if (!u) { location.replace(keep('snypd_last_email') ? '/login?reason=expired' : '/login'); return false; }
     D.uid = u.id; D.user = u; D.email = u.email || ''; D.joined = when(u.created_at) || 0; if (D.email) keep('snypd_last_email', D.email); D.paused = keep('snypd_manual_paused') === 'true';
     await D.refresh(); if (window.SNYPD_DASH && window.SNYPD_DASH.check(D.boot.dash)) return false; return true;
@@ -132,10 +133,10 @@
   }
   const lost = e => !(e && e.code) && /Load failed|Failed to fetch|NetworkError/i.test(String((e && e.message) || e));
   async function pull() {
-    let d = null;
+    let d = null, silent = null;
     /* no connection for a moment (a phone that wakes up): ask once more instead of taking the slow road for 10 minutes */
-    for (let i = 0; i < 2 && !d && Date.now() >= rpcOff; i++) { try { d = await viaRpc(); } catch (e) { if (lost(e)) { if (!i) await sleep(1500); } else { rpcOff = Date.now() + 600000; console.error('SNYPD: dashboard_feed RPC failed, using the REST path for 10 min', e); } } }
-    try { if (!d) d = await viaRest(); } catch (e) { console.error('SNYPD next: finds could not be read', e); D.down = 'us'; tell('state'); return null; }
+    for (let i = 0; i < 2 && !d && Date.now() >= rpcOff; i++) { try { d = await NET.within(viaRpc(), 10000); } catch (e) { silent = lost(e) ? e : null; if (silent) { if (!i) await sleep(1500); } else { rpcOff = Date.now() + 600000; console.error('SNYPD: dashboard_feed RPC failed, using the REST path for 10 min', e); } } }
+    try { if (!d && silent) throw silent; if (!d) d = await NET.within(viaRest(), 15000); } catch (e) { console.error('SNYPD next: finds could not be read', e); D.down = 'us'; tell('state'); return null; }
     const by = new Map(D.searches.filter(s => s.on && s.sig).map(s => [s.sig, s.id])), first = new Map(d.first.map(x => [String(x.listing_id), amount(x.first_seen_price)])), cut = Date.now() - WINDOW;
     const finds = d.rows.map(r => D.findOf(r, by, first)).filter(f => f.s && f.at >= cut && !D.claimed.has(f.id) && !(f.seller && D.hidden.has(f.seller))).sort((a, b) => b.at - a.at || Number(b.id) - Number(a.id));
     judge(d.newest); const out = { finds, count: Math.max(d.count, finds.length), more: d.count > limit, last: d.last }; tell('finds', out); return out;
@@ -150,21 +151,21 @@
   D.unhide = async id => { const r = await D.call('/api/v1/blocked-sellers/remove', { seller_id: id }); if (!r.ok || !sellers(r.body)) { console.error('SNYPD next: could not remove a hidden seller', { status: r.status }); throw new Error('still hidden'); } D.feed(); };
 
   /* ---------- the rhythm: a heartbeat keeps the checks going, a waiting request brings finds at once ---------- */
-  let hbTimer = 0, feedTimer = 0, run = 0, misses = 0, knows = false, okAt = 0, noneSince = 0, seen = Date.now(), away = 0, tick = null, waitOn = false, lastPull = 0;
+  let hbTimer = 0, feedTimer = 0, run = 0, misses = 0, beaten = false, knows = false, okAt = 0, noneSince = 0, seen = Date.now(), away = 0, tick = null, waitOn = false, lastPull = 0;
   D.counts = null;
   function judge(newest) {
-    let v = false; if (D.running) { if (knows) v = okAt ? Date.now() - okAt > STALE : noneSince > 0 && Date.now() - noneSince > STALE; else if (newest) v = Date.now() - newest > STALE; }
+    let v = false; if (D.running) { if (knows) v = okAt ? Date.now() - okAt > STALE : noneSince > 0 && Date.now() - noneSince > STALE; else if (newest && beaten) v = Date.now() - newest > STALE; }
     const was = D.down; D.down = v ? 'vinted' : ''; if (was !== D.down) tell('state');
   }
   async function beat(quick) {
     try {
-      const r = await fetch(API + '/api/v1/heartbeat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(quick ? { user_id: D.uid, refresh: true } : { user_id: D.uid }) });
-      if (!r.ok) throw new Error('Heartbeat HTTP ' + r.status); misses = 0; const j = await r.json().catch(() => null);
+      const r = await NET.within(fetch(API + '/api/v1/heartbeat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(quick ? { user_id: D.uid, refresh: true } : { user_id: D.uid }) }), 8000);
+      if (!r.ok) throw new Error('Heartbeat HTTP ' + r.status); misses = 0; beaten = true; const j = await NET.within(r.json(), 8000).catch(() => null);
       D.waiting = (j && Array.isArray(j.waiting) ? j.waiting : []).filter(m => /^[a-z.]{2,6}$/.test(String(m))).map(m => 'vinted.' + m); knows = !!j && typeof j.searches === 'number';
       D.counts = knows && typeof j.answered === 'number' ? { searches: j.searches, answered: j.answered } : null;
       if (knows) { if (typeof j.last_ok === 'number' && typeof j.now === 'number') { okAt = Date.now() - Math.max(0, j.now - j.last_ok) * 1000; noneSince = 0; D.lastCheck = okAt; } else { okAt = 0; noneSince = j.searches > 0 ? noneSince || Date.now() : 0; } }
       judge(0); tell('beat', j);
-    } catch (e) { misses++; console.error('SNYPD next: heartbeat failed', e); if (misses > 1) { D.down = 'us'; tell('state'); } }
+    } catch (e) { misses++; beaten = true; console.error('SNYPD next: heartbeat failed', e); if (misses > 1) { D.down = 'us'; tell('state'); } }
   }
   /* saved -> checking -> first check done. "Done" only when the server counts one more search and Vinted answered for all */
   D.firstCheck = async (before, step) => {
@@ -193,7 +194,7 @@
     } finally { waitOn = false; }
   }
   async function start() {
-    if (D.running || D.paused) return; D.running = true; const id = ++run; tell('state'); await beat(false); if (!D.running || id !== run) return;
+    if (D.running || D.paused) return; D.running = true; const id = ++run; tell('state'); await Promise.race([beat(false), sleep(2500)]); /* the finds do not wait for a slow check-in */ if (!D.running || id !== run) return;
     hbTimer = setInterval(() => beat(false), 30000); await D.feed(); if (!D.running || id !== run) return; feedTimer = setInterval(() => { if (shown()) D.feed(); }, 20000); wait().catch(() => {});
   }
   function stop() { if (!D.running) return; D.running = false; run++; clearInterval(hbTimer); clearInterval(feedTimer); tell('state'); fetch(API + '/api/v1/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user_id: D.uid }), keepalive: true }).catch(() => {}); }
@@ -205,7 +206,7 @@
     addEventListener('pageshow', e => { if (e.persisted) { active(); D.feed(); } });
     setInterval(() => { if (D.paused || !D.running) return; const now = Date.now(); if (!shown() ? away && now - away >= IDLE : now - seen >= IDLE) stop(); }, 5000);
     addEventListener('beforeunload', () => { try { navigator.sendBeacon(API + '/api/v1/stop', new Blob([JSON.stringify({ user_id: D.uid })], { type: 'application/json' })); } catch (e) { /* closing anyway */ } });
-    D.loadSellers(); if (shown()) return start(); return D.feed();
+    D.loadSellers(); if (shown() && !D.paused) return start(); return D.feed(); /* on hold: no checks, but the finds that are there */
   };
   window.SnypdDash = D;
 })();

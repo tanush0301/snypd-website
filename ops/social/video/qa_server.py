@@ -7,7 +7,7 @@ import os
 import socketserver
 
 REPO = r'C:\Users\Tanus\.gemini\antigravity\scratch\snypd-website'
-CDN = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
+CDN = '<script src="/assets/vendor/supabase-js-2.45.4.js"></script>'
 
 
 class H(http.server.SimpleHTTPRequestHandler):
