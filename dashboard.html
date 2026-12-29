@@ -2359,6 +2359,12 @@ body:has(#no-channel-card:not([style*="display:none"]):not([style*="display: non
   </div>
 </div>
 <!-- Feedback for a free Elite week (7 Dec 2026, same offer as the email of that day). Logic: feedbackEliteCard(). -->
+<!-- New dashboard for volunteers (28 Dec 2026, step 3): shows while dash_mode lets people choose. The link is read by assets/dash-switch.js. -->
+<div class="elite-banner" id="dash-try" style="display:none;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:6px 2px 6px 14px" role="region" aria-label="New dashboard">
+  <div class="elite-banner__text" style="flex:1;min-width:0;font-size:13px;line-height:1.4"><b style="color:#fff">There is a new dashboard.</b> <span>You can always go back.</span></div>
+  <a class="btn btn-prim" id="dash-try-go" href="/dashboard?new=1" style="flex:none">Try it</a>
+  <button id="dash-try-no" type="button" aria-label="Not now" style="flex:none;width:44px;height:44px;border:0;background:none;color:#B8BCBF;font-size:20px;line-height:1;cursor:pointer">&times;</button>
+</div>
 <div class="elite-banner" id="fb-elite-card" style="display:none" aria-labelledby="fb-elite-title">
   <div>
     <div class="elite-banner__title" id="fb-elite-title">Get 1 week of Elite free for your feedback</div>
@@ -3283,6 +3289,14 @@ const HEARTBEAT_URL = (() => {
   }
   // New dashboard (assets/dash-switch.js): people the server gives the new page go there, with everything in the address.
   try { if (boot && window.SNYPD_DASH && await window.SNYPD_DASH.answer(boot.data.dash, sb)) await new Promise(function () {}); } catch (e) { console.error('SNYPD: dashboard switch', e); }
+  // Volunteers (28 Dec 2026): offered once per device, not in someone's first days and not to an account without a search.
+  try {
+    const d = boot && boot.data.dash, bar = document.getElementById('dash-try'), KEY = 'snypd_dash_try';
+    if (bar && d && d.choose && d.side !== 'new' && boot.data.searches.length && !document.body.hasAttribute('data-first-days') && Date.now() - (Number(localStorage.getItem(KEY)) || 0) > 14 * 86400000) {
+      bar.style.display = 'flex';
+      document.getElementById('dash-try-no').addEventListener('click', () => { bar.style.display = 'none'; try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} });
+    }
+  } catch (e) { console.warn('SNYPD: new dashboard line skipped', e); }
   function fromBoot(reader) {
     if (!boot || bootUsed.has(reader) || Date.now() - boot.at > 60000) return null;
     bootUsed.add(reader);

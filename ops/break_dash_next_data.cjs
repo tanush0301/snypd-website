@@ -8,6 +8,7 @@ const B = [
   ['own.js', "if (had.error) throw oops('check for an earlier purchase', had.error); ", '', 'a failed check for an earlier purchase is ignored'],
   ['own.js', 'if (had.data && had.data.length) {', 'if (false) {', 'the same item bought twice'],
   ['own.js', "if (r.error || !r.data) throw oops('save a purchase', r.error); D.claimed.add(f.id);", "D.claimed.add(f.id); if (r.error || !r.data) throw oops('save a purchase', r.error);", 'a refused purchase hides the find'],
+  ['data.js', 'if (lost(e)) {', 'if (false) {', 'a lost connection takes the slow road for 10 minutes'],
   ['own.js', 'length < 4 ?', 'length < 5 ?', 'five purchases a day give points'],
   ['own.js', 'CEIL = 200', 'CEIL = 500', 'no limit on points a day'],
   ['own.js', 'if (l.length < 1000) break;', 'break;', 'only the first 1,000 items'],
