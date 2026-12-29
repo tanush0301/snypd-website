@@ -27,9 +27,8 @@
     const min = parseFloat(one.price_from) || 0, max = parseFloat(one.price_to) || 0; if (min && max && min > max) return { problem: 'In this link the lowest price is above the highest, so Vinted returns nothing. Fix the prices on Vinted and copy the link again.' };
     return { site, words: (one.search_text || '').trim(), min, max, kept, link: t };
   }
-  function guess() {
-    const l = String(navigator.language || 'en').toLowerCase(), e = { 'fr-be': 'be', 'nl-be': 'be', 'de-at': 'at', 'en-ie': 'ie', 'en-us': 'com', 'fr-lu': 'lu', 'de-lu': 'lu' }[l] || { fr: 'fr', nl: 'nl', de: 'de', it: 'it', es: 'es', pt: 'pt', pl: 'pl', cs: 'cz', sk: 'sk', lt: 'lt', lv: 'lv', et: 'ee', hr: 'hr', sl: 'si', el: 'gr', sv: 'se', da: 'dk', hu: 'hu', ro: 'ro', fi: 'fi' }[l.split('-')[0]] || 'co.uk'; return 'vinted.' + e;
-  }
+  /* where the device is, then its language: the same guess as on the old page (assets/search-contract.js) */
+  const guess = () => { try { return window.SNYPDSearch.here(); } catch (e) { return 'vinted.co.uk'; } };
   const and = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
   window.searchRules = { NAMES, link, guess, cash, sign, code, and, options: s => Object.keys(NAMES).map(k => '<option value="' + k + '"' + (k === s ? ' selected' : '') + '>' + NAMES[k] + '</option>').join('') };
 })();

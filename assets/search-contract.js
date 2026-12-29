@@ -19,6 +19,29 @@
     ['vinted.hu', 'Hungary', 'Hongrie', 'HUF'], ['vinted.ro', 'Romania', 'Roumanie', 'RON']
   ];
   function market(site) { return markets.find(function (m) { return m[0] === site; }); }
+  /* The Vinted site to suggest first. The time zone tells where the device is, the language picks between countries that
+     share a zone: Windows names one city for several countries (Paris also for Belgium, Berlin also for the Netherlands).
+     An unknown zone leaves it to the language. Only a suggestion: people can always pick another country. */
+  var TONGUE = { fr: 'fr', nl: 'nl', de: 'de', it: 'it', es: 'es', pt: 'pt', pl: 'pl', cs: 'cz', sk: 'sk', lt: 'lt', lv: 'lv', et: 'ee',
+    hr: 'hr', sl: 'si', el: 'gr', sv: 'se', da: 'dk', hu: 'hu', ro: 'ro', fi: 'fi', en: 'co.uk',
+    'fr-be': 'be', 'nl-be': 'be', 'de-at': 'at', 'en-ie': 'ie', 'en-us': 'com', 'fr-lu': 'lu', 'de-lu': 'lu' };
+  var ZONE = { 'Europe/Paris': 'fr be es dk', 'Europe/Berlin': 'de nl it at se lu', 'Europe/Budapest': 'hu cz sk si', 'Europe/Warsaw': 'pl hr',
+    'Europe/Bucharest': 'ro gr', 'Europe/London': 'co.uk ie pt', 'Europe/Brussels': 'be', 'Europe/Amsterdam': 'nl', 'Europe/Luxembourg': 'lu',
+    'Europe/Vienna': 'at', 'Europe/Rome': 'it', 'Europe/Madrid': 'es', 'Africa/Ceuta': 'es', 'Atlantic/Canary': 'es', 'Europe/Lisbon': 'pt',
+    'Atlantic/Madeira': 'pt', 'Atlantic/Azores': 'pt', 'Europe/Dublin': 'ie', 'Europe/Helsinki': 'fi', 'Europe/Bratislava': 'sk', 'Europe/Prague': 'cz',
+    'Europe/Vilnius': 'lt', 'Europe/Riga': 'lv', 'Europe/Tallinn': 'ee', 'Europe/Zagreb': 'hr', 'Europe/Ljubljana': 'si', 'Europe/Athens': 'gr',
+    'Europe/Stockholm': 'se', 'Europe/Copenhagen': 'dk' };
+  var USA = /^(US\/|Pacific\/Honolulu$|America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/;
+  function pick(map, key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : ''; }
+  function homeSite(languages, zone) {
+    var own = (languages || []).map(function (l) { l = String(l || '').toLowerCase(); return pick(TONGUE, l) || pick(TONGUE, l.split('-')[0]); });
+    var there = (pick(ZONE, zone) || (USA.test(zone) ? 'com' : '')).split(' '), fits = own.filter(function (s) { return s && there.indexOf(s) >= 0; });
+    return 'vinted.' + (fits[0] || there[0] || own[0] || 'co.uk');
+  }
+  function here() {
+    var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* the language alone */ }
+    return homeSite(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language], zone);
+  }
   function amount(value, allowZero) {
     var s = String(value == null ? '' : value).trim();
     if (!s) return '';
@@ -81,5 +104,5 @@
     if (v.f) qs.set('f', v.f);
     return '/signup?' + qs.toString();
   }
-  root.SNYPDSearch = { markets: markets, market: market, normalize: normalize, filters: filters, filterPairs: filterPairs, build: build, fromParams: fromParams, signup: signup };
+  root.SNYPDSearch = { markets: markets, market: market, homeSite: homeSite, here: here, normalize: normalize, filters: filters, filterPairs: filterPairs, build: build, fromParams: fromParams, signup: signup };
 })(typeof window !== 'undefined' ? window : globalThis);

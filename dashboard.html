@@ -3961,17 +3961,8 @@ const HEARTBEAT_URL = (() => {
       'vinted.lv': 'Latvia', 'vinted.ee': 'Estonia', 'vinted.hr': 'Croatia', 'vinted.si': 'Slovenia',
       'vinted.gr': 'Greece', 'vinted.pl': 'Poland', 'vinted.cz': 'Czechia', 'vinted.se': 'Sweden',
       'vinted.dk': 'Denmark', 'vinted.hu': 'Hungary', 'vinted.ro': 'Romania' };
-    function vqGuessSite() {
-      const l = String((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
-      const exact = { 'fr-be': 'vinted.be', 'nl-be': 'vinted.be', 'de-at': 'vinted.at', 'en-ie': 'vinted.ie',
-        'en-us': 'vinted.com', 'fr-lu': 'vinted.lu', 'de-lu': 'vinted.lu' };
-      if (exact[l]) return exact[l];
-      const byLang = { fr: 'vinted.fr', nl: 'vinted.nl', de: 'vinted.de', it: 'vinted.it', es: 'vinted.es',
-        pt: 'vinted.pt', pl: 'vinted.pl', cs: 'vinted.cz', sk: 'vinted.sk', lt: 'vinted.lt', lv: 'vinted.lv',
-        et: 'vinted.ee', hr: 'vinted.hr', sl: 'vinted.si', el: 'vinted.gr', sv: 'vinted.se', da: 'vinted.dk',
-        hu: 'vinted.hu', ro: 'vinted.ro', fi: 'vinted.fi', en: 'vinted.co.uk' };
-      return byLang[l.split('-')[0]] || 'vinted.co.uk';
-    }
+    // where the device is, then its language: the same guess as on the new page (assets/search-contract.js)
+    function vqGuessSite() { try { return window.SNYPDSearch.here(); } catch (e) { return 'vinted.co.uk'; } }
     function vqFillSites(sel) {
       if (!sel || sel.options.length) return;
       const guess = vqGuessSite();

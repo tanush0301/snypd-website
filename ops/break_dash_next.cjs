@@ -47,6 +47,7 @@ const B = [
   ['finds wait behind an empty list', 'app.js', '(still() && shown().length)', 'still()', 'finds land behind the question'],
   ['a list with finds moves under a finger', 'app.js', '(still() && shown().length)', 'false', 'finds land behind the question'],
   ['a slow check looks frozen', 'app.js', "dataset.busy === 'slow' ?", 'dataset.busy === 0 ?', 'a slow first check'],
+  ['the country follows the language only', 'rules.js', 'return window.SNYPDSearch.here();', 'return window.SNYPDSearch.homeSite(navigator.languages, "");', 'country: en-US'],
   ['two functions with one name', 'app.js', '  function askAlerts() {', '  function guide() { }\n  function askAlerts() {', 'no function name twice'],
   ['q: not now is not kept', 'app.js', "if (d.hush === 'tell') tell(", 'if (false) tell(', 'volunteer: the question not now'],
   ['q: everybody is asked', 'app.js', 'D.boot.dash && D.boot.dash.choose && Array.isArray(D.boot.feedback_done)), unasked', 'D.boot.dash && Array.isArray(D.boot.feedback_done)), unasked', 'volunteer: only who may choose'],
