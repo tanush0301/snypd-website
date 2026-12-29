@@ -44,6 +44,8 @@ const B = [
   ['q: a refused answer locks the buttons', 'app.js', 'lost(x); off(false);', 'lost(x);', 'volunteer: a refused answer'],
   ['q: closing halfway loses the tap', 'app.js', "DLG.addEventListener('close', () => { if (!half) return;", "DLG.addEventListener('close', () => { return;", 'volunteer: closed halfway'],
   ['the alerts step is lost', 'app.js', 'refresh(); askAlerts(); }', 'refresh(); }', 'a new account'],
+  ['finds wait behind an empty list', 'app.js', '(still() && shown().length)', 'still()', 'finds land behind the question'],
+  ['a list with finds moves under a finger', 'app.js', '(still() && shown().length)', 'false', 'finds land behind the question'],
   ['a slow check looks frozen', 'app.js', "dataset.busy === 'slow' ?", 'dataset.busy === 0 ?', 'a slow first check'],
   ['two functions with one name', 'app.js', '  function askAlerts() {', '  function guide() { }\n  function askAlerts() {', 'no function name twice'],
   ['q: not now is not kept', 'app.js', "if (d.hush === 'tell') tell(", 'if (false) tell(', 'volunteer: the question not now'],

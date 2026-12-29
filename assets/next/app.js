@@ -203,7 +203,7 @@
   const still = () => over || scrollY > 260 || Date.now() - touched < 2500 || $('sheet').open;
   function flush(force) {
     held = held.filter(visible); const p = $('pill'); if (!held.length) { p.hidden = true; return; }
-    if (!force && view === 'finds' && (still() || special)) { p.hidden = false; p.textContent = held.length === 1 ? '1 new find' : held.length + ' new finds'; return; }
+    /* an empty list has nothing that could move: finds go straight in */ if (!force && view === 'finds' && (special || (still() && shown().length))) { p.hidden = false; p.textContent = held.length === 1 ? '1 new find' : held.length + ' new finds'; return; }
     if (!force && Date.now() - flushed < 2500) return; flushed = Date.now(); const l = held; held = []; p.hidden = true; add(l);
   }
   function add(l) {
