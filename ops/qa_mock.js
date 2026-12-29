@@ -306,8 +306,15 @@
   if (params.get('feed') === 'empty') DB.current_ads = [];
   if (params.get('badhunt')) {
     var bhq = { list: 'Ralph Lauren, Nike, Adidas', brands: 'ralph loren pull nike', long: 'jujutsu kaisen tome 20 a 30' }[params.get('badhunt')] || 'Ralph Lauren, Nike, Adidas';
-    DB.user_searches.unshift({ id: 'search-bad', user_id: UID, search_name: bhq, vinted_url: 'https://www.vinted.fr/catalog?search_text=' + encodeURIComponent(bhq) + '&price_to=40&order=newest_first',
+    DB.user_searches.unshift({ id: 'search-bad', user_id: UID, search_name: params.get('badname') || bhq, vinted_url: 'https://www.vinted.fr/catalog?search_text=' + encodeURIComponent(bhq) + '&price_to=40&order=newest_first',
       is_active: true, push_mode: 'every', push_calm_minutes: 15, created_at: new Date(now - 86400000).toISOString() });
+  }
+  // ?badfinds=1: that search does bring finds (29 Dec 2026). ?badname=<name>: it has a name of its own.
+  if (params.get('badhunt') && params.get('badfinds') === '1') {
+    var ubf = new URL(DB.user_searches[0].vinted_url), pbf = Array.from(ubf.searchParams).filter(function (p) { return ['page', 'per_page', 'order', 'time', 'search_id'].indexOf(p[0]) < 0 && p[1]; }).sort();
+    var sbf = JSON.stringify([ubf.hostname.toLowerCase(), ubf.pathname.replace(/\/+$/, '') || '/', pbf]), tbf = now - 3 * min;
+    DB.current_ads.push({ listing_id: 6900, user_id: UID, title: 'Collab listing', price: { amount: 30, currency_code: 'EUR' }, brand_title: 'Nike', size_title: '42', status: 'Good', url: 'https://www.vinted.fr/items/6900', content_source: 'search', image_url: '',
+      item_box: { snypd_filter_contract: { version: 1, search: sbf } }, 'item_box->snypd_filter_contract->>version': '1', fetched_at: new Date(tbf).toISOString(), created_at: new Date(tbf).toISOString(), uploaded_ts: Math.floor(tbf / 1000), uploaded_at_ts: new Date(tbf).toISOString(), is_visible: true, promoted: false });
   }
   if (params.get('stock_claims') === '0') DB.user_claims = [];   // an account that never claimed anything: Stock's first-run screen
 

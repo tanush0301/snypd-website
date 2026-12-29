@@ -21,6 +21,13 @@
     var s = p.toString(); location.replace(path + (s ? '?' + s : '') + location.hash); return true;
   }
 
+  /* a choice made in an email (?pick=<words>) is kept for this tab, so it survives the sign-in and the change of page. The
+     dashboard uses it once, and only when it is one of the suggestions for an own search (hunt-words.js, match) */
+  if (q.has('pick')) {
+    put('sessionStorage', 'snypd_pick', String(q.get('pick')).slice(0, 60)); q.delete('pick'); var rest = q.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) { /* it stays in the address */ }
+  }
+
   if (!NEXT) {
     if (old) put('sessionStorage', OLD, '1');
     if (wish) { put('sessionStorage', OLD, null); put('localStorage', FAIL, null); old = false; }

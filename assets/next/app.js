@@ -138,6 +138,16 @@
   /* the plan someone picked before signing up (kept by the old page and /signup), offered once their first search runs */
   function picked() { try { const w = JSON.parse(D.keep(WANT) || 'null'); return w && !PAID && Date.now() - (w.ts || 0) < 7 * 864e5 && (w.plan === 'pass' || (D.PLAN[w.plan] && D.PLAN[w.plan].fee)) ? w.plan : ''; } catch (e) { return ''; } }
   const adviceKey = c => c.id + ':' + c.verdict + ':' + ((c.suggest && c.suggest.max) || ''), heeded = c => { try { return !!(JSON.parse(D.keep(ADVICE) || '{}') || {})[adviceKey(c)]; } catch (e) { return false; } }, heed = c => { let m = {}; try { m = JSON.parse(D.keep(ADVICE) || '{}') || {}; } catch (e) { /* start again */ } m[adviceKey(c)] = Date.now(); D.keep(ADVICE, JSON.stringify(m)); };
+  /* a saved search that asks for several things in one listing and brings nothing: one tap repairs it. What someone keeps as it is
+     (closed) is shared with the same card on the old page */
+  const HWOK = 'snypd_hw_ok', wordsKey = s => s.id + ':' + s.words.trim(), keptWords = () => { try { return JSON.parse(D.keep(HWOK) || '{}') || {}; } catch (e) { return {}; } }, keepWords = s => { const m = keptWords(); m[wordsKey(s)] = Date.now(); D.keep(HWOK, JSON.stringify(m)); };
+  const tangled = () => { const ok = keptWords(); for (const s of searches) { if (!s.on || !s.words || ok[wordsKey(s)] || finds.some(f => f.s === s.id)) continue; const r = WORDS.check(s.words); if (r.kind === 'list' || r.kind === 'brands') return { s, o: r.options }; } return null; };
+  function untangle(s, words) {
+    const own = (s.row && s.row.search_name) || '', v = { link: relink(s.link, { words, min: s.min, max: s.max }) }, was = { link: s.link }; if (!own || own.trim() === s.words.trim()) { v.name = words; was.name = own; }
+    return D.change(s.id, v).then(() => { notice(); paintFeed(); toast('Your search is changed. New finds can take a minute.', () => D.change(s.id, was).catch(() => toast(REFUSED))); });
+  }
+  /* a choice made in an email: used once, and only when it is one of the suggestions for an own search */
+  function fromMail() { let w = ''; try { w = sessionStorage.getItem('snypd_pick') || ''; sessionStorage.removeItem('snypd_pick'); } catch (e) { /* no storage */ } if (!w || !WORDS.match) return; const s = searches.find(x => x.on && WORDS.match(x.words, w)); if (s) untangle(s, WORDS.match(s.words, w)).catch(() => toast(REFUSED)); }
   function advise() {
     const c = NOW.coach.find(x => { const s = S(String(x.id)); return s && s.on && !heeded(x) && (!x.url || x.url === s.link) && (x.verdict === 'quiet' || (x.suggest && x.suggest.max > 0)); }); if (!c) return null; const s = S(String(c.id)), max = c.suggest && c.suggest.max > 0 ? c.suggest.max : 0, cur = c.currency || RULES.code(s.site), who = '<bdi' + SK + '>' + esc(s.name) + '</bdi>', kind = c.peers ? '<bdi' + SK + '>' + esc((FR() ? c.peers.fr : c.peers.en) || '') + '</bdi>' : '';
     const span = c.hours && c.hours < 48 ? c.hours + ' hours' : c.days + ' days', act = max ? { a: 'Set max ' + sum(max, cur), x: 'data-coach="' + esc(s.id) + '"' } : { a: 'Change it', x: 'data-editid="' + esc(s.id) + '"' }, others = c.peers && max ? c.peers.hunters + ' others who hunt ' + kind + ' set about ' + sum(c.verdict === 'busy' && c.suggest.source === 'own' ? c.peers.typical_max : max, cur) + '.' : '';
@@ -151,6 +161,8 @@
     const TR = state === 'trial' && !plan.bonus && !want ? { k: 'trial', i: 'search', b: left24() === 1 ? 'Last free day' : left24() + ' free days left', t: (T && T.found > 0 ? 'Your search found ' + num0(T.found) + ' so far. ' : T && T.extended ? 'We added 2 days because nothing came in at first. ' : '') + 'Keep it running after that for \u20ac5.99 a month, or \u20ac3.99 once for 30 days.', a: 'See plans', href: PLANS } : null;
     if (NOW.act) L.push({ k: 'act', top: 1, fixed: 1, i: 'me', b: NOW.act === 2 ? 'We are still waiting for your payment' : 'Payment received', t: NOW.act === 2 ? 'Check that you paid with your SNYPD email. Not on within 15 minutes? Write to help@snypd.store and we switch it on by hand.' : 'Your plan switches on within a minute. This page checks by itself.' });
     if (E) L.push({ k: 'end', top: 1, i: 'me', b: 'Your ' + D.PLAN[E.plan].n + ' ends on ' + dateText(E.at), t: 'After that we check 1 search, only while this page is open.', a: 'Keep my plan', x: 'data-me="keepplan"' });
+    /* before plans and alerts: neither helps a search that cannot find anything */
+    const X = tangled(); if (X) L.push({ k: 'words', top: 1, i: 'search', s: X.s, b: '<bdi' + SK + '>' + esc(X.s.name) + '</bdi> asks for several things at once', t: 'Vinted only shows listings with every word you typed, so almost nothing fits. Pick one:', o: '<div class="tellq" role="group" aria-label="Pick one">' + X.o.map(o => '<button type="button" data-one="' + esc(o) + '"' + SK + '>' + esc(o) + '</button>').join('') + '</div>' });
     if (last && (W || TR)) L.push(Object.assign(W || TR, { k: 'last', top: 1 }));
     /* once, before the alerts: people without alerts would never be asked otherwise. Answered or closed = gone for good */
     const Q1 = askRound() ? { k: 'tell', i: 'me', b: ASK.N1[0], o: picks('N1') } : null; if (Q1 && TRIED >= 2) L.push(Q1);
@@ -851,7 +863,11 @@
       const on = d.news === '1', two = [...b.parentNode.children]; two.forEach(x => { x.disabled = true; });
       D.prefs.setNews(on, 'next_card').then(() => toast(on ? 'You now get our news by email' : 'No news by email. You can change it on Profile.'), () => { two.forEach(x => { x.disabled = false; }); toast(REFUSED); }); return;
     }
-    if (d.hush) { if (d.hush === 'coach' && NOW.shown && NOW.shown.c) heed(NOW.shown.c); else hush(d.hush); if (d.hush === 'tell') tell('N1', null, null, true).then(paintSet).catch(lost); notice(); return paintFeed(); } if ('want' in d) { D.keep(WANT, null); return; } if (d.editid) { const s = S(d.editid); return s && edit(s); }
+    if (d.one) {
+      const s = NOW.shown && NOW.shown.s && S(NOW.shown.s.id), all3 = [...b.parentNode.children]; if (!s) return; all3.forEach(x => { x.disabled = true; });
+      untangle(s, d.one).catch(() => { all3.forEach(x => { x.disabled = false; }); toast(REFUSED); }); return;
+    }
+    if (d.hush) { if (d.hush === 'coach' && NOW.shown && NOW.shown.c) heed(NOW.shown.c); else if (d.hush === 'words' && NOW.shown && NOW.shown.s) keepWords(NOW.shown.s); else hush(d.hush); if (d.hush === 'tell') tell('N1', null, null, true).then(paintSet).catch(lost); notice(); return paintFeed(); } if ('want' in d) { D.keep(WANT, null); return; } if (d.editid) { const s = S(d.editid); return s && edit(s); }
     if (d.coach) { const s = S(d.coach), c = NOW.shown && NOW.shown.c; if (!s || !c) return; const was = s.link; b.disabled = true; D.change(s.id, { link: relink(s.link, { min: s.min && s.min < c.suggest.max ? s.min : 0, max: c.suggest.max }) }).then(() => { heed(c); notice(); paintFeed(); toast('Your search now stops at ' + sum(c.suggest.max, c.currency), () => D.change(s.id, { link: was }).catch(() => toast(REFUSED))); }, () => { b.disabled = false; toast(REFUSED); }); return; } if ('alerts' in d) return turnOn(); if ('share' in d) { navigator.share({ title: 'SNYPD', url: location.origin + '/dashboard' }).catch(() => {}); return; }
     if (d.only) { filter = d.only; refresh(); return shut(); }
     if (d.hide) { const x = f(d.hide); if (!x || !x.seller) return; shut(); hid.add(x.seller); refresh(); const back = () => { hid.delete(x.seller); refresh(); }; D.hide(x.seller, x.login).then(() => toast('Seller hidden', () => D.unhide(x.seller).then(back, () => toast(REFUSED))), () => { back(); toast('The seller was not hidden. Try again.'); }); return; }
@@ -905,7 +921,7 @@
   async function boot() {
     try { if (!await D.open()) return; } catch (e) { return broken(e); }
     if (window.SNYPD_I18N) window.SNYPD_I18N.fromUser(D.user); const mine = searches[0] ? searches[0].site : RULES.guess(); add2.site.value = RULES.NAMES[mine] ? mine : 'vinted.co.uk'; signs(); light(); lane = window.lanes($('lanes'), { rows: laneRows, hit: landed, hot: () => hot }); flow = window.flows($('flow'), wires); refresh(); go(); booted = true;
-    D.begin(); fromLink(); carry(); later(); D.push.start(); D.discord.load().catch(() => {}); D.prefs.load().catch(() => {}); if (window.SNYPD_DASH) window.SNYPD_DASH.up();
+    D.begin(); fromLink(); fromMail(); carry(); later(); D.push.start(); D.discord.load().catch(() => {}); D.prefs.load().catch(() => {}); if (window.SNYPD_DASH) window.SNYPD_DASH.up();
   }
   $('exfind').append(...[['Cable knit jumper', 24, 'knit'], ['Leather purse', 39, 'purse']].map((o, i) => { const e = card({ id: 'ex' + i, title: o[0], brand: '', size: 'M', cond: 'Very good', price: o[1], cur: 'EUR', usual: null, img: '/assets/home/items/' + o[2] + '.webp', at: 0, fresh: !i }, true); e.querySelector('.age').textContent = 'Example'; return e; }));
   D.view = () => ({ view, filter, sort, cheap, state, loaded, booted, finds: finds.map(f => f.id), held: held.length, searches: searches.map(s => Object.assign({}, s, { row: undefined })), bought: bought.length, tab: tabB, draws: stage ? stage.draws : 0, back: askBack });

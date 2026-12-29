@@ -10,8 +10,9 @@ exports.start = async () => {
     const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), send = (b, t) => { res.writeHead(200, { 'content-type': t, 'cache-control': 'no-store' }); res.end(b); };
     try {
       if (p === '/__qa_mock.js' || p === '/__stock_engine.js') return send(fs.readFileSync(path.join(root, 'ops', p === '/__qa_mock.js' ? 'qa_mock.js' : 'stock_engine.js')), MIME['.js']);
+      if (process.env.NEXT_DIR && p === '/assets/hunt-words.js' && fs.existsSync(path.join(process.env.NEXT_DIR, 'hunt-words.js'))) return send(fs.readFileSync(path.join(process.env.NEXT_DIR, 'hunt-words.js')), MIME['.js']);
       if (process.env.SWITCH_FILE && p === '/assets/dash-switch.js') return send(fs.readFileSync(process.env.SWITCH_FILE), MIME['.js']);
-      const M = /^\/(dashboard-next|dashboard)(\.html)?$/.exec(p); if (M) { const h = fs.readFileSync(path.join(root, M[1] + '.html'), 'utf8'); if (!LIB.test(h)) throw new Error('sign-in library not found in the page'); return send(h.replace(LIB, '<script src="/__stock_engine.js"></script><script src="/__qa_mock.js"></script>'), MIME['.html']); }
+      const M = /^\/(dashboard-next|dashboard)(\.html)?$/.exec(p); if (M) { const broken = process.env.NEXT_DIR && path.join(process.env.NEXT_DIR, M[1] + '.html'), h = fs.readFileSync(broken && fs.existsSync(broken) ? broken : path.join(root, M[1] + '.html'), 'utf8'); if (!LIB.test(h)) throw new Error('sign-in library not found in the page'); return send(h.replace(LIB, '<script src="/__stock_engine.js"></script><script src="/__qa_mock.js"></script>'), MIME['.html']); }
       const own = process.env.NEXT_DIR && p.startsWith('/assets/next/'), f = own ? path.join(process.env.NEXT_DIR, p.slice(13)) : path.join(root, p); if (!f.startsWith(own ? process.env.NEXT_DIR : root) || p.startsWith('/ops/') || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nope'); } send(fs.readFileSync(f), MIME[path.extname(f)] || 'application/octet-stream');
     } catch (e) { res.writeHead(500); res.end(String(e)); }
   });

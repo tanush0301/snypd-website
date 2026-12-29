@@ -81,10 +81,21 @@ const B = [
   ['news: asked on an empty page', 'app.js', "&& !D.prefs.newsAsked() && finds.length ?", '&& !D.prefs.newsAsked() ?', 'news: not without finds'],
   ['news: an answer elsewhere is ignored', 'reach.js', "if (r.error || !r.data || !r.data.user) return false; D.user = r.data.user;", 'if (r.error) return false;', 'news: answered on another'],
   ['news: closing it does nothing', 'app.js', "tell: 365, news: 30 }", 'tell: 365, news: 0.0000001 }', 'news: closed'],
+  ['pick one: the price limit is lost', 'app.js', "{ link: relink(s.link, { words, min: s.min, max: s.max }) }", '{ link: relink(s.link, { words }) }', 'pick one: at 390'],
+  ['pick one: undo does nothing', 'app.js', "() => D.change(s.id, was).catch(() => toast(REFUSED)))", '() => {})', 'pick one: at 390'],
+  ['pick one: also when it brings finds', 'app.js', '|| finds.some(f => f.s === s.id)) continue;', ') continue;', 'pick one: a search that brings'],
+  ['pick one: an own name is overwritten', 'app.js', "if (!own || own.trim() === s.words.trim())", 'if (true)', 'pick one: an own name'],
+  ['pick one: keep it is forgotten', 'app.js', 'keepWords(NOW.shown.s); else', '0; else', 'pick one: keep it'],
+  ['pick one: a refused change looks saved', 'app.js', "untangle(s, d.one).catch(() => { all3.forEach(x => { x.disabled = false; }); toast(REFUSED); })", 'untangle(s, d.one).catch(() => {})', 'pick one: refused'],
+  ['pick one: after the alerts', 'app.js', "const X = tangled(); if (X) L.push(", 'const X = tangled(); if (X && !away) L.push(', 'pick one: before the alerts'],
+  ['pick one: a link may bring any words', 'hunt-words.js', 'if (fold(r.options[i]) === want) return r.options[i];', 'return pick;', 'pick one: a link with other'],
+  ['pick one: the choice of the email is lost', 'dash-switch.js', "put('sessionStorage', 'snypd_pick', String(q.get('pick')).slice(0, 60)); ", '', 'pick one: from an email'],
+  ['pick one: the choice is used on every visit', 'app.js', "sessionStorage.removeItem('snypd_pick'); } catch (e) { /* no storage */ } if (!w", "} catch (e) { /* no storage */ } if (!w", 'pick one: from an email'],
+  ['pick one: the old page ignores the email', 'dashboard.html', 'if (tap) { tap.click();', 'if (false) { tap.click();', 'pick one: the link on the old'],
   ['the link of a very busy search does nothing', 'app.js', 'if (wild && wild.on', 'if (false && wild.on', 'the alert of a very busy'],
 ];
 const run = b => new Promise(done => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dash-next-break-')), end = r => { fs.rmSync(dir, { recursive: true, force: true }); done(r); }; fs.cpSync(FROM, dir, { recursive: true }); fs.copyFileSync(path.join(FROM, '..', 'dash-switch.js'), path.join(dir, 'dash-switch.js'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dash-next-break-')), end = r => { fs.rmSync(dir, { recursive: true, force: true }); done(r); }; fs.cpSync(FROM, dir, { recursive: true }); fs.copyFileSync(path.join(FROM, '..', 'dash-switch.js'), path.join(dir, 'dash-switch.js')); if (b[1] === 'hunt-words.js') fs.copyFileSync(path.join(FROM, '..', b[1]), path.join(dir, b[1])); if (b[1] === 'dashboard.html') fs.copyFileSync(path.join(FROM, '..', '..', b[1]), path.join(dir, b[1]));
   const f = path.join(dir, b[1]), t = fs.readFileSync(f, 'utf8'), n = t.split(b[2]).length - 1; if (n !== 1) return end('NOT APPLIED (' + n + ' times)'); fs.writeFileSync(f, t.replace(b[2], () => b[3]));
   const c = spawn(process.execPath, [TEST, b[4]], { env: Object.assign({}, process.env, { NEXT_DIR: dir, SWITCH_FILE: path.join(dir, 'dash-switch.js') }) }); let out = ''; c.stdout.on('data', d => { out += d; }); c.stderr.on('data', d => { out += d; });
   c.on('close', code => end(code === 1 && /\d+ failed, /.test(out) ? 'caught: ' + (out.match(/^FAIL (.*)$/m) || ['', '?'])[1].slice(0, 110) : 'MISSED ' + out.trim().split('\n').pop()));

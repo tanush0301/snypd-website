@@ -8476,6 +8476,10 @@ const HEARTBEAT_URL = (() => {
     if (!card || !body || !hw || wordsUndo) return;
     let rows = [];
     try { rows = await huntModes(); } catch (e) { console.error('SNYPD: words card could not read hunts', e); return; }
+    // a choice made in an email (dash-switch.js keeps it over the sign-in): used once, only when it is a suggestion for an own search
+    let want = ''; try { want = sessionStorage.getItem('snypd_pick') || ''; sessionStorage.removeItem('snypd_pick'); } catch (e) {}
+    const asked = h => { try { return want && h.is_active === true ? window.SnypdHuntWords.match(new URL(h.vinted_url).searchParams.get('search_text') || '', want) : ''; } catch (e) { return ''; } };
+    if (want) rows = rows.slice().sort((a, b) => (asked(b) ? 1 : 0) - (asked(a) ? 1 : 0));
     let hit = null;
     for (const h of rows) {
       if (h.is_active !== true) continue;
@@ -8483,7 +8487,7 @@ const HEARTBEAT_URL = (() => {
       try { q = (new URL(h.vinted_url).searchParams.get('search_text') || '').trim(); } catch (e) { continue; }
       if (!q) continue;
       const r = hw.check(q);
-      if ((r.kind === 'list' || r.kind === 'brands' || r.kind === 'long') && !wordsDismissed(wordsKey(h, q))) { hit = { h: h, q: q, r: r }; break; }
+      if ((r.kind === 'list' || r.kind === 'brands' || r.kind === 'long') && (asked(h) || !wordsDismissed(wordsKey(h, q)))) { hit = { h: h, q: q, r: r }; break; }
     }
     if (!hit) { card.style.display = 'none'; wordsShown = null; return; }
     wordsShown = hit;
@@ -8529,6 +8533,8 @@ const HEARTBEAT_URL = (() => {
         wordsUndo = setTimeout(() => { card.style.display = 'none'; wordsShown = null; wordsUndo = null; }, 4000);
       };
     };
+    const chosen = asked(hit.h), tap = chosen && [...body.querySelectorAll('[data-hw-pick]')].find(b => b.getAttribute('data-hw-pick') === chosen);
+    if (tap) { tap.click(); card.scrollIntoView({ block: 'center' }); }
   }
   if (typeof window.addEventListener === 'function') window.addEventListener('snypd:hunts-changed', () => { if (!wordsUndo) setTimeout(() => noteHuntWords().catch(console.error), 300); });
 

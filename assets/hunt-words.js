@@ -12,6 +12,7 @@
  *             'typo'   one brand misspelt (only brands of 8+ letters)    fixed   = the corrected words
  *             'long'   6+ words and nothing above                        no options
  *             ''       nothing to say
+ *   SnypdHuntWords.match(words, pick) -> the suggestion for these words that equals pick, or ''
  * Pure, no DOM, pure ASCII (non-ASCII letters only as escapes). UMD: window.SnypdHuntWords / module.exports.
  */
 (function (root, factory) {
@@ -139,7 +140,7 @@
     if (names.length >= 2) {
       var used = {};
       found.forEach(function (f) { for (var t = f.from; t < f.to; t++) used[t] = 1; });
-      var rest = toks.filter(function (t, idx) { return !used[idx]; });
+      var rest = toks.filter(function (t, idx) { return !used[idx]; }).filter(function (t, i, l) { return l.indexOf(t) === i; });   // "dior bag gucci bag": bag once
       var tail = rest.length && rest.length <= 3 ? ' ' + rest.join(' ') : '';
       res.kind = 'brands';
       res.options = names.slice(0, 6).map(function (n) { return (n + tail).slice(0, 40); });
@@ -153,5 +154,13 @@
     return res;
   }
 
-  return { check: check, fold: fold, _findBrands: function (s) { return findBrands(tokens(s)); }, _lev: lev, BRANDS: BRANDS };
+  // The suggestion for these words that a link asks for, or ''. A link can never bring in words of its own.
+  function match(words, pick) {
+    var r = check(words), want = fold(pick);
+    if (!want || (r.kind !== 'list' && r.kind !== 'brands')) return '';
+    for (var i = 0; i < r.options.length; i++) if (fold(r.options[i]) === want) return r.options[i];
+    return '';
+  }
+
+  return { check: check, match: match, fold: fold, _findBrands: function (s) { return findBrands(tokens(s)); }, _lev: lev, BRANDS: BRANDS };
 }));

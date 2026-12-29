@@ -34,6 +34,10 @@ _FR = {
     '1 day': '1 jour',
     'Fewer words, fewer filters or a higher max price find more.': 'Moins de mots, moins de filtres ou un prix max plus haut trouvent plus.',
     'brings a lot of finds': 'apporte beaucoup de trouvailles',
+    'asks for several things at once': 'demande plusieurs choses à la fois',
+    'Vinted only shows listings with every word you typed, so almost nothing fits. Pick one:': 'Vinted ne montre que les annonces avec tous les mots tapés, donc presque rien ne correspond. Choisis~:',
+    'Pick one': 'Choisis-en une',
+    'Your search is changed. New finds can take a minute.': 'Ta recherche est modifiée. Les trouvailles peuvent prendre une minute.',
     'Done': 'Terminé',
     # ---------------------------------------------------------------- finds
     'No price': 'Sans prix',
