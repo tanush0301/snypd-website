@@ -43,6 +43,8 @@ const B = [
   ['q: a refused answer looks saved', 'app.js', 'if (r.error) throw r.error; if (Array.isArray(D.boot.feedback_done)', 'if (Array.isArray(D.boot.feedback_done)', 'volunteer: a refused answer'],
   ['q: a refused answer locks the buttons', 'app.js', 'lost(x); off(false);', 'lost(x);', 'volunteer: a refused answer'],
   ['q: closing halfway loses the tap', 'app.js', "DLG.addEventListener('close', () => { if (!half) return;", "DLG.addEventListener('close', () => { return;", 'volunteer: closed halfway'],
+  ['the alerts step is lost', 'app.js', 'refresh(); askAlerts(); }', 'refresh(); }', 'a new account'],
+  ['two functions with one name', 'app.js', '  function askAlerts() {', '  function guide() { }\n  function askAlerts() {', 'no function name twice'],
   ['q: not now is not kept', 'app.js', "if (d.hush === 'tell') tell(", 'if (false) tell(', 'volunteer: the question not now'],
   ['q: everybody is asked', 'app.js', 'D.boot.dash && D.boot.dash.choose && Array.isArray(D.boot.feedback_done)), unasked', 'D.boot.dash && Array.isArray(D.boot.feedback_done)), unasked', 'volunteer: only who may choose'],
   ['q: the old pop-up comes too', 'app.js', '(!mayTell() || /[?&]fb=/.test(location.search))', 'true', 'volunteer: no old pop-up'],

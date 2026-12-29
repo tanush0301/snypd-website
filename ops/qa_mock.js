@@ -740,6 +740,8 @@
       return Promise.resolve(new Response(JSON.stringify({ detail: 'not found' }), { status: 404 }));
     }
     if (u.indexOf('/api/v1/heartbeat') !== -1) {
+      /* ?hbdone=1 = the live server's counts: Vinted answered for every saved search, so a first check ends */
+      if (params.get('hbdone') === '1') { var hs = (DB.user_searches || []).length, ht = Math.floor(Date.now() / 1000); return Promise.resolve(new Response(JSON.stringify({ ok: true, searches: hs, answered: hs, last_ok: hs ? ht : null, now: ht }), { status: 200 })); }
       return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
     }
     if (u.indexOf('/api/v1/push/key') !== -1) {
