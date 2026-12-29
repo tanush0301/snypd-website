@@ -47,6 +47,18 @@ eq(W.match('ralph loren pull nike', 'Ralph Lauren pull'), 'Ralph Lauren pull', '
 eq(W.match('Ralph Lauren, Nike, Adidas', 'gucci'), '', 'a link cannot bring in other words');
 eq(W.match('nike running', 'nike'), '', 'a normal search cannot be changed by a link');
 eq(W.match('Ralph Lauren, Nike', ''), '', 'an empty choice is no choice');
+// CP Company, in the spellings people really saved (29 Dec 2026)
+eq(W.check('nike ralph Lauren cp company stone island').options, ['Nike', 'Ralph Lauren', 'CP Company', 'Stone Island'], 'CP Company is a choice of its own');
+eq(W.check('ralph laurent stone island cp company lacoste carhartt').options, ['Ralph Lauren', 'Stone Island', 'CP Company', 'Lacoste', 'Carhartt'], 'CP Company between five brands');
+eq(W.check('Nike Ralph Lauren Dior CP Compagny Stone Island').options, ['Nike', 'Ralph Lauren', 'Dior', 'CP Company', 'Stone Island'], 'compagny -> Company');
+eq(W.check('ralph laurent , nike , cp compagny').options, ['Ralph Lauren', 'nike', 'CP Company'], 'compagny in a list');
+eq(W.check('pull stone island, Ralph Lauren, Cp.company').options, ['pull stone island', 'Ralph Lauren', 'CP Company'], 'Cp.company in a list');
+eq(W.check('Stone Island C.P. Company').options, ['Stone Island', 'CP Company'], 'with dots');
+eq(W.check('Stone Island cp compagnie').options, ['Stone Island', 'CP Company'], 'in French');
+for (const s of ['cp company', 'C.P. Company', 'cp compagnie', 'pull cp company', 'veste pjs et cp company', 'pantalon cp company']) eq(k(s), '', 'untouched: "' + s + '"');
+for (const s of ['cp compagny', 'cp.company', 'cpcompany']) eq(W.check(s).fixed, 'CP Company', 'corrected: "' + s + '"');
+eq(W.match('nike ralph Lauren cp company stone island', 'CP Company'), 'CP Company', 'a link may ask for it');
+eq(W.match('nike ralph Lauren cp company stone island', 'Ralph Lauren cp company'), '', 'the glued suggestion is gone');
 const src = fs.readFileSync(path.join(__dirname, '..', 'assets', 'hunt-words.js'), 'latin1');
 eq(/[^\x09\x0a\x0d\x20-\x7e]/.test(src), false, 'pure ASCII');
 console.log('all ' + passed + ' hunt-words core checks pass');

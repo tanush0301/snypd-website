@@ -24,6 +24,8 @@
   // Display name -> extra spellings that mean the same brand. Matching is on folded text (lower case, no accents,
   // "&" and "'" removed). Sub-brands that are normally searched WITH their parent are not here on purpose
   // (jordan, yeezy, polo, wip), so "nike jordan 4" or "polo ralph lauren" stay one brand.
+  // A spelling that starts with ~ is replaced by the display name, because Vinted finds far less for it
+  // (29 Dec 2026: "cp.company" 20 new listings in a week, "cp company" 95 in 2 hours).
   var BRANDS = [
     ['Ralph Lauren'], ['Nike'], ['Adidas'], ['Lacoste'], ['Gant'], ['Hollister'], ['Abercrombie', 'abercrombie and fitch', 'abercrombie fitch', 'a&f'],
     ["Levi's", 'levis', 'levi'], ['Tommy Hilfiger', 'tommy'], ['Calvin Klein'], ['Stone Island'], ['The North Face', 'north face', 'tnf'],
@@ -32,7 +34,7 @@
     ['Burberry'], ['Gucci'], ['Prada'], ['Louis Vuitton', 'lv'], ['Dior'], ['Chanel'], ['Balenciaga'], ['Armani', 'emporio armani'],
     ['Hugo Boss', 'boss'], ['Diesel'], ['Napapijri'], ['Columbia'], ['Patagonia'], ["Arc'teryx", 'arcteryx'], ['Supreme'], ['Stussy'],
     ['Zara'], ['H&M', 'hm'], ['Mango'], ['Uniqlo'], ['Michael Kors'], ['Longchamp'], ['Coach'], ['Eden Park'], ['Denim Tears'],
-    ['Comfrt'], ['Corteiz'], ['Trapstar'], ['Salomon'], ['Birkenstock'], ['Veja'], ['Dickies'], ['Ellesse'], ['Lyle & Scott', 'lyle scott'],
+    ['CP Company', 'c.p. company', 'cp compagnie', '~cp.company'], ['Comfrt'], ['Corteiz'], ['Trapstar'], ['Salomon'], ['Birkenstock'], ['Veja'], ['Dickies'], ['Ellesse'], ['Lyle & Scott', 'lyle scott'],
     ['Superdry'], ['Jack & Jones', 'jack jones'], ['Pandora'], ['Swarovski'], ['Lego'], ['Pokemon'], ['Nintendo'], ['Playstation', 'ps5', 'ps4']
   ];
   var WORDS_LONG = 6;
@@ -51,7 +53,7 @@
     var all = [name].concat(b.slice(1));
     all.forEach(function (sp) {
       var t = tokens(sp);
-      if (t.length) SPELL.push({ toks: t, flat: t.join(' '), name: name });
+      if (t.length) SPELL.push({ toks: t, flat: t.join(' '), name: name, wrong: sp.charAt(0) === '~' });
     });
   });
   SPELL.sort(function (a, b) { return b.toks.length - a.toks.length || b.flat.length - a.flat.length; });
@@ -84,7 +86,7 @@
         var sp = SPELL[k], n = sp.toks.length;
         if (i + n > toks.length) continue;
         var flat = toks.slice(i, i + n).join(' ');
-        if (flat === sp.flat) { hit = { name: sp.name, from: i, to: i + n, typo: false }; break; }
+        if (flat === sp.flat) { hit = { name: sp.name, from: i, to: i + n, typo: sp.wrong }; break; }
         var lim = allowed(sp.flat);
         if (lim && lev(flat, sp.flat, lim) <= lim && flat.charAt(0) === sp.flat.charAt(0)) hit = { name: sp.name, from: i, to: i + n, typo: true };
       }
