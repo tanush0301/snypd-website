@@ -121,7 +121,7 @@
   /* what is true right now, in one line: a problem first, then whether we are checking, then when we last did */
   function clock() {
     const s = Math.max(0, Math.round((Date.now() - lastCheck) / 1000)), on = searches.filter(x => x.on).length, w = $('w-sub'), many = on === 1 ? '1 search' : on + ' searches', wait = D.waiting.filter(m => searches.some(x => x.on && x.site === m)); let t;
-    if (!loaded) t = D.down === 'us' ? 'We cannot reach our server right now. We keep trying.' : ''; else if (!searches.length) t = 'Type it once. We check Vinted for it day and night.'; else if ($('first').dataset.busy && searches[0]) t = 'This takes a few seconds.';
+    if (!loaded) t = D.down === 'us' ? 'We cannot reach our server right now. We keep trying.' : ''; else if (!searches.length) t = 'Type it once. We check Vinted for it day and night.'; else if ($('first').dataset.busy && searches[0]) t = $('first').dataset.busy === 'slow' ? 'Still checking. Vinted is a bit slow right now.' : 'This takes a few seconds.';
     else if (D.paused) t = always() ? 'This page is on hold. Your alerts keep coming. Tap Paused at the top to go on.' : 'On hold. Tap Paused at the top to go on.'; else if (!on) t = 'All your searches are paused.'; else if (D.down === 'us') t = 'We cannot reach our server right now. We keep trying.'; else if (D.down === 'vinted') t = 'Vinted is not answering right now. We keep trying, your searches stay on.';
     else if (wait.length) t = wait.join(', ') + (wait.length === 1 ? ' is' : ' are') + ' not letting us in right now. We keep trying.'; else if (!running) t = always() ? many + ', checked day and night' : 'Resting. Tap anywhere to go on.'; else t = many + (!lastCheck ? ' running' : ', checked ' + (s < 2 ? 'just now' : s < 60 ? s + ' s ago' : Math.floor(s / 60) + ' min ago')); if (w.textContent !== t) w.textContent = t;
   }
@@ -407,7 +407,7 @@
   /* saved, checking, done: each step lights up only when it is true */
   async function start(s, before) {
     const box = $('first'), li = all('#steps li'); box.dataset.busy = 1; li[0].className = 'ok'; li[1].className = 'on'; li[2].className = ''; refresh(); if (stage) stage.check();
-    const done = await D.firstCheck(before, () => { $('w-sub').textContent = 'Still checking. Vinted is a bit slow right now.'; }); if (done) li[1].className = li[2].className = 'ok'; await loadOlder(); setTimeout(() => { delete box.dataset.busy; refresh(); askAlerts(); }, done && !CALM ? 700 : 0);
+    const done = await D.firstCheck(before, () => { if (box.dataset.busy !== 'slow') { box.dataset.busy = 'slow'; refresh(); } }); if (done) li[1].className = li[2].className = 'ok'; await loadOlder(); setTimeout(() => { delete box.dataset.busy; refresh(); askAlerts(); }, done && !CALM ? 700 : 0);
   }
   /* only for someone who has no way to be told yet */
   function askAlerts() { if (reached() || !S((searches[0] || {}).id)) return; sheet('How should we tell you?', '<p>Finds reach you with SNYPD closed. You can change this any time.</p>' + (D.push.state === 'unsupported' || D.push.state === 'unavailable' ? '' : '<button class="btn" type="button" data-alerts>On this device</button>') + '<button class="btn q" type="button" data-me="connect">In Discord</button><button class="txt" style="width:100%;margin-top:4px" type="button" data-close>Not now</button>'); }
