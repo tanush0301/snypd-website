@@ -72,6 +72,15 @@ const B = [
   ['switch: a fault while building is ignored', 'app.js', "window.SNYPD_DASH.fail('the page could not be built')", '0', 'switch: a fault while building'],
   ['switch: every visit loads both pages', 'dash-switch.js', "if (get('localStorage', SIDE) === 'new' && !stay()", 'if (false && !stay()', 'switch: the second visit'],
   ['switch: one failure counts for ever', 'dash-switch.js', '< HOLD', '< 9e12', 'switch: six hours later'],
+  ['news: the words are not those they agree to', 'app.js', "t: 'Product updates, Vinted tips and occasional offers. You can stop any time.'", "t: 'You can stop any time.'", 'news: yes at 390'],
+  ['news: a no is saved as a yes', 'app.js', "const on = d.news === '1'", 'const on = true', 'news: no'],
+  ['news: a refused answer looks saved', 'app.js', "() => { two.forEach(x => { x.disabled = false; }); toast(REFUSED); }", '() => {}', 'news: refused'],
+  ['news: before the alerts', 'app.js', "if (NQ && early) L.push(NQ);", 'if (NQ && early) L.unshift(NQ);', 'news: alerts come first'],
+  ['news: before the plan every day', 'app.js', "early = (D.keep(NEWSDAY) || today) === today", 'early = true', 'news: after the plan'],
+  ['news: never on the first day', 'app.js', "early = (D.keep(NEWSDAY) || today) === today", 'early = false', 'news: before the plan'],
+  ['news: asked on an empty page', 'app.js', "&& !D.prefs.newsAsked() && finds.length ?", '&& !D.prefs.newsAsked() ?', 'news: not without finds'],
+  ['news: an answer elsewhere is ignored', 'reach.js', "if (r.error || !r.data || !r.data.user) return false; D.user = r.data.user;", 'if (r.error) return false;', 'news: answered on another'],
+  ['news: closing it does nothing', 'app.js', "tell: 365, news: 30 }", 'tell: 365, news: 0.0000001 }', 'news: closed'],
   ['the link of a very busy search does nothing', 'app.js', 'if (wild && wild.on', 'if (false && wild.on', 'the alert of a very busy'],
 ];
 const run = b => new Promise(done => {

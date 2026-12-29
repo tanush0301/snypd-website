@@ -25,7 +25,7 @@
   const LOW = $('notice-low'); let older = [];
 
   /* messages someone closed stay closed for a while, on this device */
-  const HUSH = 'snypd_next_hush', HOLD = { push: 3, free: 2, trial: 1, flood: 7, bpay: 7, end: 3, want: 2, tell: 365 };
+  const HUSH = 'snypd_next_hush', HOLD = { push: 3, free: 2, trial: 1, flood: 7, bpay: 7, end: 3, want: 2, tell: 365, news: 30 }, NEWSDAY = 'snypd_next_news';
   /* on how many days this device used the new page: the questions about it come from the second day on, or on the way back from another page */
   const TRIED = (() => { let x = {}; try { x = JSON.parse(D.keep('snypd_next_days') || '{}') || {}; } catch (e) { /* start again */ } const d = new Date().toISOString().slice(0, 10); if (x.d !== d) { x = { d, n: (Number(x.n) || 0) + 1 }; D.keep('snypd_next_days', JSON.stringify(x)); } return x.n; })();
   /* four short questions about this page, kept by the server (feedback_responses N1 to N4); NB = why someone goes back. The first one stands on Finds, the others follow a tap */
@@ -156,18 +156,23 @@
     const Q1 = askRound() ? { k: 'tell', i: 'me', b: ASK.N1[0], o: picks('N1') } : null; if (Q1 && TRIED >= 2) L.push(Q1);
     if (away && searches.length && always() && ['off', 'error', 'ios-install', 'in-app', 'denied'].includes(P)) L.push({ k: 'push', top: 1, i: 'bell', b: P === 'denied' ? 'Alerts are blocked on this ' + phone : 'Alerts are off on this ' + phone, t: 'Turn them on and finds reach you with SNYPD closed.', a: P === 'denied' ? 'How to allow' : 'Turn on alerts', x: P === 'denied' ? 'data-me="allow"' : 'data-alerts' });
     if (W && !last) L.push(W);
+    /* news by email: asked until someone answers, only with finds on screen and never before the alerts. Most people come on one
+       day only, so on the first day it shows it stands before the plan; from the next day on it comes last. The words must be those of D.prefs.NEWS */
+    const today = new Date().toISOString().slice(0, 10), NQ = NOW.news && !D.prefs.newsAsked() && finds.length ? { k: 'news', i: 'me', b: 'Get SNYPD news by email?', t: 'Product updates, Vinted tips and occasional offers. You can stop any time.', o: '<div class="tellq duo" role="group" aria-label="Get SNYPD news by email?"><button type="button" data-news="1">Yes, email me</button><button type="button" data-news="0">No thanks</button></div>' } : null, early = (D.keep(NEWSDAY) || today) === today;
+    if (NQ && early) L.push(NQ);
     if (state === 'free') L.push({ k: 'free', top: 1, i: 'search', b: 'Your free days are over', t: (T && T.paused > 0 ? num0(T.paused) + (T.capped ? '+' : '') + ' new listings came in since then, while your search was paused. ' : T && T.found > 1 ? 'Your search found ' + num0(T.found) + ' in those days. ' : '') + 'We now check only while this page is open. From \u20ac5.99 a month we check day and night.', a: 'See plans', href: PLANS });
     const c = always() && advise(); if (c) L.push(c);
     if (TR && !last) L.push(TR);
     if (hot && PRICES) L.push({ k: 'flood', i: 'sort', b: '<bdi' + SK + '>' + esc(hot.name) + '</bdi> brings a lot of finds', t: 'You can see and get alerts for the cheapest quarter only.', a: 'Only the cheap ones', x: 'data-calmflood="' + esc(hot.id) + '"' });
     if (Q1 && TRIED < 2) L.push(Q1); /* on the first day alerts and plans come before it */
-    const n = loaded && L.find(x => x.fixed || !hushed(x.k)), html = !n ? '' : '<div class="note" role="status">' + icon(n.i) + '<div><b>' + n.b + '</b>' + (n.t ? '<p>' + n.t + '</p>' : '') + '</div>' + (n.fixed ? '' : '<button class="sq" type="button" data-hush="' + n.k + '" aria-label="Not now">' + icon('x') + '</button>' + (n.o ? n.o : n.href ? '<a class="btn" href="' + n.href + '"' + (n.want ? ' data-want' : '') + '>' + n.a + '</a>' : '<button class="btn" type="button" ' + n.x + '>' + n.a + '</button>')) + '</div>', put = (e, x) => { if (e.dataset.h !== x) { e.dataset.h = x; e.innerHTML = x; } }; const also = n && n.k === 'push' && W && !hushed('want') ? '<p class="note-also"><span>You picked ' + wantN + '.</span> <a href="' + toWant + '" data-want>Start ' + wantN + '</a></p>' : ''; put($('notice-top'), n && n.top ? html + also : ''); put(LOW, n && !n.top ? html : ''); NOW.shown = n || null;
+    if (NQ && !early) L.push(NQ);
+    const n = loaded && L.find(x => x.fixed || !hushed(x.k)), html = !n ? '' : '<div class="note" role="status">' + icon(n.i) + '<div><b>' + n.b + '</b>' + (n.t ? '<p>' + n.t + '</p>' : '') + '</div>' + (n.fixed ? '' : '<button class="sq" type="button" data-hush="' + n.k + '" aria-label="Not now">' + icon('x') + '</button>' + (n.o ? n.o : n.href ? '<a class="btn" href="' + n.href + '"' + (n.want ? ' data-want' : '') + '>' + n.a + '</a>' : '<button class="btn" type="button" ' + n.x + '>' + n.a + '</button>')) + '</div>', put = (e, x) => { if (e.dataset.h !== x) { e.dataset.h = x; e.innerHTML = x; } }; const also = n && n.k === 'push' && W && !hushed('want') ? '<p class="note-also"><span>You picked ' + wantN + '.</span> <a href="' + toWant + '" data-want>Start ' + wantN + '</a></p>' : ''; put($('notice-top'), n && n.top ? html + also : ''); put(LOW, n && !n.top ? html : ''); NOW.shown = n || null; if (n && n.k === 'news' && !D.keep(NEWSDAY)) D.keep(NEWSDAY, today);
   }
   /* what the free days brought and advice per search: asked once per visit, after the finds are on screen */
   /* FAST50 (ends 5 Jan 2027 22:59 UTC, fixed): the plans page reads it from here. A code from an email stays. */
   function offer() { if (PAID || Date.now() >= 1799189940000) return; let c = null; try { c = JSON.parse(D.keep('snypd_promo') || 'null'); } catch (e) { /* unreadable: write it again */ } if (!c || !c.c || Date.now() - (Number(c.t) || 0) > 2 * 864e5) D.keep('snypd_promo', JSON.stringify({ c: 'FAST50', t: Date.now() })); }
   async function later() {
-    const p = D.boot.profile || {}; offer(); if (PAID) D.ending().then(e => { ME.ending = e; notice(); paintFeed(); paintSet(); }); else if (p.free_trial_started_at) D.trial().then(t => { NOW.trial = t; notice(); paintFeed(); });
+    const p = D.boot.profile || {}; offer(); D.prefs.mayAskNews().then(y => { NOW.news = y; if (y) { notice(); paintFeed(); } }); if (PAID) D.ending().then(e => { ME.ending = e; notice(); paintFeed(); paintSet(); }); else if (p.free_trial_started_at) D.trial().then(t => { NOW.trial = t; notice(); paintFeed(); });
     if (always() && searches.length) D.coach().then(l => { NOW.coach = l; notice(); paintFeed(); }); /* one kind of question at a time: the old pop-up only opens here from a link in an email */ if (window.SnypdFeedback && (!mayTell() || /[?&]fb=/.test(location.search))) try { window.SnypdFeedback.mount({ sb: D.sb, boot: D.boot, plan: PAID ? plan.key : 'free', profile: p }); } catch (e) { console.error('SNYPD feedback', e); }
   }
   async function activating() {
@@ -842,6 +847,10 @@
     if (d.price) return pick(f(d.price)); if (d.got) { const x = f(d.got); return x && got(x); } if (d.more) return more(f(d.more));
     if (d.f != null) { filter = d.f === '0' ? 0 : d.f; special = null; paintWatch(); paintFeed(); const n = chipOf(d.f); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center' }); } return; }
     if ('add' in d) { location.hash = '#searches'; setTimeout(toAdd, 60); return; } if ('all' in d) { cheap = false; D.keep('snypd_pr_cheap', '0'); return paintFeed(); }
+    if (d.news) {
+      const on = d.news === '1', two = [...b.parentNode.children]; two.forEach(x => { x.disabled = true; });
+      D.prefs.setNews(on, 'next_card').then(() => toast(on ? 'You now get our news by email' : 'No news by email. You can change it on Profile.'), () => { two.forEach(x => { x.disabled = false; }); toast(REFUSED); }); return;
+    }
     if (d.hush) { if (d.hush === 'coach' && NOW.shown && NOW.shown.c) heed(NOW.shown.c); else hush(d.hush); if (d.hush === 'tell') tell('N1', null, null, true).then(paintSet).catch(lost); notice(); return paintFeed(); } if ('want' in d) { D.keep(WANT, null); return; } if (d.editid) { const s = S(d.editid); return s && edit(s); }
     if (d.coach) { const s = S(d.coach), c = NOW.shown && NOW.shown.c; if (!s || !c) return; const was = s.link; b.disabled = true; D.change(s.id, { link: relink(s.link, { min: s.min && s.min < c.suggest.max ? s.min : 0, max: c.suggest.max }) }).then(() => { heed(c); notice(); paintFeed(); toast('Your search now stops at ' + sum(c.suggest.max, c.currency), () => D.change(s.id, { link: was }).catch(() => toast(REFUSED))); }, () => { b.disabled = false; toast(REFUSED); }); return; } if ('alerts' in d) return turnOn(); if ('share' in d) { navigator.share({ title: 'SNYPD', url: location.origin + '/dashboard' }).catch(() => {}); return; }
     if (d.only) { filter = d.only; refresh(); return shut(); }

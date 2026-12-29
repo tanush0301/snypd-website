@@ -97,8 +97,10 @@
   A.NEWS = 'v2 2026-10-19: Product updates, Vinted tips and occasional offers';
   A.news = () => { const m = D.user && D.user.user_metadata; return !!m && m.marketing_opt_in === true; };
   A.newsAsked = () => { const m = D.user && D.user.user_metadata; return !!m && Object.prototype.hasOwnProperty.call(m, 'marketing_opt_in'); };
-  A.setNews = async on => {
-    const now = new Date().toISOString(), data = on ? { marketing_opt_in: true, marketing_opt_in_at: now, marketing_opt_in_source: 'dashboard_card', marketing_opt_in_text: A.NEWS } : { marketing_opt_in: false, marketing_opt_out_at: now, marketing_opt_in_source: 'dashboard_card' };
+  /* true when nobody ever answered. The sign-in on this device can be older than an answer on another one, so the server is asked first; no answer = do not ask */
+  A.mayAskNews = async () => { if (A.newsAsked()) return false; try { const r = await sb.auth.getUser(); if (r.error || !r.data || !r.data.user) return false; D.user = r.data.user; } catch (e) { return false; } return !A.newsAsked(); };
+  A.setNews = async (on, from) => {
+    const now = new Date().toISOString(), data = on ? { marketing_opt_in: true, marketing_opt_in_at: now, marketing_opt_in_source: from || 'dashboard_card', marketing_opt_in_text: A.NEWS } : { marketing_opt_in: false, marketing_opt_out_at: now, marketing_opt_in_source: from || 'dashboard_card' };
     const r = await sb.auth.updateUser({ data }); if (r.error) { console.error('SNYPD next: could not save the news choice', r.error); throw r.error; } if (r.data && r.data.user) D.user = r.data.user; D.tell('prefs', A);
   };
 

@@ -597,7 +597,9 @@
       // live copy; updateUser merges like Supabase Auth and logs to window.__qa_auth_updates;
       // ?update_fail=1 makes updateUser return an error.
       // ?slowuser=<ms> delays the answer (13 Dec 2026: the email card's lookup can be slower than the referral card's delay).
+      // ?metalive=<json>: answered on another device since this sign-in, only the server knows (29 Dec 2026).
       getUser: function () {
+        if (params.get('metalive')) Object.assign(QA_META, JSON.parse(params.get('metalive')));
         var slow = Number(params.get('slowuser')) || 0;
         if (!slow) return Promise.resolve({ data: { user: qaUser() }, error: null });
         return new Promise(function (r) { setTimeout(function () { r({ data: { user: qaUser() }, error: null }); }, slow); });
