@@ -1,10 +1,10 @@
 /* The new dashboard (27 Dec 2026, website outreach/83 step 2): draws the pages. Everything it knows comes from SnypdDash
-   (data.js, reach.js, own.js, worth.js). Titles, shop names and search words are written by strangers: they pass through
+   (data.js, reach.js, own.js, worth.js, price.js). Titles, shop names and search words are written by strangers: they pass through
    esc() before they are drawn, and carry data-i18n-skip so the French texts leave them alone. Keep this file pure ASCII. */
 (function () {
   const $ = id => document.getElementById(id), all = (s, r) => [...(r || document).querySelectorAll(s)];
   const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches, WIDE = matchMedia('(min-width:1000px)');
-  const D = window.SnypdDash, B = D.bought, W = D.worth, RULES = window.searchRules, WORDS = window.SnypdHuntWords, PLANS = '/plans', SK = ' data-i18n-skip';
+  const D = window.SnypdDash, B = D.bought, W = D.worth, REAL = D.real || { on: false, fit: f => f, doubt: () => false, start() {}, use() {} }, RULES = window.searchRules, WORDS = window.SnypdHuntWords, PLANS = '/plans', SK = ' data-i18n-skip';
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), icon = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
   const SIGN = { EUR: '\u20ac', GBP: '\u00a3', USD: '$', PLN: 'z\u0142', CZK: 'K\u010d', SEK: 'kr', DKK: 'kr', HUF: 'Ft', RON: 'lei' };
   const sum = (n, c) => { if (n === null || n === undefined) return 'No price'; const v = Number.isInteger(n) ? String(n) : n.toFixed(2), g = SIGN[c || 'EUR'] || esc(c); return /^[\u20ac\u00a3$]$/.test(g) ? g + v : v + ' ' + g; }, eur = n => sum(n, 'EUR'), cent = n => Math.round(n * 100) / 100;
@@ -19,7 +19,7 @@
   const reached = () => set.push || D.discord.on || D.push.others.length > 0;
   let filter = 0, sort = D.keep('snypd_pr_sort') === 'best' ? 'best' : 'new', cheap = D.keep('snypd_pr_cheap') === '1', running = false, lastCheck = 0, view = 'finds', booted = false;
   const S = id => searches.find(s => s.id === id), visible = f => !!S(f.s) && !hid.has(f.seller), hid = new Set(), always = () => state === 'paid' || state === 'trial';
-  function account() { plan = D.plan; PAID = plan.paid; PRICES = plan.prices || plan.fresh; state = PAID ? 'paid' : plan.trial ? 'trial' : plan.fresh ? 'new' : 'free'; if (!PRICES) cheap = false; }
+  function account() { plan = D.plan; PAID = plan.paid; PRICES = plan.prices || plan.fresh || REAL.on; state = PAID ? 'paid' : plan.trial ? 'trial' : plan.fresh ? 'new' : 'free'; if (!PRICES) cheap = false; }
   function takeSearches() { const was = new Map(searches.map(s => [s.id, s])); searches = D.searches.map(s => { const L = RULES.link(s.link), o = was.get(s.id); return Object.assign({}, s, { kept: (L && L.kept) || [], broken: (L && L.problem) || '', wait: D.waiting.includes(s.site), born: o && o.born }); }); if (filter && !S(filter)) filter = 0; }
   const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago'; };
   const LOW = $('notice-low'); let older = [];
@@ -42,10 +42,11 @@
 
   /* ---------- finds: a grid that can take a flood ---------- */
   let look = D.keep('snypd_next_look') === 'list' ? 'list' : 'photos', stage = null, info = { count: 0, more: false, last: 0 }, loaded = false, overdue = false;
-  const gap = f => f.usual === null || f.price === null ? null : cent(f.usual - f.price);
+  const gap = f => f.usual === null || f.price === null ? null : f.real ? Math.round(f.usual - f.price) : cent(f.usual - f.price);
   function under(f) {
     if (f.gone) return '<span class="under no">Gone, may have sold</span>'; if (!PRICES) return '<a class="under no" href="' + PLANS + '">See usual price</a>';
     const d = gap(f); if (d === null) return '<span class="under no"' + (f.brand ? SK : '') + '>' + (f.brand ? esc(f.brand) : 'No usual price yet') + '</span>';
+    if (REAL.doubt(f)) return '<button type="button" class="under warn" data-price="' + f.id + '">Far below usual, check it</button>';
     return '<button type="button" class="under' + (d > 0 ? '' : ' no') + '" data-price="' + f.id + '">' + (d > 0 ? sum(d, f.cur) + ' under usual' : d < 0 ? sum(-d, f.cur) + ' over usual' : 'The usual price') + '</button>';
   }
   const out = (f, x) => 'href="' + esc(f.url) + '" target="' + D.linkTarget() + '" rel="noopener external"' + (x || '');
@@ -55,7 +56,7 @@
       + '<span class="tagp rp"' + (f.priceText ? SK : '') + '>' + (f.priceText ? esc(f.priceText) : sum(f.price, f.cur)) + '</span>' + (f.gone || ex || f.old ? '' : '<button type="button" class="got" data-got="' + f.id + '">I bought it</button>') + (ex || f.old ? '' : '<button type="button" class="dots" data-more="' + f.id + '" aria-label="More for ' + esc(f.title) + '">' + icon('dots') + '</button>');
     return e;
   }
-  const sigOf = f => [f.price, f.usual, f.gone, f.was, f.img, PRICES].join('|');
+  const sigOf = f => [f.price, f.usual, !!f.real, f.gone, f.was, f.img, PRICES].join('|');
   const short = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'now' : m < 60 ? m + ' min' : m < 2880 ? Math.floor(m / 60) + ' h' : Math.floor(m / 1440) + ' days'; };
   function ages() { const by = new Map(finds.concat(older, special ? special.l : []).map(f => [String(f.id), f])); all('#feed .find').forEach(e => { const f = by.get(e.dataset.id); if (f) e.querySelector('.age').innerHTML = (f.was ? '<span class="cut">was ' + sum(f.was, f.cur) + '</span>, ' : '') + (f.at ? short(f.at) : 'earlier'); }); }
   function shown() {
@@ -128,7 +129,7 @@
 
   /* ---------- why a price is good: a short answer, only when someone taps the green line ---------- */
   function pick(f) {
-    if (!f || gap(f) === null) return; const top = Math.max(f.usual, f.price) * 1.35, pos = v => Math.max(3, Math.min(97, v / top * 100)).toFixed(1) + '%', d = gap(f);
+    if (!f || gap(f) === null) return; if (f.real) return REAL.open(f); const top = Math.max(f.usual, f.price) * 1.35, pos = v => Math.max(3, Math.min(97, v / top * 100)).toFixed(1) + '%', d = gap(f);
     sheet('Is it a good price?', '<div class="pp-h"><b' + SK + '>' + esc(f.title) + '</b><bdi' + SK + '>' + esc(f.cond) + '</bdi></div><span class="fig">' + sum(f.price, f.cur) + '</span><p class="pp-u' + (d > 0 ? ' good' : '') + '">' + (d > 0 ? sum(d, f.cur) + ' under the usual price' : d < 0 ? sum(-d, f.cur) + ' over the usual price' : 'The usual price') + '</p><div class="scale" role="img" aria-label="This find ' + sum(f.price, f.cur) + ', usual ' + sum(f.usual, f.cur) + '"><u style="--x:' + pos(f.usual) + '"><span>' + sum(f.usual, f.cur) + ' usual</span></u><b style="--x:' + pos(f.price) + '"></b></div><p>' + (f.p >= 50 ? 'Cheaper than ' + f.p + '% of ' : 'Only ' + f.p + '% cost more, out of ') + f.n + ' finds of this search in the last 7 days, in the same condition.</p><a class="btn" ' + out(f, ' data-open="' + f.id + '"') + '>Open on Vinted</a><p class="fine" style="margin-top:12px">Asking prices, not sold prices.</p>');
   }
 
@@ -201,7 +202,7 @@
   let held = [], over = false, touched = 0, flushed = 0; const SEEN = 'snypd_next_seen', seenAt = Number(D.keep(SEEN)) || 0;
   addEventListener('pagehide', () => { if (loaded) D.keep(SEEN, Date.now()); });
   function receive(o) {
-    info = o; const known = new Map(finds.concat(held).map(f => [f.id, f])), waits = new Set(held.map(f => f.id)), newest = Math.max(0, ...finds.concat(held).map(f => f.found)), l = [], h = [], born = [];
+    info = o; o.finds.forEach(REAL.fit); const known = new Map(finds.concat(held).map(f => [f.id, f])), waits = new Set(held.map(f => f.id)), newest = Math.max(0, ...finds.concat(held).map(f => f.found)), l = [], h = [], born = [];
     o.finds.forEach(f => { const k = known.get(f.id); if (k) { f.fresh = k.fresh; (waits.has(f.id) ? h : l).push(f); } else if (!loaded || f.found <= newest) { f.fresh = !loaded && seenAt > 0 && f.found > seenAt; l.push(f); } else born.push(f); });
     /* after a refresh of the page only the newest two dozen are called new */
     l.filter(f => f.fresh).slice(24).forEach(f => { f.fresh = false; }); const first = !loaded; loaded = true; finds = l; held = h; if (first && window.SNYPD_SCREEN && typeof window.SNYPD_SCREEN.drawn === 'function') setTimeout(() => window.SNYPD_SCREEN.drawn(), 0);
@@ -903,6 +904,13 @@
   /* ---------- start ---------- */
   D.on('account', () => { account(); takeSearches(); if (booted) refresh(); });
   D.on('searches', () => { const n = searches.length, draw = () => { takeSearches(); refresh(); }; if (booted && view === 'searches' && D.searches.length !== n) flip(draw, D.searches.length > n); else draw(); });
+  /* the real price on finds (price.js): the finds on screen get it as soon as it is there */
+  D.on('real', () => { account(); finds.concat(held).forEach(REAL.fit); if (booted) refresh(); });
+  async function raise(s, max) {
+    const was = s.link; let n; try { n = await D.change(s.id, { link: relink(was, { min: s.min, max }) }); } catch (e) { toast(REFUSED); return null; }
+    toast('Your search now goes up to ' + sum(max, RULES.code(s.site)), async () => { try { await D.change(s.id, { link: was }); } catch (e) { toast(REFUSED); } }); return n;
+  }
+  REAL.use({ sum, esc, icon, pic, out: f => out(f, ' data-open="' + f.id + '"'), sheet, raise });
   D.on('finds', receive); D.on('state', () => { if (D.running && !running) upAt = Date.now(); running = D.running; paintWatch(); if (view === 'searches') paintSearches(); });
   let waits = ''; D.on('beat', () => { running = D.running; if (D.lastCheck > lastCheck) { lastCheck = D.lastCheck; if (stage) stage.check(); if (view === 'searches' && lane) lane.check(); } if (waits !== D.waiting.join()) { waits = D.waiting.join(); takeSearches(); paintSearches(); } clock(); });
   ['push', 'discord', 'prefs'].forEach(n => D.on(n, () => { if (!booted) return; notice(); paintFeed(); paintSet(); })); D.on('sellers', () => { hid.clear(); D.hidden.forEach((v, k) => hid.add(k)); if (booted) { paintFeed(); paintSet(); } }); D.on('bought', () => { bought = B.items; if (booted && !holdB) paintBought(); });
@@ -924,7 +932,7 @@
   async function boot() {
     try { if (!await D.open()) return; } catch (e) { return broken(e); }
     if (window.SNYPD_I18N) window.SNYPD_I18N.fromUser(D.user); const mine = searches[0] ? searches[0].site : RULES.guess(); add2.site.value = RULES.NAMES[mine] ? mine : 'vinted.co.uk'; signs(); light(); lane = window.lanes($('lanes'), { rows: laneRows, hit: landed, hot: () => hot }); flow = window.flows($('flow'), wires); refresh(); go(); booted = true;
-    D.begin(); fromLink(); fromMail(); carry(); later(); D.push.start(); D.discord.load().catch(() => {}); D.prefs.load().catch(() => {}); if (window.SNYPD_DASH) window.SNYPD_DASH.up();
+    D.begin(); REAL.start(); fromLink(); fromMail(); carry(); later(); D.push.start(); D.discord.load().catch(() => {}); D.prefs.load().catch(() => {}); if (window.SNYPD_DASH) window.SNYPD_DASH.up();
   }
   $('exfind').append(...[['Cable knit jumper', 24, 'knit'], ['Leather purse', 39, 'purse']].map((o, i) => { const e = card({ id: 'ex' + i, title: o[0], brand: '', size: 'M', cond: 'Very good', price: o[1], cur: 'EUR', usual: null, img: '/assets/home/items/' + o[2] + '.webp', at: 0, fresh: !i }, true); e.querySelector('.age').textContent = 'Example'; return e; }));
   D.view = () => ({ view, filter, sort, cheap, state, loaded, booted, finds: finds.map(f => f.id), held: held.length, searches: searches.map(s => Object.assign({}, s, { row: undefined })), bought: bought.length, tab: tabB, draws: stage ? stage.draws : 0, back: askBack });

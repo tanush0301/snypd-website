@@ -304,4 +304,18 @@ PATTERNS = [
     (r'^(\d+) of your last (\d+) finds came between 23:00 and 08:00$', '$1 de tes $2 dernières trouvailles sont arrivées entre 23:00 et 08:00'),
     (r'^Solo is (\S+) a month for 1, Kickstart (\S+) for 2\.$', 'Solo coûte $1 par mois pour 1, Kickstart $2 pour 2.'),
     (r'^Solo is (\S+) a month for 1\.$', 'Solo coûte $1 par mois pour 1.'),
+    # ---------------------------------------------------------------- the real price on a find (31 Dec 2026)
+    (r'^Others in the same condition ask about ' + _MONEY + r'\.$', 'Les autres, dans le même état, demandent environ $1.'),
+    (r'^Every dot is about (\d+) listings: grey asks less than this one, purple asks more\.', 'Chaque point représente environ $1 annonces~: gris, moins cher que celle-ci, violet, plus cher.'),
+    (r'^Every dot is one listing: grey asks less than this one, purple asks more\.', 'Chaque point est une annonce~: gris, moins cher que celle-ci, violet, plus cher.'),
+    (r' (\d+) more ask over ' + _MONEY + r'\.$', ' Encore $1 au-dessus de $2.'),
+    (r'^' + _MONEY + r' this one$', '$1 celle-ci'),
+    (r'^Sold for ' + _MONEY + r', you keep ' + _MONEY + r' or more\. Buyer fee and about ' + _MONEY + r' shipping are counted\.$', 'Vendu $1, tu gardes $2 ou plus. Les frais acheteur et environ $3 de livraison sont comptés.'),
+    (r'^This one costs more than that, so it leaves you less than ' + _MONEY + r'\.$', 'Celle-ci coûte plus, il te reste donc moins de $1.'),
+    (r'^Earn ' + _MONEY + r'$', 'Gagner $1'),
+    (r' Finds up to ' + _MONEY + r' still leave you ' + _MONEY + r'\.$', ' Jusqu’à $1, il te reste encore $2.'),
+    (r'^Raise it to ' + _MONEY + r'$', 'Passer à $1'),
+    (r'^Your search now goes up to ' + _MONEY + r'$', 'Ta recherche va maintenant jusqu’à $1'),
+    (r'^Prices fall into two groups, around ' + _MONEY + r' and around ' + _MONEY + r'\. This one is in the cheap group\.$', 'Les prix forment deux groupes, vers $1 et vers $2. Celle-ci est dans le groupe le moins cher.'),
+    (r'^(\d+) listings on (\S+), same condition\. Asking prices, not sold prices\.$', '$1 annonces sur $2, même état. Prix demandés, pas les prix réellement payés.'),
 ]

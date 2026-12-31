@@ -649,6 +649,15 @@ _FR = {
     'Test sent. Look at your computer': 'Test envoyé. Regarde ton ordinateur',
     'The test could not be shown. Check the settings of your phone.': 'Le test n’a pas pu s’afficher. Vérifie les réglages de ton téléphone.',
     'The test could not be shown. Check the settings of your computer.': 'Le test n’a pas pu s’afficher. Vérifie les réglages de ton ordinateur.',
+    # ---------------------------------------------------------------- the real price on a find (31 Dec 2026)
+    'Far below usual, check it': 'Prix très bas, vérifie',
+    'Less than half the usual price': 'Moins de la moitié du prix habituel',
+    'Most to pay': 'Maximum à payer',
+    'Too little': 'Trop peu',
+    'At this price there is not that much to earn.': 'À ce prix, il n’y a pas autant à gagner.',
+    'What you want to earn': 'Ce que tu veux gagner',
+    'Check that it is real': 'Vérifie que c’est un vrai',
+    'It can be a lucky find, or a copy. Look at the label, the photos and the receipt before you pay.': 'Ça peut être une bonne affaire, ou une copie. Regarde l’étiquette, les photos et le ticket avant de payer.',
 }
 
 from fr_next_patterns import PATTERNS as _PATTERNS  # noqa: E402

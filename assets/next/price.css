@@ -1,0 +1,9 @@
+/* the real market price on a find (price.js) */
+.under.warn,.sh .pp-u.warnt{color:var(--amber)}
+.pz-h{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}.pz-h img,.pz-h .nopic{display:block;width:88px;height:110px;object-fit:cover;border-radius:10px}.pz-h .nopic{background:var(--ctl)}.pz-h b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-h span:not(.fig):not(.nopic){display:block;font-size:15px;color:var(--soft)}.pz-h .fig{font-size:48px;margin-top:6px}
+.pz-h+.pp-u{margin-top:14px;font-size:20px;line-height:1.25}.pz-h+.pp-u+p{margin-top:2px}
+.dots-c{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}.dots-c .pz-more{fill:#a335e6}.dots-c .pz-less{fill:#6f6a7a}.dots-c .pz-me{fill:var(--white);stroke:var(--raise);stroke-width:3}.dots-c .pz-ax{stroke:#ffffff33;stroke-width:1.5}.dots-c .pz-us{stroke:var(--text);stroke-width:1.5;stroke-dasharray:3 4}.dots-c text{font:500 14px/1 var(--body);fill:var(--soft)}.dots-c .pz-mt{fill:var(--text);font-weight:600}
+.dots-c+.fine{margin-top:4px}.sh .fine.end{margin-top:14px}
+.pz-pay{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pz-pay .most{margin:0;font-size:18px}.pz-pay .most .num{font-size:34px}.pz-pay .seg{margin-top:12px}.raise{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px}.raise p{font-size:15px;line-height:1.4}.sh .raise .btn{width:auto;margin:0}
+.careful{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.careful .ic{color:var(--amber);margin-top:2px}.careful b{font-weight:600}.careful p{margin-top:2px}
+@media(max-width:359px){.raise{grid-template-columns:minmax(0,1fr)}.sh .raise .btn{width:100%}}

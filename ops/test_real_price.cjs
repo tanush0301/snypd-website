@@ -1,0 +1,79 @@
+/* The real market price on a find (assets/next/price.js, 31 Dec 2026) in a real browser, against the fake server of ops/qa_mock.js.
+   Run: node ops/test_real_price.cjs [part of a scenario name]   (NEXT_DIR=<folder> tests a copy of assets/next, SHOTS=<folder> keeps pictures) */
+'use strict';
+const path = require('node:path'), H = require('./next_harness.cjs'), ONLY = process.argv[2] || '', SHOTS = process.env.SHOTS || '';
+let good = 0, bad = 0;
+const say = (name, fine, note) => { if (fine) good++; else { bad++; console.log('FAIL ' + name + (note === undefined ? '' : '\n  ' + note)); } };
+const is = (name, a, b) => say(name, JSON.stringify(a) === JSON.stringify(b), 'got ' + JSON.stringify(a) + ', want ' + JSON.stringify(b));
+const has = (name, text, part) => say(name, String(text).includes(part), 'got "' + text + '", want it to contain "' + part + '"');
+const nap = ms => new Promise(r => setTimeout(r, ms));
+async function until(p, fn, arg, ms) { const end = Date.now() + (ms || 6000); let v = null; do { try { v = await p.page.evaluate(fn, arg); } catch (e) { v = null; } if (v) return v; await nap(50); } while (Date.now() < end); return false; }
+const spot = s => {
+  const e = [...document.querySelectorAll(s)].find(x => x.getClientRects().length && !x.disabled); if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, t = document.elementFromPoint(x, y); return { x, y, free: !!t && e.contains(t), by: t ? t.tagName + ' .' + t.className : 'nothing' };
+};
+async function press(p, s) {
+  let a = await until(p, spot, s); if (!a) throw new Error('not on screen: ' + s); for (let i = 0; i < 20; i++) { await nap(60); const b = await p.page.evaluate(spot, s); if (b && Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 0.5 && b.free) { a = b; break; } if (b) a = b; }
+  if (!a.free) throw new Error('covered: ' + s + ' by ' + a.by); await p.page.mouse.click(a.x, a.y);
+}
+const ready = async p => { if (!await until(p, () => { const x = window.SnypdDash && window.SnypdDash.view && window.SnypdDash.view(); return x && x.booted && x.loaded; }, null, 9000)) throw new Error('the page did not start'); };
+const priced = (p, on) => until(p, x => window.SnypdDash.real && (window.__rpRequests || []).length > 0 && window.SnypdDash.real.on === x, on);
+const lines = p => p.page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#feed .find')].map(e => [e.dataset.id, e.querySelector('.under') ? e.querySelector('.under').textContent : ''])));
+const sheetText = p => p.text('#sh-b'), openSheet = async (p, id) => { await press(p, '#feed [data-price="' + id + '"]'); return until(p, () => document.getElementById('sheet').open && document.querySelector('.pz-h,.scale') && true); };
+const toast = (p, part) => until(p, x => { const t = document.getElementById('toast'); return t.classList.contains('on') && t.firstElementChild.textContent.includes(x) && t.firstElementChild.textContent; }, part);
+const max = p => p.page.evaluate(() => new URL(window.__qaDB.user_searches.find(s => s.id === 'search-1').vinted_url).searchParams.get('price_to'));
+const refuse = (p, k, on) => (p.refused = true) && p.page.evaluate((x, y) => { window.__qaFail = window.__qaFail || {}; if (y) window.__qaFail[x] = 1; else delete window.__qaFail[x]; }, k, on);
+const link = (words, more, site) => '&rpurl=' + encodeURIComponent('https://www.' + (site || 'vinted.fr') + '/catalog?search_text=' + words + (more || '')), BASE = 'plan=elite&pr=1&feedrpc=1', JACKET = link('carhartt+detroit', '&price_to=25&size_ids[]=208');
+
+const T = [], add = (name, q, o, run) => T.push({ name, q, o, run });
+
+add('everybody else', BASE + JACKET, {}, async (p, n) => {
+  say(n + ': the page asked', await until(p, () => (window.__rpRequests || []).length === 1)); await nap(400); const l = await lines(p); is(n + ': the price of today stays', l[7001], '\u20ac8 under usual'); is(n + ': a find without one shows its brand', l[7000], 'Ralph Lauren');
+  say(n + ': no warning anywhere', !Object.values(l).some(x => /check it/.test(x)), JSON.stringify(l)); say(n + ': the sheet opens', await openSheet(p, 7001)); is(n + ': it is the sheet of today', await p.page.evaluate(() => [!!document.querySelector('#sheet .scale'), !!document.querySelector('#sheet .dots-c')]), [true, false]);
+  await p.page.evaluate(() => { document.getElementById('sheet').close(); return window.SnypdDash.change('search-1', { on: true }); }); await nap(500); is(n + ': asked once, never again', await p.page.evaluate(() => window.__rpRequests.length), 1); say(n + ': with a sign-in', await p.page.evaluate(() => /^Bearer ./.test(window.__rpRequests[0].auth)));
+});
+for (const [width, lang] of [[390, 'en'], [1440, 'en'], [390, 'fr'], [320, 'fr']]) add('the sheet at ' + width + ' ' + lang, BASE + '&rp=1' + JACKET, { width, lang }, async (p, n) => {
+  say(n + ': on', await priced(p, true)); await nap(300); const fr = lang === 'fr', l = await lines(p), many = Object.values(l).filter(x => fr ? /habituel/.test(x) : /usual/.test(x)).length; is(n + ': every find has a price', many, 8); if (!fr) { is(n + ': counted from the real price', [l[7001], l[7004]], ['\u20ac38 under usual', '\u20ac15 under usual']); }
+  if (SHOTS) await p.page.screenshot({ path: path.join(SHOTS, 'finds-' + width + '-' + lang + '.png') }); say(n + ': it opens', await openSheet(p, 7001)); await nap(500); const t = await sheetText(p);
+  if (!fr) { for (const x of ['\u20ac22', '\u20ac38 under the usual price', 'Others in the same condition ask about \u20ac60.', 'Every dot is about ', '412 listings on vinted.fr, same condition. Asking prices, not sold prices.', 'Sold for \u20ac60, you keep \u20ac25 or more. Buyer fee and about \u20ac4 shipping are counted.', 'Your search stops at \u20ac25. Finds up to \u20ac28 still leave you \u20ac25.']) has(n + ': says ' + x, t, x); is(n + ': the most to pay', await p.text('#pz-pay .most .num'), '\u20ac28'); }
+  else { has(n + ': French sentence', t, 'même état'); is(n + ': no English word in the sheet', t.replace(/Price check QA listing \d|Very good/g, '').match(/\b(the|your|you|finds?|usual|asks?|listings?|of|this|same|more|up)\b/gi) || [], []); }
+  const g = await p.page.evaluate(() => { const d = document.getElementById('sheet'), c = [...d.querySelectorAll('.dots-c circle:not(.pz-me)')], b = d.getBoundingClientRect(); return { dots: c.length, less: c.filter(x => x.classList.contains('pz-less')).length, wide: d.scrollWidth - d.clientWidth, page: document.documentElement.scrollWidth - innerWidth, out: [...d.querySelectorAll('button,a,p,b,svg text')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < b.left - 1 || r.right > b.right + 1); }).map(e => e.textContent.slice(0, 40)), small: [...d.querySelectorAll('button,a.btn')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => e.textContent) }; });
+  say(n + ': the dots are drawn', g.dots >= 60 && g.dots <= 130, g.dots); is(n + ': none asks less than this one', g.less, 0); is(n + ': nothing sticks out', [g.wide > 0, g.page > 0, g.out], [false, false, []]); is(n + ': every button is big enough', g.small, []);
+  if (SHOTS) { await p.page.evaluate(() => { document.getElementById('sheet').scrollTop = 0; }); await nap(300); await p.page.screenshot({ path: path.join(SHOTS, 'sheet-' + width + '-' + lang + '.png') }); }
+});
+add('earn and raise', BASE + '&rp=1' + JACKET, {}, async (p, n) => {
+  await priced(p, true); await openSheet(p, 7001); is(n + ': the line under the dots keeps inside', await p.page.evaluate(() => { const a = document.querySelector('.pz-ax').getBoundingClientRect(), b = document.querySelector('.dots-c').getBoundingClientRect(); return [Math.abs(a.left - b.left) < 2, Math.abs(a.right - b.right) < 2]; }), [true, true]); await press(p, '[data-earn="50"]'); is(n + ': earning 50 leaves little', await p.text('#pz-pay .most .num'), '\u20ac5'); has(n + ': and says so', await p.text('#pz-pay'), 'so it leaves you less than \u20ac50'); is(n + ': no offer to raise', await p.page.evaluate(() => !!document.querySelector('[data-raise]')), false);
+  await press(p, '[data-earn="10"]'); is(n + ': earning 10', await p.text('#pz-pay .most .num'), '\u20ac43'); is(n + ': the choice is marked', await p.page.evaluate(() => [...document.querySelectorAll('[data-earn]')].map(b => b.getAttribute('aria-pressed')).join()), 'true,false,false');
+  await refuse(p, 'user_searches:update', true); await press(p, '[data-raise]'); say(n + ': a refusal is said', await toast(p, 'was not saved')); is(n + ': nothing changed', await max(p), '25'); await refuse(p, 'user_searches:update', false); await press(p, '[data-raise]'); say(n + ': raising is said', await toast(p, 'Your search now goes up to \u20ac43')); is(n + ': and stored', await max(p), '43');
+  is(n + ': the other filters stay', await p.page.evaluate(() => new URL(window.__qaDB.user_searches.find(s => s.id === 'search-1').vinted_url).searchParams.get('size_ids[]')), '208'); say(n + ': the offer is gone', await until(p, () => !document.querySelector('[data-raise]'))); say(n + ': the new link was asked for', await until(p, () => window.__rpRequests.length === 2)); await press(p, '#toast button'); say(n + ': undo puts it back', await until(p, () => /price_to=25/.test(window.__qaDB.user_searches.find(s => s.id === 'search-1').vinted_url)));
+});
+add('a name that is often copied', BASE + '&rp=1' + link('jordan+travis+scott'), {}, async (p, n) => {
+  await priced(p, true); await nap(300); const l = await lines(p); is(n + ': under half gets the warning', l[7001], 'Far below usual, check it'); is(n + ': half or more does not', [l[7004], l[7005]], ['\u20ac15 under usual', '\u20ac30 under usual']); is(n + ': the warning is not green', await p.page.evaluate(() => getComputedStyle(document.querySelector('.under.warn')).color), 'rgb(243, 194, 107)');
+  await openSheet(p, 7001); const t = await sheetText(p); has(n + ': says why', t, 'Less than half the usual price'); has(n + ': says what to do', t, 'Check that it is real'); is(n + ': nothing about earning', await p.page.evaluate(() => !!document.querySelector('#pz-pay')), false); say(n + ': no word about two groups', !/two groups/.test(t));
+  if (SHOTS) { await nap(400); await p.page.screenshot({ path: path.join(SHOTS, 'sheet-warning.png') }); }
+});
+add('another name far below', BASE + '&rp=1' + link('carhartt+detroit'), {}, async (p, n) => { await priced(p, true); await nap(300); is(n + ': no warning', (await lines(p))[7006], '\u20ac54 under usual'); await openSheet(p, 7006); is(n + ': no offer to raise without a maximum', await p.page.evaluate(() => !!document.querySelector('[data-raise]')), false); });
+add('two price groups', BASE + '&rp=two' + link('jordan+travis+scott'), {}, async (p, n) => { await priced(p, true); await openSheet(p, 7004); has(n + ': named', await sheetText(p), 'Prices fall into two groups, around \u20ac40 and around \u20ac200. This one is in the cheap group.'); });
+for (const why of ['few', 'mixed', 'broad', 'none', 'bad']) add('no price: ' + why, BASE + '&rp=' + why + JACKET, {}, async (p, n) => { await priced(p, true); await nap(300); const l = await lines(p); is(n + ': the brand instead of a price that is too low', [l[7001], l[7000]], ['Ralph Lauren', 'Ralph Lauren']); });
+for (const [why, want] of [['few', '\u20ac8 under usual'], ['none', '\u20ac8 under usual'], ['mixed', 'Ralph Lauren'], ['broad', 'Ralph Lauren']]) add('no maximum and ' + why, BASE + '&rp=' + why + link('carhartt+detroit'), {}, async (p, n) => { await priced(p, true); await nap(300); is(n + ': what is shown', (await lines(p))[7001], want); });
+add('the server does not answer', BASE + '&rp=error' + JACKET, {}, async (p, n) => { await until(p, () => (window.__rpRequests || []).length); await nap(400); is(n + ': the page of today', (await lines(p))[7001], '\u20ac8 under usual'); });
+add('free days over', 'plan=free&trial=old&pr=1&feedrpc=1&rp=1' + JACKET, {}, async (p, n) => { await priced(p, true); await nap(300); is(n + ': an account on the list sees prices', (await lines(p))[7001], '\u20ac38 under usual'); });
+add('free days over, not on the list', 'plan=free&trial=old&pr=1&feedrpc=1' + JACKET, {}, async (p, n) => { await until(p, () => (window.__rpRequests || []).length); await nap(400); is(n + ': still behind a plan', (await lines(p))[7001], 'See usual price'); });
+add('pounds', BASE + '&rp=1&rpcur=GBP' + link('carhartt+detroit', '&price_to=25', 'vinted.co.uk'), {}, async (p, n) => { await priced(p, true); await nap(300); is(n + ': in pounds', (await lines(p))[7001], '\u00a338 under usual'); await openSheet(p, 7001); has(n + ': the sheet too', await sheetText(p), 'ask about \u00a360'); is(n + ': no sum with a fee that was not checked', await p.page.evaluate(() => !!document.querySelector('#pz-pay')), false); });
+add('buying', BASE + '&rp=1' + JACKET, {}, async (p, n) => { await priced(p, true); await nap(300); await press(p, '#feed [data-more="7001"]'); await press(p, '#sheet [data-got="7001"]'); const row = await until(p, () => window.__qaDB.user_claims.find(x => String(x.listing_id) === '7001')); is(n + ': keeps the difference with the real price', row && [row.bought_price_cents, row.under_market_cents], [2200, 3800]); });
+add('a find that comes later', BASE + '&rp=1' + JACKET, {}, async (p, n) => {
+  await priced(p, true); await nap(300); await p.page.evaluate(() => { const a = window.__qaDB.current_ads, x = a.find(r => r.listing_id === 7001), t = new Date().toISOString(); a.push(Object.assign({}, x, { listing_id: 7100, title: 'Came later', price: { amount: 20, currency_code: 'EUR' }, url: 'https://www.vinted.fr/items/7100', fetched_at: t, created_at: t, uploaded_at_ts: t, uploaded_ts: Math.floor(Date.now() / 1000) })); return window.SnypdDash.feed(); });
+  say(n + ': it is there', await until(p, () => document.querySelector('#feed [data-id="7100"]') || (document.getElementById('pill') && !document.getElementById('pill').hidden && (document.getElementById('pill').click(), false)))); const l = await lines(p); is(n + ': with the real price, and so are the others after a new read', [l[7100], l[7001]], ['\u20ac40 under usual', '\u20ac38 under usual']);
+});
+add('sorting', BASE + '&rp=1' + JACKET, {}, async (p, n) => { await priced(p, true); await press(p, '#sort'); await press(p, '[data-sort=best]'); await nap(400); const v = await p.page.evaluate(() => [...document.querySelectorAll('#feed .find:not(.gone) .under')].map(e => parseFloat(e.textContent.replace(/[^0-9.]/g, '')))); say(n + ': best price first', v.length === 8 && v.every((x, i) => !i || x <= v[i - 1]), JSON.stringify(v)); });
+add('hostile title', BASE + '&rp=1&rptitle=' + encodeURIComponent('<img src=x onerror=window.__xss=1>Jacket') + JACKET, {}, async (p, n) => { await priced(p, true); await openSheet(p, 7001); await nap(300); is(n + ': no foreign code ran', await p.page.evaluate(() => [window.__xss || 0, document.querySelectorAll('#sheet img[src="x"]').length]), [0, 0]); });
+
+(async () => {
+  const h = await H.start(), list = T.filter(t => t.name.includes(ONLY)), t0 = Date.now(); if (!list.length) { console.log('no such scenario'); process.exit(1); }
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    while (list.length) {
+      const t = list.shift(); let p = null; try { p = await h.open(t.q, t.o); await ready(p); await t.run(p, t.name); const e = p.errors.filter(x => !(p.refused && /could not|refused/i.test(x))); is(t.name + ': no faults on the page', e, []); } catch (e) { say(t.name, false, e.message); } finally { if (p) await p.ctx.close().catch(() => {}); }
+    }
+  }));
+  await h.close(); console.log(good + ' good, ' + bad + ' bad, ' + Math.round((Date.now() - t0) / 1000) + ' s'); process.exit(bad ? 1 : 0);
+})();

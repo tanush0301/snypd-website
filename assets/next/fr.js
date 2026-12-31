@@ -58,6 +58,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Apple allows alerts only from your Home Screen. It takes about a minute.":"Apple n\u2019autorise les alertes que depuis l\u2019\u00e9cran d\u2019accueil. Cela prend environ une minute.",
 "Apple asks for SNYPD on your Home Screen first. It takes about a minute.":"Apple veut d\u2019abord SNYPD sur ton \u00e9cran d\u2019accueil. Cela prend environ une minute.",
 "Ask about prices":"Une question sur les prix",
+"At this price there is not that much to earn.":"\u00c0 ce prix, il n\u2019y a pas autant \u00e0 gagner.",
 "Back to Bought":"Retour aux achats",
 "Back to the old dashboard":"Revenir \u00e0 l\u2019ancien tableau de bord",
 "Back with you":"De retour chez toi",
@@ -88,6 +89,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Check any item with Pro":"V\u00e9rifier n\u2019importe quel article avec Pro",
 "Check day and night, from \u20ac5.99":"V\u00e9rifier jour et nuit, d\u00e8s \u20ac5.99",
 "Check it":"V\u00e9rifier",
+"Check that it is real":"V\u00e9rifie que c\u2019est un vrai",
 "Check that you paid with your SNYPD email. Not on within 15 minutes? Write to help@snypd.store and we switch it on by hand.":"V\u00e9rifie que tu as pay\u00e9 avec ton e-mail SNYPD. Toujours pas actif apr\u00e8s 15 minutes\u00a0? \u00c9cris \u00e0 help@snypd.store et on l\u2019active \u00e0 la main.",
 "Check this item to see its price by condition.":"V\u00e9rifie cet article pour voir son prix selon l\u2019\u00e9tat.",
 "Check your connection and try again.":"V\u00e9rifie ta connexion et r\u00e9essaie.",
@@ -125,6 +127,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Everything is sold":"Tout est vendu",
 "Example":"Exemple",
 "Export as CSV":"Exporter en CSV",
+"Far below usual, check it":"Prix tr\u00e8s bas, v\u00e9rifie",
 "Fewer words, fewer filters or a higher max price find more.":"Moins de mots, moins de filtres ou un prix max plus haut trouvent plus.",
 "Fill in the price":"Indiquer le prix",
 "Fill in what you got and you see your profit.":"Indique ce que tu as re\u00e7u et tu vois ton b\u00e9n\u00e9fice.",
@@ -173,6 +176,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "In this link the lowest price is above the highest, so Vinted returns nothing. Fix the prices on Vinted and copy the link again.":"Dans ce lien, le prix minimum d\u00e9passe le maximum, donc Vinted ne renvoie rien. Corrige les prix sur Vinted et copie \u00e0 nouveau le lien.",
 "In your own words":"Avec tes mots",
 "Is it a good price?":"C\u2019est un bon prix\u00a0?",
+"It can be a lucky find, or a copy. Look at the label, the photos and the receipt before you pay.":"\u00c7a peut \u00eatre une bonne affaire, ou une copie. Regarde l\u2019\u00e9tiquette, les photos et le ticket avant de payer.",
 "It feels slower":"Il me semble plus lent",
 "It has no words, so give it a name.":"Il ne contient pas de mots, donne-lui un nom.",
 "It is good":"Il est bien",
@@ -197,6 +201,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Last night\u2019s finds are no longer kept.":"Les trouvailles de la nuit ne sont plus conserv\u00e9es.",
 "Leather purse":"Sac en cuir",
 "Left out":"Retir\u00e9s",
+"Less than half the usual price":"Moins de la moiti\u00e9 du prix habituel",
 "Link copied":"Lien copi\u00e9",
 "List":"Liste",
 "Listed prices, fees, categories and import. Everything here is the same list as in Bought.":"Prix affich\u00e9s, frais, cat\u00e9gories et import. C\u2019est la m\u00eame liste que dans Achats.",
@@ -214,6 +219,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Min price,":"Prix min,",
 "More expensive than all":"Plus cher que tous",
 "More expensive than almost every seller":"Plus cher que presque tous les vendeurs",
+"Most to pay":"Maximum \u00e0 payer",
 "My Vinted search":"Ma recherche Vinted",
 "Name":"Nom",
 "Narrow it down":"Pr\u00e9cise",
@@ -408,6 +414,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "Today":"Aujourd\u2019hui",
 "Too few listings for a price":"Trop peu d\u2019annonces pour un prix",
 "Too few listings to split by condition.":"Trop peu d\u2019annonces pour s\u00e9parer par \u00e9tat.",
+"Too little":"Trop peu",
 "Too many alerts?":"Trop d\u2019alertes\u00a0?",
 "Try again in a moment.":"R\u00e9essaie dans un instant.",
 "Try one word from the title.":"Essaie un mot du titre.",
@@ -465,6 +472,7 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 "What should we change first?":"Que devons-nous changer en premier\u00a0?",
 "What should we watch?":"Que faut-il surveiller\u00a0?",
 "What stands out":"\u00c0 retenir",
+"What you want to earn":"Ce que tu veux gagner",
 "When a friend's first search finds something, they get 2 extra days and you get 3. If they subscribe, your next renewal costs 30% less.":"Quand la premi\u00e8re recherche d\u2019un ami trouve quelque chose, il re\u00e7oit 2 jours en plus et toi 3. S\u2019il s\u2019abonne, ton prochain renouvellement co\u00fbte 30\u00a0% de moins.",
 "Where your finds go":"O\u00f9 vont tes trouvailles",
 "Which part helps you most?":"Quelle partie t\u2019aide le plus\u00a0?",
@@ -1836,5 +1844,57 @@ window.SNYPD_I18N_MORE = {"fr":{"texts":{
 [
 "^Solo is (\\S+) a month for 1\\.$",
 "Solo co\u00fbte $1 par mois pour 1."
+],
+[
+"^Others in the same condition ask about ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))\\.$",
+"Les autres, dans le m\u00eame \u00e9tat, demandent environ $1."
+],
+[
+"^Every dot is about (\\d+) listings: grey asks less than this one, purple asks more\\.",
+"Chaque point repr\u00e9sente environ $1 annonces\u00a0: gris, moins cher que celle-ci, violet, plus cher."
+],
+[
+"^Every dot is one listing: grey asks less than this one, purple asks more\\.",
+"Chaque point est une annonce\u00a0: gris, moins cher que celle-ci, violet, plus cher."
+],
+[
+" (\\d+) more ask over ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))\\.$",
+" Encore $1 au-dessus de $2."
+],
+[
+"^([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)) this one$",
+"$1 celle-ci"
+],
+[
+"^Sold for ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)), you keep ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)) or more\\. Buyer fee and about ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)) shipping are counted\\.$",
+"Vendu $1, tu gardes $2 ou plus. Les frais acheteur et environ $3 de livraison sont compt\u00e9s."
+],
+[
+"^This one costs more than that, so it leaves you less than ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))\\.$",
+"Celle-ci co\u00fbte plus, il te reste donc moins de $1."
+],
+[
+"^Earn ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))$",
+"Gagner $1"
+],
+[
+" Finds up to ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)) still leave you ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))\\.$",
+" Jusqu\u2019\u00e0 $1, il te reste encore $2."
+],
+[
+"^Raise it to ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))$",
+"Passer \u00e0 $1"
+],
+[
+"^Your search now goes up to ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))$",
+"Ta recherche va maintenant jusqu\u2019\u00e0 $1"
+],
+[
+"^Prices fall into two groups, around ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei)) and around ([\u20ac\u00a3$][\\d.,]*\\d|[\\d.,]*\\d (?:z\u0142|K\u010d|kr|Ft|lei))\\. This one is in the cheap group\\.$",
+"Les prix forment deux groupes, vers $1 et vers $2. Celle-ci est dans le groupe le moins cher."
+],
+[
+"^(\\d+) listings on (\\S+), same condition\\. Asking prices, not sold prices\\.$",
+"$1 annonces sur $2, m\u00eame \u00e9tat. Prix demand\u00e9s, pas les prix r\u00e9ellement pay\u00e9s."
 ]
 ]}};

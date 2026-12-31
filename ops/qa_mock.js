@@ -365,6 +365,9 @@
     });
   }
 
+  // ?rpurl=<Vinted link>: the first search gets this link (real price tests, 31 Dec 2026); rpcur = currency of the finds, rptitle = their title
+  if (params.get('rpurl') && DB.user_searches[0]) DB.user_searches[0].vinted_url = params.get('rpurl');
+
   // ?pr=1: 9 fresh listings of the active seeded hunt carrying the scraper's price check (item_box.snypd_price, Session 66):
   // ratings 82, 58, -, 80, 23, -, -, 68 and one GONE listing rated 90 (never shown). Same stamp as ?broad=1.
   if (params.get('pr') === '1' && DB.user_searches[0]) {
@@ -377,8 +380,8 @@
       if (x[0] != null) box.snypd_price = { p: x[0], n: 412, c: 'Very good' };
       if (x[0] === 58) box.snypd_price.m = 3000;  // euro verdict (15 Nov 2026): usual price 30.00, this find 22 -> 8 under
       DB.current_ads.push({
-        listing_id: 7000 + i, user_id: UID, title: 'Price check QA listing ' + i,
-        price: { amount: x[1], currency_code: 'EUR' }, brand_title: 'Ralph Lauren', size_title: 'M', status: 'Very good',
+        listing_id: 7000 + i, user_id: UID, title: params.get('rptitle') || 'Price check QA listing ' + i,
+        price: { amount: x[1], currency_code: params.get('rpcur') || 'EUR' }, brand_title: 'Ralph Lauren', size_title: 'M', status: 'Very good',
         url: 'https://www.vinted.fr/items/' + (7000 + i), content_source: 'search', image_url: '',
         item_box: box, 'item_box->snypd_filter_contract->>version': '1',
         fetched_at: new Date(t).toISOString(), created_at: new Date(t).toISOString(),
@@ -834,6 +837,20 @@
       }
       if (sbKind === 'remove') window.__sbList = window.__sbList.filter(function (x) { return x.id !== String(sbBody.seller_id || ''); });
       return Promise.resolve(new Response(JSON.stringify({ sellers: window.__sbList, max: 200, active: true }), { status: 200 }));
+    }
+    // Real price (31 Dec 2026, GET /api/v1/real-prices). Without ?rp the account is not on the list. rp=1: 412 listings around
+    // 60.00 in "Very good"; two = two price groups; few, mixed, broad, none = no price and why; error = 503; bad = malformed.
+    if (u.indexOf('/api/v1/real-prices') !== -1) {
+      window.__rpRequests = (window.__rpRequests || []).concat([{ auth: ((opts && opts.headers) || {}).Authorization || null }]);
+      var rp = params.get('rp');
+      if (!rp) return Promise.resolve(new Response(JSON.stringify({ on: false }), { status: 200 }));
+      if (rp === 'error') return Promise.resolve(new Response(JSON.stringify({ detail: 'nope' }), { status: 503 }));
+      var rpP = [];
+      for (var rpi = 0; rpi < 120; rpi++) rpP.push(Math.round(rp === 'two' ? (rpi < 48 ? 4000 : 20000) * Math.exp((rpi % 48 - 24) / 120) : 6000 * Math.exp((2 * rpi / 119 - 1) * 0.6)));
+      var rpC = { 'Very good': rp === 'few' ? { s: 'few', n: 12 } : rp === 'mixed' ? { s: 'mixed', n: 90 } : rp === 'two' ? { s: 'ok', n: 120, u: 17000, p: rpP, two: [4000, 20000] } : { s: 'ok', n: 412, u: 6000, p: rpP } };
+      if (rp === 'bad') rpC = { 'very good': { s: 'ok', n: 'x', u: -5, p: 'no' }, good: null };
+      var rpS = {}; if (rp !== 'none') (DB.user_searches || []).forEach(function (s) { rpS[s.id] = rp === 'broad' ? { at: 1, broad: true, conds: {} } : { at: 1, conds: rpC }; });
+      return Promise.resolve(new Response(JSON.stringify({ on: true, searches: rpS }), { status: 200 }));
     }
     // Overnight list (29 Nov 2026, GET /api/v1/overnight; the page asks only with ?mode=quiet). ?on=N = N finds
     // (default 3), ?on=0 none, ?on=error = 503, ?on=bad = malformed items plus one good one, ?on=html = markup in a title.

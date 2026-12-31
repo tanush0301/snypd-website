@@ -41,8 +41,9 @@
     /* another tab or device may have it already: a second row would count the same item twice */
     const had = await mine(); if (had.error) throw oops('check for an earlier purchase', had.error); if (had.data && had.data.length) { D.claimed.add(f.id); return { again: true }; }
     /* the usual price at the moment of buying, kept as the difference: above 0 = under the usual price, below 0 = over it,
-       null = not known. Finds do not stay in the database, so it cannot be added later. Same rule as dashboard.html */
-    const under = cents > 0 && sp && Number.isInteger(sp.m) && sp.m > 0 && Number.isInteger(sp.n) && sp.n >= 30 ? sp.m - cents : null;
+       null = not known. Finds do not stay in the database, so it cannot be added later. Same rule as dashboard.html;
+       with the real price on (price.js) it is the price the find showed */
+    const usual = D.real && D.real.on ? Math.round((f.usual || 0) * 100) : sp && Number.isInteger(sp.m) && Number.isInteger(sp.n) && sp.n >= 30 ? sp.m : 0, under = cents > 0 && usual > 0 ? usual - cents : null;
     const r = await sb.from('user_claims').insert({ user_id: D.uid, listing_id: Number(f.id) || null, title: row.title || null, brand_title: row.brand_title || null, size_title: row.size_title || null, image_url: f.img || null, vinted_url: f.url, bought_price_cents: cents, under_market_cents: under, status: 'holding' }).select('id').single();
     if (r.error || !r.data) throw oops('save a purchase', r.error); D.claimed.add(f.id);
     const it = { id: r.data.id, stock: '', claim: r.data.id, listing: f.id, title: row.title || 'Vinted listing', brand: row.brand_title || '', size: row.size_title || '', img: f.img || '', link: f.url, price: f.price, usual: under === null ? null : (cents + under) / 100, st: 'with', sold: null, costs: 0, days: 0, out: 0, at: today(), since: Date.now() };

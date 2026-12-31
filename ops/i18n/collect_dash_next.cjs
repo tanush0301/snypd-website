@@ -7,6 +7,7 @@ const fs = require('node:fs'), path = require('node:path'), H = require('../next
 const nap = ms => new Promise(r => setTimeout(r, ms)), OUT = process.argv[2] || '';
 const FEED = '&feedrpc=1&i18n_collect=1', VIEWS = ['finds', 'searches', 'prices', 'bought', 'numbers', 'profile'];
 const STATES = [
+  ['real price', 'plan=elite&pr=1&rp=1&rpurl=' + encodeURIComponent('https://www.vinted.fr/catalog?search_text=carhartt+detroit&price_to=25')], ['real price, doubt', 'plan=elite&pr=1&rp=two&rpurl=' + encodeURIComponent('https://www.vinted.be/catalog?search_text=jordan+travis+scott')],
   ['paid', 'plan=elite&pr=1&hours=1&days=0110111&streak=3&best=9&refcode=1'], ['sellers', 'plan=elite&sellers=1&devs=2&dc=linked'], ['phone elsewhere', 'plan=elite&devs=1&devkind=phone&dc=off'],
   ['trial', 'plan=free&trial=1&pr=1&tfound=12&trial_used=3'], ['last day', 'plan=free&trial=ending&pr=1'], ['free', 'plan=free&trial=old&pr=1&tfound=40'], ['just ended', 'plan=free&trial=ended&tfound=9'], ['new', 'plan=free&hunts=0&joined=fresh'],
   ['never asked about news', 'plan=free&trial=old&meta=%7B%7D'], ['pass', 'plan=solo&active=1&pass=1'], ['ending plan', 'plan=pro&active=1&keep=cost'], ['kickstart', 'plan=kickstart&active=1&badhunt=list'], ['busy search', 'plan=elite&broad=1&broadpr=1&coach=busy'], ['quiet search', 'plan=elite&coach=quiet&feed=empty'], ['paid now', 'plan=pro&active=1&activated=pro'], ['payment waits', 'plan=free&trial=1&activated=pro'],
