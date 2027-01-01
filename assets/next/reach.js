@@ -17,7 +17,11 @@
 
   /* ---------- alerts on this device ----------
      pending | off | on | denied | ios-install | in-app | unsupported | unavailable | error. "on" is said only after the
-     server confirmed this device for this account: a permission in the browser alone proves nothing. */
+     server confirmed this device for this account: a permission in the browser alone proves nothing.
+     One lost request is a phone that wakes up or changes network. Every step is asked once more before it counts; that is
+     safe, the server keeps one row per device. Lost again = nobody knows, so the state stays "pending" and nobody reads
+     that alerts are off: it starts over after 30 s, and at once when the page or the connection is back. After three rounds
+     the page says it did not work. An answer that refuses is final. */
   const P = D.push = { state: 'pending', why: '' }; let reg = null;
   function put(state, why) { P.state = state; P.why = why || ''; D.tell('push', P); return state; }
   const bytes = s => Uint8Array.from(atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -31,31 +35,49 @@
     P.others = l.filter(d => d && (!here || d.endpoint !== here)).map(d => /iphone|ipad|android|mobile/i.test(d.user_agent || '') ? 'phone' : 'computer');
     if (!l.length && !twice) { twice = true; setTimeout(async () => { await ask(); if (P.others.length) D.tell('push', P); }, 4000); }
   }
-  async function ask() { try { await count(await D.call('/api/v1/push/status')); } catch (e) { console.error('SNYPD push: other devices not read', e); } }
+  const NET = window.SNYPD_NET || { within: p => p }, LIMIT = 8000;   /* assets/time-limits.js: no answer is a lost connection */
+  const lost = e => !!e && e.name === 'TypeError', shown = () => document.visibilityState === 'visible', ours = e => !lost(e) || (shown() && nav.onLine !== false);
+  async function steady(make) {
+    try { return await NET.within(make(), LIMIT); } catch (e) { if (!lost(e) || !shown()) throw e; await new Promise(r => setTimeout(r, 1500)); return NET.within(make(), LIMIT); }
+  }
+  let turn = 0, owed = false, rounds = 0, timer = 0, counted = false;
+  function failed(e, text, state, why) {
+    if (!lost(e)) { console.error(text, e); return put(state, why); }
+    if (ours(e)) { rounds++; if (!counted) { counted = true; console.error(text, e); } }
+    owed = true; clearTimeout(timer); if (rounds < 3) timer = setTimeout(again, 30000); return rounds < 3 ? put('pending', 'lost') : put(state, why);
+  }
+  function again() { if (!owed || !shown() || nav.onLine === false) return; owed = false; clearTimeout(timer); setUp(); }
+  const status = () => steady(() => D.call('/api/v1/push/status'));
+  async function ask() { try { await count(await status()); } catch (e) { if (ours(e)) console.error('SNYPD push: other devices not read', e); } }
+  async function worker() { reg = await steady(() => nav.serviceWorker.register('/sw.js', { scope: '/' })); await NET.within(nav.serviceWorker.ready, LIMIT); }
   async function confirm(sub) {
-    const j = sub.toJSON(), r = await D.call('/api/v1/push/subscribe', { endpoint: j.endpoint, keys: j.keys, user_agent: nav.userAgent });
+    const j = sub.toJSON(), r = await steady(() => D.call('/api/v1/push/subscribe', { endpoint: j.endpoint, keys: j.keys, user_agent: nav.userAgent }));
     if (r.status !== 200) throw new Error('the server did not confirm this device (' + r.status + ')');
   }
   async function setUp() {
-    if (ios() && !installed()) { await ask(); return put(inApp() ? 'in-app' : 'ios-install'); }
-    if (!('serviceWorker' in nav) || !('PushManager' in window) || !('Notification' in window)) { if (ios()) console.error('SNYPD push: on the Home Screen but without alerts', { agent: nav.userAgent }); await ask(); return put(ios() ? 'unavailable' : inApp() ? 'in-app' : 'unsupported'); }
-    try { reg = await nav.serviceWorker.register('/sw.js', { scope: '/' }); await nav.serviceWorker.ready; } catch (e) { console.error('SNYPD push: service worker registration failed', e); return put('unavailable', 'worker'); }
-    try { const r = await D.call('/api/v1/push/status'); await count(r); if (r.status !== 200 || !r.body || !r.body.ready) { console.error('SNYPD push: /push/status not ready', { status: r.status }); return put('unavailable', 'server'); } } catch (e) { console.error('SNYPD push: /push/status request failed', e); return put('unavailable', 'server'); }
-    if (Notification.permission === 'denied') return put('denied');
-    const sub = await current(); if (!sub) return put('off');
-    try { await confirm(sub); return put('on'); } catch (e) { console.error('SNYPD push: this device could not be confirmed', e); return put('error', 'confirm'); }
+    /* a tap on "Turn on" takes over: what this round still finds out no longer counts */
+    const id = ++turn, done = (s, w) => { if (id !== turn) return P.state; rounds = 0; return put(s, w); }, fail = (...a) => id === turn ? failed(...a) : P.state;
+    if (ios() && !installed()) { await ask(); return done(inApp() ? 'in-app' : 'ios-install'); }
+    if (!('serviceWorker' in nav) || !('PushManager' in window) || !('Notification' in window)) { if (ios()) console.error('SNYPD push: on the Home Screen but without alerts', { agent: nav.userAgent }); await ask(); return done(ios() ? 'unavailable' : inApp() ? 'in-app' : 'unsupported'); }
+    try { await worker(); } catch (e) { return fail(e, 'SNYPD push: service worker registration failed', 'unavailable', 'worker'); }
+    try { const r = await status(); await count(r); if (r.status !== 200 || !r.body || !r.body.ready) { console.error('SNYPD push: /push/status not ready', { status: r.status }); return done('unavailable', 'server'); } } catch (e) { return fail(e, 'SNYPD push: /push/status request failed', 'unavailable', 'server'); }
+    if (Notification.permission === 'denied') return done('denied');
+    const sub = await current(); if (!sub) return done('off');
+    try { await confirm(sub); return done('on'); } catch (e) { return fail(e, 'SNYPD push: this device could not be confirmed', 'error', 'confirm'); }
   }
-  let started = null; P.start = () => started || (started = setUp().catch(e => { console.error('SNYPD push: init failed', e); return put('error', 'start'); }));
+  const first = () => { document.addEventListener('visibilitychange', again); addEventListener('online', again); return setUp(); };
+  let started = null; P.start = () => started || (started = first().catch(e => { console.error('SNYPD push: init failed', e); return put('error', 'start'); }));
   /* The browser's own question must be the first thing that waits: after a trip to the server the tap no longer counts.
      Answers the new state, or "dismissed" when the question was closed without an answer (nothing is blocked then). */
   P.on = async () => {
-    if (!reg || !['off', 'on', 'denied', 'error'].includes(P.state)) return P.state;
+    const open = owed || P.why === 'lost'; if (!open && (!reg || !['off', 'on', 'denied', 'error'].includes(P.state))) return P.state;
     try {
       const ok = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
       if (ok === 'default') { put('off'); return 'dismissed'; } if (ok !== 'granted') return put('denied');
-      const k = await fetch(API + '/api/v1/push/key'); if (k.status !== 200) throw new Error('alerts are not set up on the server'); const key = (await k.json()).key;
-      await confirm(await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) })); put('on'); if (D.xpOnce) D.xpOnce('alerts_enabled', 10); return 'on';
-    } catch (e) { console.error('SNYPD push: could not turn alerts on', e); return put('error', 'on'); }
+      turn++; owed = false; clearTimeout(timer); if (open) await worker();
+      const key = await steady(async () => { const k = await fetch(API + '/api/v1/push/key'); if (k.status !== 200) throw new Error('alerts are not set up on the server'); return (await k.json()).key; });
+      await confirm(await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) })); rounds = 0; put('on'); if (D.xpOnce) D.xpOnce('alerts_enabled', 10); return 'on';
+    } catch (e) { console.error('SNYPD push: could not turn alerts on', e); owed = lost(e); return put('error', 'on'); }
   };
   P.off = async () => {
     try { const sub = await current(); if (sub) { const r = await D.call('/api/v1/push/unsubscribe', { endpoint: sub.endpoint }); if (r.status !== 200) throw new Error('not confirmed by the server'); await sub.unsubscribe(); } return put('off'); }
