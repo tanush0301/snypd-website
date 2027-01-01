@@ -151,21 +151,28 @@
   D.unhide = async id => { const r = await D.call('/api/v1/blocked-sellers/remove', { seller_id: id }); if (!r.ok || !sellers(r.body)) { console.error('SNYPD next: could not remove a hidden seller', { status: r.status }); throw new Error('still hidden'); } D.feed(); };
 
   /* ---------- the rhythm: a heartbeat keeps the checks going, a waiting request brings finds at once ---------- */
-  let hbTimer = 0, feedTimer = 0, run = 0, misses = 0, beaten = false, knows = false, okAt = 0, noneSince = 0, seen = Date.now(), away = 0, tick = null, waitOn = false, lastPull = 0;
+  let hbTimer = 0, feedTimer = 0, run = 0, misses = 0, beaten = false, knows = false, okAt = 0, noneSince = 0, seen = Date.now(), away = 0, tick = null, waitOn = false, lastPull = 0, owed = false;
   D.counts = null;
   function judge(newest) {
     let v = false; if (D.running) { if (knows) v = okAt ? Date.now() - okAt > STALE : noneSince > 0 && Date.now() - noneSince > STALE; else if (newest && beaten) v = Date.now() - newest > STALE; }
     const was = D.down; D.down = v ? 'vinted' : ''; if (was !== D.down) tell('state');
   }
+  const cut = e => !!e && e.name === 'TypeError';   /* no answer at all: the connection, not a refusal */
+  const checkIn = quick => NET.within(fetch(API + '/api/v1/heartbeat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(quick ? { user_id: D.uid, refresh: true } : { user_id: D.uid }) }), 8000);
   async function beat(quick) {
+    const id = run;
     try {
-      const r = await NET.within(fetch(API + '/api/v1/heartbeat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(quick ? { user_id: D.uid, refresh: true } : { user_id: D.uid }) }), 8000);
-      if (!r.ok) throw new Error('Heartbeat HTTP ' + r.status); misses = 0; beaten = true; const j = await NET.within(r.json(), 8000).catch(() => null);
+      /* one lost request is a phone that wakes up or changes network: ask once more before it counts */
+      let r; try { r = await checkIn(quick); } catch (e) { if (!cut(e) || !shown()) throw e; await sleep(1500); if (!D.running || id !== run) return; r = await checkIn(quick); }
+      if (!r.ok) throw new Error('Heartbeat HTTP ' + r.status); misses = 0; owed = false; beaten = true; const j = await NET.within(r.json(), 8000).catch(() => null);
       D.waiting = (j && Array.isArray(j.waiting) ? j.waiting : []).filter(m => /^[a-z.]{2,6}$/.test(String(m))).map(m => 'vinted.' + m); knows = !!j && typeof j.searches === 'number';
       D.counts = knows && typeof j.answered === 'number' ? { searches: j.searches, answered: j.answered } : null;
       if (knows) { if (typeof j.last_ok === 'number' && typeof j.now === 'number') { okAt = Date.now() - Math.max(0, j.now - j.last_ok) * 1000; noneSince = 0; D.lastCheck = okAt; } else { okAt = 0; noneSince = j.searches > 0 ? noneSince || Date.now() : 0; } }
       judge(0); tell('beat', j);
-    } catch (e) { misses++; beaten = true; console.error('SNYPD next: heartbeat failed', e); if (misses > 1) { D.down = 'us'; tell('state'); } }
+    } catch (e) {
+      if (cut(e) && !shown()) { owed = true; return; }   /* nobody looks: made up for as soon as the page is back on the screen */
+      misses++; beaten = true; if (navigator.onLine !== false) console.error('SNYPD next: heartbeat failed', e); if (misses > 1) { D.down = 'us'; tell('state'); }
+    }
   }
   /* saved -> checking -> first check done. "Done" only when the server counts one more search and Vinted answered for all */
   D.firstCheck = async (before, step) => {
@@ -202,7 +209,7 @@
   function active() { seen = Date.now(); if (!D.running && !D.paused && shown() && D.uid) start(); }
   D.begin = () => {
     ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(n => addEventListener(n, active, { passive: true }));
-    document.addEventListener('visibilitychange', () => { if (shown()) { away = 0; const was = D.running; active(); if (was) D.feed(); } else away = Date.now(); });
+    document.addEventListener('visibilitychange', () => { if (shown()) { away = 0; const was = D.running; active(); if (was) { if (owed) beat(false); D.feed(); } } else away = Date.now(); });
     addEventListener('pageshow', e => { if (e.persisted) { active(); D.feed(); } });
     setInterval(() => { if (D.paused || !D.running) return; const now = Date.now(); if (!shown() ? away && now - away >= IDLE : now - seen >= IDLE) stop(); }, 5000);
     addEventListener('beforeunload', () => { try { navigator.sendBeacon(API + '/api/v1/stop', new Blob([JSON.stringify({ user_id: D.uid })], { type: 'application/json' })); } catch (e) { /* closing anyway */ } });
