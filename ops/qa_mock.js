@@ -882,7 +882,7 @@
       var afRows = [];
       if (afq === 'bad') afRows = [null, 'x', { title: 'no link' }, { url: 5 }, { url: 'javascript:alert(1)' }, { url: 'https://evil.example/items/1-x' },
         { url: 'https://www.vinted.fr/member/5' }, { url: '/items/77-relative' }, afRow(1)];
-      else for (var afi = 1; afi <= Math.min(20, parseInt(afq, 10) || (afq === 'html' ? 1 : 0)); afi++) afRows.push(afRow(afi));
+      else for (var afi = 1; afi <= Math.min(80, parseInt(afq, 10) || (afq === 'html' ? 1 : 0)); afi++) afRows.push(afRow(afi));
       return Promise.resolve(new Response(JSON.stringify({ items: afRows, ts: Math.floor(Date.now() / 1000) - 600 }), { status: 200 }));
     }
     // Example listings under an empty feed (19 Nov 2026, GET /api/v1/hunt-examples). ?ex=N = N examples (default 3),

@@ -8713,7 +8713,7 @@ const HEARTBEAT_URL = (() => {
       const href = vintedListingUrl({ url: it.url });
       if (!href || !/\/items\/[0-9]+/.test(href) || href.indexOf(it.url.split('?')[0]) !== 0) continue;
       cards.push(Object.assign({}, it, { href, ts: sentAt }));
-      if (cards.length >= 5) break;
+      if (cards.length >= 50) break;
     }
     if (cards.length) {
       lst.innerHTML = cards.map(overnightCardHTML).join('');

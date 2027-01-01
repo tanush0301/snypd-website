@@ -169,10 +169,15 @@ const ID = 'AbCd_1234-xyZ';
   ok(/<img/.test(s.titles[0]), 'markup shown as text');
   await p.close();
 
-  // 9. cap at 5 (the most one alert carries)
-  p = await open('src=push&alert=' + ID + '&af=12');
+  // 9. a busy alert: every find of it, at most 50 (the server keeps that many)
+  p = await open('src=push&alert=' + ID + '&af=16', PHONE);
   s = await state(p);
-  ok(s.n === 5, 'at most 5 cards, got ' + s.n);
+  ok(s.n === 16, 'all 16 cards, got ' + s.n);
+  ok(!s.overflow, '16 cards: no sideways scroll');
+  await p.close();
+  p = await open('src=push&alert=' + ID + '&af=60');
+  s = await state(p);
+  ok(s.n === 50, 'at most 50 cards, got ' + s.n);
   await p.close();
 
   // 10. empty feed + alert list together

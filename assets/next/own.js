@@ -88,7 +88,7 @@
     } return out;
   }
   const listOf = async (path, max) => { try { const r = await D.call(path); return r.ok ? pack(r.body, max) : null; } catch (e) { console.warn('SNYPD next: kept finds not loaded', e); return null; } };
-  D.alertFinds = id => /^[A-Za-z0-9_-]{8,24}$/.test(String(id || '')) ? listOf('/api/v1/alert-finds?id=' + encodeURIComponent(id), 5) : Promise.resolve(null);
+  D.alertFinds = id => /^[A-Za-z0-9_-]{8,24}$/.test(String(id || '')) ? listOf('/api/v1/alert-finds?id=' + encodeURIComponent(id), 50) : Promise.resolve(null);
   D.nightFinds = () => listOf('/api/v1/overnight', 50);
   /* older listings of someone's own searches, for when nothing new came in: shown as older, never sent as an alert */
   D.examples = async () => { try { const r = await D.call('/api/v1/hunt-examples'), l = r.ok && r.body && Array.isArray(r.body.examples) ? r.body.examples : []; return l.filter(x => x && x.listing_id !== null && x.listing_id !== undefined && typeof x.uploaded_ts === 'number').slice(0, 10).map(x => Object.assign(D.findOf(x, new Map(), null), { old: true })); } catch (e) { console.warn('SNYPD next: older listings not loaded', e); return []; } };
