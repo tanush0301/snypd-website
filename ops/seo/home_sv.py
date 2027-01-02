@@ -112,7 +112,14 @@ TX = {'loc': 'sv-SE',
  'nf': '1 fynd',
  'nfs': '{n} fynd',
  'every': 'Varje fynd',
- 'cheap': 'Bara billiga'}
+ 'cheap': 'Bara billiga',
+ 'nf0': '0 fynd',
+ 'since': '{f} sedan 22:00',
+ 'sleep': 'Du går och lägger dig',
+ 'exfind': 'Exempelfynd',
+ 'likethis': 'Avisera mig om sådana fynd',
+ 'close': 'Stäng',
+ 'newl': 'Ny annons'}
 
 # exact script text -> other script text (none needed since 27 Dec 2026: the texts live in TX)
 JS = []
@@ -167,20 +174,17 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Vinted-
  'Starts once your search has 30 finds in the same condition in a week.': 'Startar när din sökning har 30 fynd i samma skick på en vecka.',
  'Checking starts when you do.': 'Bevakningen startar när du gör det.',
  'SNYPD watches Vinted for you': 'SNYPD bevakar Vinted åt dig',
- 'Type what you want. You get an alert when a new listing matches.': 'Skriv vad du söker. Du får en avisering när en ny annons matchar.',
  'What are you hunting?': 'Vad letar du efter?',
  'Max price, optional': 'Maxpris, valfritt',
  'Watch it for me': 'Bevaka det åt mig',
- 'Free for 3 days, no card, no Vinted password.': 'Gratis i 3 dagar, inget kort, inget Vinted-lösenord.',
+ 'Look at an example find': 'Visa ett exempelfynd',
+ 'New listings on your phone. 3 days free, no card.': 'Nya annonser i mobilen. 3 dagar gratis, inget kort.',
  'Continue with Google': 'Fortsätt med Google',
  '98% of push alerts sent within 5 seconds of a find': '98 % av push-aviseringarna skickas inom 5 sekunder efter ett fynd',
  'Checked all day and all night': 'Kollas dag och natt',
- 'About every 30 seconds to a minute, also while you sleep.': 'Ungefär var 30:e sekund till en gång i minuten, även när du sover.',
+ 'About every 30 seconds to a minute.': 'Ungefär var 30:e sekund till en gång i minuten.',
  'Know if the price is good': 'Se om priset är bra',
- 'See what sellers usually ask, and how many of them want more than the price you found.': 'Se vad säljare brukar begära och hur många som vill ha mer än priset du hittat.',
  'Alerts go out within seconds': 'Aviseringar skickas inom sekunder',
- 'On your phone, computer or Discord. One tap opens the listing, and you buy on Vinted yourself.': 'I mobilen, datorn eller Discord. Ett tryck öppnar annonsen, och du '
-                                                                                                   'köper själv på Vinted.',
  '&ldquo;Saves time that would otherwise need to be spent refreshing vinted&rdquo;': '”Sparar tiden man annars lägger på att uppdatera Vinted”',
  '&ldquo;I bought the pro subscription and it paid itself off pretty much immediately&rdquo;': '”Jag köpte Pro-abonnemanget och det betalade sig nästan direkt”',
  'insetpinches, Pro customer, on Whop, December 2026': 'insetpinches, Pro-plan, på Whop, december 2026, översatt från engelska',
@@ -201,7 +205,6 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Vinted-
  'See us on Trustpilot': 'Se oss på Trustpilot',
  'Read them in full on Whop': 'Läs dem i sin helhet på Whop (EN)',
  'How many things are you hunting?': 'Hur många saker letar du efter?',
- 'Each one gets its own search, day and night.': 'Var och en får sin egen sökning, dag och natt.',
  'Searches': 'Sökningar',
  'Start with 1 free search': 'Börja med 1 gratis sökning',
  '3 days free. No card, no payment upfront.': 'Gratis i 3 dagar. Inget kort, ingen betalning i förskott.',
@@ -223,9 +226,7 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Vinted-
                                                                                             'och med 5 januari.',
  'Compare all plans': 'Jämför alla planer',
  'Know your top price before you buy': 'Känn till ditt maxpris innan du köper',
- 'For resellers, built by a sneaker reseller in Belgium. Pick an item and a margin, and see the most you should pay.': 'För resellers, byggt av en sneaker-reseller i '
-                                                                                                                       'Belgien. Välj en artikel och en marginal, och se '
-                                                                                                                       'vad du som mest bör betala.',
+ 'Built by a sneaker reseller in Belgium.': 'Byggt av en sneaker-reseller i Belgien.',
  'Pay at most': 'Betala som mest',
  'Margin you want': 'Marginal du vill ha',
  'Alert me under &euro;21': 'Avisera under 21&nbsp;&euro;',
@@ -419,7 +420,6 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Vinted-
                                                                                                                                        'kvar åtkomsten till slutet av '
                                                                                                                                        'den betalda månaden. Hunt Pass '
                                                                                                                                        'tar slut av sig självt.',
- 'Your first search is free for 3 days. No card.': 'Din första sökning är gratis i 3 dagar. Inget kort.',
  'Not ready yet?': 'Inte redo än?',
  'SNYPD, a Vinted alert bot made in Belgium. Not affiliated with Vinted.': 'SNYPD, en Vinted-bot för aviseringar, gjord i Belgien. Inte ansluten till Vinted.',
  'Compare': 'Compare (EN)',

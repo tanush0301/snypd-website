@@ -117,7 +117,7 @@ BODY = """<body>
 <script src="/assets/search-contract.js"></script>
 <script src="/assets/auth-line.js"></script>
 <script src="/assets/auth.js" data-page="{page}"></script>
-</body>
+{ready}</body>
 </html>
 """
 
@@ -129,9 +129,11 @@ def build(page, cfg):
     else:
         seo = '<meta name="robots" content="noindex, nofollow">\n'
     extra = PLAN_INTENT if page == 'signup' else ''
+    # the browser waits for the carried search before it shows the page, so the homepage's search box can glide to it
+    wait = '<link rel="expect" href="#au-ready" blocking="render">\n' if page == 'signup' else ''
     head = HEAD.format(title=cfg['title'], desc=cfg['desc'], seo=seo, sb_url=SUPABASE_URL,
-                       sb_anon=SUPABASE_ANON, extra=extra)
-    return head + BODY.format(page=page, solo='' if page == 'signup' else ' solo', hide='' if page == 'signup' else ' hidden')
+                       sb_anon=SUPABASE_ANON, extra=wait + extra)
+    return head + BODY.format(page=page, ready='<i id="au-ready" hidden></i>\n' if page == 'signup' else '', solo='' if page == 'signup' else ' solo', hide='' if page == 'signup' else ' hidden')
 
 
 if __name__ == '__main__':

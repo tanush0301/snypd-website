@@ -116,7 +116,14 @@ TX = {'loc': 'es-ES',
  'nf': '1 hallazgo',
  'nfs': '{n} hallazgos',
  'every': 'Cada hallazgo',
- 'cheap': 'Solo baratos'}
+ 'cheap': 'Solo baratos',
+ 'nf0': '0 hallazgos',
+ 'since': '{f} desde las 22:00',
+ 'sleep': 'Te vas a dormir',
+ 'exfind': 'Hallazgo de ejemplo',
+ 'likethis': 'Avísame de hallazgos así',
+ 'close': 'Cerrar',
+ 'newl': 'Anuncio nuevo'}
 
 # exact script text -> other script text (none needed since 27 Dec 2026: the texts live in TX)
 JS = []
@@ -171,20 +178,17 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Bot y m
  'Starts once your search has 30 finds in the same condition in a week.': 'Empieza cuando tu búsqueda tiene 30 hallazgos en el mismo estado en una semana.',
  'Checking starts when you do.': 'Las comprobaciones empiezan cuando tú empieces.',
  'SNYPD watches Vinted for you': 'SNYPD vigila Vinted por ti',
- 'Type what you want. You get an alert when a new listing matches.': 'Escribe lo que buscas. Te avisamos de cada anuncio nuevo.',
  'What are you hunting?': '¿Qué buscas?',
  'Max price, optional': 'Precio máximo, opcional',
  'Watch it for me': 'Vigílalo por mí',
- 'Free for 3 days, no card, no Vinted password.': '3 días gratis, sin tarjeta, sin contraseña de Vinted.',
+ 'Look at an example find': 'Ver un hallazgo de ejemplo',
+ 'New listings on your phone. 3 days free, no card.': 'Anuncios nuevos en tu móvil. 3 días gratis, sin tarjeta.',
  'Continue with Google': 'Continuar con Google',
  '98% of push alerts sent within 5 seconds of a find': '98 % de las alertas push salen en los 5 segundos tras un hallazgo',
  'Checked all day and all night': 'Revisado día y noche',
- 'About every 30 seconds to a minute, also while you sleep.': 'Aproximadamente cada 30 segundos a un minuto, también mientras duermes.',
+ 'About every 30 seconds to a minute.': 'Aproximadamente cada 30 segundos a un minuto.',
  'Know if the price is good': 'Sabe si el precio es bueno',
- 'See what sellers usually ask, and how many of them want more than the price you found.': 'Mira cuánto piden normalmente los vendedores y cuántos quieren más que el precio que has encontrado.',
  'Alerts go out within seconds': 'Las alertas salen en segundos',
- 'On your phone, computer or Discord. One tap opens the listing, and you buy on Vinted yourself.': 'En tu móvil, ordenador o Discord. Un toque abre el anuncio y compras '
-                                                                                                   'tú en Vinted.',
  '&ldquo;Saves time that would otherwise need to be spent refreshing vinted&rdquo;': '«Ahorra el tiempo que si no pasarías actualizando Vinted»',
  '&ldquo;I bought the pro subscription and it paid itself off pretty much immediately&rdquo;': '«Compré la suscripción Pro y se pagó sola casi enseguida»',
  'insetpinches, Pro customer, on Whop, December 2026': 'insetpinches, plan Pro, en Whop, diciembre de 2026, traducido del inglés',
@@ -205,7 +209,6 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Bot y m
  'See us on Trustpilot': 'Vernos en Trustpilot',
  'Read them in full on Whop': 'Leerlas completas en Whop (EN)',
  'How many things are you hunting?': '¿Cuántas cosas buscas?',
- 'Each one gets its own search, day and night.': 'Cada una tiene su propia búsqueda, día y noche.',
  'Searches': 'Búsquedas',
  'Start with 1 free search': 'Empieza con 1 búsqueda gratis',
  '3 days free. No card, no payment upfront.': '3 días gratis. Sin tarjeta, sin pago por adelantado.',
@@ -227,9 +230,7 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Bot y m
                                                                                             'Elite, hasta el 5 de enero.',
  'Compare all plans': 'Comparar todos los planes',
  'Know your top price before you buy': 'Conoce tu precio máximo antes de comprar',
- 'For resellers, built by a sneaker reseller in Belgium. Pick an item and a margin, and see the most you should pay.': 'Para revendedores, creado por un revendedor de '
-                                                                                                                       'zapatillas en Bélgica. Elige un artículo y un '
-                                                                                                                       'margen, y mira cuánto pagar como máximo.',
+ 'Built by a sneaker reseller in Belgium.': 'Creado por un revendedor de zapatillas en Bélgica.',
  'Pay at most': 'Paga como máximo',
  'Margin you want': 'Margen que quieres',
  'Alert me under &euro;21': 'Avísame por menos de 21&nbsp;&euro;',
@@ -442,7 +443,6 @@ T = {'SNYPD - Vinted Bot &amp; Monitor for New Listing Alerts': 'SNYPD - Bot y m
                                                                                                                                        'Mantienes el acceso hasta el '
                                                                                                                                        'final del mes pagado. El Hunt '
                                                                                                                                        'Pass termina solo.',
- 'Your first search is free for 3 days. No card.': 'Tu primera búsqueda es gratis durante 3 días. Sin tarjeta.',
  'Not ready yet?': '¿Aún no?',
  'SNYPD, a Vinted alert bot made in Belgium. Not affiliated with Vinted.': 'SNYPD, un bot de alertas de Vinted hecho en Bélgica. No afiliado a Vinted.',
  'Compare': 'Comparativa',

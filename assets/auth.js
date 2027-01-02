@@ -760,6 +760,9 @@
     return;
   }
   S.ready = false; render();
+  /* The search somebody brought along stands on the page before the page is shown for the first time:
+     the search box of the homepage glides to this place (assets/auth.css, view transition "hunt"). */
+  if (PAGE === 'signup' && huntIntentParts().length) line();
 
   (async function () {
     if (uErr) {

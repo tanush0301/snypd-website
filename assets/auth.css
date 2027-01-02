@@ -37,3 +37,12 @@ body:has(.snc-bar) .mid{padding-bottom:240px}
 @media(max-width:359px){.top .back{display:none}.au h1{font-size:30px}}
 @media(min-width:900px){.top{height:68px}.mid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 clamp(56px,8vw,128px);align-items:center;align-content:center;padding-block:24px 96px}.mid .form{grid-column:1;grid-row:1}.line{grid-column:2;grid-row:1}.line b{font-size:38px;letter-spacing:-.03em}.line .mx,.line .st{font-size:19px}.lane{height:300px}.lane canvas{width:calc(100% + max(var(--pad),50vw - 628px + var(--pad)));height:calc(100% + 190px)}.lane i{width:12px;height:12px;margin-left:-6px}.steps{margin-top:16px;font-size:16px}.mid.solo{grid-template-columns:minmax(0,400px);justify-content:center}body:has(.snc-bar) .mid{padding-bottom:160px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* the search box of the homepage glides over here (index.html has the same rules): the carried search stands in a box of its own */
+@view-transition{navigation:auto}.logo{view-transition-name:logo}
+::view-transition-group(hunt),::view-transition-group(logo){animation-duration:460ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}::view-transition-group(hunt){z-index:2}
+::view-transition-image-pair(hunt){border-radius:16px;overflow:clip;background:#18171d}::view-transition-old(hunt),::view-transition-new(hunt){height:100%;width:100%;object-fit:none;object-position:0 50%;mix-blend-mode:normal}@media(min-width:900px){::view-transition-new(hunt){object-fit:fill}}
+::view-transition-old(hunt){animation:220ms ease 40ms both gl-out}::view-transition-new(hunt){animation:240ms ease 90ms both gl-in}::view-transition-old(root){animation:300ms ease both gl-out}::view-transition-new(root){animation:300ms ease both gl-in}@keyframes gl-out{to{opacity:0}}@keyframes gl-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+.line .nm[data-carried-search]{view-transition-name:hunt;align-items:center;min-height:40px;padding:4px 14px;margin-bottom:2px;border-radius:12px;background:#18171d;box-shadow:inset 0 0 0 1px #ffffff2e}
+@media(min-width:900px){.line .nm[data-carried-search]{min-height:72px;padding:10px 22px;border-radius:16px}}
